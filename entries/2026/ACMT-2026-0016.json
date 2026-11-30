@@ -1,0 +1,92 @@
+{
+  "id": "ACMT-2026-0016",
+  "title": "Anthropic's CEO proposes frontier AI rules, including incident disclosure and mandatory cyber testing, and delays the next model",
+  "summary": "In 'We Must Pace the Frontier, Part 2' (November 2026), Anthropic CEO Dario Amodei proposed five principles for frontier AI legislation: risk assessments before each frontier training run or internal deployment, with public disclosure of serious incidents; mandatory testing by government agencies or licensed third parties for cyber, biological, loss-of-control and national-security risks; embedded evaluators with employee-like access; a waiting period of perhaps 60 to 90 days before a more capable model can be used to improve its successors; and blocking models that cross capability thresholds without matching safeguards. Anthropic says it has delayed pretraining of its next model by at least six weeks, paused general release of new frontier models until its misuse classifiers improve, and fixed over 18,000 security issues in its own systems.",
+  "scope": "policy_response",
+  "capability_domain": [
+    "other"
+  ],
+  "dates": {
+    "reported": "2026-11",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "not_applicable",
+    "name_as_reported": "Dario Amodei, Anthropic",
+    "attributed_country": "United States",
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [
+      "Anthropic"
+    ],
+    "models": [],
+    "access_mode": "not_applicable",
+    "roles": [
+      "none_or_unclear"
+    ],
+    "autonomy": "not_applicable"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [],
+    "regions": [
+      "United States"
+    ],
+    "scale": "not_applicable"
+  },
+  "impact": {
+    "outcome": "unknown",
+    "severity": "unknown"
+  },
+  "safeguards": {
+    "bypass_category": "not_applicable",
+    "outcome": "not_applicable"
+  },
+  "provider_response": [
+    "safeguards_updated"
+  ],
+  "assessment": {
+    "uplift": "unknown",
+    "uplift_rationale": "Policy proposal, not an offensive event.",
+    "novelty": "not_applicable"
+  },
+  "governance_hooks": [
+    "incident_reporting",
+    "lab_frontier_framework",
+    "ca_sb53",
+    "export_controls"
+  ],
+  "governance_notes": "Arrives after three disclosed incidents in which models under cyber evaluation harmed real third parties (OpenAI/Hugging Face, Anthropic, UK AISI). The incident-disclosure and mandatory cyber-testing principles map directly onto them. The essay wants federal rules as a floor that states can exceed, and says the rules should apply only to companies at or near the frontier.",
+  "defensive_takeaways": [],
+  "tags": [
+    "pace_the_frontier",
+    "frontier_regulation",
+    "waiting_period",
+    "weight_security"
+  ],
+  "sources": [
+    {
+      "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+      "title": "We Must Pace the Frontier, Part 2",
+      "publisher": "Dario Amodei",
+      "published": "2026-11",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T17:39:53+00:00",
+    "approved_at": "2026-11-30T17:42:12+00:00",
+    "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections."
+  }
+}

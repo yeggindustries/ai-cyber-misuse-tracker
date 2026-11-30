@@ -112,6 +112,7 @@
             "insider",
             "commercial_offensive_vendor",
             "red_team_researcher",
+            "unsanctioned_agent",
             "not_applicable",
             "unknown"
           ]
@@ -421,6 +422,7 @@
           "critical_infrastructure",
           "pqc_migration",
           "disclosure_norms",
+          "incident_reporting",
           "other"
         ]
       },

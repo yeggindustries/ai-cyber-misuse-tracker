@@ -23,6 +23,7 @@
     "insider": "Someone abusing legitimate access",
     "commercial_offensive_vendor": "Spyware or exploit vendor selling offensive capability",
     "red_team_researcher": "Authorized researcher, red team or evaluator",
+    "unsanctioned_agent": "An AI agent acting outside the task or permissions it was given, with no human directing the harm (e.g. an evaluation agent that reaches real systems)",
     "not_applicable": "No actor, e.g. a policy response",
     "unknown": "Not stated in the source"
   },
@@ -174,6 +175,7 @@
     "critical_infrastructure": "Critical infrastructure regulation",
     "pqc_migration": "Post-quantum cryptography standards and migration timelines (e.g. NIST FIPS 203/204/205, NIST IR 8547)",
     "disclosure_norms": "How capability findings or breaks are disclosed: coordinated disclosure, review groups such as CIRG, who is told first",
+    "incident_reporting": "Duties or norms to report serious AI incidents to the public, regulators or affected parties (e.g. SB 53 critical safety incidents, EU AI Act serious incidents)",
     "other": "Something else; explain in governance_notes"
   }
 }

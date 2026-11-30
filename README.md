@@ -15,7 +15,7 @@ with or endorsed by any employer, and the views and assessments in it are the ma
 |---|---|
 | `scope` | AI-enabled offense, attack on an AI system, capability evaluation, or policy response |
 | `capability_domain` | Vulnerability discovery, exploitation and intrusion, malware, **cryptanalysis**, social engineering, influence operations, attacks on AI systems |
-| `actor` | Actor type (state-nexus, criminal, hacktivist, insider, commercial offensive vendor, researcher), the name and country **as reported by the source**, and whether attribution came from the source |
+| `actor` | Actor type (state-nexus, criminal, hacktivist, insider, commercial offensive vendor, researcher, or an **AI agent acting outside its sanction**, such as an evaluation agent that reached real systems), the name and country **as reported by the source**, and whether attribution came from the source |
 | `ai.roles` | Uplift, automation, scale, novel capability, deception content, malware calling a model at runtime, research and reconnaissance |
 | `ai.autonomy` | Advisory → human-in-the-loop → partly agentic → largely autonomous |
 | `ai.access_mode` | Consumer app, API, coding agent, local open weights, fine-tuned to remove safeguards, criminal LLM service, embedded in malware |
@@ -26,7 +26,7 @@ with or endorsed by any employer, and the views and assessments in it are the ma
 | `safeguards` | How model safeguards were bypassed, as a category only (jailbreak, task decomposition, pretext, safeguards removed…), and whether they held |
 | `provider_response` | Accounts banned, safeguards updated, public disclosure, indicators shared, law-enforcement referral |
 | `assessment` | Uplift (none → significant) with a one-sentence rationale, and novelty (faster, at scale, or new) |
-| `governance_hooks` | EU AI Act GPAI duties, California SB 53, lab frontier frameworks, NIST AI RMF, post-quantum migration, disclosure norms, export controls, sanctions, open-weights policy… |
+| `governance_hooks` | EU AI Act GPAI duties, California SB 53, lab frontier frameworks, NIST AI RMF, incident reporting, post-quantum migration, disclosure norms, export controls, sanctions, open-weights policy… |
 | `defensive_takeaways` | Up to four policy- or defender-level lessons |
 | `evidence` | Verification status and an **Admiralty rating** (source reliability A–F, information credibility 1–6) |
 | `sources` | Every claim links to a public source |
