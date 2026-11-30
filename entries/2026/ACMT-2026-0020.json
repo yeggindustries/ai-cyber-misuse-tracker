@@ -1,0 +1,99 @@
+{
+  "id": "ACMT-2026-0020",
+  "title": "VOLTA infostealer sends stolen data to AI models to rank victims by value (Cisco Talos)",
+  "summary": "Cisco Talos reported on 31 October 2026 on VOLTA, a self-deleting Windows infostealer with an optional AI layer. After stealing passwords, session tokens, payment cards and cryptocurrency wallets, it builds a profile of the victim (location, employer, accounts), enriches it using the stolen sessions, and sends it through the OpenRouter API to a commercial model framed as a forensic analyst. The model ranks the victim's assets by how easily they can be monetised and assesses their security habits. If a model refuses, the malware falls back through up to three models from different providers. Talos says the AI acts as the operator's intelligence analyst rather than a malware capability, and that the design anticipates model refusals.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "malware_development"
+  ],
+  "dates": {
+    "reported": "2026-10-31",
+    "activity_start": "2026-10-11",
+    "activity_end": null
+  },
+  "actor": {
+    "type": "cybercriminal",
+    "name_as_reported": "Unknown operator of the VOLTA infostealer",
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [
+      "Anthropic",
+      "Moonshot AI",
+      "Google"
+    ],
+    "models": [
+      "Claude Opus 4.6",
+      "Kimi K2",
+      "Gemini 2.5 Flash"
+    ],
+    "access_mode": "malware_embedded",
+    "roles": [
+      "payload_runtime",
+      "research_and_reconnaissance"
+    ],
+    "autonomy": "advisory"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "individuals"
+    ],
+    "regions": [],
+    "scale": "individuals"
+  },
+  "impact": {
+    "outcome": "unknown",
+    "severity": "medium"
+  },
+  "safeguards": {
+    "bypass_category": "pretext",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "unknown"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "uplift_rationale": "Automates the triage of stolen data that a criminal would otherwise do by hand, so low-skill buyers can prioritise victims.",
+    "novelty": "known_ttp_at_scale"
+  },
+  "governance_hooks": [
+    "platform_policy"
+  ],
+  "governance_notes": "Malware calling commercial models through an API router shows the limits of single-provider safeguards: the fallback chain routes around any one model's refusal. Router account controls and cross-provider abuse signals matter as much as model refusals.",
+  "defensive_takeaways": [
+    "Infostealer infections now feed AI-built victim dossiers; treat stolen sessions as a profiling risk, not only a credential risk.",
+    "API routers and model providers should share signals on malware-originated traffic."
+  ],
+  "tags": [
+    "infostealer",
+    "openrouter",
+    "refusal_fallback",
+    "victim_profiling"
+  ],
+  "sources": [
+    {
+      "url": "https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer",
+      "title": "Appraisal by AI: Model-driven victim prioritization in the VOLTA infostealer",
+      "publisher": "Cisco Talos",
+      "published": "2026-10-31",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T18:55:47+00:00",
+    "approved_at": "2026-11-30T19:56:49+00:00",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+  }
+}

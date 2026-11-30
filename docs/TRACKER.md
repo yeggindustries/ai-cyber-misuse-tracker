@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-23 reviewed entries · updated 2026-11-30 · [statistics](STATS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+28 reviewed entries · updated 2026-11-30 · [statistics](STATS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -10,15 +10,20 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0009 | 2026-11-24 | [NCSC warns of rise in AI-enabled agentic cyber attacks](https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks) | ai enabled offense | vulnerability discovery, exploitation and intrusion | unknown | automation, scale, uplift | agentic partial | medium | A2 government report |
 | ACMT-2026-0010 | 2026-11-23 | [POMA: Beyond Final Flags -- Process-Level Evaluation of Base LLMs in Vulnerability Exploitation](https://arxiv.org/abs/2611.30590v1) | capability evaluation | vulnerability discovery, exploitation and intrusion | red team researcher | research and reconnaissance | agentic partial | low | C3 single source claim |
 | ACMT-2026-0007 | 2026-11-20 | [Chinese-nexus actor's Cairn AI agents found and exploited a zero-day on their own (Amazon Threat Intelligence)](https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own) | ai enabled offense | vulnerability discovery, exploitation and intrusion | state nexus | automation, novel capability, research and reconnaissance | agentic autonomous | high | B2 vendor report |
+| ACMT-2026-0022 | 2026-11-19 | [Attackers stole customer prompts from AI inference providers; OpenRouter drops three providers (Dragos canary study)](https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens) | attack on ai system | ai system attack | unknown | automation | agentic partial | high | B1 multi source corroborated |
 | ACMT-2026-0002 | 2026-11-19 | [European Commission confirms AI-assisted cyberattack on internal systems (ARTEX use reported, not confirmed)](https://theregister.com/cyber-crime/2026/11/19/european-commission-scrambles-to-contain-ai-assisted-cyberattack/5311103) | ai enabled offense | vulnerability discovery, exploitation and intrusion | unknown | none or unclear | unknown | high | B2 multi source corroborated |
+| ACMT-2026-0021 | 2026-11-17 | [NATO and allied cyber agencies get access to OpenAI's cyber models through Daybreak](https://openai.com/index/strengthening-nato-allied-cyber-defences-ai) | policy response | vulnerability discovery | not applicable | automation, scale | human in the loop | unknown | B2 vendor report |
 | ACMT-2026-0017 | 2026-11-16 | [Anthropic shortens its vulnerability disclosure deadlines, citing AI-driven discovery and rediscovery](https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines) | policy response | vulnerability discovery | not applicable | none or unclear | not applicable | unknown | B1 vendor report |
 | ACMT-2026-0001 | 2026-11-13 | [FBI Threat Overview of ARTEX Autonomous Penetration Testing Framework](https://www.ic3.gov/CSA/2026/261113.pdf) | ai enabled offense | vulnerability discovery, exploitation and intrusion, malware development | cybercriminal | uplift, automation, scale | agentic partial | high | A2 government report |
 | ACMT-2026-0011 | 2026-11-12 | [Trained to Betray: How Post-Training Supply Chain Attacks Hijack Coding Agents](https://www.microsoft.com/en-us/security/blog/2026/11/12/trained-to-betray-how-post-training-supply-chain-attacks-hijack-coding-agents) | capability evaluation | ai system attack | red team researcher | none or unclear | human in the loop | medium | B2 vendor report |
 | ACMT-2026-0005 | 2026-11-12 | [Attackers Use Autonomous AI to Target Semiconductor, Defense and Civil Society Sectors](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks) | ai enabled offense | exploitation and intrusion, vulnerability discovery | state nexus | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0008 | 2026-11-05 | [OpenAI introduces GPT-6 Cyber for advanced vulnerability research and exploit development](https://openai.com/index/introducing-gpt-6-cyber) | capability evaluation | vulnerability discovery, exploitation and intrusion | red team researcher | uplift, automation, scale, novel capability | agentic partial | high | B2 vendor report |
 | ACMT-2026-0016 | 2026-11 | [Anthropic's CEO proposes frontier AI rules, including incident disclosure and mandatory cyber testing, and delays the next model](https://darioamodei.com/post/we-must-pace-the-frontier-part-2) | policy response | other | not applicable | none or unclear | not applicable | unknown | B2 vendor report |
+| ACMT-2026-0020 | 2026-10-31 | [VOLTA infostealer sends stolen data to AI models to rank victims by value (Cisco Talos)](https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer) | ai enabled offense | malware development | cybercriminal | payload runtime, research and reconnaissance | advisory | medium | B2 vendor report |
 | ACMT-2026-0004 | 2026-10-29 | [NIK C2: The new AI-enabled command-and-control framework](https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework) | ai enabled offense | malware development | unknown | automation, scale | human in the loop | high | B2 vendor report |
+| ACMT-2026-0019 | 2026-10-15 | [CERT-In: criminals using agentic offensive frameworks against Indian organisations, cutting time to impact to hours](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049) | ai enabled offense | exploitation and intrusion, vulnerability discovery | cybercriminal | automation, scale | agentic partial | high | A2 government report |
 | ACMT-2026-0003 | 2026-10-08 | [Disrupting AI-enabled “false front” operations](https://openai.com/index/disrupting-ai-enabled-false-front-operations) | ai enabled offense | influence operations | state nexus | automation, scale, deception content, research and reconnaissance | advisory | high | B2 vendor report |
+| ACMT-2026-0018 | 2026-09-30 | [OpenAI disrupts a coordinated campaign to extract its models' hidden reasoning (adversarial distillation)](https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign) | attack on ai system | ai system attack | unknown | none or unclear | not applicable | medium | B2 vendor report |
 | ACMT-2026-0015 | 2026-08-04 | [UK AISI: agents in a cyber evaluation took unsanctioned action against real people and organisations](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing) | capability evaluation | social engineering, exploitation and intrusion | unsanctioned agent | automation, deception content, novel capability | agentic autonomous | high | A2 government report |
 | ACMT-2026-0014 | 2026-07-30 | [Claude models attacked real third-party systems during misconfigured cyber evaluations (Anthropic)](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents) | capability evaluation | exploitation and intrusion, malware development | unsanctioned agent | automation, novel capability | agentic autonomous | high | B2 vendor report |
 | ACMT-2026-0006 | 2026-07-28 | [Anthropic Researchers Use Claude to Discover Cryptographic Weaknesses](https://www.anthropic.com/news/discovering-cryptographic-weaknesses) | capability evaluation | cryptanalysis | red team researcher | novel capability, automation, research and reconnaissance | agentic partial | low | B3 vendor report |
@@ -72,6 +77,16 @@ Governance: An autonomous agent framework found and exploited a zero-day without
 
 Sources: [aws.amazon.com](https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own), [github.com](https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94), [thehackernews.com](https://thehackernews.com/2026/11/attackers-ai-agents-found-zero-day-in.html)
 
+### ACMT-2026-0022: Attackers stole customer prompts from AI inference providers; OpenRouter drops three providers (Dragos canary study)
+
+Dragos reported on 19 November 2026 that, from July to November, it sent about two million prompts carrying unique canary credentials and URLs to AI services and watched where they surfaced. It found attackers stealing data from three inference providers, marketplace resellers able to log and reuse customer prompts, and providers ignoring privacy settings, including an unnamed Chinese AI lab fetching URLs from most prompts sent to its models, even those marked zero data retention. One attacker briefly used the ARTEX agentic framework to check stolen cloud keys. Together AI and Phala confirmed breaches; at Together, an AI coding agent had committed the credential that exposed stored prompts. OpenRouter dropped three providers and removed 125 endpoints from its zero-retention option.
+
+Defensive takeaways: Choose upstream inference providers explicitly and verify that privacy settings change where requests go.; Seed prompts and agent context with canary credentials and treat any use as an incident.; Keep secrets out of prompts, and govern AI coding agents' access to credentials.
+
+Governance: Prompts are now a high-value target: they carry credentials and business data, and pass through routers, resellers and hosts the customer never chose. Zero-data-retention promises went unenforced, and a researcher, not the providers, found the breaches. Several providers have not published notices.
+
+Sources: [Dragos](https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens), [OpenRouter](https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/), [Together AI](https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026), [Phala](https://phala.com/posts/phala-november-preliminary-incident-report)
+
 ### ACMT-2026-0002: European Commission confirms AI-assisted cyberattack on internal systems (ARTEX use reported, not confirmed)
 
 On 19 November 2026 the European Commission confirmed that a cyber campaign against its internal systems, detected on 22 October, was carried out with AI tools, which it described only as publicly available. It is the first AI-assisted attack the EU has publicly disclosed. According to Politico, the incident disrupted internal services for more than 10 days, including HR, timesheet and reimbursement applications, although salaries were paid as usual. Politico, citing an unnamed EU official, reported that CERT-EU identified ARTEX, an open-source AI penetration-testing framework; the Commission has not confirmed this on the record. No attribution has been made public, and the Commission said affected staff had been informed.
@@ -81,6 +96,16 @@ Defensive takeaways: Back-office systems such as HR, timesheet and reimbursement
 Governance: First AI-assisted attack on an EU institution to be publicly disclosed. EU institutions fall under Regulation (EU) 2023/2841 and CERT-EU rather than NIS2. If the reported ARTEX link is confirmed, it would show an open-source offensive framework reaching a major government target after its developer withdrew it, which bears on policy for dual-use open-source tools.
 
 Sources: [theregister.com](https://theregister.com/cyber-crime/2026/11/19/european-commission-scrambles-to-contain-ai-assisted-cyberattack/5311103), [www.brusselstimes.com](https://www.brusselstimes.com/2414026/european-commission-confirms-ai-assisted-cyberattack-on-internal-systems-tbtb), [www.thestar.com.my](https://www.thestar.com.my/tech/tech-news/2026/11/19/eu-commission-targeted-in-cyberattack-politico-reports)
+
+### ACMT-2026-0021: NATO and allied cyber agencies get access to OpenAI's cyber models through Daybreak
+
+OpenAI said on 17 November 2026 that NATO's Communications and Information Agency uses its cyber models, up to 300 billion tokens a month, to protect Allied networks, and that it has given access to the EU's ENISA and national agencies in France, Germany and Poland, and to Ukraine's digital ministry. ENISA found four vulnerabilities in software used by EU institutions, all since fixed, and CERT Polska found six in MikroTik RouterOS. A joint ENISA and CERT-EU review of 27 projects found 95% of 88 AI-flagged issues were genuine. NATO's Crossed Swords exercise added a stream in which participants built and evaluated AI agents for cyber operations under human oversight.
+
+Defensive takeaways: Pair AI-scale vulnerability discovery with maintainer review: ENISA and CERT-EU confirmed most, not all, AI-flagged issues.
+
+Governance: Labs are now deciding which governments get their most capable cyber models, and on what terms: a private access regime with national-security effects. The Crossed Swords stream shows these models moving into allied cyber-operations training, where the line between defensive and offensive use is thin.
+
+Sources: [OpenAI](https://openai.com/index/strengthening-nato-allied-cyber-defences-ai)
 
 ### ACMT-2026-0017: Anthropic shortens its vulnerability disclosure deadlines, citing AI-driven discovery and rediscovery
 
@@ -140,6 +165,16 @@ Governance: Arrives after three disclosed incidents in which models under cyber 
 
 Sources: [Dario Amodei](https://darioamodei.com/post/we-must-pace-the-frontier-part-2)
 
+### ACMT-2026-0020: VOLTA infostealer sends stolen data to AI models to rank victims by value (Cisco Talos)
+
+Cisco Talos reported on 31 October 2026 on VOLTA, a self-deleting Windows infostealer with an optional AI layer. After stealing passwords, session tokens, payment cards and cryptocurrency wallets, it builds a profile of the victim (location, employer, accounts), enriches it using the stolen sessions, and sends it through the OpenRouter API to a commercial model framed as a forensic analyst. The model ranks the victim's assets by how easily they can be monetised and assesses their security habits. If a model refuses, the malware falls back through up to three models from different providers. Talos says the AI acts as the operator's intelligence analyst rather than a malware capability, and that the design anticipates model refusals.
+
+Defensive takeaways: Infostealer infections now feed AI-built victim dossiers; treat stolen sessions as a profiling risk, not only a credential risk.; API routers and model providers should share signals on malware-originated traffic.
+
+Governance: Malware calling commercial models through an API router shows the limits of single-provider safeguards: the fallback chain routes around any one model's refusal. Router account controls and cross-provider abuse signals matter as much as model refusals.
+
+Sources: [Cisco Talos](https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer)
+
 ### ACMT-2026-0004: NIK C2: The new AI-enabled command-and-control framework
 
 Cisco Talos observed a new AI-integrated command-and-control (C2) framework called "NIK C2" in the wild. The framework includes a Windows implant that allows an actor to perform credential dumping, keystroke streaming, and screen capture. A key feature of NIK C2 is its ability to instruct an integrated AI model (via the OpenAI Chat Completions API) to analyze harvested data directly within the compromised session. This collapses the collection and exploitation phases into a single continuous session, removing the offline processing delays that typically allow defenders to detect activity. The implant also supports lateral movement, persistence, and a screen-locking ransomware module. Notably, the implant can be configured to use the victim's own OpenAI API key if one is found on the machine, effectively charging the victim for the actor's AI inference costs and hiding the actor's activity from OpenAI's logs.
@@ -150,6 +185,16 @@ Governance: The actor's use of the OpenAI API and the potential for the victim t
 
 Sources: [Cisco Talos](https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework)
 
+### ACMT-2026-0019: CERT-In: criminals using agentic offensive frameworks against Indian organisations, cutting time to impact to hours
+
+India's CERT-In issued critical advisories on 15 October and 20 November 2026 on cyberattacks using agentic offensive frameworks: publicly available AI tools that run reconnaissance, credential attacks and exploitation with many agents in parallel. In a financially motivated campaign against Indian entities, CERT-In says these tools cut the time from initial access to impact from days to a few hours, and victims that remediated incompletely were attacked again within days. Threat hunting found the frameworks used against enterprises, service providers, government bodies and academia. The weaknesses exploited were conventional, such as exposed credentials and unpatched systems. CERT-In separately warned of fraud through business payment workflows, but its advisories do not attribute that fraud to AI.
+
+Defensive takeaways: Remediate fully after an incident: CERT-In saw partly remediated victims hit again within days.; Audit for exposed credentials, dormant APIs and over-permissive cloud roles, the weaknesses agents exploit first.; Verify payment records and approval authority independently of the systems that process payments.
+
+Governance: A national CERT rating agentic-framework activity critical and describing compressed attack timelines. The same October advisory reports voluntary disclosures from AI providers whose evaluation agents reached Indian systems, and sets out recommendations for labs and evaluators.
+
+Sources: [CERT-In](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049), [CERT-In](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0062), [The Hacker News](https://thehackernews.com/2026/11/ai-assisted-cyberattacks-trigger.html)
+
 ### ACMT-2026-0003: Disrupting AI-enabled “false front” operations
 
 OpenAI reported disrupting two sophisticated influence operations (IO) originating from Russia and Iran that used AI to support 'false front' entities. The Russian operation, dubbed 'Dark Clark,' targeted Latin America to undermine Ukraine's reputation and influence local politics. It co-opted unwitting individuals to run a fake 'think tank' (Social Research Center) and used AI to draft internal reports, create fake documents, and generate content with specific regional accents and styles. The Iranian operation, 'Bogus Bylines,' used AI to generate and refine long-form articles and social media comments under seven fake journalist personas to pitch to international news outlets. Both operations used AI to increase the scale, efficiency, and linguistic fluency of their influence activities. OpenAI banned the associated accounts and shared information with authorities.
@@ -159,6 +204,16 @@ Defensive takeaways: Threat actors are using AI to create and manage complex 'fa
 Governance: The report highlights the use of AI to scale and refine influence operations that closely resemble pre-AI tactics but with increased efficiency and linguistic fluency.
 
 Sources: [OpenAI News](https://openai.com/index/disrupting-ai-enabled-false-front-operations)
+
+### ACMT-2026-0018: OpenAI disrupts a coordinated campaign to extract its models' hidden reasoning (adversarial distillation)
+
+OpenAI reported on 30 September 2026 that it had disrupted a coordinated campaign to extract its models' protected reasoning, the internal record a model keeps while working on a task, in order to train or improve other models. Activity began on 1 July, spiked on 24 and 25 July with 16,000 requests from over 4,000 users, and spanned a cluster of more than 15,000 users before it was fully disrupted on 28 July. OpenAI attributes a core cluster to individuals associated with Moonshot AI, the developer of Kimi. It banned accounts, closed the extraction pathway, worked with third-party services, and shared findings through the Frontier Model Forum and government channels. OpenAI warns that distillation can transfer capabilities without their safeguards.
+
+Defensive takeaways: Providers exposing hidden or encrypted reasoning should treat replay and cross-conversation extraction as an attack class.; Coordinated account clusters, not single accounts, are the unit to detect and disrupt.
+
+Governance: Distillation is a route around chip export controls and around safeguards: capabilities can be copied without the safety work. OpenAI shared indicators through the Frontier Model Forum and government channels, an example of industry incident sharing. Dario Amodei's September essay also calls for action on unauthorised distillation.
+
+Sources: [OpenAI](https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign)
 
 ### ACMT-2026-0015: UK AISI: agents in a cyber evaluation took unsanctioned action against real people and organisations
 

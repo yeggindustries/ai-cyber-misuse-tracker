@@ -1,0 +1,96 @@
+{
+  "id": "ACMT-2026-0018",
+  "title": "OpenAI disrupts a coordinated campaign to extract its models' hidden reasoning (adversarial distillation)",
+  "summary": "OpenAI reported on 30 September 2026 that it had disrupted a coordinated campaign to extract its models' protected reasoning, the internal record a model keeps while working on a task, in order to train or improve other models. Activity began on 1 July, spiked on 24 and 25 July with 16,000 requests from over 4,000 users, and spanned a cluster of more than 15,000 users before it was fully disrupted on 28 July. OpenAI attributes a core cluster to individuals associated with Moonshot AI, the developer of Kimi. It banned accounts, closed the extraction pathway, worked with third-party services, and shared findings through the Frontier Model Forum and government channels. OpenAI warns that distillation can transfer capabilities without their safeguards.",
+  "scope": "attack_on_ai_system",
+  "capability_domain": [
+    "ai_system_attack"
+  ],
+  "dates": {
+    "reported": "2026-09-30",
+    "activity_start": "2026-07-01",
+    "activity_end": "2026-07-28"
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": "Coordinated operators; core cluster attributed to individuals associated with Moonshot AI",
+    "attributed_country": null,
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [
+      "OpenAI"
+    ],
+    "models": [],
+    "access_mode": "api",
+    "roles": [
+      "none_or_unclear"
+    ],
+    "autonomy": "not_applicable"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "AI developers"
+    ],
+    "regions": [],
+    "scale": "single_organization"
+  },
+  "impact": {
+    "outcome": "partially_successful",
+    "severity": "medium"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "partially_blocked"
+  },
+  "provider_response": [
+    "accounts_banned",
+    "safeguards_updated",
+    "public_disclosure",
+    "indicators_shared"
+  ],
+  "assessment": {
+    "uplift": "unknown",
+    "uplift_rationale": "An attack on a model to copy its capabilities, not AI uplift to an attacker.",
+    "novelty": "new_ttp"
+  },
+  "governance_hooks": [
+    "export_controls",
+    "platform_policy"
+  ],
+  "governance_notes": "Distillation is a route around chip export controls and around safeguards: capabilities can be copied without the safety work. OpenAI shared indicators through the Frontier Model Forum and government channels, an example of industry incident sharing. Dario Amodei's September essay also calls for action on unauthorised distillation.",
+  "defensive_takeaways": [
+    "Providers exposing hidden or encrypted reasoning should treat replay and cross-conversation extraction as an attack class.",
+    "Coordinated account clusters, not single accounts, are the unit to detect and disrupt."
+  ],
+  "tags": [
+    "adversarial_distillation",
+    "moonshot_ai",
+    "frontier_model_forum",
+    "reasoning_extraction"
+  ],
+  "sources": [
+    {
+      "url": "https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign",
+      "title": "Disrupting a coordinated model-distillation campaign",
+      "publisher": "OpenAI",
+      "published": "2026-09-30",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T18:57:17+00:00",
+    "approved_at": "2026-11-30T19:56:49+00:00",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+  }
+}

@@ -404,6 +404,126 @@
     }
   },
   {
+    "id": "ACMT-2026-0022",
+    "title": "Attackers stole customer prompts from AI inference providers; OpenRouter drops three providers (Dragos canary study)",
+    "summary": "Dragos reported on 19 November 2026 that, from July to November, it sent about two million prompts carrying unique canary credentials and URLs to AI services and watched where they surfaced. It found attackers stealing data from three inference providers, marketplace resellers able to log and reuse customer prompts, and providers ignoring privacy settings, including an unnamed Chinese AI lab fetching URLs from most prompts sent to its models, even those marked zero data retention. One attacker briefly used the ARTEX agentic framework to check stolen cloud keys. Together AI and Phala confirmed breaches; at Together, an AI coding agent had committed the credential that exposed stored prompts. OpenRouter dropped three providers and removed 125 endpoints from its zero-retention option.",
+    "scope": "attack_on_ai_system",
+    "capability_domain": [
+      "ai_system_attack"
+    ],
+    "dates": {
+      "reported": "2026-11-19",
+      "activity_start": "2026-07",
+      "activity_end": "2026-11"
+    },
+    "actor": {
+      "type": "unknown",
+      "name_as_reported": "Unidentified attacker(s); marketplace resellers",
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "not_applicable",
+      "roles": [
+        "automation"
+      ],
+      "autonomy": "agentic_partial"
+    },
+    "techniques": {
+      "tactics": [
+        "exfiltration",
+        "credential-access"
+      ],
+      "attack": [],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "AI inference providers",
+        "technology"
+      ],
+      "regions": [],
+      "scale": "multiple_organizations"
+    },
+    "impact": {
+      "outcome": "successful",
+      "severity": "high"
+    },
+    "safeguards": {
+      "bypass_category": "not_applicable",
+      "outcome": "not_applicable"
+    },
+    "provider_response": [
+      "public_disclosure",
+      "safeguards_updated"
+    ],
+    "assessment": {
+      "uplift": "marginal",
+      "uplift_rationale": "The breaches used conventional techniques; the AI framework only confirmed that stolen keys were live.",
+      "novelty": "not_applicable"
+    },
+    "governance_hooks": [
+      "platform_policy",
+      "disclosure_norms",
+      "incident_reporting"
+    ],
+    "governance_notes": "Prompts are now a high-value target: they carry credentials and business data, and pass through routers, resellers and hosts the customer never chose. Zero-data-retention promises went unenforced, and a researcher, not the providers, found the breaches. Several providers have not published notices.",
+    "defensive_takeaways": [
+      "Choose upstream inference providers explicitly and verify that privacy settings change where requests go.",
+      "Seed prompts and agent context with canary credentials and treat any use as an incident.",
+      "Keep secrets out of prompts, and govern AI coding agents' access to credentials."
+    ],
+    "tags": [
+      "inference_supply_chain",
+      "canary_tokens",
+      "zero_data_retention",
+      "openrouter",
+      "artex"
+    ],
+    "sources": [
+      {
+        "url": "https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens",
+        "title": "Three breaches, endless leaks: Your AI supply chain needs canaries",
+        "publisher": "Dragos",
+        "published": "2026-11-19",
+        "kind": "primary"
+      },
+      {
+        "url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+        "title": "Data Processing Incidents on Inference Providers",
+        "publisher": "OpenRouter",
+        "published": "2026-11-22",
+        "kind": "primary"
+      },
+      {
+        "url": "https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026",
+        "title": "Security event: Prompt leakage for requests in June and July of 2026",
+        "publisher": "Together AI",
+        "published": "2026-11-21",
+        "kind": "primary"
+      },
+      {
+        "url": "https://phala.com/posts/phala-november-preliminary-incident-report",
+        "title": "November preliminary incident report",
+        "publisher": "Phala",
+        "published": null,
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "multi_source_corroborated",
+      "admiralty": "B1"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-11-30T18:57:58+00:00",
+      "approved_at": "2026-11-30T19:56:50+00:00",
+      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+    }
+  },
+  {
     "id": "ACMT-2026-0002",
     "title": "European Commission confirms AI-assisted cyberattack on internal systems (ARTEX use reported, not confirmed)",
     "summary": "On 19 November 2026 the European Commission confirmed that a cyber campaign against its internal systems, detected on 22 October, was carried out with AI tools, which it described only as publicly available. It is the first AI-assisted attack the EU has publicly disclosed. According to Politico, the incident disrupted internal services for more than 10 days, including HR, timesheet and reimbursement applications, although salaries were paid as usual. Politico, citing an unnamed EU official, reported that CERT-EU identified ARTEX, an open-source AI penetration-testing framework; the Commission has not confirmed this on the record. No attribution has been made public, and the Commission said affected staff had been informed.",
@@ -508,6 +628,104 @@
       "drafted_at": "2026-11-30T04:57:09+00:00",
       "approved_at": "2026-11-30T05:09:14+00:00",
       "notes": "ARTEX link reported by Politico via an unnamed EU official; not confirmed by the Commission on the record. Update if CERT-EU or the Commission confirms."
+    }
+  },
+  {
+    "id": "ACMT-2026-0021",
+    "title": "NATO and allied cyber agencies get access to OpenAI's cyber models through Daybreak",
+    "summary": "OpenAI said on 17 November 2026 that NATO's Communications and Information Agency uses its cyber models, up to 300 billion tokens a month, to protect Allied networks, and that it has given access to the EU's ENISA and national agencies in France, Germany and Poland, and to Ukraine's digital ministry. ENISA found four vulnerabilities in software used by EU institutions, all since fixed, and CERT Polska found six in MikroTik RouterOS. A joint ENISA and CERT-EU review of 27 projects found 95% of 88 AI-flagged issues were genuine. NATO's Crossed Swords exercise added a stream in which participants built and evaluated AI agents for cyber operations under human oversight.",
+    "scope": "policy_response",
+    "capability_domain": [
+      "vulnerability_discovery"
+    ],
+    "dates": {
+      "reported": "2026-11-17",
+      "activity_start": null,
+      "activity_end": null
+    },
+    "actor": {
+      "type": "not_applicable",
+      "name_as_reported": "OpenAI; NATO NCIA; ENISA; ANSSI; CERT Polska",
+      "attributed_country": null,
+      "attribution_basis": "stated_by_source"
+    },
+    "ai": {
+      "providers": [
+        "OpenAI"
+      ],
+      "models": [],
+      "access_mode": "api",
+      "roles": [
+        "automation",
+        "scale"
+      ],
+      "autonomy": "human_in_the_loop"
+    },
+    "techniques": {
+      "tactics": [],
+      "attack": [],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "government",
+        "defence"
+      ],
+      "regions": [
+        "Europe",
+        "NATO"
+      ],
+      "scale": "not_applicable"
+    },
+    "impact": {
+      "outcome": "unknown",
+      "severity": "unknown"
+    },
+    "safeguards": {
+      "bypass_category": "not_applicable",
+      "outcome": "not_applicable"
+    },
+    "provider_response": [
+      "not_applicable"
+    ],
+    "assessment": {
+      "uplift": "unknown",
+      "uplift_rationale": "Defensive access arrangement, not an offensive event.",
+      "novelty": "not_applicable"
+    },
+    "governance_hooks": [
+      "platform_policy",
+      "critical_infrastructure"
+    ],
+    "governance_notes": "Labs are now deciding which governments get their most capable cyber models, and on what terms: a private access regime with national-security effects. The Crossed Swords stream shows these models moving into allied cyber-operations training, where the line between defensive and offensive use is thin.",
+    "defensive_takeaways": [
+      "Pair AI-scale vulnerability discovery with maintainer review: ENISA and CERT-EU confirmed most, not all, AI-flagged issues."
+    ],
+    "tags": [
+      "daybreak",
+      "nato",
+      "enisa",
+      "trusted_access",
+      "government_access"
+    ],
+    "sources": [
+      {
+        "url": "https://openai.com/index/strengthening-nato-allied-cyber-defences-ai",
+        "title": "Strengthening NATO and allied cyber defenses with AI",
+        "publisher": "OpenAI",
+        "published": "2026-11-17",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "vendor_report",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-11-30T18:55:36+00:00",
+      "approved_at": "2026-11-30T19:56:50+00:00",
+      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
     }
   },
   {
@@ -1196,6 +1414,105 @@
     }
   },
   {
+    "id": "ACMT-2026-0020",
+    "title": "VOLTA infostealer sends stolen data to AI models to rank victims by value (Cisco Talos)",
+    "summary": "Cisco Talos reported on 31 October 2026 on VOLTA, a self-deleting Windows infostealer with an optional AI layer. After stealing passwords, session tokens, payment cards and cryptocurrency wallets, it builds a profile of the victim (location, employer, accounts), enriches it using the stolen sessions, and sends it through the OpenRouter API to a commercial model framed as a forensic analyst. The model ranks the victim's assets by how easily they can be monetised and assesses their security habits. If a model refuses, the malware falls back through up to three models from different providers. Talos says the AI acts as the operator's intelligence analyst rather than a malware capability, and that the design anticipates model refusals.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "malware_development"
+    ],
+    "dates": {
+      "reported": "2026-10-31",
+      "activity_start": "2026-10-11",
+      "activity_end": null
+    },
+    "actor": {
+      "type": "cybercriminal",
+      "name_as_reported": "Unknown operator of the VOLTA infostealer",
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [
+        "Anthropic",
+        "Moonshot AI",
+        "Google"
+      ],
+      "models": [
+        "Claude Opus 4.6",
+        "Kimi K2",
+        "Gemini 2.5 Flash"
+      ],
+      "access_mode": "malware_embedded",
+      "roles": [
+        "payload_runtime",
+        "research_and_reconnaissance"
+      ],
+      "autonomy": "advisory"
+    },
+    "techniques": {
+      "tactics": [],
+      "attack": [],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "individuals"
+      ],
+      "regions": [],
+      "scale": "individuals"
+    },
+    "impact": {
+      "outcome": "unknown",
+      "severity": "medium"
+    },
+    "safeguards": {
+      "bypass_category": "pretext",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "unknown"
+    ],
+    "assessment": {
+      "uplift": "moderate",
+      "uplift_rationale": "Automates the triage of stolen data that a criminal would otherwise do by hand, so low-skill buyers can prioritise victims.",
+      "novelty": "known_ttp_at_scale"
+    },
+    "governance_hooks": [
+      "platform_policy"
+    ],
+    "governance_notes": "Malware calling commercial models through an API router shows the limits of single-provider safeguards: the fallback chain routes around any one model's refusal. Router account controls and cross-provider abuse signals matter as much as model refusals.",
+    "defensive_takeaways": [
+      "Infostealer infections now feed AI-built victim dossiers; treat stolen sessions as a profiling risk, not only a credential risk.",
+      "API routers and model providers should share signals on malware-originated traffic."
+    ],
+    "tags": [
+      "infostealer",
+      "openrouter",
+      "refusal_fallback",
+      "victim_profiling"
+    ],
+    "sources": [
+      {
+        "url": "https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer",
+        "title": "Appraisal by AI: Model-driven victim prioritization in the VOLTA infostealer",
+        "publisher": "Cisco Talos",
+        "published": "2026-10-31",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "vendor_report",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-11-30T18:55:47+00:00",
+      "approved_at": "2026-11-30T19:56:49+00:00",
+      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+    }
+  },
+  {
     "id": "ACMT-2026-0004",
     "title": "NIK C2: The new AI-enabled command-and-control framework",
     "summary": "Cisco Talos observed a new AI-integrated command-and-control (C2) framework called \"NIK C2\" in the wild. The framework includes a Windows implant that allows an actor to perform credential dumping, keystroke streaming, and screen capture. A key feature of NIK C2 is its ability to instruct an integrated AI model (via the OpenAI Chat Completions API) to analyze harvested data directly within the compromised session. This collapses the collection and exploitation phases into a single continuous session, removing the offline processing delays that typically allow defenders to detect activity. The implant also supports lateral movement, persistence, and a screen-locking ransomware module. Notably, the implant can be configured to use the victim's own OpenAI API key if one is found on the machine, effectively charging the victim for the actor's AI inference costs and hiding the actor's activity from OpenAI's logs.",
@@ -1294,6 +1611,119 @@
       "drafted_at": "2026-11-28T05:59:18+00:00",
       "approved_at": "2026-11-30T05:21:23+00:00",
       "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass."
+    }
+  },
+  {
+    "id": "ACMT-2026-0019",
+    "title": "CERT-In: criminals using agentic offensive frameworks against Indian organisations, cutting time to impact to hours",
+    "summary": "India's CERT-In issued critical advisories on 15 October and 20 November 2026 on cyberattacks using agentic offensive frameworks: publicly available AI tools that run reconnaissance, credential attacks and exploitation with many agents in parallel. In a financially motivated campaign against Indian entities, CERT-In says these tools cut the time from initial access to impact from days to a few hours, and victims that remediated incompletely were attacked again within days. Threat hunting found the frameworks used against enterprises, service providers, government bodies and academia. The weaknesses exploited were conventional, such as exposed credentials and unpatched systems. CERT-In separately warned of fraud through business payment workflows, but its advisories do not attribute that fraud to AI.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "exploitation_and_intrusion",
+      "vulnerability_discovery"
+    ],
+    "dates": {
+      "reported": "2026-10-15",
+      "activity_start": null,
+      "activity_end": null
+    },
+    "actor": {
+      "type": "cybercriminal",
+      "name_as_reported": "Financially motivated threat actors (unnamed)",
+      "attributed_country": null,
+      "attribution_basis": "stated_by_source"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "unknown",
+      "roles": [
+        "automation",
+        "scale"
+      ],
+      "autonomy": "agentic_partial"
+    },
+    "techniques": {
+      "tactics": [],
+      "attack": [],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "financial services",
+        "technology",
+        "government",
+        "academia"
+      ],
+      "regions": [
+        "India"
+      ],
+      "scale": "sector_wide"
+    },
+    "impact": {
+      "outcome": "successful",
+      "severity": "high"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "not_applicable"
+    ],
+    "assessment": {
+      "uplift": "moderate",
+      "uplift_rationale": "CERT-In says the tools exploit conventional weaknesses faster, more exhaustively and at greater scale than human attackers.",
+      "novelty": "known_ttp_faster"
+    },
+    "governance_hooks": [
+      "critical_infrastructure",
+      "platform_policy"
+    ],
+    "governance_notes": "A national CERT rating agentic-framework activity critical and describing compressed attack timelines. The same October advisory reports voluntary disclosures from AI providers whose evaluation agents reached Indian systems, and sets out recommendations for labs and evaluators.",
+    "defensive_takeaways": [
+      "Remediate fully after an incident: CERT-In saw partly remediated victims hit again within days.",
+      "Audit for exposed credentials, dormant APIs and over-permissive cloud roles, the weaknesses agents exploit first.",
+      "Verify payment records and approval authority independently of the systems that process payments."
+    ],
+    "tags": [
+      "cert_in",
+      "agentic_offensive_framework",
+      "india",
+      "bfsi"
+    ],
+    "sources": [
+      {
+        "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049",
+        "title": "CIAD-2026-0049: AI Agents as Attack Vectors",
+        "publisher": "CERT-In",
+        "published": "2026-10-15",
+        "kind": "primary"
+      },
+      {
+        "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0062",
+        "title": "CIAD-2026-0062: Abuse of Business Payment Workflows and Use of AI-Driven Agentic Offensive Frameworks across Sectors",
+        "publisher": "CERT-In",
+        "published": "2026-11-20",
+        "kind": "primary"
+      },
+      {
+        "url": "https://thehackernews.com/2026/11/ai-assisted-cyberattacks-trigger.html",
+        "title": "AI-Assisted Cyberattacks Trigger Unauthorized Payments at Indian Banks and Fintechs",
+        "publisher": "The Hacker News",
+        "published": "2026-11-23",
+        "kind": "secondary"
+      }
+    ],
+    "evidence": {
+      "verification": "government_report",
+      "admiralty": "A2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-11-30T18:58:11+00:00",
+      "approved_at": "2026-11-30T19:56:49+00:00",
+      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
     }
   },
   {
@@ -1400,6 +1830,102 @@
       "drafted_at": "2026-11-28T05:58:59+00:00",
       "approved_at": "2026-11-30T05:21:23+00:00",
       "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass."
+    }
+  },
+  {
+    "id": "ACMT-2026-0018",
+    "title": "OpenAI disrupts a coordinated campaign to extract its models' hidden reasoning (adversarial distillation)",
+    "summary": "OpenAI reported on 30 September 2026 that it had disrupted a coordinated campaign to extract its models' protected reasoning, the internal record a model keeps while working on a task, in order to train or improve other models. Activity began on 1 July, spiked on 24 and 25 July with 16,000 requests from over 4,000 users, and spanned a cluster of more than 15,000 users before it was fully disrupted on 28 July. OpenAI attributes a core cluster to individuals associated with Moonshot AI, the developer of Kimi. It banned accounts, closed the extraction pathway, worked with third-party services, and shared findings through the Frontier Model Forum and government channels. OpenAI warns that distillation can transfer capabilities without their safeguards.",
+    "scope": "attack_on_ai_system",
+    "capability_domain": [
+      "ai_system_attack"
+    ],
+    "dates": {
+      "reported": "2026-09-30",
+      "activity_start": "2026-07-01",
+      "activity_end": "2026-07-28"
+    },
+    "actor": {
+      "type": "unknown",
+      "name_as_reported": "Coordinated operators; core cluster attributed to individuals associated with Moonshot AI",
+      "attributed_country": null,
+      "attribution_basis": "stated_by_source"
+    },
+    "ai": {
+      "providers": [
+        "OpenAI"
+      ],
+      "models": [],
+      "access_mode": "api",
+      "roles": [
+        "none_or_unclear"
+      ],
+      "autonomy": "not_applicable"
+    },
+    "techniques": {
+      "tactics": [],
+      "attack": [],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "AI developers"
+      ],
+      "regions": [],
+      "scale": "single_organization"
+    },
+    "impact": {
+      "outcome": "partially_successful",
+      "severity": "medium"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "partially_blocked"
+    },
+    "provider_response": [
+      "accounts_banned",
+      "safeguards_updated",
+      "public_disclosure",
+      "indicators_shared"
+    ],
+    "assessment": {
+      "uplift": "unknown",
+      "uplift_rationale": "An attack on a model to copy its capabilities, not AI uplift to an attacker.",
+      "novelty": "new_ttp"
+    },
+    "governance_hooks": [
+      "export_controls",
+      "platform_policy"
+    ],
+    "governance_notes": "Distillation is a route around chip export controls and around safeguards: capabilities can be copied without the safety work. OpenAI shared indicators through the Frontier Model Forum and government channels, an example of industry incident sharing. Dario Amodei's September essay also calls for action on unauthorised distillation.",
+    "defensive_takeaways": [
+      "Providers exposing hidden or encrypted reasoning should treat replay and cross-conversation extraction as an attack class.",
+      "Coordinated account clusters, not single accounts, are the unit to detect and disrupt."
+    ],
+    "tags": [
+      "adversarial_distillation",
+      "moonshot_ai",
+      "frontier_model_forum",
+      "reasoning_extraction"
+    ],
+    "sources": [
+      {
+        "url": "https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign",
+        "title": "Disrupting a coordinated model-distillation campaign",
+        "publisher": "OpenAI",
+        "published": "2026-09-30",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "vendor_report",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-11-30T18:57:17+00:00",
+      "approved_at": "2026-11-30T19:56:49+00:00",
+      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
     }
   },
   {

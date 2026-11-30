@@ -1,0 +1,120 @@
+{
+  "id": "ACMT-2026-0022",
+  "title": "Attackers stole customer prompts from AI inference providers; OpenRouter drops three providers (Dragos canary study)",
+  "summary": "Dragos reported on 19 November 2026 that, from July to November, it sent about two million prompts carrying unique canary credentials and URLs to AI services and watched where they surfaced. It found attackers stealing data from three inference providers, marketplace resellers able to log and reuse customer prompts, and providers ignoring privacy settings, including an unnamed Chinese AI lab fetching URLs from most prompts sent to its models, even those marked zero data retention. One attacker briefly used the ARTEX agentic framework to check stolen cloud keys. Together AI and Phala confirmed breaches; at Together, an AI coding agent had committed the credential that exposed stored prompts. OpenRouter dropped three providers and removed 125 endpoints from its zero-retention option.",
+  "scope": "attack_on_ai_system",
+  "capability_domain": [
+    "ai_system_attack"
+  ],
+  "dates": {
+    "reported": "2026-11-19",
+    "activity_start": "2026-07",
+    "activity_end": "2026-11"
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": "Unidentified attacker(s); marketplace resellers",
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "not_applicable",
+    "roles": [
+      "automation"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [
+      "exfiltration",
+      "credential-access"
+    ],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "AI inference providers",
+      "technology"
+    ],
+    "regions": [],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "not_applicable",
+    "outcome": "not_applicable"
+  },
+  "provider_response": [
+    "public_disclosure",
+    "safeguards_updated"
+  ],
+  "assessment": {
+    "uplift": "marginal",
+    "uplift_rationale": "The breaches used conventional techniques; the AI framework only confirmed that stolen keys were live.",
+    "novelty": "not_applicable"
+  },
+  "governance_hooks": [
+    "platform_policy",
+    "disclosure_norms",
+    "incident_reporting"
+  ],
+  "governance_notes": "Prompts are now a high-value target: they carry credentials and business data, and pass through routers, resellers and hosts the customer never chose. Zero-data-retention promises went unenforced, and a researcher, not the providers, found the breaches. Several providers have not published notices.",
+  "defensive_takeaways": [
+    "Choose upstream inference providers explicitly and verify that privacy settings change where requests go.",
+    "Seed prompts and agent context with canary credentials and treat any use as an incident.",
+    "Keep secrets out of prompts, and govern AI coding agents' access to credentials."
+  ],
+  "tags": [
+    "inference_supply_chain",
+    "canary_tokens",
+    "zero_data_retention",
+    "openrouter",
+    "artex"
+  ],
+  "sources": [
+    {
+      "url": "https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens",
+      "title": "Three breaches, endless leaks: Your AI supply chain needs canaries",
+      "publisher": "Dragos",
+      "published": "2026-11-19",
+      "kind": "primary"
+    },
+    {
+      "url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+      "title": "Data Processing Incidents on Inference Providers",
+      "publisher": "OpenRouter",
+      "published": "2026-11-22",
+      "kind": "primary"
+    },
+    {
+      "url": "https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026",
+      "title": "Security event: Prompt leakage for requests in June and July of 2026",
+      "publisher": "Together AI",
+      "published": "2026-11-21",
+      "kind": "primary"
+    },
+    {
+      "url": "https://phala.com/posts/phala-november-preliminary-incident-report",
+      "title": "November preliminary incident report",
+      "publisher": "Phala",
+      "published": null,
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "multi_source_corroborated",
+    "admiralty": "B1"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T18:57:58+00:00",
+    "approved_at": "2026-11-30T19:56:50+00:00",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+  }
+}
