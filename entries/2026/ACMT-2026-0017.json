@@ -1,0 +1,93 @@
+{
+  "id": "ACMT-2026-0017",
+  "title": "Anthropic shortens its vulnerability disclosure deadlines, citing AI-driven discovery and rediscovery",
+  "summary": "Anthropic said on 16 November 2026 that it will shorten its coordinated vulnerability disclosure window from 90 to 30 days for high- and critical-severity issues and to 45 days for all others, for reports made from 1 January 2027. It will escalate to an outside coordinator after 15 days without a maintainer response, and wait 30 days after a patch before releasing full details. Anthropic argues that older norms assumed human-speed fixes and unlikely rediscovery, and that neither holds now that models find bugs other models also find. Hard-to-patch software such as critical infrastructure gets negotiated timelines; the seven-day window for actively exploited bugs is unchanged. Overdue unpublished reports get 30 more days.",
+  "scope": "policy_response",
+  "capability_domain": [
+    "vulnerability_discovery"
+  ],
+  "dates": {
+    "reported": "2026-11-16",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "not_applicable",
+    "name_as_reported": "Anthropic",
+    "attributed_country": null,
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [
+      "Anthropic"
+    ],
+    "models": [],
+    "access_mode": "not_applicable",
+    "roles": [
+      "none_or_unclear"
+    ],
+    "autonomy": "not_applicable"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "open-source software"
+    ],
+    "regions": [],
+    "scale": "not_applicable"
+  },
+  "impact": {
+    "outcome": "unknown",
+    "severity": "unknown"
+  },
+  "safeguards": {
+    "bypass_category": "not_applicable",
+    "outcome": "not_applicable"
+  },
+  "provider_response": [
+    "not_applicable"
+  ],
+  "assessment": {
+    "uplift": "unknown",
+    "uplift_rationale": "Policy change, not an offensive event.",
+    "novelty": "not_applicable"
+  },
+  "governance_hooks": [
+    "disclosure_norms",
+    "critical_infrastructure"
+  ],
+  "governance_notes": "A frontier lab that is also one of the largest vulnerability finders is moving away from the 90-day industry norm because AI makes rediscovery likely. Shorter windows shift pressure onto volunteer maintainers; Anthropic pairs the change with free scanning and model access for maintainers. Unreviewed AI-only findings are excluded from the policy.",
+  "defensive_takeaways": [
+    "Maintainers should plan for 30-day deadlines on high-severity reports from AI-assisted finders.",
+    "Vendors of hard-to-patch systems should agree remediation timelines with finders early.",
+    "Assume a vulnerability found by one model may be found independently by others."
+  ],
+  "tags": [
+    "coordinated_vulnerability_disclosure",
+    "rediscovery",
+    "open_source_maintainers"
+  ],
+  "sources": [
+    {
+      "url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
+      "title": "Updating our coordinated vulnerability disclosure policy timelines",
+      "publisher": "Anthropic",
+      "published": "2026-11-16",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B1"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T18:46:18+00:00",
+    "approved_at": "2026-11-30T18:46:41+00:00",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+  }
+}

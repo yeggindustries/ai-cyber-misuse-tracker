@@ -1,13 +1,13 @@
 # Tracker statistics
 
-22 entries · updated 2026-11-30
+23 entries · updated 2026-11-30
 
 ## Entries by year reported
 
 | Year | Entries |
 |---|---|
 | 2025 | 6 |
-| 2026 | 16 |
+| 2026 | 17 |
 
 ## Scope
 
@@ -15,14 +15,14 @@
 |---|---|---|
 | ai enabled offense | 14 | AI used as a tool or weapon in a real offensive cyber or influence operation |
 | capability evaluation | 7 | A test, benchmark, red-team exercise, system card or research result that measures or demonstrates offensive capability, including AI-found cryptanalytic attacks |
-| policy response | 1 | A law, regulation, framework change, takedown or enforcement action responding to AI-enabled offense |
+| policy response | 2 | A law, regulation, framework change, takedown or enforcement action responding to AI-enabled offense |
 
 ## Capability domain
 
 | Value | Entries | Meaning |
 |---|---|---|
 | exploitation and intrusion | 15 | Exploiting flaws or credentials to gain and expand access |
-| vulnerability discovery | 10 | Finding flaws in software, hardware or configurations |
+| vulnerability discovery | 11 | Finding flaws in software, hardware or configurations |
 | malware development | 7 | Writing, modifying or operating malicious code |
 | social engineering | 6 | Phishing, pretexting, impersonation or fraud aimed at people |
 | influence operations | 2 | Propaganda, fake personas or covert persuasion |
@@ -38,8 +38,8 @@
 | unknown | 4 | Not stated in the source |
 | red team researcher | 4 | Authorized researcher, red team or evaluator |
 | unsanctioned agent | 3 | An AI agent acting outside the task or permissions it was given, with no human directing the harm (e.g. an evaluation agent that reaches real systems) |
+| not applicable | 2 | No actor, e.g. a policy response |
 | cybercriminal | 2 | Financially motivated individual or group |
-| not applicable | 1 | No actor, e.g. a policy response |
 
 ## AI role
 
@@ -51,7 +51,7 @@
 | research and reconnaissance | 7 | AI used to research targets, vulnerabilities or tooling |
 | uplift | 6 | AI let a less-skilled actor do something they otherwise could not |
 | novel capability | 6 | AI enabled a technique that did not exist before |
-| none or unclear | 3 | AI involvement was minimal, unproven or not described |
+| none or unclear | 4 | AI involvement was minimal, unproven or not described |
 
 ## Autonomy
 
@@ -60,17 +60,17 @@
 | agentic partial | 8 | AI chains several steps on its own inside a human-run operation |
 | agentic autonomous | 5 | AI runs most of the operation with little human direction |
 | human in the loop | 5 | AI executes individual steps; a human approves or chains them |
+| not applicable | 2 | No operation, e.g. a policy response |
 | advisory | 2 | Human does the operation; AI answers questions or writes drafts |
 | unknown | 1 | Not stated in the source |
-| not applicable | 1 | No operation, e.g. a policy response |
 
 ## Model access
 
 | Value | Entries | Meaning |
 |---|---|---|
 | api | 6 | A developer API |
+| not applicable | 5 | No model access involved |
 | unknown | 4 | Not stated in the source |
-| not applicable | 4 | No model access involved |
 | consumer app | 4 | A public chat product |
 | coding agent | 2 | An agentic coding or computer-use tool |
 | open weights local | 1 | An open-weight model run by the actor |
@@ -101,7 +101,7 @@
 | Value | Entries | Meaning |
 |---|---|---|
 | unknown | 13 | Not stated in the source |
-| not applicable | 4 | No model safeguards involved |
+| not applicable | 5 | No model safeguards involved |
 | blocked | 3 | Safeguards stopped the misuse |
 | evaded | 1 | Misuse went through and was found later |
 | partially blocked | 1 | Some attempts were stopped |
@@ -116,14 +116,15 @@
 | none reported | 5 | The source reports no response |
 | indicators shared | 4 | Indicators were shared with partners or authorities |
 | unknown | 1 | Not stated in the source |
+| not applicable | 1 | No AI provider involved |
 
 ## Uplift
 
 | Value | Entries | Meaning |
 |---|---|---|
 | moderate | 8 | AI noticeably raised speed, scale or quality |
+| unknown | 7 | Cannot be judged from the source |
 | significant | 6 | AI enabled the operation or a step the actor could not otherwise do |
-| unknown | 6 | Cannot be judged from the source |
 | marginal | 2 | AI saved some time or effort |
 
 ## Governance hooks
@@ -131,13 +132,13 @@
 | Value | Entries | Meaning |
 |---|---|---|
 | platform policy | 16 | A provider's usage policy or terms of service |
+| disclosure norms | 7 | How capability findings or breaks are disclosed: coordinated disclosure, review groups such as CIRG, who is told first |
 | lab frontier framework | 6 | A lab's own frontier safety framework cyber threshold (RSP, Preparedness, FSF) |
-| disclosure norms | 6 | How capability findings or breaks are disclosed: coordinated disclosure, review groups such as CIRG, who is told first |
 | other | 4 | Something else; explain in governance_notes |
 | incident reporting | 4 | Duties or norms to report serious AI incidents to the public, regulators or affected parties (e.g. SB 53 critical safety incidents, EU AI Act serious incidents) |
 | open weights policy | 3 | Policy on releasing open-weight models |
 | ca sb53 | 3 | California SB 53: frontier frameworks and critical safety incident reporting |
+| critical infrastructure | 2 | Critical infrastructure regulation |
 | export controls | 2 | Export controls on chips, models or intrusion software |
 | nist ai rmf | 1 | NIST AI Risk Management Framework |
-| critical infrastructure | 1 | Critical infrastructure regulation |
 | pqc migration | 1 | Post-quantum cryptography standards and migration timelines (e.g. NIST FIPS 203/204/205, NIST IR 8547) |

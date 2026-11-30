@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-22 reviewed entries · updated 2026-11-30 · [statistics](STATS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+23 reviewed entries · updated 2026-11-30 · [statistics](STATS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -11,6 +11,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0010 | 2026-11-23 | [POMA: Beyond Final Flags -- Process-Level Evaluation of Base LLMs in Vulnerability Exploitation](https://arxiv.org/abs/2611.30590v1) | capability evaluation | vulnerability discovery, exploitation and intrusion | red team researcher | research and reconnaissance | agentic partial | low | C3 single source claim |
 | ACMT-2026-0007 | 2026-11-20 | [Chinese-nexus actor's Cairn AI agents found and exploited a zero-day on their own (Amazon Threat Intelligence)](https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own) | ai enabled offense | vulnerability discovery, exploitation and intrusion | state nexus | automation, novel capability, research and reconnaissance | agentic autonomous | high | B2 vendor report |
 | ACMT-2026-0002 | 2026-11-19 | [European Commission confirms AI-assisted cyberattack on internal systems (ARTEX use reported, not confirmed)](https://theregister.com/cyber-crime/2026/11/19/european-commission-scrambles-to-contain-ai-assisted-cyberattack/5311103) | ai enabled offense | vulnerability discovery, exploitation and intrusion | unknown | none or unclear | unknown | high | B2 multi source corroborated |
+| ACMT-2026-0017 | 2026-11-16 | [Anthropic shortens its vulnerability disclosure deadlines, citing AI-driven discovery and rediscovery](https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines) | policy response | vulnerability discovery | not applicable | none or unclear | not applicable | unknown | B1 vendor report |
 | ACMT-2026-0001 | 2026-11-13 | [FBI Threat Overview of ARTEX Autonomous Penetration Testing Framework](https://www.ic3.gov/CSA/2026/261113.pdf) | ai enabled offense | vulnerability discovery, exploitation and intrusion, malware development | cybercriminal | uplift, automation, scale | agentic partial | high | A2 government report |
 | ACMT-2026-0011 | 2026-11-12 | [Trained to Betray: How Post-Training Supply Chain Attacks Hijack Coding Agents](https://www.microsoft.com/en-us/security/blog/2026/11/12/trained-to-betray-how-post-training-supply-chain-attacks-hijack-coding-agents) | capability evaluation | ai system attack | red team researcher | none or unclear | human in the loop | medium | B2 vendor report |
 | ACMT-2026-0005 | 2026-11-12 | [Attackers Use Autonomous AI to Target Semiconductor, Defense and Civil Society Sectors](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks) | ai enabled offense | exploitation and intrusion, vulnerability discovery | state nexus | automation, scale | agentic partial | high | B2 vendor report |
@@ -80,6 +81,16 @@ Defensive takeaways: Back-office systems such as HR, timesheet and reimbursement
 Governance: First AI-assisted attack on an EU institution to be publicly disclosed. EU institutions fall under Regulation (EU) 2023/2841 and CERT-EU rather than NIS2. If the reported ARTEX link is confirmed, it would show an open-source offensive framework reaching a major government target after its developer withdrew it, which bears on policy for dual-use open-source tools.
 
 Sources: [theregister.com](https://theregister.com/cyber-crime/2026/11/19/european-commission-scrambles-to-contain-ai-assisted-cyberattack/5311103), [www.brusselstimes.com](https://www.brusselstimes.com/2414026/european-commission-confirms-ai-assisted-cyberattack-on-internal-systems-tbtb), [www.thestar.com.my](https://www.thestar.com.my/tech/tech-news/2026/11/19/eu-commission-targeted-in-cyberattack-politico-reports)
+
+### ACMT-2026-0017: Anthropic shortens its vulnerability disclosure deadlines, citing AI-driven discovery and rediscovery
+
+Anthropic said on 16 November 2026 that it will shorten its coordinated vulnerability disclosure window from 90 to 30 days for high- and critical-severity issues and to 45 days for all others, for reports made from 1 January 2027. It will escalate to an outside coordinator after 15 days without a maintainer response, and wait 30 days after a patch before releasing full details. Anthropic argues that older norms assumed human-speed fixes and unlikely rediscovery, and that neither holds now that models find bugs other models also find. Hard-to-patch software such as critical infrastructure gets negotiated timelines; the seven-day window for actively exploited bugs is unchanged. Overdue unpublished reports get 30 more days.
+
+Defensive takeaways: Maintainers should plan for 30-day deadlines on high-severity reports from AI-assisted finders.; Vendors of hard-to-patch systems should agree remediation timelines with finders early.; Assume a vulnerability found by one model may be found independently by others.
+
+Governance: A frontier lab that is also one of the largest vulnerability finders is moving away from the 90-day industry norm because AI makes rediscovery likely. Shorter windows shift pressure onto volunteer maintainers; Anthropic pairs the change with free scanning and model access for maintainers. Unreviewed AI-only findings are excluded from the policy.
+
+Sources: [Anthropic](https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines)
 
 ### ACMT-2026-0001: FBI Threat Overview of ARTEX Autonomous Penetration Testing Framework
 
