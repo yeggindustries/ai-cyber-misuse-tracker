@@ -31,14 +31,15 @@ def draft_schema():
     return {
         "type": "object",
         "additionalProperties": False,
-        "required": ["relevance", "relevance_reason", "title", "summary", "scope", "capability_domain", "dates", "actor", "ai",
+        "required": ["relevance_reason", "relevance", "title", "summary", "scope", "capability_domain", "dates", "actor", "ai",
                      "techniques", "targets", "impact", "safeguards", "provider_response", "assessment",
                      "governance_hooks", "governance_notes", "defensive_takeaways", "tags",
                      "contains_operational_detail"],
         "properties": {
+            # reason comes first so the model applies the scope test before choosing a number
+            "relevance_reason": STR,
             "relevance": {"type": "number", "minimum": 0, "maximum": 1,
                           "description": "How well the document fits the tracker scope (0-1)"},
-            "relevance_reason": STR,
             "title": {"type": "string", "description": "Neutral, factual entry title, max 110 characters"},
             "summary": {"type": "string", "description": "60-120 words, policy level, no technique detail"},
             "scope": _enum(t, "scope"),

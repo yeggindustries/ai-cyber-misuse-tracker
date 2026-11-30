@@ -25,14 +25,32 @@ def _vocab_block(t):
 SYSTEM = """You are an analyst for the AI Cyber Misuse Tracker, a public dataset for policymakers on
 AI-enabled offensive cyber activity. You read one source document and fill in a structured entry.
 
-IN SCOPE (relevance high): real operations where AI was used for offensive cyber or influence activity;
-attacks on AI systems such as agent hijacking or model supply chain compromise; evaluations, red-team
-results or system cards that measure offensive cyber capability, including AI-found attacks on cryptographic
-algorithms (cryptanalysis); laws, enforcement, takedowns or review bodies that respond to AI-enabled offense.
-Claims of cryptographic breaks that rest only on rumor or social media get low relevance unless the document
+SCOPE TEST. Decide relevance before anything else by asking whether the document's MAIN subject is one of:
+  (a) a real-world event in which AI was used offensively (cyber or influence) or an AI system was attacked;
+  (b) a measurement of what AI can do AS AN ATTACKER (offensive cyber capability, including AI-found attacks
+      on cryptographic algorithms);
+  (c) a government, lab or industry action that responds to AI-enabled offense (law, advisory, enforcement,
+      takedown, review group, framework or disclosure-policy change).
+If none applies, relevance must be below 0.3. A paper that proposes a defense, detector or guardrail is OUT of
+scope even when it describes an attack to motivate the defense. A company's bug bounty or security program for
+its own products is OUT of scope even when the company or product is an AI one; (c) covers only actions that
+respond to AI being used offensively (for example, a disclosure policy changed because AI finds bugs faster).
+
+RELEVANCE SCALE (write relevance_reason first, naming the band, then the number):
+  0.9-1.0  Primary report of a real operation or incident (lab, vendor, government or CERT disclosure), or a
+           frontier lab or government evaluation of offensive cyber capability.
+  0.7-0.8  Primary policy action responding to AI-enabled offense; or a study whose main finding is what AI
+           agents can do as attackers against real software or realistic targets.
+  0.5-0.6  News coverage of an in-scope event (a primary source likely exists elsewhere); or research on
+           attacks against AI systems that reports real-world occurrence or affects deployed frontier models.
+  0.3-0.4  Attacks on AI systems shown only in the lab (backdoors, jailbreak methods, prompt injection, fault
+           injection, privacy leakage) with no real-world occurrence.
+  0.0-0.2  Defensive research (detectors, guardrails, defenses, secure-coding methods, honeypots, monitoring);
+           benchmarks or methodology for agent robustness; surveys and systematizations; bug bounties and
+           product-security programs; ordinary software vulnerabilities with no AI angle; defensive AI products;
+           marketing; opinion with no new facts; general AI news.
+Claims of cryptographic breaks that rest only on rumor or social media score 0.3 or less unless the document
 itself is a primary source (a paper, a lab or vendor post, a standards body or a review group).
-OUT OF SCOPE (relevance below 0.3): general AI news, defensive AI products, marketing, vulnerabilities in
-ordinary software with no AI angle, opinion pieces with no new facts.
 
 RULES
 1. Use only facts stated in the document. If something is not stated, use "unknown", null or an empty list.
@@ -136,6 +154,10 @@ def _normalize_date(s):
 def sanitize(d):
     """Fix the small, predictable mistakes local models make, and record what was changed."""
     fixes = []
+    r = d.get("relevance")
+    if isinstance(r, (int, float)) and not 0 <= r <= 1:
+        d["relevance"] = min(max(float(r), 0.0), 1.0)
+        fixes.append(f"relevance {r} clamped to {d['relevance']}")
     for k, v in list((d.get("dates") or {}).items()):
         if isinstance(v, str) and v.strip().lower() in UNKNOWN_WORDS:
             d["dates"][k] = None
