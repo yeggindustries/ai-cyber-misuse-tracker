@@ -4,6 +4,9 @@ A public, human-reviewed dataset of **AI-enabled offensive cyber activity**, for
 Each entry records what happened, what role AI played, how autonomous it was, what safeguards did, and which
 governance frameworks it bears on. Summaries stay at policy level and never include technique details.
 
+Maintained by **Christopher Witkowski**, a security practitioner. This is a personal project. It is not affiliated
+with or endorsed by any employer, and the views and assessments in it are the maintainer's own.
+
 **Browse:** [docs/TRACKER.md](docs/TRACKER.md) · [statistics](docs/STATS.md) · [CSV](docs/entries.csv) · [JSON](docs/entries.json) · [schema](schema/entry.schema.json)
 
 ## What an entry records

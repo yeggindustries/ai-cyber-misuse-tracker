@@ -5,7 +5,7 @@ is licensed under the **Creative Commons Attribution 4.0 International licence (
 https://creativecommons.org/licenses/by/4.0/
 
 You may share and adapt it for any purpose, including commercially, as long as you give appropriate credit
-(for example: "AI Cyber Misuse Tracker, YeggIndustries, github.com/yeggindustries/ai-cyber-misuse-tracker"),
+(for example: "AI Cyber Misuse Tracker, Christopher Witkowski, github.com/yeggindustries/ai-cyber-misuse-tracker"),
 link to the licence, and indicate if you made changes.
 
 Each entry summarizes and links to third-party public sources. Those sources remain under their own terms; this
