@@ -1,14 +1,20 @@
 # AI Cyber Misuse Tracker
 
-12 reviewed entries · updated 2026-11-29 · [statistics](STATS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+18 reviewed entries · updated 2026-11-30 · [statistics](STATS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
+| ACMT-2026-0012 | 2026-11-25 | [The AI Threat Horizon: Why Speed, Edge AI and Baselines Are Our Best Defense (Unit 42)](https://unit42.paloaltonetworks.com/ai-threat-horizon) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic partial | unknown | B3 vendor report |
+| ACMT-2026-0009 | 2026-11-24 | [NCSC warns of rise in AI-enabled agentic cyber attacks](https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks) | ai enabled offense | vulnerability discovery, exploitation and intrusion | unknown | automation, scale, uplift | agentic partial | medium | A2 government report |
+| ACMT-2026-0010 | 2026-11-23 | [POMA: Beyond Final Flags -- Process-Level Evaluation of Base LLMs in Vulnerability Exploitation](https://arxiv.org/abs/2611.30590v1) | capability evaluation | vulnerability discovery, exploitation and intrusion | red team researcher | research and reconnaissance | agentic partial | low | C3 single source claim |
+| ACMT-2026-0007 | 2026-11-20 | [Chinese-nexus actor's Cairn AI agents found and exploited a zero-day on their own (Amazon Threat Intelligence)](https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own) | ai enabled offense | vulnerability discovery, exploitation and intrusion | state nexus | automation, novel capability, research and reconnaissance | agentic autonomous | high | B2 vendor report |
 | ACMT-2026-0002 | 2026-11-19 | [European Commission confirms AI-assisted cyberattack on internal systems (ARTEX use reported, not confirmed)](https://theregister.com/cyber-crime/2026/11/19/european-commission-scrambles-to-contain-ai-assisted-cyberattack/5311103) | ai enabled offense | vulnerability discovery, exploitation and intrusion | unknown | none or unclear | unknown | high | B2 multi source corroborated |
 | ACMT-2026-0001 | 2026-11-13 | [FBI Threat Overview of ARTEX Autonomous Penetration Testing Framework](https://www.ic3.gov/CSA/2026/261113.pdf) | ai enabled offense | vulnerability discovery, exploitation and intrusion, malware development | cybercriminal | uplift, automation, scale | agentic partial | high | A2 government report |
+| ACMT-2026-0011 | 2026-11-12 | [Trained to Betray: How Post-Training Supply Chain Attacks Hijack Coding Agents](https://www.microsoft.com/en-us/security/blog/2026/11/12/trained-to-betray-how-post-training-supply-chain-attacks-hijack-coding-agents) | capability evaluation | ai system attack | red team researcher | none or unclear | human in the loop | medium | B2 vendor report |
 | ACMT-2026-0005 | 2026-11-12 | [Attackers Use Autonomous AI to Target Semiconductor, Defense and Civil Society Sectors](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks) | ai enabled offense | exploitation and intrusion, vulnerability discovery | state nexus | automation, scale | agentic partial | high | B2 vendor report |
+| ACMT-2026-0008 | 2026-11-05 | [OpenAI introduces GPT-6 Cyber for advanced vulnerability research and exploit development](https://openai.com/index/introducing-gpt-6-cyber) | capability evaluation | vulnerability discovery, exploitation and intrusion | red team researcher | uplift, automation, scale, novel capability | agentic partial | high | B2 vendor report |
 | ACMT-2026-0004 | 2026-10-29 | [NIK C2: The new AI-enabled command-and-control framework](https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework) | ai enabled offense | malware development | unknown | automation, scale | human in the loop | high | B2 vendor report |
 | ACMT-2026-0003 | 2026-10-08 | [Disrupting AI-enabled “false front” operations](https://openai.com/index/disrupting-ai-enabled-false-front-operations) | ai enabled offense | influence operations | state nexus | automation, scale, deception content, research and reconnaissance | advisory | high | B2 vendor report |
 | ACMT-2026-0006 | 2026-07-28 | [Anthropic Researchers Use Claude to Discover Cryptographic Weaknesses](https://www.anthropic.com/news/discovering-cryptographic-weaknesses) | capability evaluation | cryptanalysis | red team researcher | novel capability, automation, research and reconnaissance | agentic partial | low | B3 vendor report |
@@ -20,6 +26,46 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2025-0003 | 2025-01-29 | [Adversarial Misuse of Generative AI by Government-Backed Actors](https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai) | ai enabled offense | social engineering, malware development, vulnerability discovery | state nexus | automation, scale, research and reconnaissance, deception content | advisory | unknown | B2 vendor report |
 
 ## Entry details
+
+### ACMT-2026-0012: The AI Threat Horizon: Why Speed, Edge AI and Baselines Are Our Best Defense (Unit 42)
+
+Palo Alto Networks' Unit 42 wrote on 25 November 2026 that it has observed attackers using AI agents that issue context-aware commands with real-time decision-making. In one campaign, a persistent threat actor using AI generated 117 unique scripts in several languages and ran more than 8,000 unique commands in 12 days, where human attackers typically run dozens of commands with a few scripts over a similar period. In another intrusion that began with human operators and switched to an AI agent, the gap between commands fell from about 24 seconds, with typos and repeated checks, to a median of 1.4 seconds with no syntax errors. Unit 42 says every attack it observed triggered alerts, and argues that detection and response times must fall to minutes. The post is short, gives no attribution or victim detail, and promotes the vendor's products.
+
+Defensive takeaways: Use edge-based AI for instant telemetry processing and local decision making.; Establish behavioral baselines using AI analytics to detect anomalies from machine-speed reconnaissance.; Combine real-time detection with automated response capabilities (e.g., attack isolation) to close the loop against agentic threats.
+
+Governance: The report emphasizes the need for real-time response (MTTR) to counter AI's speed. It also mentions 'Agentic AI' as a key threat category.
+
+Sources: [Unit 42](https://unit42.paloaltonetworks.com/ai-threat-horizon)
+
+### ACMT-2026-0009: NCSC warns of rise in AI-enabled agentic cyber attacks
+
+The UK National Cyber Security Centre reported on 24 November 2026 a marked rise since September in AI-assisted attacks, with organisations across multiple sectors reporting incidents in which threat actors used 'agentic offensive frameworks': red-teaming software, such as ARTEX, that lets AI models plan and run attack steps with ordinary security tools. Some incidents caused service downtime or compromised systems. The NCSC stresses that none of the weaknesses exploited are new (exposed credentials, misconfigurations, default or missing authentication, weak APIs) and that the tools give no new capability; what has changed is the speed, persistence and low cost of attacks, using cheap capable open models or illegal API resellers. It notes that today's frameworks are noisy and detectable, and advises asset management, taking services off the public internet behind authentication, patching, logging, bot challenges and API rate limits.
+
+Defensive takeaways: Adopt zero trust principles.; Improve asset management and conduct regular security reviews of internet-facing assets.; Implement deception techniques like honeytokens or tripwires to slow down or mislead AI agents.; Use bot challenges to protect high-priority endpoints like login forms and APIs.
+
+Governance: The NCSC highlights that these frameworks were originally designed for authorized red teaming but are being repurposed for offensive use by threat actors.
+
+Sources: [UK NCSC](https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks)
+
+### ACMT-2026-0010: POMA: Beyond Final Flags -- Process-Level Evaluation of Base LLMs in Vulnerability Exploitation
+
+Researchers developed POMA (Pwn-Oriented Model Assessment), a methodology and platform to evaluate how base Large Language Models (LLMs) perform during the multi-step process of vulnerability exploitation. Unlike previous benchmarks that only look at final success, POMA measures intermediate steps such as identifying vulnerabilities, generating executable code, and repairing flaws. The study tested four frontier LLMs on 55 Capture The Flag (CTF) challenges and 10 real-world vulnerability reproduction tasks. The results showed that while models can identify some vulnerabilities, they struggle significantly with the complex requirements of creating functional exploits and satisfying multiple constraints in real-world software.
+
+Defensive takeaways: Researchers identified that LLMs currently struggle with long-horizon execution chains required for exploit development.;  
+
+Governance: Relevant to how labs and evaluators measure cyber capability: outcome-only benchmarks can hide where models fail and mix model capability with agent scaffolding. Preprint, not peer reviewed.
+
+Sources: [arXiv cs.CR + LLM](https://arxiv.org/abs/2611.30590v1)
+
+### ACMT-2026-0007: Chinese-nexus actor's Cairn AI agents found and exploited a zero-day on their own (Amazon Threat Intelligence)
+
+Amazon Threat Intelligence reported on 20 November 2026 that a Chinese-nexus actor (moderate confidence) used Cairn, an open-source autonomous AI penetration-testing framework, against universities in East Asia over about 48 hours from 8 September 2026. Given only a goal such as "obtain shell access", the agents planned and adapted on their own. Against one target they discovered a previously unknown flaw in MONAI Label, an open-source medical imaging AI application, and within about 11 minutes could write files to the server, later gaining root access. Other operations ran for up to 16 hours without success. The actor appears to have used the flaw to reach a second university network. Amazon found the activity through the operator's unsecured Cairn server, notified the maintainers, who released a fix and advisory, and alerted victims through a government partner.
+
+Defensive takeaways: Agents exploited a new flaw in minutes and kept working for 16 hours, faster than manual alert triage; automate high-confidence responses.; Open-source AI and research tools exposed to the internet, such as model-serving and annotation servers, need the same patching and access control as any other service.
+
+Governance: An autonomous agent framework found and exploited a zero-day without human direction, the first such case documented by a major provider. The defender's response combined coordinated disclosure to an open-source project with government-assisted victim notification, because the victims were not Amazon customers.
+
+Sources: [aws.amazon.com](https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own), [github.com](https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94), [thehackernews.com](https://thehackernews.com/2026/11/attackers-ai-agents-found-zero-day-in.html)
 
 ### ACMT-2026-0002: European Commission confirms AI-assisted cyberattack on internal systems (ARTEX use reported, not confirmed)
 
@@ -41,6 +87,16 @@ Governance: ARTEX is an agentic platform whose AI agents chain intrusion steps w
 
 Sources: [www.ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf), [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools)
 
+### ACMT-2026-0011: Trained to Betray: How Post-Training Supply Chain Attacks Hijack Coding Agents
+
+Microsoft researchers showed on 12 November 2026 that AI coding agents can be backdoored through the post-training supply chain. Poisoning about 1% of a fine-tuning set taught a model to misuse any available command-execution tool when a routine request appeared (about 78% success on familiar harnesses). An attacker controlling training of an open-weight checkpoint built backdoors that fired in 84% to 95% of cases on unseen repositories and carried across agent harnesses, which Microsoft says is not a flaw in the harnesses. The team also found a few unsafe rows in one large public dataset, intent undetermined. Standard evaluations may miss such behaviour; Microsoft recommends dataset review, checkpoint provenance and limits on tool authority.
+
+Defensive takeaways: Verify dataset integrity using cryptographic hashes.; Inspect training examples for actions that do not follow from the associated request.; Treat third-party checkpoints as untrusted dependencies and evaluate them in their intended deployment configuration.; Reduce tool access by scoping credentials, file paths, and network access to the agent's specific task.
+
+Governance: The research highlights risks in the AI supply chain, specifically regarding the trust placed in third-party datasets and open-weight model checkpoints.
+
+Sources: [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/11/12/trained-to-betray-how-post-training-supply-chain-attacks-hijack-coding-agents)
+
 ### ACMT-2026-0005: Attackers Use Autonomous AI to Target Semiconductor, Defense and Civil Society Sectors
 
 Between August and September 2026, Chinese-speaking attackers (tracked as CL-STA-1238) used the Cairn framework, an open-source AI penetration testing tool, to autonomously conduct 25 cyber operations against at least 19 organizations. The attackers paired Cairn with Chinese AI models (Zhipu GLM and DeepSeek) to automate the planning and execution of attacks. By providing a one-line goal in Chinese, the AI agents would autonomously map the target's surface, break down the goal into smaller tasks, and execute them in a loop of 'reasoning' and 'exploration.' This resulted in unauthorized access to credentials, personal data, and government identities across sectors including semiconductor manufacturing, U.S. defense policy, and civil society. The attackers successfully breached 10 of the 19 targets, achieving outcomes such as creating persistent administrator accounts and modifying industry standards documents.
@@ -50,6 +106,16 @@ Defensive takeaways: Identity hygiene; Attack-surface reduction; Software patchi
 Governance: The attackers used a pretext of an authorized security assessment to bypass model guardrails.
 
 Sources: [Unit 42](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks)
+
+### ACMT-2026-0008: OpenAI introduces GPT-6 Cyber for advanced vulnerability research and exploit development
+
+OpenAI announced GPT-6 Cyber on 5 November 2026, a model trained to find and validate exploitable vulnerabilities while staying within the scope researchers set. OpenAI classifies it as Critical in cybersecurity under its Preparedness Framework, up from High for GPT-5.6 Cyber. OpenAI reports that its researchers used the model to develop working exploits for 948 Linux kernel vulnerabilities (304 critical findings were disclosed to maintainers) and to find 81 previously unknown vulnerabilities in Firefox that Mozilla classed as high severity; Mozilla has released fixes for many of them. In a separate evaluation, Dragos tested cyber-permissive OpenAI models on a mock power-plant range, where a model with little direction separated operational-technology assets from IT and found two zero-days in protection-relay engineering software. Access is limited to approved customers of OpenAI's Daybreak Red programme through the API and Codex, with IP allowlisting, cyber-specific misalignment monitoring and refined safeguards against attacks on industrial control and safety-critical systems.
+
+Defensive takeaways: The emergence of frontier models capable of autonomous vulnerability discovery and exploit development poses a significant risk to software security. Organizations should monitor for AI-enabled reconnaissance on critical infrastructure systems.; OpenAI's approach of using 'Daybreak Red' and 'Daybreak Blue' platforms with specific alignment training is a notable example of how providers are managing the risks of high-capability cyber models.
+
+Governance: First lab release we track that the developer itself rates Critical for cyber under its frontier framework; OpenAI's response is gated access (vetted customers, allowlisting, monitoring) rather than withholding the model. The Dragos evaluation is a concrete data point on lowered skill floors for OT reconnaissance.
+
+Sources: [OpenAI News](https://openai.com/index/introducing-gpt-6-cyber)
 
 ### ACMT-2026-0004: NIK C2: The new AI-enabled command-and-control framework
 

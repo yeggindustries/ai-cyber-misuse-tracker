@@ -1,0 +1,105 @@
+{
+  "id": "ACMT-2026-0009",
+  "title": "NCSC warns of rise in AI-enabled agentic cyber attacks",
+  "summary": "The UK National Cyber Security Centre reported on 24 November 2026 a marked rise since September in AI-assisted attacks, with organisations across multiple sectors reporting incidents in which threat actors used 'agentic offensive frameworks': red-teaming software, such as ARTEX, that lets AI models plan and run attack steps with ordinary security tools. Some incidents caused service downtime or compromised systems. The NCSC stresses that none of the weaknesses exploited are new (exposed credentials, misconfigurations, default or missing authentication, weak APIs) and that the tools give no new capability; what has changed is the speed, persistence and low cost of attacks, using cheap capable open models or illegal API resellers. It notes that today's frameworks are noisy and detectable, and advises asset management, taking services off the public internet behind authentication, patching, logging, bot challenges and API rate limits.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "vulnerability_discovery",
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-11-24",
+    "activity_start": "2026-09-01",
+    "activity_end": null
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": "threat actors",
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "open_weights_local",
+    "roles": [
+      "automation",
+      "scale",
+      "uplift"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "multiple sectors"
+    ],
+    "regions": [
+      "",
+      "United Kingdom"
+    ],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "partially_successful",
+    "severity": "medium"
+  },
+  "safeguards": {
+    "bypass_category": "none_needed",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "none_reported"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "uplift_rationale": "NCSC says the frameworks add speed, exhaustiveness and low cost but no new capability for a typical actor.",
+    "novelty": "known_ttp_at_scale"
+  },
+  "governance_hooks": [
+    "open_weights_policy",
+    "platform_policy"
+  ],
+  "governance_notes": "The NCSC highlights that these frameworks were originally designed for authorized red teaming but are being repurposed for offensive use by threat actors.",
+  "defensive_takeaways": [
+    "Adopt zero trust principles.",
+    "Improve asset management and conduct regular security reviews of internet-facing assets.",
+    "Implement deception techniques like honeytokens or tripwires to slow down or mislead AI agents.",
+    "Use bot challenges to protect high-priority endpoints like login forms and APIs."
+  ],
+  "tags": [
+    "agentic_frameworks",
+    "agentic_offensive_framework",
+    "artex",
+    "automated_exploitation",
+    "cairn",
+    "darkmoon",
+    "pentagi",
+    "red_teaming_tools",
+    "redamon",
+    "xalgorix"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks",
+      "title": "Familiar weaknesses, exploited faster: defending against agentic cyber attacks",
+      "publisher": "UK NCSC",
+      "published": "2026-11-24",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "government_report",
+    "admiralty": "A2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T05:26:55+00:00",
+    "approved_at": "2026-11-30T17:23:22+00:00",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass."
+  }
+}

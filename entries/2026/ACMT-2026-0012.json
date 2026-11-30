@@ -1,0 +1,96 @@
+{
+  "id": "ACMT-2026-0012",
+  "title": "The AI Threat Horizon: Why Speed, Edge AI and Baselines Are Our Best Defense (Unit 42)",
+  "summary": "Palo Alto Networks' Unit 42 wrote on 25 November 2026 that it has observed attackers using AI agents that issue context-aware commands with real-time decision-making. In one campaign, a persistent threat actor using AI generated 117 unique scripts in several languages and ran more than 8,000 unique commands in 12 days, where human attackers typically run dozens of commands with a few scripts over a similar period. In another intrusion that began with human operators and switched to an AI agent, the gap between commands fell from about 24 seconds, with typos and repeated checks, to a median of 1.4 seconds with no syntax errors. Unit 42 says every attack it observed triggered alerts, and argues that detection and response times must fall to minutes. The post is short, gives no attribution or victim detail, and promotes the vendor's products.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-11-25",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": "highly persistent threat actor",
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [
+      "unknown"
+    ],
+    "models": [
+      "unknown"
+    ],
+    "access_mode": "unknown",
+    "roles": [
+      "automation",
+      "scale"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [
+      "discovery",
+      "privilege-escalation"
+    ],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [],
+    "regions": [],
+    "scale": "unknown"
+  },
+  "impact": {
+    "outcome": "unknown",
+    "severity": "unknown"
+  },
+  "safeguards": {
+    "bypass_category": "none_needed",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "none_reported"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "uplift_rationale": "Agents compress command tempo roughly 17-fold and raise volume, but Unit 42 reports the activity stayed detectable.",
+    "novelty": "known_ttp_at_scale"
+  },
+  "governance_hooks": [
+    "platform_policy"
+  ],
+  "governance_notes": "The report emphasizes the need for real-time response (MTTR) to counter AI's speed. It also mentions 'Agentic AI' as a key threat category.",
+  "defensive_takeaways": [
+    "Use edge-based AI for instant telemetry processing and local decision making.",
+    "Establish behavioral baselines using AI analytics to detect anomalies from machine-speed reconnaissance.",
+    "Combine real-time detection with automated response capabilities (e.g., attack isolation) to close the loop against agentic threats."
+  ],
+  "tags": [
+    "Agentic AI",
+    "Machine Speed",
+    "Real-time Detection"
+  ],
+  "sources": [
+    {
+      "url": "https://unit42.paloaltonetworks.com/ai-threat-horizon",
+      "title": "The AI Threat Horizon: Why Speed, Edge AI and Baselines Are Our Best Defense",
+      "publisher": "Unit 42",
+      "published": "2026-11-25",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B3"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T05:24:24+00:00",
+    "approved_at": "2026-11-30T17:23:22+00:00",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass."
+  }
+}

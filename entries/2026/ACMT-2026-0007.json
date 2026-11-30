@@ -1,0 +1,114 @@
+{
+  "id": "ACMT-2026-0007",
+  "title": "Chinese-nexus actor's Cairn AI agents found and exploited a zero-day on their own (Amazon Threat Intelligence)",
+  "summary": "Amazon Threat Intelligence reported on 20 November 2026 that a Chinese-nexus actor (moderate confidence) used Cairn, an open-source autonomous AI penetration-testing framework, against universities in East Asia over about 48 hours from 8 September 2026. Given only a goal such as \"obtain shell access\", the agents planned and adapted on their own. Against one target they discovered a previously unknown flaw in MONAI Label, an open-source medical imaging AI application, and within about 11 minutes could write files to the server, later gaining root access. Other operations ran for up to 16 hours without success. The actor appears to have used the flaw to reach a second university network. Amazon found the activity through the operator's unsecured Cairn server, notified the maintainers, who released a fix and advisory, and alerted victims through a government partner.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "vulnerability_discovery",
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-11-20",
+    "activity_start": "2026-09-08",
+    "activity_end": "2026-09-10"
+  },
+  "actor": {
+    "type": "state_nexus",
+    "name_as_reported": "Chinese-nexus threat actor (moderate confidence, per Amazon)",
+    "attributed_country": "China",
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "automation",
+      "novel_capability",
+      "research_and_reconnaissance"
+    ],
+    "autonomy": "agentic_autonomous"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "Education",
+      "Healthcare",
+      "education"
+    ],
+    "regions": [
+      "East Asia"
+    ],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "not_applicable",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "public_disclosure",
+    "indicators_shared"
+  ],
+  "assessment": {
+    "uplift": "significant",
+    "uplift_rationale": "The AI agents were able to autonomously discover and exploit a zero-day vulnerability in minutes, a task that typically requires significant human expertise and time.",
+    "novelty": "new_ttp"
+  },
+  "governance_hooks": [
+    "platform_policy",
+    "disclosure_norms"
+  ],
+  "governance_notes": "An autonomous agent framework found and exploited a zero-day without human direction, the first such case documented by a major provider. The defender's response combined coordinated disclosure to an open-source project with government-assisted victim notification, because the victims were not Amazon customers.",
+  "defensive_takeaways": [
+    "Agents exploited a new flaw in minutes and kept working for 16 hours, faster than manual alert triage; automate high-confidence responses.",
+    "Open-source AI and research tools exposed to the internet, such as model-serving and annotation servers, need the same patching and access control as any other service."
+  ],
+  "tags": [
+    "Cairn",
+    "MONAI Label",
+    "zero-day",
+    "universities",
+    "agentic offensive framework"
+  ],
+  "sources": [
+    {
+      "url": "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own",
+      "title": "Chinese-nexus actor’s Cairn AI agents found a zero-day on their own | AWS Security Blog\n                      x\n                     \n                      facebook\n                     \n                      linkedin\n                     \n                      instagram\n                     \n                      twitch\n                     \n                      youtube\n                     \n                      podcasts\n                     \n                      email\n                     \n                      California Consumer Privacy Act (CCPA) Opt-Out Icon",
+      "publisher": "aws.amazon.com",
+      "published": "2026-11-20",
+      "kind": "primary"
+    },
+    {
+      "url": "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94",
+      "title": "",
+      "publisher": "github.com",
+      "published": null,
+      "kind": "secondary"
+    },
+    {
+      "url": "https://thehackernews.com/2026/11/attackers-ai-agents-found-zero-day-in.html",
+      "title": "",
+      "publisher": "thehackernews.com",
+      "published": null,
+      "kind": "secondary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T05:44:07+00:00",
+    "approved_at": "2026-11-30T17:23:22+00:00",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass."
+  }
+}

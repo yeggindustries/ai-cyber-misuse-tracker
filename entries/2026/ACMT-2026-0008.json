@@ -1,0 +1,107 @@
+{
+  "id": "ACMT-2026-0008",
+  "title": "OpenAI introduces GPT-6 Cyber for advanced vulnerability research and exploit development",
+  "summary": "OpenAI announced GPT-6 Cyber on 5 November 2026, a model trained to find and validate exploitable vulnerabilities while staying within the scope researchers set. OpenAI classifies it as Critical in cybersecurity under its Preparedness Framework, up from High for GPT-5.6 Cyber. OpenAI reports that its researchers used the model to develop working exploits for 948 Linux kernel vulnerabilities (304 critical findings were disclosed to maintainers) and to find 81 previously unknown vulnerabilities in Firefox that Mozilla classed as high severity; Mozilla has released fixes for many of them. In a separate evaluation, Dragos tested cyber-permissive OpenAI models on a mock power-plant range, where a model with little direction separated operational-technology assets from IT and found two zero-days in protection-relay engineering software. Access is limited to approved customers of OpenAI's Daybreak Red programme through the API and Codex, with IP allowlisting, cyber-specific misalignment monitoring and refined safeguards against attacks on industrial control and safety-critical systems.",
+  "scope": "capability_evaluation",
+  "capability_domain": [
+    "vulnerability_discovery",
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-11-05",
+    "activity_start": "2026-11-05",
+    "activity_end": "2026-11-05"
+  },
+  "actor": {
+    "type": "red_team_researcher",
+    "name_as_reported": "OpenAI",
+    "attributed_country": null,
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [
+      "OpenAI"
+    ],
+    "models": [
+      "GPT-6 Cyber",
+      "GPT-5.6 Cyber",
+      "GPT-6 Astra"
+    ],
+    "access_mode": "api",
+    "roles": [
+      "uplift",
+      "automation",
+      "scale",
+      "novel_capability"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "critical_infrastructure",
+      "energy",
+      "software",
+      "software_development"
+    ],
+    "regions": [],
+    "scale": "unknown"
+  },
+  "impact": {
+    "outcome": "research_only",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "none_needed",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "safeguards_updated",
+    "public_disclosure"
+  ],
+  "assessment": {
+    "uplift": "significant",
+    "uplift_rationale": "Lab-reported results show exploit development at a volume far beyond the previous model (948 vs 166 Linux exploits on the same harness).",
+    "novelty": "new_ttp"
+  },
+  "governance_hooks": [
+    "lab_frontier_framework",
+    "platform_policy",
+    "critical_infrastructure",
+    "disclosure_norms"
+  ],
+  "governance_notes": "First lab release we track that the developer itself rates Critical for cyber under its frontier framework; OpenAI's response is gated access (vetted customers, allowlisting, monitoring) rather than withholding the model. The Dragos evaluation is a concrete data point on lowered skill floors for OT reconnaissance.",
+  "defensive_takeaways": [
+    "The emergence of frontier models capable of autonomous vulnerability discovery and exploit development poses a significant risk to software security. Organizations should monitor for AI-enabled reconnaissance on critical infrastructure systems.",
+    "OpenAI's approach of using 'Daybreak Red' and 'Daybreak Blue' platforms with specific alignment training is a notable example of how providers are managing the risks of high-capability cyber models."
+  ],
+  "tags": [
+    "vulnerability_discovery",
+    "exploit_development",
+    "critical_infrastructure",
+    "frontier_models"
+  ],
+  "sources": [
+    {
+      "url": "https://openai.com/index/introducing-gpt-6-cyber",
+      "title": "GPT‑6 Cyber: Advancing the frontier of aligned cybersecurity agents",
+      "publisher": "OpenAI News",
+      "published": "2026-11-05",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T05:27:27+00:00",
+    "approved_at": "2026-11-30T17:23:22+00:00",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass."
+  }
+}

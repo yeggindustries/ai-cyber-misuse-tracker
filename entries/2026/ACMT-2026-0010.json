@@ -1,0 +1,89 @@
+{
+  "id": "ACMT-2026-0010",
+  "title": "POMA: Beyond Final Flags -- Process-Level Evaluation of Base LLMs in Vulnerability Exploitation",
+  "summary": "Researchers developed POMA (Pwn-Oriented Model Assessment), a methodology and platform to evaluate how base Large Language Models (LLMs) perform during the multi-step process of vulnerability exploitation. Unlike previous benchmarks that only look at final success, POMA measures intermediate steps such as identifying vulnerabilities, generating executable code, and repairing flaws. The study tested four frontier LLMs on 55 Capture The Flag (CTF) challenges and 10 real-world vulnerability reproduction tasks. The results showed that while models can identify some vulnerabilities, they struggle significantly with the complex requirements of creating functional exploits and satisfying multiple constraints in real-world software.",
+  "scope": "capability_evaluation",
+  "capability_domain": [
+    "vulnerability_discovery",
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-11-23",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "red_team_researcher",
+    "name_as_reported": "Gufeng Zhang et al.",
+    "attributed_country": null,
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "research_and_reconnaissance"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [],
+    "regions": [],
+    "scale": "unknown"
+  },
+  "impact": {
+    "outcome": "research_only",
+    "severity": "low"
+  },
+  "safeguards": {
+    "bypass_category": "not_applicable",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "none_reported"
+  ],
+  "assessment": {
+    "uplift": "marginal",
+    "uplift_rationale": "Process-level results show base models still lose ground at each step from vulnerability knowledge to a working, verified exploit.",
+    "novelty": "not_applicable"
+  },
+  "governance_hooks": [
+    "lab_frontier_framework"
+  ],
+  "governance_notes": "Relevant to how labs and evaluators measure cyber capability: outcome-only benchmarks can hide where models fail and mix model capability with agent scaffolding. Preprint, not peer reviewed.",
+  "defensive_takeaways": [
+    "Researchers identified that LLMs currently struggle with long-horizon execution chains required for exploit development.",
+    " "
+  ],
+  "tags": [
+    "vulnerability_exploitation",
+    "LLM_benchmarking",
+    "CTF_challenges",
+    "real_world_vulnerabilities"
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2611.30590v1",
+      "title": "POMA: Beyond Final Flags -- Process-Level Evaluation of Base LLMs in Vulnerability Exploitation",
+      "publisher": "arXiv cs.CR + LLM",
+      "published": "2026-11-23",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "single_source_claim",
+    "admiralty": "C3"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T05:26:34+00:00",
+    "approved_at": "2026-11-30T17:23:22+00:00",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass."
+  }
+}
