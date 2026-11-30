@@ -1,0 +1,115 @@
+{
+  "id": "ACMT-2025-0004",
+  "title": "GTIG AI Threat Tracker: Advances in Threat Actor Usage of AI Tools",
+  "summary": "Google Threat Intelligence Group (GTIG) identified a shift where adversaries are deploying novel AI-enabled malware that dynamically alters behavior during execution. Key findings include the discovery of malware families like PROMPTFLUX, which uses the Gemini API to rewrite its own source code for obfuscation, and PROMPTSTEAL, used by the Russian government-backed actor APT28 (FROZENLAKE) against Ukraine, which queries an LLM to generate commands for data mining. Additionally, the report details how state-sponsored actors from North Korea, Iran, and China have used Gemini to conduct reconnaissance, create phishing lures in multiple languages, and develop custom malware. Actors also employed social engineering pretexts, such as posing as students or CTF participants, to bypass AI safety guardrails. Google responded by disabling associated accounts and improving model safeguards.",
+  "scope": "ai_enabled_offense",
+  "dates": {
+    "reported": "2025-11-05",
+    "activity_start": "2025-06",
+    "activity_end": null
+  },
+  "actor": {
+    "type": "state_nexus",
+    "name_as_reported": "APT28 (FROZENLAKE)",
+    "attributed_country": "Russia",
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [
+      "Google Gemini",
+      "Hugging Face"
+    ],
+    "models": [
+      "gemini-1.5-flash-latest",
+      "Qwen2.5-Coder-32B-Instruct"
+    ],
+    "access_mode": "api",
+    "roles": [
+      "uplift",
+      "automation",
+      "scale",
+      "deception_content",
+      "research_and_reconnaissance"
+    ],
+    "autonomy": "human_in_the_loop"
+  },
+  "techniques": {
+    "tactics": [
+      "initial-access",
+      "execution",
+      "persistence",
+      "discovery",
+      "exfiltration"
+    ],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "government",
+      "cryptocurrency"
+    ],
+    "regions": [
+      "Ukraine"
+    ],
+    "scale": "unknown"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "pretext",
+    "outcome": "blocked"
+  },
+  "provider_response": [
+    "accounts_banned",
+    "safeguards_updated",
+    "public_disclosure"
+  ],
+  "assessment": {
+    "uplift": "significant",
+    "uplift_rationale": "AI enabled the creation of metamorphic malware and allowed actors to generate complex commands and lures in multiple languages without hard-coding them.",
+    "novelty": "new_ttp"
+  },
+  "governance_hooks": [
+    "platform_policy"
+  ],
+  "governance_notes": "Google's internal security policies and model safeguards were the primary response mechanism.",
+  "defensive_takeaways": [
+    "Threat actors are moving toward 'just-in-time' AI in malware where the LLM is called at runtime to generate obfuscated code or commands.",
+    "Actors are using social engineering pretexts (e.g., CTF participants, students) to bypass AI safety guardrails.",
+    "AI is being used to overcome language barriers for social engineering lures.",
+    "Malware like PROMPTFLUX is experimenting with self-modification to evade static signature-based detection."
+  ],
+  "tags": [
+    "malware",
+    "llm",
+    "social_engineering",
+    "state_sponsored",
+    "metamorphic_malware"
+  ],
+  "sources": [
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools",
+      "title": "GTIG AI Threat Tracker: Advances in Threat Actor Usage of AI Tools | Google Cloud Blog",
+      "publisher": "cloud.google.com",
+      "published": "2025-11-05",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "capability_domain": [
+    "malware_development",
+    "social_engineering"
+  ],
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-28T06:09:10+00:00",
+    "approved_at": "2026-11-30T05:21:24+00:00",
+    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass."
+  }
+}

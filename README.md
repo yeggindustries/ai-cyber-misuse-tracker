@@ -1,0 +1,113 @@
+# AI Cyber Misuse Tracker
+
+A public, human-reviewed dataset of **AI-enabled offensive cyber activity**, for policymakers, AI labs and defenders.
+Each entry records what happened, what role AI played, how autonomous it was, what safeguards did, and which
+governance frameworks it bears on. Summaries stay at policy level and never include technique details.
+
+**Browse:** [docs/TRACKER.md](docs/TRACKER.md) · [statistics](docs/STATS.md) · [CSV](docs/entries.csv) · [JSON](docs/entries.json) · [schema](schema/entry.schema.json)
+
+## What an entry records
+
+| Field | What it captures |
+|---|---|
+| `scope` | AI-enabled offense, attack on an AI system, capability evaluation, or policy response |
+| `capability_domain` | Vulnerability discovery, exploitation and intrusion, malware, **cryptanalysis**, social engineering, influence operations, attacks on AI systems |
+| `actor` | Actor type (state-nexus, criminal, hacktivist, insider, commercial offensive vendor, researcher), the name and country **as reported by the source**, and whether attribution came from the source |
+| `ai.roles` | Uplift, automation, scale, novel capability, deception content, malware calling a model at runtime, research and reconnaissance |
+| `ai.autonomy` | Advisory → human-in-the-loop → partly agentic → largely autonomous |
+| `ai.access_mode` | Consumer app, API, coding agent, local open weights, fine-tuned to remove safeguards, criminal LLM service, embedded in malware |
+| `ai.providers`, `ai.models` | As named in the source |
+| `techniques` | ATT&CK tactics, plus ATT&CK and MITRE ATLAS technique IDs where confident |
+| `targets` | Sectors, regions and scale |
+| `impact` | Outcome (attempted → successful, or disrupted before impact) and severity |
+| `safeguards` | How model safeguards were bypassed, as a category only (jailbreak, task decomposition, pretext, safeguards removed…), and whether they held |
+| `provider_response` | Accounts banned, safeguards updated, public disclosure, indicators shared, law-enforcement referral |
+| `assessment` | Uplift (none → significant) with a one-sentence rationale, and novelty (faster, at scale, or new) |
+| `governance_hooks` | EU AI Act GPAI duties, California SB 53, lab frontier frameworks, NIST AI RMF, post-quantum migration, disclosure norms, export controls, sanctions, open-weights policy… |
+| `defensive_takeaways` | Up to four policy- or defender-level lessons |
+| `evidence` | Verification status and an **Admiralty rating** (source reliability A–F, information credibility 1–6) |
+| `sources` | Every claim links to a public source |
+
+The full vocabularies and their definitions are in [taxonomy.json](taxonomy.json).
+
+## Method
+
+1. **Collect.** Security news, vendor threat research, government advisories, lab disclosures and arXiv are filtered for items that mention both AI and offensive activity ([sources.json](sources.json)).
+2. **Draft.** A local open-weight model reads each source and drafts a structured entry. It is told to use only stated facts, to write `unknown` rather than guess, and never to include operational detail.
+3. **Review.** A human reviewer checks every field against the source, sets the verification status and Admiralty rating, and approves or rejects it. Nothing is published without review.
+4. **Lint.** Before approval, an automated check flags anything that looks operational (commands, code, prompts, encoded payloads, step-by-step procedures). Flagged text is rewritten at policy level.
+
+### Rumors and unverified claims
+Claims of AI-found breaks, cryptographic ones especially, often circulate on social media and aggregator sites before (or instead of)
+any primary source. They are leads, not sources: an entry needs a paper, a lab or vendor disclosure, a standards body, a court or agency
+document, or a recognized review group such as the Cryptography Incident Review Group. Aggregator sites are pre-rated `E` (unreliable).
+
+### Publication policy
+This tracker records *that* something happened and *why it matters*, never *how to do it*. If the reviewer
+finds a previously unknown misuse vector, it is reported privately to the affected provider first, following
+coordinated disclosure.
+
+### Licence
+Dataset (entries, docs, schema, taxonomy): [CC BY 4.0](LICENSE-DATA.md). Code: [MIT](LICENSE).
+Corrections and new public sources are welcome as issues.
+
+---
+
+## Running the agent (maintainer notes)
+
+Requirements: Python 3.10+ (standard library only) and [Ollama](https://ollama.com) with a local model
+(default `daily`; set `ACMT_MODEL` to change it). Optional: `python -m pip install --user pypdf` lets the agent read
+PDF advisories (FBI FLASH, CISA, CERT-EU) directly; without it, PDFs need `--text-file`.
+
+```powershell
+.\run.ps1                                  # weekly: collect + draft + rebuild docs
+python -m tracker review                   # approve / edit / reject each draft
+python -m tracker render                   # rebuild docs after reviewing
+```
+
+Other commands:
+
+```powershell
+python -m tracker add https://example.com/report     # draft one report you found yourself
+python -m tracker add --file seeds.txt                # draft the landmark starter reports
+python -m tracker add <pdf-url>                                        # PDFs are read automatically once pypdf is installed
+python -m tracker add <pdf-url> --text-file alert.pdf                  # ...or a PDF you downloaded yourself
+python -m tracker add <pdf-url> --text-file alert.txt --title "..."   # ...or text you saved yourself (no pypdf needed)
+python -m tracker add <url> --also <url2> --also <url3>              # attach corroborating sources
+python -m tracker list                                # drafts waiting, with fix counts
+python -m tracker list --low                          # include drafts the model judged out of scope
+python -m tracker show <key>                          # one draft in full
+python -m tracker approve <key> [--notes "..."]       # approve from the command line
+python -m tracker reject <key> --reason "duplicate"
+python -m tracker collect --days 14                   # only the last 14 days
+python -m tracker classify -n 10                      # draft at most 10 items
+```
+
+### Reviewing a draft
+`review` shows each draft with a **to-fix** list. Before approving:
+- Open the source (`o`) and check every field. The model is a first pass, not an analyst.
+- Set `evidence.verification` and `evidence.admiralty` (for example `B2`). The feed's trust letter is pre-filled with a `?` for you to confirm.
+- Add ATT&CK or ATLAS IDs by hand if they apply. Invalid IDs from the model are dropped automatically and listed as auto-fixes.
+- Make sure the summary is policy-level. The lint blocks approval if it finds operational patterns; `--force` exists for false positives you have checked.
+
+`edit` opens the draft JSON in Notepad (or `$env:EDITOR`, e.g. `code --wait`).
+
+### Folders
+| Path | Contents | Public? |
+|---|---|---|
+| `entries/<year>/ACMT-YYYY-NNNN.json` | Approved entries | Yes |
+| `docs/` | Generated tables, stats, CSV and JSON | Yes |
+| `schema/entry.schema.json` | Generated JSON Schema | Yes |
+| `data/` | Inbox, unreviewed drafts, rejections, seen list | **No** (git-ignored) |
+
+### Settings (environment variables)
+| Variable | Default | Meaning |
+|---|---|---|
+| `ACMT_MODEL` | `daily` | Ollama model used for drafting |
+| `ACMT_OLLAMA_URL` | `http://127.0.0.1:11434` | Ollama address (`127.0.0.1` avoids a slow IPv6 lookup on some Windows PCs) |
+| `ACMT_NUM_CTX` | `16384` | Context window for drafting |
+| `ACMT_RELEVANCE_MIN` | `0.5` | Drafts below this go to `data/low_relevance/` |
+
+### Known feed gaps
+The Google Threat Intelligence and CISA feeds are disabled in `sources.json` (one URL serves HTML; the other blocks
+automated clients). Add their reports with `python -m tracker add <url>`, or update the URL and re-enable.

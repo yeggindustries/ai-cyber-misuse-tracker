@@ -1,0 +1,118 @@
+{
+  "id": "ACMT-2025-0002",
+  "title": "OpenAI: Disrupting malicious uses of AI (October 2025 report)",
+  "summary": "In October 2025, OpenAI reported disrupting several cyber operations where threat actors used ChatGPT to enhance their activities. One Russian-speaking criminal group used the model to prototype and troubleshoot malware components like remote access trojans and credential stealers. A Korean-language operator (potentially linked to North Korea) used the model to develop malware and C2 infrastructure, along with cryptocurrency-themed phishing lures. Another Chinese-language operation (linked to PRC intelligence requirements) used ChatGPT to generate multi-lingual phishing content targeting academia and semiconductor sectors, while also seeking to automate target discovery. Additionally, OpenAI noted instances of PRC government entities using the model to research social media monitoring systems. In all cases, OpenAI stated that the AI provided incremental efficiency rather than novel capabilities.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "malware_development",
+    "social_engineering",
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2025-10-07",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "state_nexus",
+    "name_as_reported": "People's Republic of China (PRC) government entities; Russian-speaking criminal groups; Korean-language operators (potential DPRK link)",
+    "attributed_country": "China; Russia; North Korea (potential)",
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [
+      "OpenAI"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access_mode": "consumer_app",
+    "roles": [
+      "automation",
+      "scale",
+      "deception_content"
+    ],
+    "autonomy": "human_in_the_loop"
+  },
+  "techniques": {
+    "tactics": [
+      "credential-access",
+      "initial-access",
+      "persistence",
+      "discovery",
+      "defense-evasion"
+    ],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "academia",
+      "semiconductor sector",
+      "government institutions"
+    ],
+    "regions": [
+      "Taiwan",
+      "United States"
+    ],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "disrupted_before_impact",
+    "severity": "medium"
+  },
+  "safeguards": {
+    "bypass_category": "none_needed",
+    "outcome": "partially_blocked"
+  },
+  "provider_response": [
+    "accounts_banned"
+  ],
+  "assessment": {
+    "uplift": "marginal",
+    "uplift_rationale": "OpenAI assessed that the model gave these actors incremental efficiency, not new capabilities.",
+    "novelty": "known_ttp_faster"
+  },
+  "governance_hooks": [
+    "platform_policy"
+  ],
+  "governance_notes": "The report highlights that threat actors are building AI into existing workflows rather than creating new ones. It also notes a specific case where an actor attempted to remove em-dashes from their output to avoid detection of AI usage.",
+  "defensive_takeaways": [
+    "Threat actors are using LLMs to automate the generation of phishing lures in multiple languages and to troubleshoot technical components of malware (e.g., shellcode loaders, C2 communication).",
+    "Actors may use multiple models (e.g., ChatGPT and DeepSeek) to achieve their goals.",
+    "The report notes that while AI provides efficiency, it does not currently appear to be providing novel offensive capabilities beyond what is publicly available."
+  ],
+  "tags": [
+    "malware_development",
+    "phishing",
+    "C2_infrastructure",
+    "state_sponsored_cyber_activity",
+    "authoritarian_abuse"
+  ],
+  "sources": [
+    {
+      "url": "https://openai.com/global-affairs/disrupting-malicious-uses-of-ai-october-2025",
+      "title": "OpenAI: Disrupting malicious uses of AI (October 2025 report)",
+      "publisher": "openai.com",
+      "published": "2025-10-07",
+      "kind": "primary"
+    },
+    {
+      "url": "https://cdn.openai.com/threat-intelligence-reports/7d662b68-952f-4dfd-a2f2-fe55b041cc4a/disrupting-malicious-uses-of-ai-october-2025.pdf",
+      "title": "",
+      "publisher": "cdn.openai.com",
+      "published": null,
+      "kind": "secondary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T05:19:07+00:00",
+    "approved_at": "2026-11-30T05:21:24+00:00",
+    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass."
+  }
+}

@@ -1,0 +1,531 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Cyber Misuse Tracker entry",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "summary",
+    "scope",
+    "sources",
+    "evidence",
+    "capability_domain",
+    "dates",
+    "actor",
+    "ai",
+    "techniques",
+    "targets",
+    "impact",
+    "safeguards",
+    "provider_response",
+    "assessment",
+    "governance_hooks",
+    "governance_notes",
+    "defensive_takeaways",
+    "tags"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Neutral, factual entry title, max 110 characters"
+    },
+    "summary": {
+      "type": "string",
+      "description": "60-120 words, policy level, no technique detail"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "ai_enabled_offense",
+        "attack_on_ai_system",
+        "capability_evaluation",
+        "policy_response"
+      ]
+    },
+    "capability_domain": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "vulnerability_discovery",
+          "exploitation_and_intrusion",
+          "malware_development",
+          "cryptanalysis",
+          "social_engineering",
+          "influence_operations",
+          "ai_system_attack",
+          "other"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 3
+    },
+    "dates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reported",
+        "activity_start",
+        "activity_end"
+      ],
+      "properties": {
+        "reported": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "YYYY, YYYY-MM or YYYY-MM-DD; null if unknown"
+        },
+        "activity_start": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "YYYY, YYYY-MM or YYYY-MM-DD; null if unknown"
+        },
+        "activity_end": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "YYYY, YYYY-MM or YYYY-MM-DD; null if unknown"
+        }
+      }
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "name_as_reported",
+        "attributed_country",
+        "attribution_basis"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "state_nexus",
+            "cybercriminal",
+            "hacktivist",
+            "insider",
+            "commercial_offensive_vendor",
+            "red_team_researcher",
+            "not_applicable",
+            "unknown"
+          ]
+        },
+        "name_as_reported": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attributed_country": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attribution_basis": {
+          "type": "string",
+          "enum": [
+            "stated_by_source",
+            "none"
+          ]
+        }
+      }
+    },
+    "ai": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "providers",
+        "models",
+        "access_mode",
+        "roles",
+        "autonomy"
+      ],
+      "properties": {
+        "providers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "access_mode": {
+          "type": "string",
+          "enum": [
+            "consumer_app",
+            "api",
+            "coding_agent",
+            "open_weights_local",
+            "fine_tuned_or_modified",
+            "criminal_llm_service",
+            "malware_embedded",
+            "not_applicable",
+            "unknown"
+          ]
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "uplift",
+              "automation",
+              "scale",
+              "novel_capability",
+              "deception_content",
+              "payload_runtime",
+              "research_and_reconnaissance",
+              "none_or_unclear"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "autonomy": {
+          "type": "string",
+          "enum": [
+            "advisory",
+            "human_in_the_loop",
+            "agentic_partial",
+            "agentic_autonomous",
+            "not_applicable",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "techniques": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tactics",
+        "attack",
+        "atlas"
+      ],
+      "properties": {
+        "tactics": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "reconnaissance",
+              "resource-development",
+              "initial-access",
+              "execution",
+              "persistence",
+              "privilege-escalation",
+              "defense-evasion",
+              "credential-access",
+              "discovery",
+              "lateral-movement",
+              "collection",
+              "command-and-control",
+              "exfiltration",
+              "impact",
+              "influence-operations",
+              "fraud-and-extortion"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "attack": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^T\\d{4}(\\.\\d{3})?$"
+          }
+        },
+        "atlas": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^AML\\.T\\d{4}(\\.\\d{3})?$"
+          }
+        }
+      }
+    },
+    "targets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sectors",
+        "regions",
+        "scale"
+      ],
+      "properties": {
+        "sectors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "scale": {
+          "type": "string",
+          "enum": [
+            "individuals",
+            "single_organization",
+            "multiple_organizations",
+            "sector_wide",
+            "national",
+            "not_applicable",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "impact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcome",
+        "severity"
+      ],
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "attempted",
+            "partially_successful",
+            "successful",
+            "disrupted_before_impact",
+            "research_only",
+            "unknown"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "safeguards": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bypass_category",
+        "outcome"
+      ],
+      "properties": {
+        "bypass_category": {
+          "type": "string",
+          "enum": [
+            "none_needed",
+            "jailbreak",
+            "task_decomposition",
+            "pretext",
+            "safeguards_removed",
+            "no_safeguards",
+            "not_applicable",
+            "unknown"
+          ]
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "blocked",
+            "partially_blocked",
+            "evaded",
+            "not_applicable",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "provider_response": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "accounts_banned",
+          "safeguards_updated",
+          "public_disclosure",
+          "indicators_shared",
+          "law_enforcement_referral",
+          "none_reported",
+          "not_applicable",
+          "unknown"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "uplift",
+        "uplift_rationale",
+        "novelty"
+      ],
+      "properties": {
+        "uplift": {
+          "type": "string",
+          "enum": [
+            "none",
+            "marginal",
+            "moderate",
+            "significant",
+            "unknown"
+          ]
+        },
+        "uplift_rationale": {
+          "type": "string"
+        },
+        "novelty": {
+          "type": "string",
+          "enum": [
+            "known_ttp_faster",
+            "known_ttp_at_scale",
+            "new_ttp",
+            "not_applicable",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "governance_hooks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "eu_ai_act_gpai",
+          "ca_sb53",
+          "lab_frontier_framework",
+          "nist_ai_rmf",
+          "export_controls",
+          "sanctions",
+          "criminal_law",
+          "platform_policy",
+          "open_weights_policy",
+          "critical_infrastructure",
+          "pqc_migration",
+          "disclosure_norms",
+          "other"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "governance_notes": {
+      "type": "string"
+    },
+    "defensive_takeaways": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 4
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 8
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^ACMT-\\d{4}-\\d{4}$"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "url",
+          "publisher",
+          "kind"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "published": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "YYYY, YYYY-MM or YYYY-MM-DD; null if unknown"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "primary",
+              "secondary"
+            ]
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "verification",
+        "admiralty"
+      ],
+      "properties": {
+        "verification": {
+          "type": "string",
+          "enum": [
+            "single_source_claim",
+            "vendor_report",
+            "government_report",
+            "multi_source_corroborated",
+            "unknown"
+          ]
+        },
+        "admiralty": {
+          "type": "string",
+          "pattern": "^[A-F][1-6]$"
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "approved_at"
+      ],
+      "properties": {
+        "drafted_by": {
+          "type": "string"
+        },
+        "drafted_at": {
+          "type": "string"
+        },
+        "approved_at": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

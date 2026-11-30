@@ -1,0 +1,101 @@
+{
+  "id": "ACMT-2026-0004",
+  "title": "NIK C2: The new AI-enabled command-and-control framework",
+  "summary": "Cisco Talos observed a new AI-integrated command-and-control (C2) framework called \"NIK C2\" in the wild. The framework includes a Windows implant that allows an actor to perform credential dumping, keystroke streaming, and screen capture. A key feature of NIK C2 is its ability to instruct an integrated AI model (via the OpenAI Chat Completions API) to analyze harvested data directly within the compromised session. This collapses the collection and exploitation phases into a single continuous session, removing the offline processing delays that typically allow defenders to detect activity. The implant also supports lateral movement, persistence, and a screen-locking ransomware module. Notably, the implant can be configured to use the victim's own OpenAI API key if one is found on the machine, effectively charging the victim for the actor's AI inference costs and hiding the actor's activity from OpenAI's logs.",
+  "scope": "ai_enabled_offense",
+  "dates": {
+    "reported": "2026-10-29",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": null,
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [
+      "OpenAI"
+    ],
+    "models": [
+      "gpt-4"
+    ],
+    "access_mode": "api",
+    "roles": [
+      "automation",
+      "scale"
+    ],
+    "autonomy": "human_in_the_loop"
+  },
+  "techniques": {
+    "tactics": [
+      "initial-access",
+      "persistence",
+      "defense-evasion",
+      "discovery",
+      "collection",
+      "exfiltration",
+      "impact"
+    ],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [],
+    "regions": [],
+    "scale": "unknown"
+  },
+  "impact": {
+    "outcome": "unknown",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "none_needed",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "none_reported"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "uplift_rationale": "AI integration allows for real-time analysis of stolen data, reducing the time between collection and exploitation.",
+    "novelty": "new_ttp"
+  },
+  "governance_hooks": [
+    "platform_policy"
+  ],
+  "governance_notes": "The actor's use of the OpenAI API and the potential for the victim to be billed for the actor's usage is a significant operational detail.",
+  "defensive_takeaways": [
+    "Defenders should move beyond traditional detection and embrace continuous behavioral vigilance as the AI-enabled C2 framework collapses the collection and exploitation phases into a single session."
+  ],
+  "tags": [
+    "C2",
+    "Malware",
+    "OpenAI",
+    "Ransomware",
+    "Data Theft"
+  ],
+  "sources": [
+    {
+      "url": "https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework",
+      "title": "NIK C2: The new AI-enabled command-and-control framework",
+      "publisher": "Cisco Talos",
+      "published": "2026-10-29",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "capability_domain": [
+    "malware_development"
+  ],
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-28T05:59:18+00:00",
+    "approved_at": "2026-11-30T05:21:23+00:00",
+    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass."
+  }
+}

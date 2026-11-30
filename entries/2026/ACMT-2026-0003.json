@@ -1,0 +1,106 @@
+{
+  "id": "ACMT-2026-0003",
+  "title": "Disrupting AI-enabled “false front” operations",
+  "summary": "OpenAI reported disrupting two sophisticated influence operations (IO) originating from Russia and Iran that used AI to support 'false front' entities. The Russian operation, dubbed 'Dark Clark,' targeted Latin America to undermine Ukraine's reputation and influence local politics. It co-opted unwitting individuals to run a fake 'think tank' (Social Research Center) and used AI to draft internal reports, create fake documents, and generate content with specific regional accents and styles. The Iranian operation, 'Bogus Bylines,' used AI to generate and refine long-form articles and social media comments under seven fake journalist personas to pitch to international news outlets. Both operations used AI to increase the scale, efficiency, and linguistic fluency of their influence activities. OpenAI banned the associated accounts and shared information with authorities.",
+  "scope": "ai_enabled_offense",
+  "dates": {
+    "reported": "2026-10-08",
+    "activity_start": "2024-01-01",
+    "activity_end": "2026-10-08"
+  },
+  "actor": {
+    "type": "state_nexus",
+    "name_as_reported": "Russia",
+    "attributed_country": "Russia",
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [
+      "OpenAI"
+    ],
+    "models": [
+      "ChatGPT"
+    ],
+    "access_mode": "consumer_app",
+    "roles": [
+      "automation",
+      "scale",
+      "deception_content",
+      "research_and_reconnaissance"
+    ],
+    "autonomy": "advisory"
+  },
+  "techniques": {
+    "tactics": [
+      "influence-operations",
+      "impact",
+      "defense-evasion"
+    ],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "media",
+      "government"
+    ],
+    "regions": [
+      "Latin America",
+      "Middle East",
+      "Europe"
+    ],
+    "scale": "unknown"
+  },
+  "impact": {
+    "outcome": "disrupted_before_impact",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "none_needed",
+    "outcome": "blocked"
+  },
+  "provider_response": [
+    "accounts_banned",
+    "public_disclosure",
+    "indicators_shared"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "uplift_rationale": "AI allowed the actors to produce more linguistically fluent content and manage complex workflows like internal reporting and persona management more efficiently.",
+    "novelty": "known_ttp_at_scale"
+  },
+  "governance_hooks": [
+    "platform_policy",
+    "other"
+  ],
+  "governance_notes": "The report highlights the use of AI to scale and refine influence operations that closely resemble pre-AI tactics but with increased efficiency and linguistic fluency.",
+  "defensive_takeaways": [
+    "Threat actors are using AI to create and manage complex 'false front' entities, such as fake think tanks and journalist personas, to inject content into mainstream media. AI is also being used to automate internal reporting and refine the linguistic style of deceptive content. The use of VPNs to bypass geographic restrictions is a common tactic. Organizations should be aware that AI-enabled influence operations can achieve significant reach by targeting mainstream media outlets rather than just social media."
+  ],
+  "tags": [
+    "influence_operations",
+    ""
+  ],
+  "sources": [
+    {
+      "url": "https://openai.com/index/disrupting-ai-enabled-false-front-operations",
+      "title": "Disrupting AI-enabled “false front” operations",
+      "publisher": "OpenAI News",
+      "published": "2026-10-08",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "capability_domain": [
+    "influence_operations"
+  ],
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-28T05:58:59+00:00",
+    "approved_at": "2026-11-30T05:21:23+00:00",
+    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass."
+  }
+}

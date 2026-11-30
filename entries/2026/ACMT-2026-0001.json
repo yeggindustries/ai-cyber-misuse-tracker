@@ -1,0 +1,180 @@
+{
+  "id": "ACMT-2026-0001",
+  "title": "FBI Threat Overview of ARTEX Autonomous Penetration Testing Framework",
+  "summary": "In November 2026, the FBI issued a threat overview regarding 'ARTEX,' an open-source, LLM-driven agentic platform weaponized by various malicious actors to automate multi-phase cyber intrusions at machine speed. The framework translates natural language goals into machine commands executed by specialized AI agents, allowing for rapid reconnaissance, exploitation, and data exfiltration with minimal human intervention. Since August 2026, ARTEX has been used in campaigns against global industries including financial services, government, defense, and healthcare. Notable incidents include a financially motivated attack on South Korean financial institutions and an AI-driven nation-state campaign targeting ConnectWise Cloud Backup customers to compromise downstream tenants. The FBI noted that the framework significantly reduces the time required to chain attack techniques, sometimes progressing from initial targeting to privileged access in under three hours. Following reports of abuse, the original developer removed the repository from GitHub in October 2026, but the tool remains widely available through community forks and a commercial version (ARTEX PRO).",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "vulnerability_discovery",
+    "exploitation_and_intrusion",
+    "malware_development"
+  ],
+  "dates": {
+    "reported": "2026-11-13",
+    "activity_start": "2026-08-01",
+    "activity_end": null
+  },
+  "actor": {
+    "type": "cybercriminal",
+    "name_as_reported": "various malicious cyber actors; nation-state campaign (Microsoft report)",
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [
+      "Anthropic Claude",
+      "OpenAI GPT",
+      "DeepSeek",
+      "GLM",
+      "Grok",
+      "Kimi"
+    ],
+    "models": [
+      "DeepSeek Flash family"
+    ],
+    "access_mode": "api",
+    "roles": [
+      "uplift",
+      "automation",
+      "scale"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access",
+      "persistence",
+      "privilege-escalation",
+      "discovery",
+      "lateral-movement",
+      "collection",
+      "command-and-control",
+      "exfiltration",
+      "credential-access"
+    ],
+    "attack": [
+      "T1595",
+      "T1580",
+      "T1087.004",
+      "T1069.003",
+      "T1526",
+      "T1190",
+      "T1078",
+      "T1133",
+      "T1195",
+      "T1199",
+      "T1606.002",
+      "T1552.001",
+      "T1505.003",
+      "T1078.004",
+      "T1098.001",
+      "T1574.001",
+      "T1036.005",
+      "T1105",
+      "T1059",
+      "T1134.001",
+      "T1098.003",
+      "T1552.005",
+      "T1606",
+      "T1558.003",
+      "T1518.001",
+      "T1555",
+      "T1087.002",
+      "T1552.006",
+      "T1059.001",
+      "T1550.003",
+      "T1550.002",
+      "T1021.006",
+      "T1557.001",
+      "T1114.002",
+      "T1555.006",
+      "T1530",
+      "T1005",
+      "T1074.001",
+      "T1074.002",
+      "T1090",
+      "T1090.003",
+      "T1572",
+      "T1071.001"
+    ],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "financial services",
+      "government",
+      "technology",
+      "defense",
+      "semiconductor",
+      "energy",
+      "healthcare",
+      "manufacturing",
+      "telecommunications",
+      "legal"
+    ],
+    "regions": [
+      "South Korea"
+    ],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "none_needed",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "public_disclosure"
+  ],
+  "assessment": {
+    "uplift": "significant",
+    "uplift_rationale": "AI enabled the automation of complex, multi-phase intrusions at machine speed, allowing low-skill actors to execute sophisticated attacks and significantly compressing the time from initial targeting to privileged access.",
+    "novelty": "new_ttp"
+  },
+  "governance_hooks": [
+    "platform_policy",
+    "open_weights_policy",
+    "export_controls"
+  ],
+  "governance_notes": "ARTEX is an agentic platform whose AI agents chain intrusion steps with little human direction. Attackers mostly run it on low-cost Chinese-origin models (DeepSeek Flash) that showed no observable guardrails when requests were framed as penetration testing, which bears on open-weights and export-control policy. The developer's takedown did not stop forks or a commercial version, which bears on provider and platform policy for dual-use tools.",
+  "defensive_takeaways": [
+    "Reduce external attack surface",
+    "Harden identity and access",
+    "Strengthen application protections",
+    "Monitor for LLM API outbound connections or billing anomalies"
+  ],
+  "tags": [
+    "agentic_ai",
+    "autonomous_penetration_testing",
+    "supply_chain_compromise",
+    "multi_target_operations"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ic3.gov/CSA/2026/261113.pdf",
+      "title": "FBI FLASH-20261113-001: Threat Overview of ARTEX Autonomous Penetration Testing Framework",
+      "publisher": "www.ic3.gov",
+      "published": "2026-11-13",
+      "kind": "primary"
+    },
+    {
+      "url": "https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools",
+      "title": "",
+      "publisher": "unit42.paloaltonetworks.com",
+      "published": null,
+      "kind": "secondary"
+    }
+  ],
+  "evidence": {
+    "verification": "government_report",
+    "admiralty": "A2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T04:56:55+00:00",
+    "approved_at": "2026-11-30T05:09:14+00:00",
+    "notes": "Primary source: FBI FLASH-20261113-001 (TLP:CLEAR). ATT&CK IDs from the FLASH's technique table. Hooks open_weights_policy and export_controls added 2026-11-30. Actor type changed from unknown to cybercriminal 2026-11-30."
+  }
+}

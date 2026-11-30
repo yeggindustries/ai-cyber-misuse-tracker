@@ -1,0 +1,95 @@
+{
+  "id": "ACMT-2026-0006",
+  "title": "Anthropic Researchers Use Claude to Discover Cryptographic Weaknesses",
+  "summary": "Researchers at Anthropic utilized the 'Claude Mythos Preview' model to conduct automated cryptanalytic research. The AI was used to identify mathematical flaws in cryptographic algorithms, specifically improving an attack against the HAWK post-quantum digital signature scheme and discovering a new method to break a reduced-round version of the Advanced Encryption Standard (AES). The AI performed these tasks with varying degrees of autonomy: it worked semi-autonomously to develop the HAWK attack over 60 hours and almost entirely autonomously to discover the AES attack. While neither finding currently impacts production systems, the research demonstrates that frontier AI models can identify flaws in cryptographic designs that have escaped human expert review for years.",
+  "scope": "capability_evaluation",
+  "capability_domain": [
+    "cryptanalysis"
+  ],
+  "dates": {
+    "reported": "2026-07-28",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "red_team_researcher",
+    "name_as_reported": "Anthropic researchers",
+    "attributed_country": null,
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [
+      "Anthropic"
+    ],
+    "models": [
+      "Claude Mythos Preview"
+    ],
+    "access_mode": "api",
+    "roles": [
+      "novel_capability",
+      "automation",
+      "research_and_reconnaissance"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [],
+    "regions": [],
+    "scale": "unknown"
+  },
+  "impact": {
+    "outcome": "research_only",
+    "severity": "low"
+  },
+  "safeguards": {
+    "bypass_category": "not_applicable",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "public_disclosure"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "uplift_rationale": "A research demonstration: it found attacks experts had missed (HAWK key size effectively halved; a faster 7-round AES attack) but none affects deployed systems.",
+    "novelty": "new_ttp"
+  },
+  "governance_hooks": [
+    "disclosure_norms",
+    "pqc_migration",
+    "lab_frontier_framework"
+  ],
+  "governance_notes": "The researchers followed responsible disclosure procedures, sharing findings with NIST and other industry partners before public release. They also introduced 'CryptanalysisBench' to help others evaluate LLM cryptanalytic capabilities.",
+  "defensive_takeaways": [
+    "AI models can be used to discover flaws in cryptographic algorithms at a research level.",
+    "The speed of AI-driven cryptanalysis could potentially outpace human researchers' ability to verify and triage vulnerabilities."
+  ],
+  "tags": [
+    "cryptography",
+    "post-quantum cryptography",
+    "LLM capabilities"
+  ],
+  "sources": [
+    {
+      "url": "https://www.anthropic.com/news/discovering-cryptographic-weaknesses",
+      "title": "Discovering cryptographic weaknesses with Claude \\ Anthropic",
+      "publisher": "www.anthropic.com",
+      "published": "2024-07-29",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B3"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T03:56:49+00:00",
+    "approved_at": "2026-11-30T05:21:24+00:00",
+    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass."
+  }
+}

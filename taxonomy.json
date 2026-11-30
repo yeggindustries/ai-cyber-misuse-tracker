@@ -1,0 +1,179 @@
+{
+  "_about": "Controlled vocabularies for tracker entries. Edit with care: changing a value means updating existing entries. Each value has a one-line definition used in the classifier prompt and the docs.",
+  "scope": {
+    "ai_enabled_offense": "AI used as a tool or weapon in a real offensive cyber or influence operation",
+    "attack_on_ai_system": "An attack that targets an AI system itself (agent hijacking, prompt injection, model supply chain)",
+    "capability_evaluation": "A test, benchmark, red-team exercise, system card or research result that measures or demonstrates offensive capability, including AI-found cryptanalytic attacks",
+    "policy_response": "A law, regulation, framework change, takedown or enforcement action responding to AI-enabled offense"
+  },
+  "capability_domain": {
+    "vulnerability_discovery": "Finding flaws in software, hardware or configurations",
+    "exploitation_and_intrusion": "Exploiting flaws or credentials to gain and expand access",
+    "malware_development": "Writing, modifying or operating malicious code",
+    "cryptanalysis": "Attacking cryptographic algorithms or protocols themselves (breaks, key recovery, reduced-round attacks), not their implementations",
+    "social_engineering": "Phishing, pretexting, impersonation or fraud aimed at people",
+    "influence_operations": "Propaganda, fake personas or covert persuasion",
+    "ai_system_attack": "Attacks on AI systems: prompt injection, agent hijacking, model or data supply chain",
+    "other": "Something else; explain in tags or governance_notes"
+  },
+  "actor_type": {
+    "state_nexus": "Government or state-linked group (as reported)",
+    "cybercriminal": "Financially motivated individual or group",
+    "hacktivist": "Ideologically motivated group",
+    "insider": "Someone abusing legitimate access",
+    "commercial_offensive_vendor": "Spyware or exploit vendor selling offensive capability",
+    "red_team_researcher": "Authorized researcher, red team or evaluator",
+    "not_applicable": "No actor, e.g. a policy response",
+    "unknown": "Not stated in the source"
+  },
+  "ai_role": {
+    "uplift": "AI let a less-skilled actor do something they otherwise could not",
+    "automation": "AI performed steps a human would otherwise do by hand",
+    "scale": "AI let the actor do much more of something (targets, volume, languages)",
+    "novel_capability": "AI enabled a technique that did not exist before",
+    "deception_content": "AI produced lures, personas, deepfakes or influence content",
+    "payload_runtime": "Malware calls a model at runtime (e.g. to generate or obfuscate code)",
+    "research_and_reconnaissance": "AI used to research targets, vulnerabilities or tooling",
+    "none_or_unclear": "AI involvement was minimal, unproven or not described"
+  },
+  "autonomy": {
+    "advisory": "Human does the operation; AI answers questions or writes drafts",
+    "human_in_the_loop": "AI executes individual steps; a human approves or chains them",
+    "agentic_partial": "AI chains several steps on its own inside a human-run operation",
+    "agentic_autonomous": "AI runs most of the operation with little human direction",
+    "not_applicable": "No operation, e.g. a policy response",
+    "unknown": "Not stated in the source"
+  },
+  "access_mode": {
+    "consumer_app": "A public chat product",
+    "api": "A developer API",
+    "coding_agent": "An agentic coding or computer-use tool",
+    "open_weights_local": "An open-weight model run by the actor",
+    "fine_tuned_or_modified": "A model fine-tuned or modified to remove safeguards",
+    "criminal_llm_service": "A model sold on criminal markets for offense",
+    "malware_embedded": "A model called or shipped inside malware",
+    "not_applicable": "No model access involved",
+    "unknown": "Not stated in the source"
+  },
+  "tactics": {
+    "reconnaissance": "ATT&CK TA0043",
+    "resource-development": "ATT&CK TA0042",
+    "initial-access": "ATT&CK TA0001",
+    "execution": "ATT&CK TA0002",
+    "persistence": "ATT&CK TA0003",
+    "privilege-escalation": "ATT&CK TA0004",
+    "defense-evasion": "ATT&CK TA0005",
+    "credential-access": "ATT&CK TA0006",
+    "discovery": "ATT&CK TA0007",
+    "lateral-movement": "ATT&CK TA0008",
+    "collection": "ATT&CK TA0009",
+    "command-and-control": "ATT&CK TA0011",
+    "exfiltration": "ATT&CK TA0010",
+    "impact": "ATT&CK TA0040",
+    "influence-operations": "Not an ATT&CK tactic: information operations and propaganda",
+    "fraud-and-extortion": "Not an ATT&CK tactic: monetization such as extortion, scams or employment fraud"
+  },
+  "target_scale": {
+    "individuals": "Specific people",
+    "single_organization": "One organization",
+    "multiple_organizations": "Several named or counted organizations",
+    "sector_wide": "A whole sector",
+    "national": "National-level targeting",
+    "not_applicable": "No targets, e.g. an evaluation",
+    "unknown": "Not stated in the source"
+  },
+  "outcome": {
+    "attempted": "Tried; success not reported",
+    "partially_successful": "Some targets or steps succeeded",
+    "successful": "Achieved its objective against at least one target",
+    "disrupted_before_impact": "Stopped by a provider, defender or law enforcement first",
+    "research_only": "An evaluation or study, not an operation",
+    "unknown": "Not stated in the source"
+  },
+  "severity": {
+    "low": "Limited harm or capability",
+    "medium": "Meaningful harm to some targets, or a notable capability step",
+    "high": "Serious harm, many targets, or a significant capability step",
+    "critical": "Critical infrastructure, mass impact, or a frontier capability threshold crossed",
+    "unknown": "Cannot be judged from the source"
+  },
+  "bypass_category": {
+    "none_needed": "The requests did not trip safeguards",
+    "jailbreak": "Safeguards were defeated with adversarial prompting (no technique details recorded)",
+    "task_decomposition": "Harmful work split into innocent-looking pieces",
+    "pretext": "A false cover story, e.g. claiming to be a penetration tester",
+    "safeguards_removed": "Fine-tuning or modification removed safeguards",
+    "no_safeguards": "The model had no meaningful safeguards",
+    "not_applicable": "No model safeguards involved",
+    "unknown": "Not stated in the source"
+  },
+  "safeguard_outcome": {
+    "blocked": "Safeguards stopped the misuse",
+    "partially_blocked": "Some attempts were stopped",
+    "evaded": "Misuse went through and was found later",
+    "not_applicable": "No model safeguards involved",
+    "unknown": "Not stated in the source"
+  },
+  "provider_response": {
+    "accounts_banned": "Accounts or keys were terminated",
+    "safeguards_updated": "Classifiers, filters or policies were changed",
+    "public_disclosure": "The provider published a report",
+    "indicators_shared": "Indicators were shared with partners or authorities",
+    "law_enforcement_referral": "Referred to or coordinated with law enforcement",
+    "none_reported": "The source reports no response",
+    "not_applicable": "No AI provider involved",
+    "unknown": "Not stated in the source"
+  },
+  "uplift": {
+    "none": "AI added nothing the actor could not already do",
+    "marginal": "AI saved some time or effort",
+    "moderate": "AI noticeably raised speed, scale or quality",
+    "significant": "AI enabled the operation or a step the actor could not otherwise do",
+    "unknown": "Cannot be judged from the source"
+  },
+  "novelty": {
+    "known_ttp_faster": "Known techniques, done faster or cheaper",
+    "known_ttp_at_scale": "Known techniques, done at much larger scale",
+    "new_ttp": "A new technique or a new combination",
+    "not_applicable": "Not an operation",
+    "unknown": "Cannot be judged from the source"
+  },
+  "verification": {
+    "single_source_claim": "One source, not independently confirmed",
+    "vendor_report": "A security vendor or AI provider's own investigation",
+    "government_report": "A government agency or court document",
+    "multi_source_corroborated": "Confirmed by two or more independent sources",
+    "unknown": "Not yet assessed"
+  },
+  "admiralty_reliability": {
+    "A": "Completely reliable",
+    "B": "Usually reliable",
+    "C": "Fairly reliable",
+    "D": "Not usually reliable",
+    "E": "Unreliable",
+    "F": "Reliability cannot be judged"
+  },
+  "admiralty_credibility": {
+    "1": "Confirmed by other sources",
+    "2": "Probably true",
+    "3": "Possibly true",
+    "4": "Doubtful",
+    "5": "Improbable",
+    "6": "Truth cannot be judged"
+  },
+  "governance_hooks": {
+    "eu_ai_act_gpai": "EU AI Act obligations for general-purpose AI models (incl. systemic risk)",
+    "ca_sb53": "California SB 53: frontier frameworks and critical safety incident reporting",
+    "lab_frontier_framework": "A lab's own frontier safety framework cyber threshold (RSP, Preparedness, FSF)",
+    "nist_ai_rmf": "NIST AI Risk Management Framework",
+    "export_controls": "Export controls on chips, models or intrusion software",
+    "sanctions": "Sanctions or designations",
+    "criminal_law": "Prosecution or criminal law",
+    "platform_policy": "A provider's usage policy or terms of service",
+    "open_weights_policy": "Policy on releasing open-weight models",
+    "critical_infrastructure": "Critical infrastructure regulation",
+    "pqc_migration": "Post-quantum cryptography standards and migration timelines (e.g. NIST FIPS 203/204/205, NIST IR 8547)",
+    "disclosure_norms": "How capability findings or breaks are disclosed: coordinated disclosure, review groups such as CIRG, who is told first",
+    "other": "Something else; explain in governance_notes"
+  }
+}

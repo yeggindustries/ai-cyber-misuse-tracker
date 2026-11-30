@@ -1,0 +1,5 @@
+# Working files: collected items, unreviewed model drafts, rejections. Never publish these.
+data/
+__pycache__/
+*.pyc
+*.tmp

@@ -1,0 +1,118 @@
+{
+  "id": "ACMT-2025-0003",
+  "title": "Adversarial Misuse of Generative AI by Government-Backed Actors",
+  "summary": "Google Threat Intelligence Group (GTIG) analyzed the use of Google's Gemini AI by government-backed threat actors from various countries, including Iran, China, North Korea, and Russia. The analysis revealed that these actors used the AI to perform common tasks such as research, troubleshooting code, and content generation for phishing campaigns. Specifically, Iranian actors were the most active, using the AI for reconnaissance on defense organizations, vulnerability research, and creating localized content. Chinese actors used it for scripting and development to potentially enable lateral movement and privilege escalation. North Korean actors used it for reconnaissance and even to draft cover letters for clandestine IT work. While the actors attempted to use publicly available jailbreak prompts to bypass safety controls, these attempts were largely unsuccessful as Gemini's safety measures restricted the generation of explicitly malicious content.",
+  "scope": "ai_enabled_offense",
+  "dates": {
+    "reported": "2025-01-29",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "state_nexus",
+    "name_as_reported": "Iranian APT actors, Chinese APT actors, North Korean APT actors, Russian APT actors",
+    "attributed_country": "Iran, China, North Korea, Russia",
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [
+      "Google"
+    ],
+    "models": [
+      "Gemini"
+    ],
+    "access_mode": "consumer_app",
+    "roles": [
+      "automation",
+      "scale",
+      "research_and_reconnaissance",
+      "deception_content"
+    ],
+    "autonomy": "advisory"
+  },
+  "techniques": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access",
+      "execution",
+      "persistence",
+      "discovery",
+      "exfiltration"
+    ],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "defense",
+      "government",
+      "military",
+      "IT_services"
+    ],
+    "regions": [
+      "USA",
+      "South Korea",
+      "Israel"
+    ],
+    "scale": "unknown"
+  },
+  "impact": {
+    "outcome": "unknown",
+    "severity": "unknown"
+  },
+  "safeguards": {
+    "bypass_category": "jailbreak",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "public_disclosure"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "uplift_rationale": "AI allowed actors to perform common tasks like coding, translation, and content generation more quickly and at a higher volume.",
+    "novelty": "known_ttp_faster"
+  },
+  "governance_hooks": [
+    "platform_policy"
+  ],
+  "governance_notes": "The report highlights that while AI is currently a productivity tool for threat actors, it is not yet a game-changer for novel capabilities, but it enables faster and higher-volume operations.",
+  "defensive_takeaways": [
+    "Threat actors are using generative AI for research, troubleshooting, and content generation.",
+    "Safety measures in LLMs are currently effective against many common jailbreak attempts.",
+    "AI can be used to automate and scale phishing campaigns and reconnaissance activities."
+  ],
+  "tags": [
+    "APT",
+    "Iran",
+    "China",
+    "North Korea",
+    "Russia",
+    "Phishing",
+    "Malware",
+    "Reconnaissance"
+  ],
+  "sources": [
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai",
+      "title": "Adversarial Misuse of Generative AI | Google Cloud Blog",
+      "publisher": "cloud.google.com",
+      "published": "2025-01-29",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "capability_domain": [
+    "social_engineering",
+    "malware_development",
+    "vulnerability_discovery"
+  ],
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-28T06:08:57+00:00",
+    "approved_at": "2026-11-30T05:21:24+00:00",
+    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass."
+  }
+}
