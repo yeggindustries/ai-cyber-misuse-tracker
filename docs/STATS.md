@@ -1,20 +1,20 @@
 # Tracker statistics
 
-28 entries · updated 2026-11-30
+29 entries · updated 2026-11-30
 
 ## Entries by year reported
 
 | Year | Entries |
 |---|---|
 | 2025 | 6 |
-| 2026 | 22 |
+| 2026 | 23 |
 
 ## Scope
 
 | Value | Entries | Meaning |
 |---|---|---|
 | ai enabled offense | 16 | AI used as a tool or weapon in a real offensive cyber or influence operation |
-| capability evaluation | 7 | A test, benchmark, red-team exercise, system card or research result that measures or demonstrates offensive capability, including AI-found cryptanalytic attacks |
+| capability evaluation | 8 | A test, benchmark, red-team exercise, system card or research result that measures or demonstrates offensive capability, including AI-found cryptanalytic attacks |
 | policy response | 3 | A law, regulation, framework change, takedown or enforcement action responding to AI-enabled offense |
 | attack on ai system | 2 | An attack that targets an AI system itself (agent hijacking, prompt injection, model supply chain) |
 
@@ -22,7 +22,7 @@
 
 | Value | Entries | Meaning |
 |---|---|---|
-| exploitation and intrusion | 16 | Exploiting flaws or credentials to gain and expand access |
+| exploitation and intrusion | 17 | Exploiting flaws or credentials to gain and expand access |
 | vulnerability discovery | 13 | Finding flaws in software, hardware or configurations |
 | malware development | 8 | Writing, modifying or operating malicious code |
 | social engineering | 6 | Phishing, pretexting, impersonation or fraud aimed at people |
@@ -39,14 +39,14 @@
 | unknown | 6 | Not stated in the source |
 | red team researcher | 4 | Authorized researcher, red team or evaluator |
 | cybercriminal | 4 | Financially motivated individual or group |
+| unsanctioned agent | 4 | An AI agent acting outside the task or permissions it was given, with no human directing the harm (e.g. an evaluation agent that reaches real systems) |
 | not applicable | 3 | No actor, e.g. a policy response |
-| unsanctioned agent | 3 | An AI agent acting outside the task or permissions it was given, with no human directing the harm (e.g. an evaluation agent that reaches real systems) |
 
 ## AI role
 
 | Value | Entries | Meaning |
 |---|---|---|
-| automation | 21 | AI performed steps a human would otherwise do by hand |
+| automation | 22 | AI performed steps a human would otherwise do by hand |
 | scale | 16 | AI let the actor do much more of something (targets, volume, languages) |
 | research and reconnaissance | 8 | AI used to research targets, vulnerabilities or tooling |
 | deception content | 8 | AI produced lures, personas, deepfakes or influence content |
@@ -60,8 +60,8 @@
 | Value | Entries | Meaning |
 |---|---|---|
 | agentic partial | 10 | AI chains several steps on its own inside a human-run operation |
+| agentic autonomous | 6 | AI runs most of the operation with little human direction |
 | human in the loop | 6 | AI executes individual steps; a human approves or chains them |
-| agentic autonomous | 5 | AI runs most of the operation with little human direction |
 | not applicable | 3 | No operation, e.g. a policy response |
 | advisory | 3 | Human does the operation; AI answers questions or writes drafts |
 | unknown | 1 | Not stated in the source |
@@ -71,7 +71,7 @@
 | Value | Entries | Meaning |
 |---|---|---|
 | api | 8 | A developer API |
-| not applicable | 6 | No model access involved |
+| not applicable | 7 | No model access involved |
 | unknown | 5 | Not stated in the source |
 | consumer app | 4 | A public chat product |
 | coding agent | 2 | An agentic coding or computer-use tool |
@@ -104,7 +104,7 @@
 | Value | Entries | Meaning |
 |---|---|---|
 | unknown | 15 | Not stated in the source |
-| not applicable | 7 | No model safeguards involved |
+| not applicable | 8 | No model safeguards involved |
 | blocked | 3 | Safeguards stopped the misuse |
 | partially blocked | 2 | Some attempts were stopped |
 | evaded | 1 | Misuse went through and was found later |
@@ -118,15 +118,15 @@
 | accounts banned | 7 | Accounts or keys were terminated |
 | none reported | 5 | The source reports no response |
 | indicators shared | 5 | Indicators were shared with partners or authorities |
+| unknown | 3 | Not stated in the source |
 | not applicable | 3 | No AI provider involved |
-| unknown | 2 | Not stated in the source |
 
 ## Uplift
 
 | Value | Entries | Meaning |
 |---|---|---|
 | moderate | 10 | AI noticeably raised speed, scale or quality |
-| unknown | 9 | Cannot be judged from the source |
+| unknown | 10 | Cannot be judged from the source |
 | significant | 6 | AI enabled the operation or a step the actor could not otherwise do |
 | marginal | 3 | AI saved some time or effort |
 
@@ -135,9 +135,9 @@
 | Value | Entries | Meaning |
 |---|---|---|
 | platform policy | 21 | A provider's usage policy or terms of service |
-| disclosure norms | 8 | How capability findings or breaks are disclosed: coordinated disclosure, review groups such as CIRG, who is told first |
-| lab frontier framework | 6 | A lab's own frontier safety framework cyber threshold (RSP, Preparedness, FSF) |
-| incident reporting | 5 | Duties or norms to report serious AI incidents to the public, regulators or affected parties (e.g. SB 53 critical safety incidents, EU AI Act serious incidents) |
+| disclosure norms | 9 | How capability findings or breaks are disclosed: coordinated disclosure, review groups such as CIRG, who is told first |
+| lab frontier framework | 7 | A lab's own frontier safety framework cyber threshold (RSP, Preparedness, FSF) |
+| incident reporting | 6 | Duties or norms to report serious AI incidents to the public, regulators or affected parties (e.g. SB 53 critical safety incidents, EU AI Act serious incidents) |
 | other | 4 | Something else; explain in governance_notes |
 | critical infrastructure | 4 | Critical infrastructure regulation |
 | open weights policy | 3 | Policy on releasing open-weight models |

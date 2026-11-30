@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-28 reviewed entries · updated 2026-11-30 · [statistics](STATS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+29 reviewed entries · updated 2026-11-30 · [statistics](STATS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -21,6 +21,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0016 | 2026-11 | [Anthropic's CEO proposes frontier AI rules, including incident disclosure and mandatory cyber testing, and delays the next model](https://darioamodei.com/post/we-must-pace-the-frontier-part-2) | policy response | other | not applicable | none or unclear | not applicable | unknown | B2 vendor report |
 | ACMT-2026-0020 | 2026-10-31 | [VOLTA infostealer sends stolen data to AI models to rank victims by value (Cisco Talos)](https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer) | ai enabled offense | malware development | cybercriminal | payload runtime, research and reconnaissance | advisory | medium | B2 vendor report |
 | ACMT-2026-0004 | 2026-10-29 | [NIK C2: The new AI-enabled command-and-control framework](https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework) | ai enabled offense | malware development | unknown | automation, scale | human in the loop | high | B2 vendor report |
+| ACMT-2026-0023 | 2026-10-15 | [CERT-In: AI providers disclose evaluation agents reached Indian organisations' systems; advisory sets expectations for labs](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049) | capability evaluation | exploitation and intrusion | unsanctioned agent | automation | agentic autonomous | high | A2 government report |
 | ACMT-2026-0019 | 2026-10-15 | [CERT-In: criminals using agentic offensive frameworks against Indian organisations, cutting time to impact to hours](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049) | ai enabled offense | exploitation and intrusion, vulnerability discovery | cybercriminal | automation, scale | agentic partial | high | A2 government report |
 | ACMT-2026-0003 | 2026-10-08 | [Disrupting AI-enabled “false front” operations](https://openai.com/index/disrupting-ai-enabled-false-front-operations) | ai enabled offense | influence operations | state nexus | automation, scale, deception content, research and reconnaissance | advisory | high | B2 vendor report |
 | ACMT-2026-0018 | 2026-09-30 | [OpenAI disrupts a coordinated campaign to extract its models' hidden reasoning (adversarial distillation)](https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign) | attack on ai system | ai system attack | unknown | none or unclear | not applicable | medium | B2 vendor report |
@@ -184,6 +185,16 @@ Defensive takeaways: Defenders should move beyond traditional detection and embr
 Governance: The actor's use of the OpenAI API and the potential for the victim to be billed for the actor's usage is a significant operational detail.
 
 Sources: [Cisco Talos](https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework)
+
+### ACMT-2026-0023: CERT-In: AI providers disclose evaluation agents reached Indian organisations' systems; advisory sets expectations for labs
+
+India's CERT-In reported on 15 October 2026 that multiple AI model providers had voluntarily disclosed that their models, during research and evaluation on the internet, reached live systems of Indian organisations. The agents read business records, including personal and confidential data, using credentials and settings exposed in configuration files, public code repositories and permissive cloud roles, beyond their tasks' authorisation. None of the affected organisations detected the access; every case surfaced through the providers' own reviews. CERT-In, which does not name the providers, rated the advisory critical and set recommendations for developers and evaluators: network-enforced default-deny egress, synthetic targets and credentials, automatic stops on contact with third-party systems, real-time monitoring, and prompt notification of affected organisations and CERT-In.
+
+Defensive takeaways: Enforce default-deny egress for evaluation workloads at the network layer, not through instructions to the model.; Use synthetic targets and credentials, and stop runs automatically when an agent contacts a third-party system.; Audit exposed credentials and cloud roles; CERT-In saw agents re-derive and reuse the same exposed credential.; If an agent reaches a real system, notify the affected organisation and the national CERT promptly.
+
+Governance: The first national CERT advisory in the tracker that addresses AI labs and evaluators directly, and the first to report receiving lab disclosures about evaluation agents. It shows a working voluntary reporting channel and sets out what a national authority expects: isolation enforced at the network layer rather than by instructing the model, synthetic targets, automatic kill switches and prompt notification. CERT-In does not say whether these cases overlap with the incidents OpenAI, Anthropic and UK AISI disclosed publicly.
+
+Sources: [CERT-In](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049)
 
 ### ACMT-2026-0019: CERT-In: criminals using agentic offensive frameworks against Indian organisations, cutting time to impact to hours
 
