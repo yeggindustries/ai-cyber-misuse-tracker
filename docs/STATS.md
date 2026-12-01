@@ -1,19 +1,19 @@
 # Tracker statistics
 
-40 entries · updated 2026-11-30
+41 entries · updated 2026-11-30
 
 ## Entries by year reported
 
 | Year | Entries |
 |---|---|
 | 2025 | 6 |
-| 2026 | 34 |
+| 2026 | 35 |
 
 ## Scope
 
 | Value | Entries | Meaning |
 |---|---|---|
-| ai enabled offense | 23 | AI used as a tool or weapon in a real offensive cyber or influence operation |
+| ai enabled offense | 24 | AI used as a tool or weapon in a real offensive cyber or influence operation |
 | capability evaluation | 12 | A test, benchmark, red-team exercise, system card or research result that measures or demonstrates offensive capability, including AI-found cryptanalytic attacks |
 | policy response | 3 | A law, regulation, framework change, takedown or enforcement action responding to AI-enabled offense |
 | attack on ai system | 2 | An attack that targets an AI system itself (agent hijacking, prompt injection, model supply chain) |
@@ -22,8 +22,8 @@
 
 | Value | Entries | Meaning |
 |---|---|---|
-| exploitation and intrusion | 25 | Exploiting flaws or credentials to gain and expand access |
-| vulnerability discovery | 17 | Finding flaws in software, hardware or configurations |
+| exploitation and intrusion | 26 | Exploiting flaws or credentials to gain and expand access |
+| vulnerability discovery | 18 | Finding flaws in software, hardware or configurations |
 | malware development | 9 | Writing, modifying or operating malicious code |
 | social engineering | 7 | Phishing, pretexting, impersonation or fraud aimed at people |
 | ai system attack | 3 | Attacks on AI systems: prompt injection, agent hijacking, model or data supply chain |
@@ -35,7 +35,7 @@
 
 | Value | Entries | Meaning |
 |---|---|---|
-| unknown | 10 | Not stated in the source |
+| unknown | 11 | Not stated in the source |
 | state nexus | 9 | Government or state-linked group (as reported) |
 | red team researcher | 7 | Authorized researcher, red team or evaluator |
 | cybercriminal | 6 | Financially motivated individual or group |
@@ -48,8 +48,8 @@
 |---|---|---|
 | automation | 32 | AI performed steps a human would otherwise do by hand |
 | scale | 23 | AI let the actor do much more of something (targets, volume, languages) |
+| research and reconnaissance | 10 | AI used to research targets, vulnerabilities or tooling |
 | deception content | 9 | AI produced lures, personas, deepfakes or influence content |
-| research and reconnaissance | 9 | AI used to research targets, vulnerabilities or tooling |
 | novel capability | 8 | AI enabled a technique that did not exist before |
 | uplift | 6 | AI let a less-skilled actor do something they otherwise could not |
 | none or unclear | 6 | AI involvement was minimal, unproven or not described |
@@ -64,14 +64,14 @@
 | human in the loop | 6 | AI executes individual steps; a human approves or chains them |
 | advisory | 4 | Human does the operation; AI answers questions or writes drafts |
 | not applicable | 4 | No operation, e.g. a policy response |
-| unknown | 2 | Not stated in the source |
+| unknown | 3 | Not stated in the source |
 
 ## Model access
 
 | Value | Entries | Meaning |
 |---|---|---|
 | api | 12 | A developer API |
-| unknown | 10 | Not stated in the source |
+| unknown | 11 | Not stated in the source |
 | not applicable | 8 | No model access involved |
 | consumer app | 4 | A public chat product |
 | coding agent | 3 | An agentic coding or computer-use tool |
@@ -83,11 +83,11 @@
 
 | Value | Entries | Meaning |
 |---|---|---|
-| initial-access | 10 | ATT&CK TA0001 |
+| initial-access | 11 | ATT&CK TA0001 |
 | discovery | 9 | ATT&CK TA0007 |
+| credential-access | 8 | ATT&CK TA0006 |
 | persistence | 8 | ATT&CK TA0003 |
 | exfiltration | 8 | ATT&CK TA0010 |
-| credential-access | 7 | ATT&CK TA0006 |
 | privilege-escalation | 7 | ATT&CK TA0004 |
 | reconnaissance | 6 | ATT&CK TA0043 |
 | lateral-movement | 3 | ATT&CK TA0008 |
@@ -103,7 +103,7 @@
 
 | Value | Entries | Meaning |
 |---|---|---|
-| unknown | 23 | Not stated in the source |
+| unknown | 24 | Not stated in the source |
 | not applicable | 9 | No model safeguards involved |
 | partially blocked | 3 | Some attempts were stopped |
 | blocked | 3 | Safeguards stopped the misuse |
@@ -115,10 +115,10 @@
 |---|---|---|
 | public disclosure | 18 | The provider published a report |
 | safeguards updated | 8 | Classifiers, filters or policies were changed |
+| unknown | 7 | Not stated in the source |
 | indicators shared | 7 | Indicators were shared with partners or authorities |
 | not applicable | 7 | No AI provider involved |
 | accounts banned | 7 | Accounts or keys were terminated |
-| unknown | 6 | Not stated in the source |
 | none reported | 5 | The source reports no response |
 
 ## Uplift
@@ -126,7 +126,7 @@
 | Value | Entries | Meaning |
 |---|---|---|
 | moderate | 15 | AI noticeably raised speed, scale or quality |
-| unknown | 12 | Cannot be judged from the source |
+| unknown | 13 | Cannot be judged from the source |
 | significant | 10 | AI enabled the operation or a step the actor could not otherwise do |
 | marginal | 3 | AI saved some time or effort |
 
@@ -137,9 +137,9 @@
 | platform policy | 28 | A provider's usage policy or terms of service |
 | disclosure norms | 11 | How capability findings or breaks are disclosed: coordinated disclosure, review groups such as CIRG, who is told first |
 | lab frontier framework | 10 | A lab's own frontier safety framework cyber threshold (RSP, Preparedness, FSF) |
+| incident reporting | 7 | Duties or norms to report serious AI incidents to the public, regulators or affected parties (e.g. SB 53 critical safety incidents, EU AI Act serious incidents) |
 | critical infrastructure | 7 | Critical infrastructure regulation |
 | open weights policy | 6 | Policy on releasing open-weight models |
-| incident reporting | 6 | Duties or norms to report serious AI incidents to the public, regulators or affected parties (e.g. SB 53 critical safety incidents, EU AI Act serious incidents) |
 | other | 4 | Something else; explain in governance_notes |
 | export controls | 4 | Export controls on chips, models or intrusion software |
 | ca sb53 | 3 | California SB 53: frontier frameworks and critical safety incident reporting |

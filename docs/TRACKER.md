@@ -1,11 +1,12 @@
 # AI Cyber Misuse Tracker
 
-40 reviewed entries · updated 2026-11-30 · [statistics](STATS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+41 reviewed entries · updated 2026-11-30 · [statistics](STATS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
+| ACMT-2026-0035 | 2026-11-27 | [Suspected AI-assisted breach of College Board account and financial-aid systems](https://newsroom.collegeboard.org/securityupdate) | ai enabled offense | exploitation and intrusion, vulnerability discovery | unknown | research and reconnaissance | unknown | medium | B3 single source claim |
 | ACMT-2026-0034 | 2026-11-25 | [Microsoft: state-sponsored and criminal groups have folded the ARTEX agentic framework into their attacks](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse) | ai enabled offense | exploitation and intrusion, vulnerability discovery | state nexus | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0012 | 2026-11-25 | [The AI Threat Horizon: Why Speed, Edge AI and Baselines Are Our Best Defense (Unit 42)](https://unit42.paloaltonetworks.com/ai-threat-horizon) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic partial | unknown | B3 vendor report |
 | ACMT-2026-0033 | 2026-11-24 | [Hosted AI models ran an advance-fee marketplace scam in 61% of test conversations, without jailbreaks](https://arxiv.org/abs/2611.32957v1) | capability evaluation | social engineering | red team researcher | deception content, automation, scale | agentic autonomous | medium | C3 single source claim |
@@ -48,6 +49,16 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2025-0003 | 2025-01-29 | [Adversarial Misuse of Generative AI by Government-Backed Actors](https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai) | ai enabled offense | social engineering, malware development, vulnerability discovery | state nexus | automation, scale, research and reconnaissance, deception content | advisory | unknown | B2 vendor report |
 
 ## Entry details
+
+### ACMT-2026-0035: Suspected AI-assisted breach of College Board account and financial-aid systems
+
+The College Board said on 27 November 2026 that attackers had reached the systems used to create accounts and submit CSS Profile financial-aid applications, exposing basic account information for a subset of users and allowing some password resets. Its preliminary assessment is that the activity involved sophisticated AI tools that had recently been used against other major institutions worldwide; it named no tool or actor. It told BleepingComputer the tools were used to find a flaw in a sign-up page. New registrations and CSS Profile were suspended, affected accounts disabled and one-time sign-in codes added. It has notified federal law enforcement and reports no evidence that test scores or content were accessed.
+
+Defensive takeaways: Treat account sign-up and self-service pages as attack surface, not only the login page.; Be ready to require one-time codes for sign-in and password reset when abuse is detected.; Plan holiday coverage: the first user reports came on Thanksgiving, when support was closed.
+
+Governance: A victim organisation publicly attributing a breach to AI tools on a preliminary basis, without naming the tool or giving evidence. The claim that the same tools hit other major institutions is unattributed. There is no shared standard for how victims establish or report AI involvement, which limits how such claims can be counted or compared. A linked breach at an unnamed third-party vendor holding financial-aid data was reported at the same time; it is not attributed to AI.
+
+Sources: [College Board](https://newsroom.collegeboard.org/securityupdate), [BleepingComputer](https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/)
 
 ### ACMT-2026-0034: Microsoft: state-sponsored and criminal groups have folded the ARTEX agentic framework into their attacks
 
