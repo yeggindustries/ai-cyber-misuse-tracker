@@ -43,11 +43,14 @@ def main(argv=None):
         classify.run(limit=args.n)
     elif args.cmd == "add":
         from pathlib import Path
-        from .common import INBOX
+        from .common import INBOX, is_web_url
+        bad = [u for u in list(args.url) + args.also if not is_web_url(u)]
+        if bad:
+            ap.error(f"only plain http(s) links are accepted: {', '.join(repr(u) for u in bad)}")
         urls = list(args.url)
         if args.file:
-            urls += [l.split("#")[0].strip() for l in Path(args.file).read_text(encoding="utf-8").splitlines()]
-        urls = [u for u in urls if u.startswith("http")]
+            lines = [l.split("#")[0].strip() for l in Path(args.file).read_text(encoding="utf-8").splitlines()]
+            urls += [l for l in lines if is_web_url(l)]  # blank and comment lines drop out here
         if not urls:
             ap.error("give at least one URL, or --file")
         if (args.text_file or args.also) and len(urls) != 1:

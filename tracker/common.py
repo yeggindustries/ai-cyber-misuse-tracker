@@ -3,6 +3,8 @@ import hashlib
 import json
 import os
 import re
+import unicodedata
+import urllib.parse
 import urllib.request
 from datetime import date, datetime, timezone
 from html.parser import HTMLParser
@@ -58,6 +60,23 @@ def normalize_url(url: str) -> str:
     return url.rstrip("/?&")
 
 
+def is_web_url(url) -> bool:
+    """True only for a plain http(s) link with a host, no whitespace or control characters, and a sane length.
+
+    Feed publishers control item links, so every link is checked before it is stored, fetched or opened.
+    This keeps out file:, UNC, data: and custom-protocol strings, and text that could hide what is printed.
+    """
+    if not isinstance(url, str) or not url or len(url) > 2048:
+        return False
+    if any(c.isspace() or unicodedata.category(c) in ("Cc", "Cf") for c in url):
+        return False
+    try:
+        parts = urllib.parse.urlsplit(url)
+        return parts.scheme.lower() in ("http", "https") and bool(parts.hostname)
+    except ValueError:
+        return False
+
+
 def url_key(url: str) -> str:
     return hashlib.sha1(normalize_url(url).lower().encode()).hexdigest()[:16]
 
@@ -81,7 +100,9 @@ def now() -> str:
 
 
 def fetch(url: str, timeout=30, max_bytes=20_000_000) -> tuple[bytes, str]:
-    """Return (raw bytes, content_type). Raises on HTTP errors."""
+    """Return (raw bytes, content_type). Raises on HTTP errors and on anything that is not an http(s) link."""
+    if not is_web_url(url):
+        raise ValueError(f"refusing to fetch a non-http(s) link: {url[:100]!r}")
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read(max_bytes), r.headers.get("Content-Type", "")

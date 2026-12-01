@@ -5,7 +5,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from .common import DRAFTS, ENTRIES, LOW, REJECTED, load_json, mark_seen, now, save_json, today
+from .common import DRAFTS, ENTRIES, LOW, REJECTED, is_web_url, load_json, mark_seen, now, save_json, today
 from .lint import lint
 from .schema import validate
 
@@ -136,7 +136,11 @@ def interactive(include_low=False):
             elif choice == "e":
                 edit(path)
             elif choice == "o":
-                os.startfile(load_json(path)["sources"][0]["url"])  # opens in your default browser
+                url = load_json(path)["sources"][0]["url"]
+                if is_web_url(url):
+                    os.startfile(url)  # opens in your default browser
+                else:  # never hand a file:, UNC or custom-protocol string to the Windows shell
+                    print(f"Not opening it: the source is not a plain http(s) link: {url!r}")
             elif choice == "r":
                 reject(path.stem, input("Reason (optional): ").strip())
             elif choice == "s":

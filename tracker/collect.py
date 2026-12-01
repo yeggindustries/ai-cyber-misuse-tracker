@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta
 from email.utils import parsedate_to_datetime
 
-from .common import (DRAFTS, INBOX, LOW, http_get, normalize_url, save_json, seen_keys, sources,
+from .common import (DRAFTS, INBOX, LOW, http_get, is_web_url, normalize_url, save_json, seen_keys, sources,
                      strip_tags, today, url_key)
 
 NS = {"atom": "http://www.w3.org/2005/Atom", "content": "http://purl.org/rss/1.0/modules/content/"}
@@ -93,9 +93,12 @@ def run(verbose=True, max_age_days=None):
         except Exception as e:
             report.append(f"  ! {feed['name']}: {type(e).__name__}: {e}")
             continue
-        kept = 0
+        kept, refused = 0, 0
         for it in items:
             if not it["url"]:
+                continue
+            if not is_web_url(it["url"]):  # file:, UNC, data: or custom-protocol links are never stored
+                refused += 1
                 continue
             if cutoff and it.get("published") and it["published"] < cutoff:
                 continue
@@ -112,7 +115,8 @@ def run(verbose=True, max_age_days=None):
             known.add(key)
             kept += 1
         added += kept
-        report.append(f"  {feed['name']}: {len(items)} items, {kept} new matches")
+        note = f", {refused} non-http(s) link(s) refused" if refused else ""
+        report.append(f"  {feed['name']}: {len(items)} items, {kept} new matches{note}")
     if verbose:
         print("Collect:")
         print("\n".join(report))

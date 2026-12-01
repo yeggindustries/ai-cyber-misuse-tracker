@@ -1,9 +1,16 @@
 """Stage 4: generate public tables, statistics and exports from entries/."""
 import csv
+import re
 from collections import Counter
+from urllib.parse import quote
 
-from .common import DOCS, ENTRIES, load_json, save_json, taxonomy, today
+from .common import DOCS, ENTRIES, is_web_url, load_json, save_json, taxonomy, today
 from .schema import write_schema_file
+
+# Entry text is drafted by a model from untrusted pages, so it is published as inert text: no links,
+# images, HTML, headings, lists or table breaks of its own. Backslash escapes render as the plain character.
+_MD_SPECIAL = re.compile(r"([\\`*_{}\[\]()<>#!|~&])")
+_URL_SAFE = ":/?#[]@!$&'*+,;=%~-._"  # everything else, including ( ) < > and spaces, is percent-encoded
 
 
 def load_entries():
@@ -12,7 +19,18 @@ def load_entries():
 
 
 def _md(s):
-    return (s or "").replace("|", "\\|").replace("\n", " ")
+    """Escape text so Markdown shows it literally, on one line."""
+    s = re.sub(r"\s+", " ", s or "").strip()
+    s = _MD_SPECIAL.sub(r"\\\1", s)
+    s = re.sub(r"^([-+=])", r"\\\1", s)         # a leading '-', '+' or '=' would start a list or heading
+    return re.sub(r"^(\d+)([.)])", r"\1\\\2", s)  # '2026. ...' would start a numbered list
+
+
+def _link(text, url):
+    """A Markdown link with an encoded destination, or plain text when the URL is not a plain http(s) link."""
+    if not is_web_url(url):
+        return _md(text)
+    return f"[{_md(text)}]({quote(url, safe=_URL_SAFE)})"
 
 
 def tracker_md(entries):
@@ -29,9 +47,8 @@ def tracker_md(entries):
         "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for e in entries:
-        src = e["sources"][0]["url"]
-        lines.append("| {id} | {rep} | [{title}]({src}) | {scope} | {dom} | {actor} | {roles} | {auto} | {sev} | {ev} |".format(
-            id=e["id"], rep=(e.get("dates") or {}).get("reported") or "", title=_md(e["title"]), src=src,
+        lines.append("| {id} | {rep} | {entry} | {scope} | {dom} | {actor} | {roles} | {auto} | {sev} | {ev} |".format(
+            id=e["id"], rep=(e.get("dates") or {}).get("reported") or "", entry=_link(e["title"], e["sources"][0]["url"]),
             scope=e.get("scope", "").replace("_", " "),
             dom=", ".join(x.replace("_", " ") for x in e.get("capability_domain", [])),
             actor=_md((e.get("actor") or {}).get("type", "").replace("_", " ")),
@@ -41,12 +58,12 @@ def tracker_md(entries):
             ev=f"{(e.get('evidence') or {}).get('admiralty', '')} {(e.get('evidence') or {}).get('verification', '').replace('_', ' ')}"))
     lines += ["", "## Entry details", ""]
     for e in entries:
-        lines += [f"### {e['id']}: {_md(e['title'])}", "", e.get("summary", ""), ""]
+        lines += [f"### {e['id']}: {_md(e['title'])}", "", _md(e.get("summary")), ""]
         if e.get("defensive_takeaways"):
-            lines += ["Defensive takeaways: " + "; ".join(e["defensive_takeaways"]), ""]
+            lines += ["Defensive takeaways: " + "; ".join(_md(x) for x in e["defensive_takeaways"]), ""]
         if e.get("governance_notes"):
-            lines += ["Governance: " + e["governance_notes"], ""]
-        lines += ["Sources: " + ", ".join(f"[{_md(s.get('publisher') or s['url'])}]({s['url']})" for s in e["sources"]), ""]
+            lines += ["Governance: " + _md(e["governance_notes"]), ""]
+        lines += ["Sources: " + ", ".join(_link(s.get("publisher") or s["url"], s["url"]) for s in e["sources"]), ""]
     return "\n".join(lines) + "\n"
 
 
