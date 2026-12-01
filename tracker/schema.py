@@ -7,9 +7,9 @@ import re
 
 from .common import ROOT, save_json, taxonomy
 
-ATTACK_ID = re.compile(r"^T\d{4}(\.\d{3})?$")
-ATLAS_ID = re.compile(r"^AML\.T\d{4}(\.\d{3})?$")
-DATE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
+ATTACK_ID = re.compile(r"^T\d{4}(\.\d{3})?$", re.ASCII)  # use with fullmatch: ASCII digits, no trailing newline
+ATLAS_ID = re.compile(r"^AML\.T\d{4}(\.\d{3})?$", re.ASCII)
+DATE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$", re.ASCII)
 
 
 def _enum(tax, name):
@@ -145,10 +145,10 @@ def validate(entry, full=False):
     te = g("techniques") or {}
     chk_list(te.get("tactics"), "tactics", "techniques.tactics")
     for x in te.get("attack", []):
-        if not ATTACK_ID.match(x):
+        if not (isinstance(x, str) and ATTACK_ID.fullmatch(x)):
             probs.append(f"techniques.attack: '{x}' is not a valid ATT&CK id")
     for x in te.get("atlas", []):
-        if not ATLAS_ID.match(x):
+        if not (isinstance(x, str) and ATLAS_ID.fullmatch(x)):
             probs.append(f"techniques.atlas: '{x}' is not a valid ATLAS id")
     if g("targets"):
         chk(g("targets").get("scale"), "target_scale", "targets.scale")
@@ -164,7 +164,7 @@ def validate(entry, full=False):
         chk(g("assessment").get("novelty"), "novelty", "assessment.novelty")
     chk_list(g("governance_hooks"), "governance_hooks", "governance_hooks")
     for k, v in (g("dates") or {}).items():
-        if v and not DATE.match(v):
+        if v and not (isinstance(v, str) and DATE.fullmatch(v)):
             probs.append(f"dates.{k}: '{v}' should be YYYY, YYYY-MM or YYYY-MM-DD")
     if full:
         ev = g("evidence") or {}
@@ -172,7 +172,7 @@ def validate(entry, full=False):
             probs.append("evidence.verification must be set before approval")
         else:
             chk(ev.get("verification"), "verification", "evidence.verification")
-        if not re.match(r"^[A-F][1-6]$", ev.get("admiralty") or ""):
+        if not re.fullmatch(r"[A-F][1-6]", str(ev.get("admiralty") or "")):
             probs.append("evidence.admiralty must be a rating like B2 before approval")
         if not g("sources"):
             probs.append("at least one source is required")

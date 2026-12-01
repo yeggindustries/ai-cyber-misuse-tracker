@@ -8,7 +8,7 @@ import urllib.request
 from .common import (DRAFTS, INBOX, LOW, MODEL, NUM_CTX, OLLAMA_URL, RELEVANCE_MIN, fetch, html_to_text,
                      http_get, is_pdf, load_json, now, pdf_to_text, save_json, taxonomy)
 from .lint import lint
-from .schema import ATLAS_ID, ATTACK_ID, draft_schema, validate
+from .schema import ATLAS_ID, ATTACK_ID, DATE, draft_schema, validate
 
 MAX_DOC_CHARS = 24_000  # ~6k tokens; leaves room in a 16k context for the prompt and answer
 
@@ -161,7 +161,9 @@ def sanitize(d):
     for k, v in list((d.get("dates") or {}).items()):
         if isinstance(v, str) and v.strip().lower() in UNKNOWN_WORDS:
             d["dates"][k] = None
-        elif isinstance(v, str) and not re.match(r"^\d{4}(-\d{2}(-\d{2})?)?$", v.strip()):
+        elif isinstance(v, str) and DATE.fullmatch(v.strip()):
+            d["dates"][k] = v.strip()  # keep valid dates, minus stray whitespace or newlines
+        elif isinstance(v, str):
             fixed = _normalize_date(v)
             d["dates"][k] = fixed
             fixes.append(f"dates.{k}: '{v}' -> {fixed}")
@@ -174,7 +176,7 @@ def sanitize(d):
         good, bad = [], []
         for x in te.get(field, []):
             x = str(x).strip().upper() if field == "attack" else str(x).strip()
-            (good if rx.match(x) else bad).append(x)
+            (good if rx.fullmatch(x) else bad).append(x)
         te[field] = list(dict.fromkeys(good))
         if bad:
             fixes.append(f"dropped invalid {field} ids: {', '.join(bad)} (add real ids by hand if they apply)")

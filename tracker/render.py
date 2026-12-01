@@ -8,8 +8,9 @@ from .common import DOCS, ENTRIES, is_web_url, load_json, save_json, taxonomy, t
 from .schema import write_schema_file
 
 # Entry text is drafted by a model from untrusted pages, so it is published as inert text: no links,
-# images, HTML, headings, lists or table breaks of its own. Backslash escapes render as the plain character.
-_MD_SPECIAL = re.compile(r"([\\`*_{}\[\]()<>#!|~&])")
+# images, HTML, maths, headings, lists or table breaks of its own. Backslash escapes render as the plain character.
+_MD_SPECIAL = re.compile(r"([\\`*_{}\[\]()<>#!|~&$])")  # '$' too: GitHub renders $...$ as maths
+_HIDDEN = re.compile(r"[­؜᠎​-‏‪-‮⁠-⁤⁦-⁯﻿]")  # bidi/zero-width
 _URL_SAFE = ":/?#[]@!$&'*+,;=%~-._"  # everything else, including ( ) < > and spaces, is percent-encoded
 
 
@@ -20,7 +21,8 @@ def load_entries():
 
 def _md(s):
     """Escape text so Markdown shows it literally, on one line."""
-    s = re.sub(r"\s+", " ", s or "").strip()
+    s = _HIDDEN.sub("", str(s or ""))  # invisible characters could reorder or hide published text
+    s = re.sub(r"\s+", " ", s).strip()
     s = _MD_SPECIAL.sub(r"\\\1", s)
     s = re.sub(r"^([-+=])", r"\\\1", s)         # a leading '-', '+' or '=' would start a list or heading
     return re.sub(r"^(\d+)([.)])", r"\1\\\2", s)  # '2026. ...' would start a numbered list
@@ -48,7 +50,7 @@ def tracker_md(entries):
     ]
     for e in entries:
         lines.append("| {id} | {rep} | {entry} | {scope} | {dom} | {actor} | {roles} | {auto} | {sev} | {ev} |".format(
-            id=e["id"], rep=(e.get("dates") or {}).get("reported") or "", entry=_link(e["title"], e["sources"][0]["url"]),
+            id=_md(e["id"]), rep=_md((e.get("dates") or {}).get("reported")), entry=_link(e["title"], e["sources"][0]["url"]),
             scope=e.get("scope", "").replace("_", " "),
             dom=", ".join(x.replace("_", " ") for x in e.get("capability_domain", [])),
             actor=_md((e.get("actor") or {}).get("type", "").replace("_", " ")),

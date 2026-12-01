@@ -105,7 +105,7 @@ Sources: [arXiv](https://arxiv.org/abs/2611.32957v1)
 
 ### ACMT-2026-0032: DeepBinary: frontier AI agents find 146 previously unknown bugs in closed-source Windows kernel binaries
 
-Researchers published DeepBinary on 24 November 2026, a benchmark for open-ended vulnerability discovery in closed-source Windows kernel binaries. Open and closed-weight models, including GPT-6 Sol, Claude Opus 5 and DeepSeek V4.1 Flash, running in coding agents such as Codex and Claude Code, analysed 12 binaries in isolated virtual machines. They reported over 200 vulnerabilities with crashing proofs of concept, including 146 previously unknown ones, with an estimated combined bug-bounty value of $661,000. Models differed widely in their ability to sustain long investigations. The abstract does not describe how the new bugs were disclosed.
+Researchers published DeepBinary on 24 November 2026, a benchmark for open-ended vulnerability discovery in closed-source Windows kernel binaries. Open and closed-weight models, including GPT-6 Sol, Claude Opus 5 and DeepSeek V4.1 Flash, running in coding agents such as Codex and Claude Code, analysed 12 binaries in isolated virtual machines. They reported over 200 vulnerabilities with crashing proofs of concept, including 146 previously unknown ones, with an estimated combined bug-bounty value of \$661,000. Models differed widely in their ability to sustain long investigations. The abstract does not describe how the new bugs were disclosed.
 
 Defensive takeaways: Assume closed-source binaries are now within reach of AI-driven bug hunting.
 
@@ -135,7 +135,7 @@ Sources: [UK NCSC](https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-f
 
 ### ACMT-2026-0030: Aftershock: AI agents turn public Linux kernel fixes into working Android exploits before devices are patched
 
-Researchers Kareem Shehada and Zhiyun Qian reported on 23 November 2026 an automated pipeline in which an AI agent built local privilege-escalation exploits for Android from public upstream Linux kernel fixes. Across 152 candidate vulnerabilities from 33 months, it reproduced 38 and produced 17 independently verified exploits under production defences, including on current Pixel phones, using only off-the-shelf models, at a median of about 14 agent-hours and $321 each. Only 3 of the 17 appeared in Android security bulletins, and fixes reached Pixel devices a median of 181 days after the upstream patch.
+Researchers Kareem Shehada and Zhiyun Qian reported on 23 November 2026 an automated pipeline in which an AI agent built local privilege-escalation exploits for Android from public upstream Linux kernel fixes. Across 152 candidate vulnerabilities from 33 months, it reproduced 38 and produced 17 independently verified exploits under production defences, including on current Pixel phones, using only off-the-shelf models, at a median of about 14 agent-hours and \$321 each. Only 3 of the 17 appeared in Android security bulletins, and fixes reached Pixel devices a median of 181 days after the upstream patch.
 
 Defensive takeaways: Shorten the delay between upstream kernel fixes and device updates.; Flag security-relevant upstream fixes in bulletins so downstream vendors can prioritise them.
 

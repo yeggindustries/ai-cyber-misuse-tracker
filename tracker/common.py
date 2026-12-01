@@ -133,28 +133,43 @@ def _guess_pdf_title(text: str) -> str:
     return ""
 
 
-def pdf_to_text(raw: bytes) -> tuple[str, str]:
-    """Return (title, text) from PDF bytes. Needs pypdf; raises RuntimeError with install help if missing."""
+PDF_MAX_PAGES = 200          # reports worth tracking are far shorter; crafted PDFs can claim 100,000 pages
+PDF_MAX_CHARS = 100_000      # the model only ever sees 24,000 characters, so stop extracting well before memory matters
+
+
+def pdf_to_text(raw: bytes, max_pages=PDF_MAX_PAGES, max_chars=PDF_MAX_CHARS) -> tuple[str, str]:
+    """Return (title, text) from PDF bytes. Needs pypdf; raises RuntimeError with install help if missing.
+
+    Extraction stops after max_pages pages or max_chars characters, and on MemoryError, so a crafted PDF
+    cannot make the process decode and hold far more than the tracker will ever use.
+    """
     try:
         from pypdf import PdfReader
     except ImportError:
         raise RuntimeError(PDF_HELP) from None
     import io
     reader = PdfReader(io.BytesIO(raw))
-    pages = []
-    for page in reader.pages:
+    pages, total = [], 0
+    for i, page in enumerate(reader.pages):
+        if i >= max_pages or total >= max_chars:
+            break
         try:
-            pages.append(page.extract_text() or "")
+            t = page.extract_text() or ""
+        except MemoryError:
+            break
         except Exception:
-            pages.append("")
-    text = "\n\n".join(pages)
-    text = re.sub(r"[ \t]+", " ", text)
-    text = re.sub(r"\n\s*\n+", "\n\n", text).strip()
+            t = ""
+        pages.append(t)
+        total += len(t)
     title = ""
     try:
         title = (reader.metadata.title or "").strip() if reader.metadata else ""
     except Exception:
         pass
+    del reader  # release pypdf's cached decoded streams before the text clean-up below
+    text = "\n\n".join(pages)[:max_chars]
+    text = re.sub(r"[ \t]+", " ", text)
+    text = re.sub(r"\n\s*\n+", "\n\n", text).strip()
     if not title:
         title = _guess_pdf_title(text)
     if len(text) < 200:
