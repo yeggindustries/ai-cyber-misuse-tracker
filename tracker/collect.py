@@ -124,25 +124,30 @@ def run(verbose=True, max_age_days=None):
     return added
 
 
+def _in_domain(host, domains):
+    """True if host is one of the domains or a subdomain of one: whole labels only, so 'notarxiv.org' is not arxiv.org."""
+    return any(host == d or host.endswith("." + d) for d in domains)
+
+
 def guess_trust(url):
     """Pre-fill an Admiralty reliability letter for a hand-added URL from its domain (reviewer confirms)."""
-    host = urllib.parse.urlparse(url).hostname or ""
+    host = (urllib.parse.urlparse(url).hostname or "").lower().rstrip(".")
     for feed in sources()["feeds"]:
         fh = urllib.parse.urlparse(feed.get("url", "")).hostname or ""
-        if fh and (host == fh or host.endswith("." + fh.removeprefix("www."))):
+        if fh and (host == fh or _in_domain(host, [fh.removeprefix("www.")])):
             return feed.get("trust", "F")
-    if host.endswith("ic3.gov") or host.endswith(".gov") or host.endswith(".gov.uk") or host.endswith(".europa.eu") or host.endswith(".mil"):
+    governments = ("gov", "mil", "gov.uk", "europa.eu", "gc.ca", "canada.ca")  # 'gov' and 'mil' are whole top-level domains
+    if _in_domain(host, governments):
         return "A"
     vendors = ("anthropic.com", "openai.com", "google.com", "amazon.com", "amazon.science", "datadoghq.com",
-               "zscaler.com", "checkpoint.com", "akamai.com", "censys.com", "cert.europa.eu", "microsoft.com", "deepmind.google", "mandiant.com",
+               "zscaler.com", "checkpoint.com", "akamai.com", "censys.com", "microsoft.com", "deepmind.google", "mandiant.com",
                "crowdstrike.com", "paloaltonetworks.com", "talosintelligence.com", "proofpoint.com", "sentinelone.com",
                "recordedfuture.com", "eset.com", "kaspersky.com", "trendmicro.com", "sophos.com", "mitre.org")
-    if any(host == v or host.endswith("." + v) for v in vendors):
+    if _in_domain(host, vendors):
         return "B"
-    if host.endswith("arxiv.org") or host.endswith("iacr.org"):
+    if _in_domain(host, ("arxiv.org", "iacr.org")):
         return "C"
-    aggregators = ("zerohedge.com",)  # sensational aggregation: treat as a lead, find the primary source
-    if any(host == v or host.endswith("." + v) for v in aggregators):
+    if _in_domain(host, ("zerohedge.com",)):  # sensational aggregation: treat as a lead, find the primary source
         return "E"
     return "F"
 
