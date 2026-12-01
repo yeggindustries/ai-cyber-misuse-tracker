@@ -1,0 +1,103 @@
+{
+  "id": "ACMT-2026-0038",
+  "title": "Suspected AI-enabled intrusion into Government of Canada networks; export-permit system breached",
+  "summary": "The Office of the Chief Information Officer of the Government of Canada said on 30 November 2026 that, over several weeks, it had detected unauthorized activity within government networks that appears to be the result of threat actors using AI-enabled tools, and that other organizations in Canada and abroad had seen similar incidents. It may take some public web pages and services offline while patches are applied. Global Affairs Canada separately said it found a breach of its New Export Controls Online (NEXCOL) permit system on 25 November during that investigation; the system was restored on 28 November. No actor, tool or affected data has been named.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-11-30",
+    "activity_start": "2026-11",
+    "activity_end": null
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": null,
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "none_or_unclear"
+    ],
+    "autonomy": "unknown"
+  },
+  "techniques": {
+    "tactics": [
+      "initial-access"
+    ],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "government"
+    ],
+    "regions": [
+      "Canada"
+    ],
+    "scale": "national"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "unknown"
+  ],
+  "assessment": {
+    "uplift": "unknown",
+    "novelty": "unknown",
+    "uplift_rationale": "The government gives no evidence for the AI link beyond its preliminary assessment, so uplift cannot be judged."
+  },
+  "governance_hooks": [
+    "incident_reporting",
+    "critical_infrastructure"
+  ],
+  "governance_notes": "The first G7 government to say its own networks were breached by apparently AI-enabled attackers, though the attribution is hedged ('appears to be') and unevidenced in public. The compromised NEXCOL system handles permits for military and strategic goods. The statement links to Canada's October 2026 directive on cyber readiness in the frontier AI era, issued weeks before the intrusion was disclosed.",
+  "defensive_takeaways": [
+    "Plan for taking public-facing services offline as a containment step, and tell users in advance how that will be communicated.",
+    "Expect less time between disclosure and exploitation of known vulnerabilities, and patch internet-facing systems first."
+  ],
+  "tags": [
+    "canada",
+    "government",
+    "nexcol",
+    "export-controls",
+    "suspected-ai"
+  ],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html",
+      "title": "Statement from the Office of the Chief Information Officer of the Government of Canada on cyber threat activity",
+      "publisher": "Treasury Board of Canada Secretariat",
+      "published": "2026-11-30",
+      "kind": "primary"
+    },
+    {
+      "url": "https://securityaffairs.com/204416/hacking/canada-detects-intrusions-likely-driven-by-ai-tools.html",
+      "title": "Canada detects intrusions likely driven by AI tools",
+      "publisher": "Security Affairs",
+      "published": "2026-12-01",
+      "kind": "secondary"
+    }
+  ],
+  "evidence": {
+    "verification": "government_report",
+    "admiralty": "A3"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-01T19:16:36+00:00",
+    "approved_at": "2026-12-01T19:23:10+00:00",
+    "notes": "Approved 2026-12-01 after a source check against the OCIO statement (30 Nov 2026). AI link is the government's preliminary 'appears to be' assessment (A3, suspected). NEXCOL details via Security Affairs quoting Global Affairs Canada."
+  }
+}
