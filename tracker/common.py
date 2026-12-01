@@ -112,7 +112,7 @@ def is_pdf(raw: bytes, ctype: str = "") -> bool:
     return raw[:5] == b"%PDF-" or "application/pdf" in ctype.lower()
 
 
-PDF_HELP = ("Reading PDFs needs the pypdf library. Install it once with:  python -m pip install --user pypdf\n"
+PDF_HELP = ("Reading PDFs needs the pypdf library. Install it once with:  python -m pip install --user \"pypdf>=7.2,<8\"\n"
             "  (or save the text yourself and use --text-file FILE.txt)")
 
 

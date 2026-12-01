@@ -59,7 +59,7 @@ Corrections and new public sources are welcome as issues.
 ## Running the agent (maintainer notes)
 
 Requirements: Python 3.10+ (standard library only) and [Ollama](https://ollama.com) with a local model
-(default `daily`; set `ACMT_MODEL` to change it). Optional: `python -m pip install --user pypdf` lets the agent read
+(default `daily`; set `ACMT_MODEL` to change it). Optional: `python -m pip install --user -r requirements.txt` (pypdf 7.2 or later) lets the agent read
 PDF advisories (FBI FLASH, CISA, CERT-EU) directly; without it, PDFs need `--text-file`.
 
 ```powershell
