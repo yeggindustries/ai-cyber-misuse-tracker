@@ -1,0 +1,99 @@
+{
+  "id": "ACMT-2026-0027",
+  "title": "Bazuka Android fraud framework builds AI models into its control panel to score victims (ThreatFabric)",
+  "summary": "ThreatFabric reported on 18 November 2026 on Bazuka, a modular Android fraud framework found in late October while investigating an NFC card-relay app. Beyond keylogging, screen overlays and device control, its operator panel integrates AI models, either self-hosted or through an API, that operators can ask to score how attractive a victim is and suggest a strategy. The panel also has accounts for 'traffers' who lure victims, and the dropper is built with minimal permissions, apparently to pass app-store review. ThreatFabric says AI agents in the panel help operators pick victims and manage infections at scale.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "malware_development"
+  ],
+  "dates": {
+    "reported": "2026-11-18",
+    "activity_start": "2026-10",
+    "activity_end": null
+  },
+  "actor": {
+    "type": "cybercriminal",
+    "name_as_reported": "Unknown Bazuka operators",
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "research_and_reconnaissance",
+      "automation",
+      "scale"
+    ],
+    "autonomy": "advisory"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "mobile banking users"
+    ],
+    "regions": [],
+    "scale": "individuals"
+  },
+  "impact": {
+    "outcome": "unknown",
+    "severity": "medium"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "unknown"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "uplift_rationale": "AI triage lets operators prioritise and manage more victims with less effort.",
+    "novelty": "known_ttp_at_scale"
+  },
+  "governance_hooks": [
+    "platform_policy"
+  ],
+  "governance_notes": "The second criminal tool in the tracker (after VOLTA, ACMT-2026-0020) that uses AI to rank victims. Support for self-hosted models means provider safeguards are not a dependable control.",
+  "defensive_takeaways": [
+    "App stores should review droppers that request few permissions but install further packages."
+  ],
+  "tags": [
+    "bazuka",
+    "android",
+    "nfc_relay",
+    "victim_scoring",
+    "threatfabric"
+  ],
+  "sources": [
+    {
+      "url": "https://www.threatfabric.com/blogs/bazuka-the-fraud-framework-that-can-do-it-all",
+      "title": "Bazuka: the fraud framework that can do it all",
+      "publisher": "ThreatFabric",
+      "published": "2026-11-18",
+      "kind": "primary"
+    },
+    {
+      "url": "https://thehackernews.com/2026/11/bazuka-android-malware-uses-fake-screen.html",
+      "title": "Bazuka Android Malware Framework Integrates LLMs for Victim Management and Scale",
+      "publisher": "The Hacker News",
+      "published": "2026-11-20",
+      "kind": "secondary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T21:10:46+00:00",
+    "approved_at": "2026-11-30T21:25:41+00:00",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+  }
+}

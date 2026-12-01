@@ -1,0 +1,115 @@
+{
+  "id": "ACMT-2026-0028",
+  "title": "Switzerland and Italy confirm attacks by AI agents, including breaches of Swiss critical-infrastructure operators",
+  "summary": "Switzerland's National Cyber Security Centre said on 24 November 2026 that it had received its first reports of attacks using agentic offensive frameworks, affecting organisations and critical-infrastructure operators in at least two sectors, and that in every known case the agents compromised the victims' systems. It named ARTEX and CyberStrikeAI and said such internet-accessible tools had almost doubled since October. In a broadcast interview it later reported five cases. A day earlier, CSIRT Italia reported mass compromise campaigns in Italy using ARTEX, CyberStrikeAI, PentAGI and a DeepSeek-based framework that frames attacks as authorised exercises to get past model safeguards.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-11-23",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": "Unidentified attackers",
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [
+      "DeepSeek"
+    ],
+    "models": [],
+    "access_mode": "api",
+    "roles": [
+      "automation",
+      "scale"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "critical infrastructure",
+      "SMEs"
+    ],
+    "regions": [
+      "Switzerland",
+      "Italy"
+    ],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "pretext",
+    "outcome": "evaded"
+  },
+  "provider_response": [
+    "unknown"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "uplift_rationale": "Agents exploit weak passwords and known flaws faster than humans and switch methods when blocked.",
+    "novelty": "known_ttp_faster"
+  },
+  "governance_hooks": [
+    "critical_infrastructure",
+    "platform_policy"
+  ],
+  "governance_notes": "First confirmed AI-agent compromises of critical-infrastructure operators by a national authority in this tracker. Italy's report shows a mainstream cloud model provider's API driving attacks through a framework built to talk the model past its safeguards. Switzerland asks for critical patches within 24 hours.",
+  "defensive_takeaways": [
+    "Install critical updates on internet-facing systems within 24 hours of release.",
+    "Require MFA or passkeys for all internet-reachable internal services, without exception.",
+    "Limit exposure with allow lists or geo-blocking, and test regularly."
+  ],
+  "tags": [
+    "switzerland",
+    "italy",
+    "artex",
+    "cyberstrikeai",
+    "pentagi",
+    "deepseek"
+  ],
+  "sources": [
+    {
+      "url": "https://www.bacs.admin.ch/en/26-ki-agenten-1-en",
+      "title": "Cyberattacks involving AI agents: First confirmed cases in Switzerland",
+      "publisher": "Swiss NCSC (BACS)",
+      "published": "2026-11-24",
+      "kind": "primary"
+    },
+    {
+      "url": "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/",
+      "title": "Impiego di agenti di IA in campagne di compromissione automatizzate (BL01/261123/CSIRT-ITA)",
+      "publisher": "CSIRT Italia (republished by CSIRT Toscana)",
+      "published": "2026-11-23",
+      "kind": "primary"
+    },
+    {
+      "url": "https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html",
+      "title": "Switzerland Confirms AI-Assisted Cyberattacks Breached Critical Infrastructure Operators",
+      "publisher": "The Hacker News",
+      "published": "2026-11-27",
+      "kind": "secondary"
+    }
+  ],
+  "evidence": {
+    "verification": "government_report",
+    "admiralty": "A2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T21:12:20+00:00",
+    "approved_at": "2026-11-30T21:25:41+00:00",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+  }
+}

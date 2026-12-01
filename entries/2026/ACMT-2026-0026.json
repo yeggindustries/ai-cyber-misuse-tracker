@@ -1,0 +1,91 @@
+{
+  "id": "ACMT-2026-0026",
+  "title": "Cisco Talos: AI penetration-testing frameworks spread in the wild, with 700+ exposed PentAGI instances",
+  "summary": "Cisco Talos reported on 13 November 2026 that AI-enabled penetration-testing frameworks are increasingly used by attackers, automating whole attack chains with open-source tools, internet-scanning services, leaked-credential services and residential proxies. It found more than 700 internet-reachable PentAGI instances, noted other frameworks controllable through messaging apps or coding-agent clients, and found ARTEX-linked infrastructure hosting a mix of other attack tools. Citing Microsoft and CrowdStrike, it lists state-linked and criminal groups using ARTEX. Talos expects these frameworks to move toward autonomous lateral movement, data theft and ransomware.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion",
+    "vulnerability_discovery"
+  ],
+  "dates": {
+    "reported": "2026-11-13",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": "Multiple threat actors using AI pentest frameworks",
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "automation",
+      "scale"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [],
+    "regions": [],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "public_disclosure"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "uplift_rationale": "Lowers the skill threshold and compresses hours or days of work to machine speed.",
+    "novelty": "known_ttp_at_scale"
+  },
+  "governance_hooks": [
+    "platform_policy",
+    "open_weights_policy"
+  ],
+  "governance_notes": "Shows proliferation rather than a single tool: hundreds of exposed framework deployments and an ecosystem of supporting services (proxies, CAPTCHA solving, credential leaks). Policy aimed at one framework will lag.",
+  "defensive_takeaways": [
+    "Plan containment for intrusions that move faster than human triage; automate isolation.",
+    "Hunt for framework infrastructure and behaviour rather than single indicators."
+  ],
+  "tags": [
+    "artex",
+    "pentagi",
+    "ai_pentest_frameworks",
+    "proliferation"
+  ],
+  "sources": [
+    {
+      "url": "https://blog.talosintelligence.com/artex-and-beyond",
+      "title": "ARTEX and beyond: AI-enabled penetration testing platforms",
+      "publisher": "Cisco Talos",
+      "published": "2026-11-13",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T21:15:53+00:00",
+    "approved_at": "2026-11-30T21:25:41+00:00",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+  }
+}

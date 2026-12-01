@@ -1,0 +1,111 @@
+{
+  "id": "ACMT-2026-0034",
+  "title": "Microsoft: state-sponsored and criminal groups have folded the ARTEX agentic framework into their attacks",
+  "summary": "Microsoft Threat Intelligence reported on 25 November 2026 that, since ARTEX was published as open-source code in July, state-sponsored and financially motivated groups including Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon have integrated it into their tooling. ARTEX coordinates multiple AI agents that plan and carry out reconnaissance, credential attacks and web exploitation, and can move from reconnaissance to privileged access in minutes. Microsoft says it adds no new techniques; its most reliable signal is behavioural, many varied requests at machine speed. The original developer removed the code in October, but forks continue to be published.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion",
+    "vulnerability_discovery"
+  ],
+  "dates": {
+    "reported": "2026-11-25",
+    "activity_start": "2026-07",
+    "activity_end": null
+  },
+  "actor": {
+    "type": "state_nexus",
+    "name_as_reported": "Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon, Salt Typhoon (Microsoft names); mix of state-sponsored and financially motivated",
+    "attributed_country": null,
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "automation",
+      "scale"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [
+      "reconnaissance",
+      "credential-access",
+      "privilege-escalation",
+      "persistence"
+    ],
+    "attack": [
+      "T1588.007",
+      "T1594",
+      "T1078.004",
+      "T1199",
+      "T1098.001",
+      "T1098.003",
+      "T1110.003",
+      "T1087.004"
+    ],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "IT and software vendors",
+      "financial services",
+      "cloud tenants"
+    ],
+    "regions": [],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "public_disclosure",
+    "indicators_shared"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "uplift_rationale": "Automates and speeds existing workflows across many targets; Microsoft says no new techniques.",
+    "novelty": "known_ttp_faster"
+  },
+  "governance_hooks": [
+    "platform_policy",
+    "open_weights_policy"
+  ],
+  "governance_notes": "Corroborates the FBI's ARTEX FLASH (ACMT-2026-0001) and extends it to named state groups. Taking the original repository down did not stop use, because forks persist: a concrete case for how little a code takedown achieves once an offensive agent framework is public.",
+  "defensive_takeaways": [
+    "Detect on behaviour (bursts of varied requests at machine speed), since network indicators are easily changed.",
+    "Restrict app registration and consent, and alert when an application grants itself privileged roles.",
+    "Use deception (honeypots, decoys) to absorb automated agents' effort."
+  ],
+  "tags": [
+    "artex",
+    "microsoft",
+    "state_actors",
+    "forks"
+  ],
+  "sources": [
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse",
+      "title": "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse",
+      "publisher": "Microsoft Threat Intelligence",
+      "published": "2026-11-25",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T21:11:32+00:00",
+    "approved_at": "2026-11-30T21:25:42+00:00",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+  }
+}

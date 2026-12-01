@@ -1,0 +1,103 @@
+{
+  "id": "ACMT-2026-0031",
+  "title": "Unit 42: more than 10 campaigns handed intrusions to autonomous AI agents, compressing days into hours",
+  "summary": "Palo Alto Networks' Unit 42 reported on 24 November 2026 that between July and September it tracked more than 10 campaigns worldwide in which attackers used autonomous AI agents. Human operators gained a foothold through web shells on vulnerable applications, then handed control to agents that carried out reconnaissance, credential harvesting, privilege escalation and lateral movement, sometimes running hundreds of unique commands in minutes. Targets included government, logistics, hospitality, manufacturing, agriculture and education. The techniques were familiar; the novelty was speed. The agents left clear fingerprints, such as structured output and reasoning comments inside shell commands.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-11-24",
+    "activity_start": "2026-07",
+    "activity_end": "2026-09"
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": "Multiple unnamed attackers",
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "automation",
+      "scale"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [
+      "discovery",
+      "credential-access",
+      "privilege-escalation",
+      "lateral-movement"
+    ],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "government",
+      "logistics",
+      "hospitality",
+      "manufacturing",
+      "agriculture",
+      "education"
+    ],
+    "regions": [
+      "global"
+    ],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "public_disclosure"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "uplift_rationale": "Agents matched proficient human tradecraft at machine speed, at the cost of stealth.",
+    "novelty": "known_ttp_faster"
+  },
+  "governance_hooks": [
+    "platform_policy"
+  ],
+  "governance_notes": "Real-world evidence that the human-plus-agent hand-off model is routine, not experimental. The detectable fingerprints suggest current agents trade stealth for speed, which may not last.",
+  "defensive_takeaways": [
+    "Find and remove web shells and patch exposed web applications; every observed campaign started there.",
+    "Alert on machine-speed command bursts and AI-style artefacts in command lines."
+  ],
+  "tags": [
+    "unit42",
+    "agentic_intrusion",
+    "web_shells",
+    "handoff"
+  ],
+  "sources": [
+    {
+      "url": "https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns",
+      "title": "Recent Trends and Tactics of Agentic AI Attacks",
+      "publisher": "Unit 42",
+      "published": "2026-11-24",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T21:10:03+00:00",
+    "approved_at": "2026-11-30T21:25:41+00:00",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+  }
+}

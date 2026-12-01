@@ -1,0 +1,114 @@
+{
+  "id": "ACMT-2026-0024",
+  "title": "Unit 42 incident: ransom attacker used frontier AI agents to compress a two-week intrusion into under 10 hours",
+  "summary": "Unit 42 reported on 2 September 2026 an incident response case in which a human attacker used frontier AI agents to breach an enterprise network as part of a ransom attack. The attacker told Unit 42 during negotiations that they used frontier models and attack-specific agentic frameworks, and Unit 42 saw consistent signs, such as parallel calls to several models. Agents mapped the network, harvested hard-coded secrets from code repositories, took over the secrets manager and root access, abused build pipelines, and used stolen cloud keys to run the victim's own AI services. Work that would take human teams about two weeks took under 10 hours. Branch protection blocked an attempted backdoor.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-09-02",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "cybercriminal",
+    "name_as_reported": "Unnamed ransom attacker",
+    "attributed_country": null,
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [],
+    "models": [
+      "frontier models (unnamed)"
+    ],
+    "access_mode": "api",
+    "roles": [
+      "automation",
+      "scale"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [
+      "initial-access",
+      "discovery",
+      "credential-access",
+      "privilege-escalation"
+    ],
+    "attack": [
+      "T1190",
+      "T1046",
+      "T1552.001",
+      "T1555",
+      "T1578",
+      "T1078"
+    ],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "enterprise (unnamed)"
+    ],
+    "regions": [],
+    "scale": "single_organization"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "unknown"
+  ],
+  "assessment": {
+    "uplift": "significant",
+    "uplift_rationale": "One operator achieved the effect of several red teams in a fraction of the time.",
+    "novelty": "known_ttp_faster"
+  },
+  "governance_hooks": [
+    "platform_policy"
+  ],
+  "governance_notes": "The attacker used frontier commercial models, so provider-side abuse detection was a possible control; the report does not say whether any provider detected the activity. Stolen cloud AI keys were turned into attack infrastructure.",
+  "defensive_takeaways": [
+    "Remove hard-coded secrets from repositories; agents harvest them first.",
+    "Protect build pipelines with branch protection, which stopped the backdoor here.",
+    "Monitor use of cloud AI services for invocations with stolen keys."
+  ],
+  "tags": [
+    "unit42",
+    "ransom",
+    "frontier_models",
+    "llmjacking",
+    "ci_cd"
+  ],
+  "sources": [
+    {
+      "url": "https://unit42.paloaltonetworks.com/ai-assisted-cyber-attack-inside-a-unit-42-investigation/",
+      "title": "AI-assisted cyber attack: inside a Unit 42 investigation",
+      "publisher": "Unit 42",
+      "published": "2026-09-02",
+      "kind": "primary"
+    },
+    {
+      "url": "https://unit42.paloaltonetworks.com/unwrapping-retail-cyber-threats",
+      "title": "Unwrapping Retail Peak Season Cyber Threats",
+      "publisher": "Unit 42",
+      "published": "2026-10-28",
+      "kind": "secondary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T21:13:46+00:00",
+    "approved_at": "2026-11-30T21:25:40+00:00",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "ACMT-2026-0029",
+  "title": "Suspected AI-assisted campaign compromised 24 Check Point management servers at 22 organisations (GreyNoise)",
+  "summary": "GreyNoise reported on 23 November 2026 an intrusion campaign, tracked as GT13, that compromised 24 Check Point Security Management servers at 22 organisations in 17 countries and territories between 17 October and 2 November, in sectors including finance, energy, government, transport and manufacturing. The actor used 99 IP addresses, a compromised relay server and common open-source tools to exploit several known vulnerabilities. GreyNoise observed hands-on-keyboard activity but believes the actor also used AI models and agentic systems for scanning, exploitation, tool development and interaction with compromised hosts. It does not attribute the campaign and is notifying victims through government partners and CERTs.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-11-23",
+    "activity_start": "2026-10-17",
+    "activity_end": "2026-11-02"
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": "GT13 (GreyNoise designation)",
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "automation"
+    ],
+    "autonomy": "unknown"
+  },
+  "techniques": {
+    "tactics": [
+      "initial-access",
+      "discovery",
+      "privilege-escalation",
+      "lateral-movement"
+    ],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "financial services",
+      "energy",
+      "government",
+      "transportation",
+      "mining",
+      "engineering",
+      "manufacturing"
+    ],
+    "regions": [
+      "global"
+    ],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "indicators_shared"
+  ],
+  "assessment": {
+    "uplift": "unknown",
+    "uplift_rationale": "AI involvement is inferred from automation patterns, not confirmed.",
+    "novelty": "unknown"
+  },
+  "governance_hooks": [
+    "critical_infrastructure"
+  ],
+  "governance_notes": "Shows how AI attribution is becoming a default assumption ('like most modern attacks'); entries like this should be read as suspected AI use. Compromise of security-management servers gives attackers leverage over the defences themselves.",
+  "defensive_takeaways": [
+    "Keep security-management interfaces off the internet and patch them first.",
+    "Treat compromised management servers as a route into every device they manage."
+  ],
+  "tags": [
+    "greynoise",
+    "gt13",
+    "check_point",
+    "suspected_ai"
+  ],
+  "sources": [
+    {
+      "url": "https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign",
+      "title": "99 IPs but a C2 ain't one: An Active Intrusion Campaign Against Check Point Security Management Servers",
+      "publisher": "GreyNoise",
+      "published": "2026-11-23",
+      "kind": "primary"
+    },
+    {
+      "url": "https://thehackernews.com/2026/11/hackers-compromise-24-check-point.html",
+      "title": "Hackers Compromise 24 Check Point Management Servers in Suspected AI-Driven Attack Campaign",
+      "publisher": "The Hacker News",
+      "published": "2026-11-25",
+      "kind": "secondary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B3"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T21:12:35+00:00",
+    "approved_at": "2026-11-30T21:25:41+00:00",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+  }
+}

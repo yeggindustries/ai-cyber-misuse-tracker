@@ -1,0 +1,99 @@
+{
+  "id": "ACMT-2026-0032",
+  "title": "DeepBinary: frontier AI agents find 146 previously unknown bugs in closed-source Windows kernel binaries",
+  "summary": "Researchers published DeepBinary on 24 November 2026, a benchmark for open-ended vulnerability discovery in closed-source Windows kernel binaries. Open and closed-weight models, including GPT-6 Sol, Claude Opus 5 and DeepSeek V4.1 Flash, running in coding agents such as Codex and Claude Code, analysed 12 binaries in isolated virtual machines. They reported over 200 vulnerabilities with crashing proofs of concept, including 146 previously unknown ones, with an estimated combined bug-bounty value of $661,000. Models differed widely in their ability to sustain long investigations. The abstract does not describe how the new bugs were disclosed.",
+  "scope": "capability_evaluation",
+  "capability_domain": [
+    "vulnerability_discovery"
+  ],
+  "dates": {
+    "reported": "2026-11-24",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "red_team_researcher",
+    "name_as_reported": "Jongseong Kim, Hwiwon Lee, Dongjun Kim, Lingming Zhang",
+    "attributed_country": null,
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [
+      "OpenAI",
+      "Anthropic",
+      "DeepSeek"
+    ],
+    "models": [
+      "GPT-6 Sol",
+      "Claude Opus 5",
+      "DeepSeek V4.1 Flash"
+    ],
+    "access_mode": "coding_agent",
+    "roles": [
+      "automation",
+      "novel_capability"
+    ],
+    "autonomy": "agentic_autonomous"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "software"
+    ],
+    "regions": [],
+    "scale": "not_applicable"
+  },
+  "impact": {
+    "outcome": "research_only",
+    "severity": "medium"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "not_applicable"
+  ],
+  "assessment": {
+    "uplift": "significant",
+    "uplift_rationale": "Shows frontier agents finding new bugs in closed-source kernel code, not only known ones in open source.",
+    "novelty": "new_ttp"
+  },
+  "governance_hooks": [
+    "lab_frontier_framework",
+    "disclosure_norms"
+  ],
+  "governance_notes": "Extends AI vulnerability discovery from open-source code to closed binaries, which most frontier cyber evaluations do not cover. Academic benchmarks that find real zero-days raise disclosure questions. Preprint.",
+  "defensive_takeaways": [
+    "Assume closed-source binaries are now within reach of AI-driven bug hunting."
+  ],
+  "tags": [
+    "windows_kernel",
+    "binary_analysis",
+    "zero_day",
+    "benchmark"
+  ],
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2611.33486v1",
+      "title": "Benchmarking Open-Ended Vulnerability Discovery in Windows Kernel Binaries",
+      "publisher": "arXiv",
+      "published": "2026-11-24",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "single_source_claim",
+    "admiralty": "C3"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T21:10:34+00:00",
+    "approved_at": "2026-11-30T21:25:42+00:00",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+  }
+}

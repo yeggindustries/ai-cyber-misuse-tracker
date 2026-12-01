@@ -1,0 +1,102 @@
+{
+  "id": "ACMT-2026-0025",
+  "title": "UK NCSC assessment: AI-enabled cyber intrusion threat to 2028",
+  "summary": "The UK National Cyber Security Centre published an assessment on 3 November 2026 of the AI-cyber threat to 2028. It judges it highly likely that Russia, China and other states will routinely use AI-cyber capabilities for geopolitical goals, almost certain that many systems will remain vulnerable to AI tools that find and exploit weaknesses, and highly likely that AI-powered malware will have been used in a ransomware attack on UK critical national infrastructure by 2028. It expects Russia to adapt open-source models and notes China's reduced dependence on Western chips. Its pessimistic scenario includes an automated cyber actor no longer under its operator's control.",
+  "scope": "capability_evaluation",
+  "capability_domain": [
+    "exploitation_and_intrusion",
+    "vulnerability_discovery"
+  ],
+  "dates": {
+    "reported": "2026-11-03",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "not_applicable",
+    "name_as_reported": "UK National Cyber Security Centre (assessment)",
+    "attributed_country": null,
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "not_applicable",
+    "roles": [
+      "none_or_unclear"
+    ],
+    "autonomy": "not_applicable"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "critical national infrastructure"
+    ],
+    "regions": [
+      "United Kingdom"
+    ],
+    "scale": "national"
+  },
+  "impact": {
+    "outcome": "unknown",
+    "severity": "unknown"
+  },
+  "safeguards": {
+    "bypass_category": "not_applicable",
+    "outcome": "not_applicable"
+  },
+  "provider_response": [
+    "not_applicable"
+  ],
+  "assessment": {
+    "uplift": "unknown",
+    "uplift_rationale": "Forward-looking assessment, not an event.",
+    "novelty": "not_applicable"
+  },
+  "governance_hooks": [
+    "critical_infrastructure",
+    "open_weights_policy",
+    "export_controls"
+  ],
+  "governance_notes": "A national intelligence-style assessment that ties AI-cyber risk to open-weight model use by Russia and to the limits of chip controls on China. Its 'uncontrolled automated actor' scenario connects to the evaluation incidents already in the tracker.",
+  "defensive_takeaways": [
+    "Prioritise legacy technology in critical infrastructure, which NCSC expects AI tools to target.",
+    "Treat AI deployed inside critical infrastructure as new attack surface."
+  ],
+  "tags": [
+    "ncsc",
+    "threat_assessment",
+    "2028",
+    "cni"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ncsc.gov.uk/report/artificial-intelligence-and-cyber-intrusion",
+      "title": "Artificial intelligence and cyber intrusion",
+      "publisher": "UK NCSC",
+      "published": "2026-11-03",
+      "kind": "primary"
+    },
+    {
+      "url": "https://www.ncsc.gov.uk/news/cyber-chief-uk-facing-ai-powered-attacks-on-critical-infrastructure-in-two-years",
+      "title": "Cyber chief: UK facing AI-powered attacks on critical infrastructure in two years",
+      "publisher": "UK NCSC",
+      "published": "2026-11-03",
+      "kind": "secondary"
+    }
+  ],
+  "evidence": {
+    "verification": "government_report",
+    "admiralty": "A3"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-11-30T21:13:25+00:00",
+    "approved_at": "2026-11-30T21:25:40+00:00",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+  }
+}
