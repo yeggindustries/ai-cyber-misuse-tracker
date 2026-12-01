@@ -1409,7 +1409,7 @@
     "sources": [
       {
         "url": "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own",
-        "title": "Chinese-nexus actor’s Cairn AI agents found a zero-day on their own | AWS Security Blog\n                      x\n                     \n                      facebook\n                     \n                      linkedin\n                     \n                      instagram\n                     \n                      twitch\n                     \n                      youtube\n                     \n                      podcasts\n                     \n                      email\n                     \n                      California Consumer Privacy Act (CCPA) Opt-Out Icon",
+        "title": "Chinese-nexus actor’s Cairn AI agents found a zero-day on their own | AWS Security Blog",
         "publisher": "aws.amazon.com",
         "published": "2026-11-20",
         "kind": "primary"
@@ -1437,7 +1437,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T05:44:07+00:00",
       "approved_at": "2026-11-30T17:23:22+00:00",
-      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass."
+      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass. Source title cleaned 2026-12-01: removed icon labels picked up from the page's <svg> elements."
     }
   },
   {

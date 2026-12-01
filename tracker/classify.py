@@ -5,7 +5,7 @@ import re
 import time
 import urllib.request
 
-from .common import (DRAFTS, INBOX, LOW, MODEL, NUM_CTX, OLLAMA_URL, RELEVANCE_MIN, fetch, html_to_text,
+from .common import (DRAFTS, INBOX, LOW, MODEL, clean_title, NUM_CTX, OLLAMA_URL, RELEVANCE_MIN, fetch, html_to_text,
                      http_get, is_pdf, load_json, now, pdf_to_text, save_json, taxonomy)
 from .lint import lint
 from .schema import ATLAS_ID, ATTACK_ID, DATE, draft_schema, validate
@@ -194,6 +194,7 @@ def sanitize(d):
 
 def classify_item(item, system):
     doc, basis = fetch_document(item)
+    item["title"] = clean_title(item.get("title"))  # bounded before it enters the prompt or the draft
     user = (f"SOURCE: {item.get('source')}\nURL: {item['url']}\nPUBLISHED: {item.get('published') or 'unknown'}\n"
             f"TITLE: {item.get('title')}\n\nDOCUMENT ({basis}):\n{doc}")
     t0 = time.time()
@@ -213,7 +214,7 @@ def classify_item(item, system):
         "seconds": round(time.time() - t0, 1), "basis": basis, "fetch_error": item.get("fetch_error"),
         "collected": item.get("collected"), "match_score": item.get("match_score"), "note": item.get("note"),
     }
-    draft["sources"] = [{"url": item["url"], "title": item.get("title") or "", "publisher": item.get("source") or "",
+    draft["sources"] = [{"url": item["url"], "title": clean_title(item.get("title")), "publisher": item.get("source") or "",
                          "published": item.get("published") or (draft.get("dates") or {}).get("reported"),
                          "kind": "primary"}]
     from urllib.parse import urlparse

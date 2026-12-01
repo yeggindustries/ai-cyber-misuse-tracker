@@ -133,40 +133,84 @@ def _guess_pdf_title(text: str) -> str:
     return ""
 
 
-PDF_MAX_PAGES = 200          # reports worth tracking are far shorter; crafted PDFs can claim 100,000 pages
-PDF_MAX_CHARS = 100_000      # the model only ever sees 24,000 characters, so stop extracting well before memory matters
+PDF_MAX_PAGES = 200             # reports worth tracking are far shorter; crafted PDFs can claim 100,000 pages
+PDF_MAX_CHARS = 100_000         # the model only ever sees 24,000 characters
+PDF_MAX_EMPTY_PAGES = 10        # stop after this many pages in a row that yield no text
+PDF_DECODED_BUDGET = 200_000_000  # total decoded stream bytes pypdf may hold for one document
+# Lower pypdf's per-stream limits (defaults: 75 MB per stream, 5,000 form invocations per page), so that one page
+# can decode at most about 50 x 4 MB before the per-document budget above is checked again.
+PDF_LIMITS = {
+    "zlib_maximum_output_length": 4_000_000, "lzw_maximum_output_length": 4_000_000,
+    "run_length_maximum_output_length": 4_000_000, "brotli_maximum_output_length": 4_000_000,
+    "jbig2_maximum_output_length": 4_000_000, "array_based_stream_maximum_output_length": 4_000_000,
+    "image_maximum_buffer_size": 4_000_000, "stream_decoding_work_maximum_length": 16_000_000,
+    "xform_maximum_invocations_per_extraction": 50, "page_tree_maximum_entries": 10_000,
+}
 
 
-def pdf_to_text(raw: bytes, max_pages=PDF_MAX_PAGES, max_chars=PDF_MAX_CHARS) -> tuple[str, str]:
-    """Return (title, text) from PDF bytes. Needs pypdf; raises RuntimeError with install help if missing.
-
-    Extraction stops after max_pages pages or max_chars characters, and on MemoryError, so a crafted PDF
-    cannot make the process decode and hold far more than the tracker will ever use.
-    """
+def _decoded_bytes(reader) -> int:
+    """Decoded stream bytes pypdf is caching for this reader (best effort: 0 if pypdf internals change)."""
+    total = 0
     try:
-        from pypdf import PdfReader
-    except ImportError:
-        raise RuntimeError(PDF_HELP) from None
+        for obj in list(reader.resolved_objects.values()):
+            cached = getattr(obj, "decoded_self", None)
+            total += len(getattr(cached, "_data", b"") or b"")
+    except Exception:
+        return 0
+    return total
+
+
+def _extract_pdf(raw, max_pages, max_chars):
+    """Extract page text within the page, character, empty-page and decoded-byte budgets. Returns (title, pages, why)."""
     import io
+    from pypdf import PdfReader
     reader = PdfReader(io.BytesIO(raw))
-    pages, total = [], 0
+    pages, total, empty, why = [], 0, 0, ""
     for i, page in enumerate(reader.pages):
-        if i >= max_pages or total >= max_chars:
+        if i >= max_pages:
+            why = f"page limit {max_pages}"
             break
         try:
             t = page.extract_text() or ""
         except MemoryError:
+            why = "out of memory"
             break
-        except Exception:
+        except Exception:  # includes pypdf LimitReachedError from the per-stream limits
             t = ""
         pages.append(t)
         total += len(t)
+        empty = 0 if t.strip() else empty + 1
+        if total >= max_chars:
+            break
+        if empty >= PDF_MAX_EMPTY_PAGES:
+            why = f"{empty} pages in a row without text"
+            break
+        if _decoded_bytes(reader) > PDF_DECODED_BUDGET:
+            why = "decoded-data budget reached"
+            break
     title = ""
     try:
         title = (reader.metadata.title or "").strip() if reader.metadata else ""
     except Exception:
         pass
-    del reader  # release pypdf's cached decoded streams before the text clean-up below
+    return title, pages, why  # reader and page go out of scope here, so pypdf's caches can be freed
+
+
+def pdf_to_text(raw: bytes, max_pages=PDF_MAX_PAGES, max_chars=PDF_MAX_CHARS) -> tuple[str, str]:
+    """Return (title, text) from PDF bytes. Needs pypdf; raises RuntimeError with install help if missing.
+
+    Extraction runs under lowered pypdf limits and stops at max_pages pages, max_chars characters,
+    PDF_MAX_EMPTY_PAGES pages in a row without text, or PDF_DECODED_BUDGET bytes of decoded data, so a crafted
+    PDF cannot make the process decode and hold far more than the tracker will ever use.
+    """
+    try:
+        from pypdf import apply_configuration
+    except ImportError:
+        raise RuntimeError(PDF_HELP) from None
+    import gc
+    with apply_configuration(**PDF_LIMITS):
+        title, pages, _why = _extract_pdf(raw, max_pages, max_chars)
+    gc.collect()  # pypdf's reader and page objects reference each other; free their cached streams now
     text = "\n\n".join(pages)[:max_chars]
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r"\n\s*\n+", "\n\n", text).strip()
@@ -196,10 +240,12 @@ class _TextExtractor(HTMLParser):
         self.parts, self.skip, self.title, self._in_title = [], 0, "", False
 
     def handle_starttag(self, tag, attrs):
+        if tag in self.BLOCK or tag in self.SKIP:
+            self._in_title = False  # an unclosed <title> must not swallow the page
         if tag in self.SKIP:
             self.skip += 1
-        if tag == "title":
-            self._in_title = True
+        if tag == "title" and not self.skip and not self.title:
+            self._in_title = True  # only the first document title, never <svg><title> icon labels
         if tag in self.BLOCK:
             self.parts.append("\n")
 
@@ -226,7 +272,19 @@ def html_to_text(html: str) -> tuple[str, str]:
     text = "".join(p.parts)
     text = re.sub(r"[ \t\r\f\v]+", " ", text)
     text = re.sub(r"\n\s*\n+", "\n\n", text).strip()
-    return p.title.strip(), text
+    return clean_title(p.title), text
+
+
+TITLE_MAX = 300
+_BLANK_GLYPHS = "ᅟᅠ⠀ㅤﾠ"  # characters that render as blank but are not whitespace
+
+
+def clean_title(s, limit=TITLE_MAX) -> str:
+    """A publisher's title, bounded and normalised: no control, format or blank-glyph characters, one line."""
+    s = "".join(c for c in str(s or "") if c not in _BLANK_GLYPHS and unicodedata.category(c) not in ("Cc", "Cf")
+                or c in "\t\n\r")
+    s = re.sub(r"\s+", " ", s).strip()
+    return s if len(s) <= limit else s[:limit].rsplit(" ", 1)[0].rstrip(" ,;:-") + "…"
 
 
 def strip_tags(s: str) -> str:

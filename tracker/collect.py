@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta
 from email.utils import parsedate_to_datetime
 
-from .common import (DRAFTS, INBOX, LOW, http_get, is_web_url, normalize_url, save_json, seen_keys, sources,
+from .common import (DRAFTS, INBOX, LOW, clean_title, http_get, is_web_url, normalize_url, save_json, seen_keys, sources,
                      strip_tags, today, url_key)
 
 NS = {"atom": "http://www.w3.org/2005/Atom", "content": "http://purl.org/rss/1.0/modules/content/"}
@@ -30,7 +30,7 @@ def parse_feed(xml_text):
     items = []
     for it in root.iter("item"):  # RSS 2.0
         items.append({
-            "title": (it.findtext("title") or "").strip(),
+            "title": clean_title(it.findtext("title")),
             "url": (it.findtext("link") or "").strip(),
             "summary": strip_tags(it.findtext("description") or it.findtext("content:encoded", namespaces=NS) or "")[:1500],
             "published": _date(it.findtext("pubDate")),
@@ -42,7 +42,7 @@ def parse_feed(xml_text):
                 link = l.get("href", "")
                 break
         items.append({
-            "title": re.sub(r"\s+", " ", it.findtext("atom:title", "", NS)).strip(),
+            "title": clean_title(it.findtext("atom:title", "", NS)),
             "url": link or (it.findtext("atom:id", "", NS) or "").strip(),
             "summary": strip_tags(it.findtext("atom:summary", "", NS) or it.findtext("atom:content", "", NS))[:1500],
             "published": _date(it.findtext("atom:published", "", NS) or it.findtext("atom:updated", "", NS)),
@@ -180,7 +180,7 @@ def add_url(url, note=None, text=None, title=None, also=None):
             dup.unlink()
             print(f"  removed the separately collected copy of {u} from the inbox")
         mark_seen(k)
-    item = {"key": key, "url": url, "title": title or url, "summary": summary, "published": None,
+    item = {"key": key, "url": url, "title": clean_title(title) or url, "summary": summary, "published": None,
             "source": urllib.parse.urlparse(url).hostname or "manual", "trust": guess_trust(url), "match_score": None,
             "collected": today(), "note": note, "text": text, "also": also}
     save_json(INBOX / f"{key}.json", item)
