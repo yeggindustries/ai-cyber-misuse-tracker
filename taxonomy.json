@@ -182,7 +182,7 @@
     "nist_ai_rmf": "NIST AI Risk Management Framework 1.0 (NIST AI 100-1, January 2023): functions, categories and selected subcategories",
     "nist_ai_600_1": "NIST AI 600-1, Generative AI Profile of the AI RMF (July 2024): risks unique to or made worse by generative AI",
     "nist_csf_2": "NIST Cybersecurity Framework 2.0 (NIST CSWP 29, February 2024): categories, for organizations defending against AI-enabled attacks",
-    "eu_ai_act": "EU AI Act, Regulation (EU) 2024/1689 (OJ L, 12 July 2024): articles as published; check later amendments",
+    "eu_ai_act": "EU AI Act, Regulation (EU) 2024/1689 (OJ L, 12 July 2024), as amended by Regulation (EU) 2026/1744, the Digital Omnibus on AI (OJ L, 24 July 2026)",
     "iso_42001": "ISO/IEC 42001:2023 AI management systems, Annex A control objectives (titles paraphrased; the standard's text is copyrighted)"
   },
   "framework_party": {
@@ -193,7 +193,7 @@
   },
   "framework_applies_from": {
     "eu_ai_act": {
-      "Art. 15": "2026-08-02",
+      "Art. 15": "2027-12-02",
       "Art. 50": "2026-08-02",
       "Art. 53(1)": "2025-08-02",
       "Art. 53(2)": "2025-08-02",

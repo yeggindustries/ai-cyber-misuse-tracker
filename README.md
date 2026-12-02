@@ -9,6 +9,8 @@ with or endorsed by any employer, and the views and assessments in it are the ma
 
 **Browse:** [docs/TRACKER.md](docs/TRACKER.md) · [statistics](docs/STATS.md) · [framework crosswalk](docs/FRAMEWORKS.md) · [CSV](docs/entries.csv) · [JSON](docs/entries.json) · [schema](schema/entry.schema.json)
 
+[![Checks](https://github.com/yeggindustries/ai-cyber-misuse-tracker/actions/workflows/checks.yml/badge.svg)](https://github.com/yeggindustries/ai-cyber-misuse-tracker/actions/workflows/checks.yml) Every push runs the tests, schema validation and uplift lint over all published entries ([how](#checks)).
+
 ## What an entry records
 
 | Field | What it captures |
@@ -105,12 +107,22 @@ python -m tracker classify -n 10                      # draft at most 10 items
 
 `edit` opens the draft JSON in Notepad (or `$env:EDITOR`, e.g. `code --wait`).
 
+### Checks
+`python tests/run_all.py` runs every check in `tests/`, and the [Checks workflow](.github/workflows/checks.yml)
+runs the same thing on each push and pull request:
+- every published entry passes schema validation and the uplift lint, IDs are unique, and `docs/entries.json` matches `entries/`;
+- framework mappings: vocabularies, party rules, the finding-style lint, and EU AI Act application dates;
+- regression checks for the security fixes: URL allowlist, Markdown escaping, date and ID formats, PDF size limits and title cleaning.
+
+The tests use dummy data and make no network calls. CodeQL code scanning runs separately ([codeql.yml](.github/workflows/codeql.yml)).
+
 ### Folders
 | Path | Contents | Public? |
 |---|---|---|
 | `entries/<year>/ACMT-YYYY-NNNN.json` | Approved entries | Yes |
 | `docs/` | Generated tables, stats, CSV and JSON | Yes |
 | `schema/entry.schema.json` | Generated JSON Schema | Yes |
+| `tests/` | Checks run by `python tests/run_all.py` and the Checks workflow | Yes |
 | `data/` | Inbox, unreviewed drafts, rejections, seen list | **No** (git-ignored) |
 
 ### Settings (environment variables)

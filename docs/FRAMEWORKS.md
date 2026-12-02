@@ -2,7 +2,7 @@
 
 48 of 48 entries mapped · updated 2026-12-01 · [tracker](TRACKER.md) · [statistics](STATS.md)
 
-Each mapping is the maintainer's reading of which AI governance practice or obligation an event bears on, and for whom. It shows what the event tests or illustrates. It is not a finding that any organization breached a framework or law. Framework titles are paraphrased; ISO/IEC 42001 is mapped at control-objective level only, because its text is copyrighted. EU AI Act references are to Regulation (EU) 2024/1689 as published.
+Each mapping is the maintainer's reading of which AI governance practice or obligation an event bears on, and for whom. It shows what the event tests or illustrates. It is not a finding that any organization breached a framework or law. Framework titles are paraphrased; ISO/IEC 42001 is mapped at control-objective level only, because its text is copyrighted. EU AI Act references are to Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
 
 Parties: **ai provider**: The developer or provider of the AI model or service that was used, tested or attacked; **ai deployer**: An organization that deploys or operates an AI system or agent in its own environment; **public authority**: A government, regulator or standards body setting or applying rules; **defender**: An organization defending its own systems against AI-enabled attacks (mapped to NIST CSF 2.0).
 
@@ -44,9 +44,9 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | RS.CO | Incident response reporting and communication with internal and external stakeholders | 6 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0031, ACMT-2026-0035, ACMT-2026-0038, ACMT-2026-0041 |
 | RS.MI | Incident mitigation: containment and eradication | 1 | defender | ACMT-2026-0019 |
 
-## EU AI Act, Regulation \(EU\) 2024/1689 \(OJ L, 12 July 2024\): articles as published; check later amendments
+## EU AI Act, Regulation \(EU\) 2024/1689 \(OJ L, 12 July 2024\), as amended by Regulation \(EU\) 2026/1744, the Digital Omnibus on AI \(OJ L, 24 July 2026\)
 
-When the obligations apply (Art. 113): the general-purpose AI model rules in Arts. 53, 55 and 56 from 2 August 2025, and Arts. 15, 50 and 73 from 2 August 2026 (2 August 2027 for high-risk systems under Art. 6(1)). Providers of general-purpose models already on the market before 2 August 2025 have until 2 August 2027 to comply (Art. 111(3)), and the Commission's fines for these providers apply from 2 August 2026 (Art. 101). † marks an event that predates the date the obligation applied, so the mapping is illustrative only. Many entries name a product rather than a model version, so the 2027 transition is not tracked per entry. Dates are as published in 2024; check later amendments.
+When the obligations apply (Art. 113, as amended by the Digital Omnibus on AI, Regulation (EU) 2026/1744): the general-purpose AI model rules in Arts. 53, 55 and 56 from 2 August 2025. The high-risk requirements in Chapter III, Sections 1 to 3, which include Art. 15, from 2 December 2027 for Annex III systems and 2 August 2028 for systems covered by Annex I (Art. 6(1)); the crosswalk uses the earlier date. Art. 50 transparency and Art. 73 serious-incident reporting from 2 August 2026, although Art. 73 concerns high-risk systems whose main obligations start later. Generative systems already on the market before 2 August 2026 have until 2 December 2026 to meet Art. 50(2) (Art. 111(4)). Providers of general-purpose models already on the market before 2 August 2025 have until 2 August 2027 (Art. 111(3)), and the Commission's fines for these providers apply from 2 August 2026 (Art. 101). † marks an event that predates the date the obligation applied, so the mapping is illustrative only. Many entries name a product rather than a model version, so the 2027 transition is not tracked per entry.
 
 | Ref | Practice or obligation | Entries | Parties | Entry IDs |
 |---|---|---|---|---|
