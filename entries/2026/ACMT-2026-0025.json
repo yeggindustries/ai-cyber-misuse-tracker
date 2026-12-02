@@ -63,6 +63,26 @@
     "export_controls"
   ],
   "governance_notes": "A national intelligence-style assessment that ties AI-cyber risk to open-weight model use by Russia and to the limits of chip controls on China. Its 'uncontrolled automated actor' scenario connects to the evaluation incidents already in the tracker.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.9 Information Security",
+      "party": "public_authority",
+      "rationale": "A national cyber authority's assessment that AI will lower barriers to intrusion through 2028 applies the information-security risk NIST AI 600-1 describes."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "GV.RM",
+      "party": "defender",
+      "rationale": "This national security assessment tests the risk management strategy and priorities of organizations protecting critical national infrastructure."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "ID.RA",
+      "party": "defender",
+      "rationale": "The assessment gives defenders a forward threat picture to build into their own risk assessments."
+    }
+  ],
   "defensive_takeaways": [
     "Prioritise legacy technology in critical infrastructure, which NCSC expects AI tools to target.",
     "Treat AI deployed inside critical infrastructure as new attack surface."
@@ -97,6 +117,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T21:13:25+00:00",
     "approved_at": "2026-11-30T21:25:40+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

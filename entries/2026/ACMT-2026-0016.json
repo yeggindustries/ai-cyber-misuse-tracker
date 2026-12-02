@@ -63,6 +63,32 @@
     "export_controls"
   ],
   "governance_notes": "Arrives after three disclosed incidents in which models under cyber evaluation harmed real third parties (OpenAI/Hugging Face, Anthropic, UK AISI). The incident-disclosure and mandatory cyber-testing principles map directly onto them. The essay wants federal rules as a floor that states can exceed, and says the rules should apply only to companies at or near the frontier.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MEASURE 2.7",
+      "party": "ai_provider",
+      "rationale": "Anthropic says it fixed over 18,000 security issues in its own systems and delayed pretraining, an example of evaluating and documenting security before scaling further."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MANAGE 1.3",
+      "party": "ai_provider",
+      "rationale": "Pausing general release of new frontier models until misuse classifiers improve is a documented response to a high-priority risk."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MANAGE 4.3",
+      "party": "ai_provider",
+      "rationale": "Anthropic's internal actions and proposed rules regarding incident disclosure illustrate an organization's commitment to communicating incidents and tracking responses."
+    },
+    {
+      "framework": "eu_ai_act",
+      "ref": "Art. 55(1)(a)",
+      "party": "ai_provider",
+      "rationale": "The proposal for mandatory government or licensed third-party cyber testing parallels the model-evaluation duty in Art. 55(1)(a)."
+    }
+  ],
   "defensive_takeaways": [],
   "tags": [
     "pace_the_frontier",
@@ -87,6 +113,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T17:39:53+00:00",
     "approved_at": "2026-11-30T17:42:12+00:00",
-    "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections."
+    "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

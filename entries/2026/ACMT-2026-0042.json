@@ -67,6 +67,32 @@
     "open_weights_policy"
   ],
   "governance_notes": "A national cyber authority framing agentic AI as a reusable capability for attacks on an industrial scale, rather than as one actor's campaign. It draws on Microsoft's reporting of Storm-0940 (see ACMT-2026-0034) and precedes Canada's AI-tools advisory (ACMT-2026-0037) and the November intrusion disclosure (ACMT-2026-0038).",
+  "frameworks": [
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.9 Information Security",
+      "party": "ai_provider",
+      "rationale": "The use of the ARTEX agentic framework by threat actors to automate and scale cyberattacks illustrates a lowered barrier for offensive cyber capabilities."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "ID.RA",
+      "party": "defender",
+      "rationale": "The rapid progression from target selection to privileged access shows that risk assessments must account for automated, multi-stage attack chains."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "DE.CM",
+      "party": "defender",
+      "rationale": "The use of agentic AI to automate and link attack stages at scale illustrates the need for continuous monitoring to detect rapid, automated intrusions."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "RS.MA",
+      "party": "defender",
+      "rationale": "Attacks that move from target selection to privileged cloud access in hours test whether incident management can keep pace."
+    }
+  ],
   "defensive_takeaways": [
     "Assume decisions that once allowed time for discussion may need to be made within minutes during an incident.",
     "Prioritise weakly protected accounts, excessive access, exposed systems and unpatched software, which agentic tools exploit fastest."
@@ -95,6 +121,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-12-02T01:09:05+00:00",
     "approved_at": "2026-12-02T03:54:30+00:00",
-    "notes": "Reviewed against the Cyber Centre bulletin; Storm-0940 named as reported, no attribution to a country added."
+    "notes": "Reviewed against the Cyber Centre bulletin; Storm-0940 named as reported, no attribution to a country added.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

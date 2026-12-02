@@ -76,6 +76,32 @@
     "platform_policy"
   ],
   "governance_notes": "Google's internal security policies and model safeguards were the primary response mechanism.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MANAGE 4.1",
+      "party": "ai_provider",
+      "rationale": "The provider's actions in disabling accounts and updating model safeguards show an implementation of post-deployment monitoring and incident response."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MANAGE 4.3",
+      "party": "ai_provider",
+      "rationale": "Google's response of banning accounts and publishing a report illustrates the communication of incidents and tracking of misuse to relevant actors."
+    },
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.9 Information Security",
+      "party": "ai_provider",
+      "rationale": "The use of Gemini API to rewrite malware source code for obfuscation illustrates the lowered barriers for offensive cyber capabilities provided by generative AI."
+    },
+    {
+      "framework": "eu_ai_act",
+      "ref": "Art. 55(1)(b)",
+      "party": "ai_provider",
+      "rationale": "Misuse of Google's general-purpose model for state-backed malware development is the kind of systemic risk Art. 55(1)(b) asks providers of models designated as having systemic risk to assess and mitigate."
+    }
+  ],
   "defensive_takeaways": [
     "Threat actors are moving toward 'just-in-time' AI in malware where the LLM is called at runtime to generate obfuscated code or commands.",
     "Actors are using social engineering pretexts (e.g., CTF participants, students) to bypass AI safety guardrails.",
@@ -110,6 +136,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-28T06:09:10+00:00",
     "approved_at": "2026-11-30T05:21:24+00:00",
-    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass."
+    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

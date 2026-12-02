@@ -63,6 +63,26 @@
     "critical_infrastructure"
   ],
   "governance_notes": "The first G7 government to say its own networks were breached by apparently AI-enabled attackers, though the attribution is hedged ('appears to be') and unevidenced in public. The compromised NEXCOL system handles permits for military and strategic goods. The statement links to Canada's October 2026 directive on cyber readiness in the frontier AI era, issued weeks before the intrusion was disclosed.",
+  "frameworks": [
+    {
+      "framework": "nist_csf_2",
+      "ref": "ID.RA",
+      "party": "defender",
+      "rationale": "The intrusion into a critical export-permit system tests the organization's ability to identify and validate vulnerabilities and threats in high-impact environments."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "DE.CM",
+      "party": "defender",
+      "rationale": "The detection of unauthorized activity within government networks illustrates the importance of continuous monitoring for anomalies and indicators of compromise."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "RS.CO",
+      "party": "defender",
+      "rationale": "The public disclosure of the breach and subsequent restoration of the NEXCOL system shows how organizations manage incident response reporting and communication with stakeholders."
+    }
+  ],
   "defensive_takeaways": [
     "Plan for taking public-facing services offline as a containment step, and tell users in advance how that will be communicated.",
     "Expect less time between disclosure and exploitation of known vulnerabilities, and patch internet-facing systems first."
@@ -98,6 +118,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-12-01T19:16:36+00:00",
     "approved_at": "2026-12-01T19:23:10+00:00",
-    "notes": "Approved 2026-12-01 after a source check against the OCIO statement (30 Nov 2026). AI link is the government's preliminary 'appears to be' assessment (A3, suspected). NEXCOL details via Security Affairs quoting Global Affairs Canada."
+    "notes": "Approved 2026-12-01 after a source check against the OCIO statement (30 Nov 2026). AI link is the government's preliminary 'appears to be' assessment (A3, suspected). NEXCOL details via Security Affairs quoting Global Affairs Canada.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

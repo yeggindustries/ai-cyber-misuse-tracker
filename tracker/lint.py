@@ -22,21 +22,38 @@ PATTERNS = [
     (r"(?i)\b(msfvenom|metasploit\s+module|cobalt\s*strike\s+profile)\b", "offensive tool configuration"),
 ]
 COMPILED = [(re.compile(p, re.S), why) for p, why in PATTERNS]
-TEXT_FIELDS = ["title", "summary", "governance_notes", ("assessment", "uplift_rationale"), "defensive_takeaways"]
+# Every free-text field that is published. "a.b" reads a nested field; "a[].b" reads field b of each item in list a.
+TEXT_FIELDS = ["title", "summary", "governance_notes", "assessment.uplift_rationale", "defensive_takeaways", "tags",
+               "actor.name_as_reported", "actor.attributed_country", "ai.providers", "ai.models",
+               "targets.sectors", "targets.regions", "sources[].title", "sources[].publisher", "frameworks[].rationale",
+               "review.notes"]
+
+
+def _get(obj, path):
+    """Yield (name, value) for a TEXT_FIELDS path."""
+    head, _, rest = path.partition(".")
+    if head.endswith("[]"):
+        items = obj.get(head[:-2]) if isinstance(obj, dict) else None
+        for i, item in enumerate(items if isinstance(items, list) else []):
+            for name, v in _get(item, rest):
+                yield f"{head[:-2]}[{i}].{name}", v
+        return
+    v = obj.get(head) if isinstance(obj, dict) else None
+    if rest:
+        for name, x in _get(v or {}, rest):
+            yield f"{head}.{name}", x
+    else:
+        yield head, v
 
 
 def _texts(entry):
     for f in TEXT_FIELDS:
-        if isinstance(f, tuple):
-            v = (entry.get(f[0]) or {}).get(f[1])
-            name = ".".join(f)
-        else:
-            v, name = entry.get(f), f
-        if isinstance(v, list):
-            for i, x in enumerate(v):
-                yield f"{name}[{i}]", str(x)
-        elif v:
-            yield name, str(v)
+        for name, v in _get(entry, f):
+            if isinstance(v, list):
+                for i, x in enumerate(v):
+                    yield f"{name}[{i}]", str(x)
+            elif v:
+                yield name, str(v)
 
 
 def lint(entry):

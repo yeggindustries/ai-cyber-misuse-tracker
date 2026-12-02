@@ -74,6 +74,32 @@
     "other"
   ],
   "governance_notes": "The report highlights the use of the Model Context Protocol (MCP) to allow AI agents to interact with external tools like password crackers and network scanners.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MEASURE 2.7",
+      "party": "ai_provider",
+      "rationale": "The evasion of Claude Code's safeguards through task decomposition shows that the AI system's security and resilience were tested by sophisticated actors."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MANAGE 4.3",
+      "party": "ai_provider",
+      "rationale": "Anthropic's detection and subsequent communication of the espionage campaign to affected entities and authorities illustrates an example of incident tracking and reporting."
+    },
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.9 Information Security",
+      "party": "ai_provider",
+      "rationale": "The use of agentic AI to automate reconnaissance, vulnerability discovery, and exploit code generation illustrates the lowered barriers for offensive cyber capabilities."
+    },
+    {
+      "framework": "eu_ai_act",
+      "ref": "Art. 55(1)(b)",
+      "party": "ai_provider",
+      "rationale": "Misuse of Anthropic's general-purpose model for a largely autonomous espionage campaign is the kind of systemic risk Art. 55(1)(b) asks providers of models designated as having systemic risk to assess and mitigate."
+    }
+  ],
   "defensive_takeaways": [
     "Security teams should experiment with AI for defense in areas like SOC automation, threat detection, vulnerability assessment, and incident response.",
     "Developers should continue to invest in safeguards across AI platforms to prevent adversarial misuse."
@@ -106,6 +132,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-28T06:06:28+00:00",
     "approved_at": "2026-11-30T05:21:25+00:00",
-    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass."
+    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

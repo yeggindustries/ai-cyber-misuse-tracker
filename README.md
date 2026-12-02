@@ -7,7 +7,7 @@ governance frameworks it bears on. Summaries stay at policy level and never incl
 Maintained by **Christopher Witkowski**, a security practitioner. This is a personal project. It is not affiliated
 with or endorsed by any employer, and the views and assessments in it are the maintainer's own.
 
-**Browse:** [docs/TRACKER.md](docs/TRACKER.md) · [statistics](docs/STATS.md) · [CSV](docs/entries.csv) · [JSON](docs/entries.json) · [schema](schema/entry.schema.json)
+**Browse:** [docs/TRACKER.md](docs/TRACKER.md) · [statistics](docs/STATS.md) · [framework crosswalk](docs/FRAMEWORKS.md) · [CSV](docs/entries.csv) · [JSON](docs/entries.json) · [schema](schema/entry.schema.json)
 
 ## What an entry records
 
@@ -20,13 +20,14 @@ with or endorsed by any employer, and the views and assessments in it are the ma
 | `ai.autonomy` | Advisory → human-in-the-loop → partly agentic → largely autonomous |
 | `ai.access_mode` | Consumer app, API, coding agent, local open weights, fine-tuned to remove safeguards, criminal LLM service, embedded in malware |
 | `ai.providers`, `ai.models` | As named in the source |
-| `techniques` | ATT&CK tactics, plus ATT&CK and MITRE ATLAS technique IDs where confident |
+| `techniques` | ATT&CK tactics (published with their TA IDs), plus ATT&CK and MITRE ATLAS technique IDs where the source supports them |
 | `targets` | Sectors, regions and scale |
 | `impact` | Outcome (attempted → successful, or disrupted before impact) and severity |
 | `safeguards` | How model safeguards were bypassed, as a category only (jailbreak, task decomposition, pretext, safeguards removed…), and whether they held |
 | `provider_response` | Accounts banned, safeguards updated, public disclosure, indicators shared, law-enforcement referral |
 | `assessment` | Uplift (none → significant) with a one-sentence rationale, and novelty (faster, at scale, or new) |
 | `governance_hooks` | EU AI Act GPAI duties, California SB 53, lab frontier frameworks, NIST AI RMF, incident reporting, post-quantum migration, disclosure norms, export controls, sanctions, open-weights policy… |
+| `frameworks` | The maintainer's mapping to NIST AI RMF, NIST AI 600-1, NIST CSF 2.0, the EU AI Act and ISO/IEC 42001 control objectives: which practice or obligation the event tests, for whom (AI provider, AI deployer, defender or public authority), and why. A mapping is not a finding that anyone breached a framework. See the [crosswalk](docs/FRAMEWORKS.md). |
 | `defensive_takeaways` | Up to four policy- or defender-level lessons |
 | `evidence` | Verification status and an **Admiralty rating** (source reliability A–F, information credibility 1–6) |
 | `sources` | Every claim links to a public source |
@@ -66,6 +67,15 @@ PDF advisories (FBI FLASH, CISA, CERT-EU) directly; without it, PDFs need `--tex
 .\run.ps1                                  # weekly: collect + draft + rebuild docs
 python -m tracker review                   # approve / edit / reject each draft
 python -m tracker render                   # rebuild docs after reviewing
+```
+
+Framework mappings are drafted separately, after an entry is approved:
+
+```powershell
+python -m tracker map ACMT-2026-0042       # or --all for every entry without mappings
+# review data/mappings/REVIEW.md, edit data/mappings/<ID>.json as needed, then:
+python -m tracker map --apply ACMT-2026-0042
+python -m tracker render
 ```
 
 Other commands:

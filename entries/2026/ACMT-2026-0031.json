@@ -71,6 +71,26 @@
     "platform_policy"
   ],
   "governance_notes": "Real-world evidence that the human-plus-agent hand-off model is routine, not experimental. The detectable fingerprints suggest current agents trade stealth for speed, which may not last.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.9 Information Security",
+      "party": "ai_provider",
+      "rationale": "The deployment of autonomous agents for offensive cyber activities shows how generative AI lowers the barriers for automated vulnerability discovery and exploitation."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "DE.CM",
+      "party": "defender",
+      "rationale": "The use of autonomous AI agents to perform rapid reconnaissance and lateral movement illustrates the need for continuous monitoring to detect high-speed automated actions."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "RS.CO",
+      "party": "defender",
+      "rationale": "The report highlights how attackers use AI to accelerate incident response timelines, testing the ability of defenders to communicate and coordinate during rapid-scale attacks."
+    }
+  ],
   "defensive_takeaways": [
     "Find and remove web shells and patch exposed web applications; every observed campaign started there.",
     "Alert on machine-speed command bursts and AI-style artefacts in command lines."
@@ -98,6 +118,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T21:10:03+00:00",
     "approved_at": "2026-11-30T21:25:41+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

@@ -65,6 +65,32 @@
     "platform_policy"
   ],
   "governance_notes": "The research highlights risks in the AI supply chain, specifically regarding the trust placed in third-party datasets and open-weight model checkpoints.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "GOVERN 6",
+      "party": "ai_deployer",
+      "rationale": "Organisations that adopt third-party fine-tuned models need supply-chain policies that cover post-training backdoors."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MEASURE 2.6",
+      "party": "ai_provider",
+      "rationale": "The research illustrates how post-training supply chain attacks can compromise model safety, testing the need for regular safety risk evaluations."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MEASURE 2.7",
+      "party": "ai_provider",
+      "rationale": "This evaluation shows that backdoors in fine-tuned checkpoints or datasets can evade standard security assessments and impact system resilience."
+    },
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.12 Value Chain and Component Integration",
+      "party": "ai_deployer",
+      "rationale": "Shows that fine-tuned checkpoints or datasets from third parties can carry hidden behaviour that hijacks coding agents, a value-chain risk for anyone integrating them."
+    }
+  ],
   "defensive_takeaways": [
     "Verify dataset integrity using cryptographic hashes.",
     "Inspect training examples for actions that do not follow from the associated request.",
@@ -93,6 +119,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T05:24:56+00:00",
     "approved_at": "2026-11-30T17:23:22+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass."
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

@@ -74,6 +74,26 @@
     "other"
   ],
   "governance_notes": "The report highlights the use of AI to scale and refine influence operations that closely resemble pre-AI tactics but with increased efficiency and linguistic fluency.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MANAGE 4.3",
+      "party": "ai_provider",
+      "rationale": "The provider's actions of banning accounts and sharing information with authorities illustrate an example of incident tracking, response, and communication."
+    },
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.8 Information Integrity",
+      "party": "ai_provider",
+      "rationale": "Shows generative AI raising the scale and fluency of state-linked influence operations run through fake front organisations."
+    },
+    {
+      "framework": "eu_ai_act",
+      "ref": "Art. 55(1)(b)",
+      "party": "ai_provider",
+      "rationale": "Misuse of OpenAI's general-purpose model for state-linked influence operations is the kind of systemic risk Art. 55(1)(b) asks providers of models designated as having systemic risk to assess and mitigate."
+    }
+  ],
   "defensive_takeaways": [
     "Threat actors are using AI to create and manage complex 'false front' entities, such as fake think tanks and journalist personas, to inject content into mainstream media. AI is also being used to automate internal reporting and refine the linguistic style of deceptive content. The use of VPNs to bypass geographic restrictions is a common tactic. Organizations should be aware that AI-enabled influence operations can achieve significant reach by targeting mainstream media outlets rather than just social media."
   ],
@@ -101,6 +121,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-28T05:58:59+00:00",
     "approved_at": "2026-11-30T05:21:23+00:00",
-    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass."
+    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

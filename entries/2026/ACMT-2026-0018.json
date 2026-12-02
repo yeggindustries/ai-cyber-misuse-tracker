@@ -64,6 +64,26 @@
     "platform_policy"
   ],
   "governance_notes": "Distillation is a route around chip export controls and around safeguards: capabilities can be copied without the safety work. OpenAI shared indicators through the Frontier Model Forum and government channels, an example of industry incident sharing. Dario Amodei's September essay also calls for action on unauthorised distillation.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MEASURE 2.7",
+      "party": "ai_provider",
+      "rationale": "The event illustrates how an AI provider can be targeted by adversarial distillation to extract protected reasoning, testing the resilience of the model's security architecture."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MANAGE 4.3",
+      "party": "ai_provider",
+      "rationale": "OpenAI's actions in banning accounts and sharing indicators with government channels and industry forums show an example of incident tracking, response, and communication."
+    },
+    {
+      "framework": "eu_ai_act",
+      "ref": "Art. 55(1)(d)",
+      "party": "ai_provider",
+      "rationale": "A coordinated campaign to extract a frontier model's hidden reasoning tests the cybersecurity protection Art. 55(1)(d) requires for systemic-risk models."
+    }
+  ],
   "defensive_takeaways": [
     "Providers exposing hidden or encrypted reasoning should treat replay and cross-conversation extraction as an attack class.",
     "Coordinated account clusters, not single accounts, are the unit to detect and disrupt."
@@ -91,6 +111,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T18:57:17+00:00",
     "approved_at": "2026-11-30T19:56:49+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

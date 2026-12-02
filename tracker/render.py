@@ -5,6 +5,7 @@ from collections import Counter
 from urllib.parse import quote
 
 from .common import DOCS, ENTRIES, is_web_url, load_json, save_json, taxonomy, today
+from .frameworks import tactic_ids
 from .schema import write_schema_file
 
 # Entry text is drafted by a model from untrusted pages, so it is published as inert text: no links,
@@ -40,7 +41,8 @@ def tracker_md(entries):
         "# AI Cyber Misuse Tracker",
         "",
         f"{len(entries)} reviewed entries · updated {today()} · [statistics](STATS.md) · "
-        "[CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)",
+        "[framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · "
+        "[schema](../schema/entry.schema.json)",
         "",
         "Every entry was drafted from a public source and checked by a human reviewer. Summaries are written "
         "at policy level and deliberately leave out technique details.",
@@ -65,6 +67,12 @@ def tracker_md(entries):
             lines += ["Defensive takeaways: " + "; ".join(_md(x) for x in e["defensive_takeaways"]), ""]
         if e.get("governance_notes"):
             lines += ["Governance: " + _md(e["governance_notes"]), ""]
+        if e.get("frameworks"):
+            lines += ["Frameworks: " + "; ".join(f"{_md(m['ref'])} ({m['party'].replace('_', ' ')})"
+                                                 for m in e["frameworks"]) + " · [crosswalk](FRAMEWORKS.md)", ""]
+        tids = tactic_ids(e)
+        if tids:
+            lines += ["ATT&CK tactics: " + ", ".join(tids), ""]
         lines += ["Sources: " + ", ".join(_link(s.get("publisher") or s["url"], s["url"]) for s in e["sources"]), ""]
     return "\n".join(lines) + "\n"
 
@@ -97,15 +105,61 @@ def stats_md(entries):
     return "\n".join(lines)
 
 
+def frameworks_md(entries):
+    """Crosswalk: which framework practices and obligations the tracked events bear on, and ATT&CK tactic coverage."""
+    t = taxonomy()
+    mapped = [e for e in entries if e.get("frameworks")]
+    lines = [
+        "# Framework crosswalk",
+        "",
+        f"{len(mapped)} of {len(entries)} entries mapped · updated {today()} · [tracker](TRACKER.md) · [statistics](STATS.md)",
+        "",
+        "Each mapping is the maintainer's reading of which AI governance practice or obligation an event bears on, "
+        "and for whom. It shows what the event tests or illustrates. It is not a finding that any organization "
+        "breached a framework or law. Framework titles are paraphrased; ISO/IEC 42001 is mapped at control-objective "
+        "level only, because its text is copyrighted. EU AI Act references are to Regulation (EU) 2024/1689 as published.",
+        "",
+        "Parties: " + "; ".join(f"**{k.replace('_', ' ')}**: {v}" for k, v in t["framework_party"].items()) + ".",
+        "",
+    ]
+    for fw, about in t["frameworks"].items():
+        rows = []
+        for ref, desc in t[fw].items():
+            hits = [(e, m) for e in mapped for m in e["frameworks"] if m["framework"] == fw and m["ref"] == ref]
+            if hits:
+                ids = ", ".join(sorted({e["id"] for e, _ in hits}))
+                parties = ", ".join(sorted({m["party"].replace("_", " ") for _, m in hits}))
+                rows.append(f"| {_md(ref)} | {_md(desc)} | {len({e['id'] for e, _ in hits})} | {parties} | {ids} |")
+        lines += [f"## {_md(about)}", ""]
+        if rows:
+            lines += ["| Ref | Practice or obligation | Entries | Parties | Entry IDs |", "|---|---|---|---|---|"] + rows
+        else:
+            lines.append("No entries mapped yet.")
+        lines.append("")
+    tac = Counter(x for e in entries for x in tactic_ids(e))
+    names = {v.split()[-1]: k for k, v in t["tactics"].items() if v.startswith("ATT&CK ")}
+    lines += ["## MITRE ATT&CK tactics", "",
+              "Derived from each entry's tactics. Technique ids are recorded only where the source names them.", "",
+              "| Tactic id | Tactic | Entries |", "|---|---|---|"]
+    lines += [f"| {tid} | {names.get(tid, '').replace('-', ' ')} | {n} |" for tid, n in tac.most_common()]
+    lines += ["", "## Mappings by entry", "", "| ID | Entry | Ref | Party | Rationale |", "|---|---|---|---|---|"]
+    for e in mapped:
+        for m in e["frameworks"]:
+            lines.append(f"| {_md(e['id'])} | {_md(e['title'])} | {_md(m['ref'])} | {m['party'].replace('_', ' ')} | "
+                         f"{_md(m['rationale'])} |")
+    return "\n".join(lines) + "\n"
+
+
 def run():
     entries = load_entries()
     write_schema_file()
     (DOCS / "TRACKER.md").write_text(tracker_md(entries), encoding="utf-8")
     (DOCS / "STATS.md").write_text(stats_md(entries), encoding="utf-8")
+    (DOCS / "FRAMEWORKS.md").write_text(frameworks_md(entries), encoding="utf-8")
     save_json(DOCS / "entries.json", entries)
     cols = ["id", "reported", "title", "scope", "capability_domain", "actor_type", "actor_name", "country", "ai_roles", "autonomy",
-            "access_mode", "providers", "tactics", "attack", "atlas", "outcome", "severity", "uplift", "novelty",
-            "verification", "admiralty", "governance_hooks", "source_url"]
+            "access_mode", "providers", "tactics", "attack_tactic_ids", "attack", "atlas", "outcome", "severity", "uplift",
+            "novelty", "verification", "admiralty", "governance_hooks", "frameworks", "source_url"]
     with open(DOCS / "entries.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(cols)
@@ -115,10 +169,13 @@ def run():
                         ";".join(e.get("capability_domain", [])), a.get("type"),
                         a.get("name_as_reported"), a.get("attributed_country"), ";".join(ai.get("roles", [])),
                         ai.get("autonomy"), ai.get("access_mode"), ";".join(ai.get("providers", [])),
-                        ";".join(te.get("tactics", [])), ";".join(te.get("attack", [])), ";".join(te.get("atlas", [])),
+                        ";".join(te.get("tactics", [])), ";".join(tactic_ids(e)),
+                        ";".join(te.get("attack", [])), ";".join(te.get("atlas", [])),
                         (e.get("impact") or {}).get("outcome"), (e.get("impact") or {}).get("severity"),
                         (e.get("assessment") or {}).get("uplift"), (e.get("assessment") or {}).get("novelty"),
                         (e.get("evidence") or {}).get("verification"), (e.get("evidence") or {}).get("admiralty"),
-                        ";".join(e.get("governance_hooks", [])), e["sources"][0]["url"]])
-    print(f"Render: {len(entries)} entries -> docs/TRACKER.md, docs/STATS.md, docs/entries.csv, docs/entries.json")
+                        ";".join(e.get("governance_hooks", [])),
+                        ";".join(f"{m['ref']} ({m['party']})" for m in e.get("frameworks", [])), e["sources"][0]["url"]])
+    print(f"Render: {len(entries)} entries -> docs/TRACKER.md, docs/STATS.md, docs/FRAMEWORKS.md, docs/entries.csv, "
+          "docs/entries.json")
     return len(entries)

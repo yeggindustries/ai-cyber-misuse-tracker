@@ -64,6 +64,26 @@
     "lab_frontier_framework"
   ],
   "governance_notes": "The researchers followed responsible disclosure procedures, sharing findings with NIST and other industry partners before public release. They also introduced 'CryptanalysisBench' to help others evaluate LLM cryptanalytic capabilities.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MAP 3",
+      "party": "ai_provider",
+      "rationale": "The use of Claude to discover cryptographic weaknesses demonstrates how AI capabilities are understood against benchmarks like CryptanalysisBench."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MEASURE 2.6",
+      "party": "ai_provider",
+      "rationale": "The research illustrates how frontier models can be evaluated for safety risks by identifying cryptographic flaws that have escaped human review."
+    },
+    {
+      "framework": "eu_ai_act",
+      "ref": "Art. 55(1)(a)",
+      "party": "ai_provider",
+      "rationale": "A frontier lab measuring its own model's ability to find cryptographic weaknesses is the kind of model evaluation Art. 55(1)(a) requires of systemic-risk model providers."
+    }
+  ],
   "defensive_takeaways": [
     "AI models can be used to discover flaws in cryptographic algorithms at a research level.",
     "The speed of AI-driven cryptanalysis could potentially outpace human researchers' ability to verify and triage vulnerabilities."
@@ -90,6 +110,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T03:56:49+00:00",
     "approved_at": "2026-11-30T05:21:24+00:00",
-    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass."
+    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

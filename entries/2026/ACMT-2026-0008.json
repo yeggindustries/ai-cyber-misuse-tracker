@@ -75,6 +75,38 @@
     "disclosure_norms"
   ],
   "governance_notes": "First lab release we track that the developer itself rates Critical for cyber under its frontier framework; OpenAI's response is gated access (vetted customers, allowlisting, monitoring) rather than withholding the model. The Dragos evaluation is a concrete data point on lowered skill floors for OT reconnaissance.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "GOVERN 4.3",
+      "party": "ai_provider",
+      "rationale": "The public disclosure of vulnerabilities found by GPT-6 Cyber illustrates how providers enable testing, incident identification, and information sharing."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MAP 3",
+      "party": "ai_provider",
+      "rationale": "OpenAI's classification of GPT-6 Cyber as 'Critical' under its Preparedness Framework shows how the provider understands and benchmarks AI capabilities against safety goals."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MEASURE 2.6",
+      "party": "ai_provider",
+      "rationale": "The evaluation of GPT-6 Cyber's ability to discover and validate vulnerabilities illustrates the provider's practice of regularly evaluating AI systems for safety risks."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MANAGE 1.3",
+      "party": "ai_provider",
+      "rationale": "Limiting a model rated Critical for cybersecurity to approved customers is a documented response to a high-priority misuse risk."
+    },
+    {
+      "framework": "eu_ai_act",
+      "ref": "Art. 55(1)(b)",
+      "party": "ai_provider",
+      "rationale": "Gated access to a frontier model rated Critical for cyber capability is an example of the systemic-risk mitigation Art. 55(1)(b) asks of systemic-risk model providers."
+    }
+  ],
   "defensive_takeaways": [
     "The emergence of frontier models capable of autonomous vulnerability discovery and exploit development poses a significant risk to software security. Organizations should monitor for AI-enabled reconnaissance on critical infrastructure systems.",
     "OpenAI's approach of using 'Daybreak Red' and 'Daybreak Blue' platforms with specific alignment training is a notable example of how providers are managing the risks of high-capability cyber models."
@@ -109,6 +141,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T05:27:27+00:00",
     "approved_at": "2026-11-30T17:23:22+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass. Source added 2026-11-30: OpenAI, \"A thousand fewer paths to root\"."
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass. Source added 2026-11-30: OpenAI, \"A thousand fewer paths to root\".",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

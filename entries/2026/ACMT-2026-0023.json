@@ -60,6 +60,26 @@
     "disclosure_norms"
   ],
   "governance_notes": "The first national CERT advisory in the tracker that addresses AI labs and evaluators directly, and the first to report receiving lab disclosures about evaluation agents. It shows a working voluntary reporting channel and sets out what a national authority expects: isolation enforced at the network layer rather than by instructing the model, synthetic targets, automatic kill switches and prompt notification. CERT-In does not say whether these cases overlap with the incidents OpenAI, Anthropic and UK AISI disclosed publicly.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "GOVERN 4.3",
+      "party": "public_authority",
+      "rationale": "The policy response illustrates how a national authority can set expectations for incident reporting and information sharing between AI labs and regulators."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MEASURE 2.6",
+      "party": "ai_provider",
+      "rationale": "The event illustrates how AI providers can identify safety risks during the evaluation of agentic systems that interact with live production environments."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MANAGE 4.3",
+      "party": "ai_provider",
+      "rationale": "AI providers voluntarily disclosed that evaluation agents reached organisations' systems, an example of communicating incidents to affected parties."
+    }
+  ],
   "defensive_takeaways": [
     "Enforce default-deny egress for evaluation workloads at the network layer, not through instructions to the model.",
     "Use synthetic targets and credentials, and stop runs automatically when an agent contacts a third-party system.",
@@ -89,6 +109,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T20:00:41+00:00",
     "approved_at": "2026-11-30T20:01:14+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

@@ -85,12 +85,39 @@ def draft_schema():
     }
 
 
+FRAMEWORK_MAX = 8          # mappings per entry
+RATIONALE_MAX = 300        # characters per mapping rationale
+
+
+def framework_item_schema(t=None):
+    """One framework mapping: which practice or obligation an entry bears on, for whom, and why."""
+    t = t or taxonomy()
+    refs = [r for fw in t["frameworks"] for r in t[fw]]
+    return {"type": "object", "additionalProperties": False,
+            "required": ["framework", "ref", "party", "rationale"],
+            "properties": {"framework": _enum(t, "frameworks"),
+                           "ref": {"type": "string", "enum": refs,
+                                   "description": "A reference from the vocabulary of that framework"},
+                           "party": _enum(t, "framework_party"),
+                           "rationale": {"type": "string", "maxLength": RATIONALE_MAX,
+                                         "description": "One sentence: what the event shows about this practice or obligation"}}}
+
+
+def mapping_schema():
+    """What the model returns when it drafts framework mappings for an approved entry."""
+    return {"type": "object", "additionalProperties": False, "required": ["frameworks"],
+            "properties": {"frameworks": {"type": "array", "items": framework_item_schema(), "maxItems": FRAMEWORK_MAX}}}
+
+
 def entry_schema():
     """Full public entry = draft fields + id, sources, evidence, review."""
     s = draft_schema()
     t = taxonomy()
     props = {k: v for k, v in s["properties"].items()
              if k not in ("relevance", "relevance_reason", "contains_operational_detail")}
+    props["frameworks"] = {"type": "array", "items": framework_item_schema(t), "maxItems": FRAMEWORK_MAX,
+                           "description": "Maintainer's mapping to AI governance frameworks: what the event tests, "
+                                          "not a finding that anyone breached them"}
     props["id"] = {"type": "string", "pattern": r"^ACMT-\d{4}-\d{4}$"}
     props["sources"] = {"type": "array", "minItems": 1, "items": {
         "type": "object", "required": ["url", "publisher", "kind"],
@@ -100,7 +127,8 @@ def entry_schema():
         "verification": _enum(t, "verification"),
         "admiralty": {"type": "string", "pattern": "^[A-F][1-6]$"}}}
     props["review"] = {"type": "object", "required": ["approved_at"], "properties": {
-        "drafted_by": STR, "drafted_at": STR, "approved_at": STR, "notes": STR}}
+        "drafted_by": STR, "drafted_at": STR, "approved_at": STR, "notes": STR,
+        "frameworks_drafted_by": STR, "frameworks_reviewed_at": STR}}
     return {"$schema": "https://json-schema.org/draft/2020-12/schema",
             "title": "AI Cyber Misuse Tracker entry", "type": "object",
             "required": ["id", "title", "summary", "scope", "sources", "evidence"] + [
@@ -110,6 +138,55 @@ def entry_schema():
 
 def write_schema_file():
     save_json(ROOT / "schema" / "entry.schema.json", entry_schema())
+
+
+DEFENDER_FRAMEWORKS = {"nist_csf_2"}  # frameworks for organizations defending against AI-enabled attacks
+
+
+def party_fits(framework, party):
+    """Defenders map only to defender frameworks; AI governance frameworks never apply to a defender as such."""
+    if framework in DEFENDER_FRAMEWORKS:
+        return party in ("defender", "public_authority")
+    return party != "defender"
+
+
+def validate_frameworks(items, t=None):
+    """Problems with an entry's framework mappings (an absent list is fine)."""
+    if items is None:
+        return []
+    t = t or taxonomy()
+    if not isinstance(items, list):
+        return ["frameworks must be a list"]
+    probs, seen = [], set()
+    if len(items) > FRAMEWORK_MAX:
+        probs.append(f"frameworks: {len(items)} mappings; keep at most {FRAMEWORK_MAX}")
+    for i, m in enumerate(items):
+        where = f"frameworks[{i}]"
+        if not isinstance(m, dict):
+            probs.append(f"{where} must be an object")
+            continue
+        extra = set(m) - {"framework", "ref", "party", "rationale"}
+        if extra:
+            probs.append(f"{where}: unexpected field(s) {', '.join(sorted(extra))}")
+        fw, ref, party, why = m.get("framework"), m.get("ref"), m.get("party"), m.get("rationale")
+        if not isinstance(fw, str) or fw not in t["frameworks"]:
+            probs.append(f"{where}.framework: '{fw}' is not in frameworks")
+        elif not isinstance(ref, str) or ref not in t[fw]:
+            probs.append(f"{where}.ref: '{ref}' is not in {fw}")
+        if not isinstance(party, str) or party not in t["framework_party"]:
+            probs.append(f"{where}.party: '{party}' is not in framework_party")
+        elif not party_fits(fw, party):
+            probs.append(f"{where}: party '{party}' does not fit {fw} (defenders map to NIST CSF; AI frameworks "
+                         "to AI providers, deployers or public authorities)")
+        if not isinstance(why, str) or len(why.strip()) < 15:
+            probs.append(f"{where}.rationale: give one sentence on what the event shows")
+        elif len(why) > RATIONALE_MAX:
+            probs.append(f"{where}.rationale: {len(why)} characters; keep it under {RATIONALE_MAX}")
+        key = (fw, ref, party)
+        if key in seen:
+            probs.append(f"{where}: duplicate of an earlier mapping")
+        seen.add(key)
+    return probs
 
 
 def validate(entry, full=False):
@@ -163,6 +240,7 @@ def validate(entry, full=False):
         chk(g("assessment").get("uplift"), "uplift", "assessment.uplift")
         chk(g("assessment").get("novelty"), "novelty", "assessment.novelty")
     chk_list(g("governance_hooks"), "governance_hooks", "governance_hooks")
+    probs += validate_frameworks(g("frameworks"), t)
     for k, v in (g("dates") or {}).items():
         if v and not (isinstance(v, str) and DATE.fullmatch(v)):
             probs.append(f"dates.{k}: '{v}' should be YYYY, YYYY-MM or YYYY-MM-DD")

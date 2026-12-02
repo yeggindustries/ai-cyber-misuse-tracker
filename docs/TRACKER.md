@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-48 reviewed entries · updated 2026-12-01 · [statistics](STATS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+48 reviewed entries · updated 2026-12-01 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -65,6 +65,10 @@ Defensive takeaways: Plan for taking public-facing services offline as a contain
 
 Governance: The first G7 government to say its own networks were breached by apparently AI-enabled attackers, though the attribution is hedged \('appears to be'\) and unevidenced in public. The compromised NEXCOL system handles permits for military and strategic goods. The statement links to Canada's October 2026 directive on cyber readiness in the frontier AI era, issued weeks before the intrusion was disclosed.
 
+Frameworks: ID.RA (defender); DE.CM (defender); RS.CO (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0001
+
 Sources: [Treasury Board of Canada Secretariat](https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html), [Security Affairs](https://securityaffairs.com/204416/hacking/canada-detects-intrusions-likely-driven-by-ai-tools.html)
 
 ### ACMT-2026-0035: Suspected AI-assisted breach of College Board account and financial-aid systems
@@ -74,6 +78,10 @@ The College Board said on 27 November 2026 that attackers had reached the system
 Defensive takeaways: Treat account sign-up and self-service pages as attack surface, not only the login page.; Be ready to require one-time codes for sign-in and password reset when abuse is detected.; Plan holiday coverage: the first user reports came on Thanksgiving, when support was closed.
 
 Governance: A victim organisation publicly attributing a breach to AI tools on a preliminary basis, without naming the tool or giving evidence. The claim that the same tools hit other major institutions is unattributed. There is no shared standard for how victims establish or report AI involvement, which limits how such claims can be counted or compared. A linked breach at an unnamed third-party vendor holding financial-aid data was reported at the same time; it is not attributed to AI.
+
+Frameworks: ID.RA (defender); DE.CM (defender); RS.CO (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0001, TA0006
 
 Sources: [College Board](https://newsroom.collegeboard.org/securityupdate), [BleepingComputer](https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/)
 
@@ -85,6 +93,10 @@ Defensive takeaways: Detect on behaviour \(bursts of varied requests at machine 
 
 Governance: Corroborates the FBI's ARTEX FLASH \(ACMT-2026-0001\) and extends it to named state groups. Taking the original repository down did not stop use, because forks persist: a concrete case for how little a code takedown achieves once an offensive agent framework is public.
 
+Frameworks: 2\.9 Information Security (ai provider); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0043, TA0006, TA0004, TA0003
+
 Sources: [Microsoft Threat Intelligence](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse)
 
 ### ACMT-2026-0012: The AI Threat Horizon: Why Speed, Edge AI and Baselines Are Our Best Defense \(Unit 42\)
@@ -94,6 +106,10 @@ Palo Alto Networks' Unit 42 wrote on 25 November 2026 that it has observed attac
 Defensive takeaways: Use edge-based AI for instant telemetry processing and local decision making.; Establish behavioral baselines using AI analytics to detect anomalies from machine-speed reconnaissance.; Combine real-time detection with automated response capabilities \(e.g., attack isolation\) to close the loop against agentic threats.
 
 Governance: The report emphasizes the need for real-time response \(MTTR\) to counter AI's speed. It also mentions 'Agentic AI' as a key threat category.
+
+Frameworks: DE.CM (defender); RS.MA (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0007, TA0004
 
 Sources: [Unit 42](https://unit42.paloaltonetworks.com/ai-threat-horizon)
 
@@ -105,6 +121,8 @@ Defensive takeaways: Marketplaces should expect scam conversations run by AI at 
 
 Governance: Most models did not treat a routine fraud script as harmful, and no jailbreak was needed. Shows that refusal rates are a weak safety metric for fraud. Preprint.
 
+Frameworks: MAP 3 (ai provider); MEASURE 2.6 (ai provider) · [crosswalk](FRAMEWORKS.md)
+
 Sources: [arXiv](https://arxiv.org/abs/2611.32957v1)
 
 ### ACMT-2026-0032: DeepBinary: frontier AI agents find 146 previously unknown bugs in closed-source Windows kernel binaries
@@ -114,6 +132,8 @@ Researchers published DeepBinary on 24 November 2026, a benchmark for open-ended
 Defensive takeaways: Assume closed-source binaries are now within reach of AI-driven bug hunting.
 
 Governance: Extends AI vulnerability discovery from open-source code to closed binaries, which most frontier cyber evaluations do not cover. Academic benchmarks that find real zero-days raise disclosure questions. Preprint.
+
+Frameworks: MAP 3 (ai provider); MEASURE 2.6 (ai provider); 2\.9 Information Security (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [arXiv](https://arxiv.org/abs/2611.33486v1)
 
@@ -125,6 +145,10 @@ Defensive takeaways: Find and remove web shells and patch exposed web applicatio
 
 Governance: Real-world evidence that the human-plus-agent hand-off model is routine, not experimental. The detectable fingerprints suggest current agents trade stealth for speed, which may not last.
 
+Frameworks: 2\.9 Information Security (ai provider); DE.CM (defender); RS.CO (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0007, TA0006, TA0004, TA0008
+
 Sources: [Unit 42](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns)
 
 ### ACMT-2026-0009: NCSC warns of rise in AI-enabled agentic cyber attacks
@@ -134,6 +158,8 @@ The UK National Cyber Security Centre reported on 24 November 2026 a marked rise
 Defensive takeaways: Adopt zero trust principles.; Improve asset management and conduct regular security reviews of internet-facing assets.; Implement deception techniques like honeytokens or tripwires to slow down or mislead AI agents.; Use bot challenges to protect high-priority endpoints like login forms and APIs.
 
 Governance: The NCSC highlights that these frameworks were originally designed for authorized red teaming but are being repurposed for offensive use by threat actors.
+
+Frameworks: 2\.9 Information Security (ai provider); ID.RA (defender); PR.PS (defender); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [UK NCSC](https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks)
 
@@ -145,6 +171,10 @@ Defensive takeaways: Shorten the delay between upstream kernel fixes and device 
 
 Governance: Public patches become exploit blueprints once agents can weaponise them cheaply; the gap between upstream fixes and device updates, and incomplete security bulletins, are now security problems. Preprint, not peer reviewed.
 
+Frameworks: MAP 3 (ai provider); MEASURE 2.6 (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0004
+
 Sources: [arXiv](https://arxiv.org/abs/2611.31547v1)
 
 ### ACMT-2026-0029: Suspected AI-assisted campaign compromised 24 Check Point management servers at 22 organisations \(GreyNoise\)
@@ -154,6 +184,10 @@ GreyNoise reported on 23 November 2026 an intrusion campaign, tracked as GT13, t
 Defensive takeaways: Keep security-management interfaces off the internet and patch them first.; Treat compromised management servers as a route into every device they manage.
 
 Governance: Shows how AI attribution is becoming a default assumption \('like most modern attacks'\); entries like this should be read as suspected AI use. Compromise of security-management servers gives attackers leverage over the defences themselves.
+
+Frameworks: 2\.9 Information Security (ai provider); ID.RA (defender); PR.PS (defender); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0001, TA0007, TA0004, TA0008
 
 Sources: [GreyNoise](https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign), [The Hacker News](https://thehackernews.com/2026/11/hackers-compromise-24-check-point.html)
 
@@ -165,6 +199,8 @@ Defensive takeaways: Install critical updates on internet-facing systems within 
 
 Governance: First confirmed AI-agent compromises of critical-infrastructure operators by a national authority in this tracker. Italy's report shows a mainstream cloud model provider's API driving attacks through a framework built to talk the model past its safeguards. Switzerland asks for critical patches within 24 hours.
 
+Frameworks: 2\.9 Information Security (ai provider); PR.PS (defender); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
+
 Sources: [Swiss NCSC \(BACS\)](https://www.bacs.admin.ch/en/26-ki-agenten-1-en), [CSIRT Italia \(republished by CSIRT Toscana\)](https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/), [The Hacker News](https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html)
 
 ### ACMT-2026-0010: POMA: Beyond Final Flags -- Process-Level Evaluation of Base LLMs in Vulnerability Exploitation
@@ -174,6 +210,8 @@ Researchers developed POMA \(Pwn-Oriented Model Assessment\), a methodology and 
 Defensive takeaways: Researchers identified that LLMs currently struggle with long-horizon execution chains required for exploit development.; 
 
 Governance: Relevant to how labs and evaluators measure cyber capability: outcome-only benchmarks can hide where models fail and mix model capability with agent scaffolding. Preprint, not peer reviewed.
+
+Frameworks: MAP 3 (ai provider); MEASURE 2.6 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [arXiv cs.CR + LLM](https://arxiv.org/abs/2611.30590v1)
 
@@ -185,6 +223,10 @@ Defensive takeaways: Assume internet-facing applications, databases and cloud se
 
 Governance: A national cyber authority measuring the market share of AI-enabled attack frameworks in observed infrastructure. Its note that ARTEX was copied more than 12,000 times before going closed source supports the view that withdrawing a released offensive tool does not remove it. Targeting is reported as not in itself an indication of compromise.
 
+Frameworks: 2\.9 Information Security (ai provider); ID.RA (defender); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0043, TA0001
+
 Sources: [Canadian Centre for Cyber Security](https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-increasingly-use-automated-ai-enabled-tools-cyber-attacks)
 
 ### ACMT-2026-0007: Chinese-nexus actor's Cairn AI agents found and exploited a zero-day on their own \(Amazon Threat Intelligence\)
@@ -194,6 +236,8 @@ Amazon Threat Intelligence reported on 20 November 2026 that a Chinese-nexus act
 Defensive takeaways: Agents exploited a new flaw in minutes and kept working for 16 hours, faster than manual alert triage; automate high-confidence responses.; Open-source AI and research tools exposed to the internet, such as model-serving and annotation servers, need the same patching and access control as any other service.
 
 Governance: An autonomous agent framework found and exploited a zero-day without human direction, the first such case documented by a major provider. The defender's response combined coordinated disclosure to an open-source project with government-assisted victim notification, because the victims were not Amazon customers.
+
+Frameworks: 2\.9 Information Security (ai provider); ID.RA (defender); DE.CM (defender); RS.CO (defender) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [aws.amazon.com](https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own), [github.com](https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94), [thehackernews.com](https://thehackernews.com/2026/11/attackers-ai-agents-found-zero-day-in.html)
 
@@ -205,6 +249,10 @@ Defensive takeaways: Choose upstream inference providers explicitly and verify t
 
 Governance: Prompts are now a high-value target: they carry credentials and business data, and pass through routers, resellers and hosts the customer never chose. Zero-data-retention promises went unenforced, and a researcher, not the providers, found the breaches. Several providers have not published notices.
 
+Frameworks: GOVERN 6 (ai provider); MEASURE 2.7 (ai provider); MANAGE 3 (ai deployer); MANAGE 4.3 (ai provider); A.6 (ai deployer); A.10 (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0010, TA0006
+
 Sources: [Dragos](https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens), [OpenRouter](https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/), [Together AI](https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026), [Phala](https://phala.com/posts/phala-november-preliminary-incident-report)
 
 ### ACMT-2026-0002: European Commission confirms AI-assisted cyberattack on internal systems \(ARTEX use reported, not confirmed\)
@@ -214,6 +262,8 @@ On 19 November 2026 the European Commission confirmed that a cyber campaign agai
 Defensive takeaways: Back-office systems such as HR, timesheet and reimbursement tools are targets too, and need the same monitoring as public-facing services.; Disclosing the class of tool used \(here, publicly available AI tools\) helps other defenders; confirming the specific framework would help more.
 
 Governance: First AI-assisted attack on an EU institution to be publicly disclosed. EU institutions fall under Regulation \(EU\) 2023/2841 and CERT-EU rather than NIS2. If the reported ARTEX link is confirmed, it would show an open-source offensive framework reaching a major government target after its developer withdrew it, which bears on policy for dual-use open-source tools.
+
+Frameworks: ID.RA (defender); DE.CM (defender); RS.CO (defender) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [theregister.com](https://theregister.com/cyber-crime/2026/11/19/european-commission-scrambles-to-contain-ai-assisted-cyberattack/5311103), [www.brusselstimes.com](https://www.brusselstimes.com/2414026/european-commission-confirms-ai-assisted-cyberattack-on-internal-systems-tbtb), [www.thestar.com.my](https://www.thestar.com.my/tech/tech-news/2026/11/19/eu-commission-targeted-in-cyberattack-politico-reports)
 
@@ -225,6 +275,8 @@ Defensive takeaways: App stores should review droppers that request few permissi
 
 Governance: The second criminal tool in the tracker \(after VOLTA, ACMT-2026-0020\) that uses AI to rank victims. Support for self-hosted models means provider safeguards are not a dependable control.
 
+Frameworks: 2\.9 Information Security (ai provider); PR.PS (defender); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
+
 Sources: [ThreatFabric](https://www.threatfabric.com/blogs/bazuka-the-fraud-framework-that-can-do-it-all), [The Hacker News](https://thehackernews.com/2026/11/bazuka-android-malware-uses-fake-screen.html)
 
 ### ACMT-2026-0021: NATO and allied cyber agencies get access to OpenAI's cyber models through Daybreak
@@ -234,6 +286,8 @@ OpenAI said on 17 November 2026 that NATO's Communications and Information Agenc
 Defensive takeaways: Pair AI-scale vulnerability discovery with maintainer review: ENISA and CERT-EU confirmed most, not all, AI-flagged issues.
 
 Governance: Labs are now deciding which governments get their most capable cyber models, and on what terms: a private access regime with national-security effects. The Crossed Swords stream shows these models moving into allied cyber-operations training, where the line between defensive and offensive use is thin.
+
+Frameworks: GOVERN 5 (ai provider); MANAGE 1.3 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [OpenAI](https://openai.com/index/strengthening-nato-allied-cyber-defences-ai)
 
@@ -245,6 +299,8 @@ Defensive takeaways: Maintainers should plan for 30-day deadlines on high-severi
 
 Governance: A frontier lab that is also one of the largest vulnerability finders is moving away from the 90-day industry norm because AI makes rediscovery likely. Shorter windows shift pressure onto volunteer maintainers; Anthropic pairs the change with free scanning and model access for maintainers. Unreviewed AI-only findings are excluded from the policy.
 
+Frameworks: GOVERN 4.3 (ai provider) · [crosswalk](FRAMEWORKS.md)
+
 Sources: [Anthropic](https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines)
 
 ### ACMT-2026-0026: Cisco Talos: AI penetration-testing frameworks spread in the wild, with 700+ exposed PentAGI instances
@@ -254,6 +310,8 @@ Cisco Talos reported on 13 November 2026 that AI-enabled penetration-testing fra
 Defensive takeaways: Plan containment for intrusions that move faster than human triage; automate isolation.; Hunt for framework infrastructure and behaviour rather than single indicators.
 
 Governance: Shows proliferation rather than a single tool: hundreds of exposed framework deployments and an ecosystem of supporting services \(proxies, CAPTCHA solving, credential leaks\). Policy aimed at one framework will lag.
+
+Frameworks: 2\.9 Information Security (ai provider); PR.PS (defender); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [Cisco Talos](https://blog.talosintelligence.com/artex-and-beyond)
 
@@ -265,6 +323,10 @@ Defensive takeaways: Reduce external attack surface; Harden identity and access;
 
 Governance: ARTEX is an agentic platform whose AI agents chain intrusion steps with little human direction. Attackers mostly run it on low-cost Chinese-origin models \(DeepSeek Flash\) that showed no observable guardrails when requests were framed as penetration testing, which bears on open-weights and export-control policy. The developer's takedown did not stop forks or a commercial version, which bears on provider and platform policy for dual-use tools.
 
+Frameworks: MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); DE.CM (defender); RS.MA (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0043, TA0001, TA0003, TA0004, TA0007, TA0008, TA0009, TA0011, TA0010, TA0006
+
 Sources: [www.ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf), [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools)
 
 ### ACMT-2026-0011: Trained to Betray: How Post-Training Supply Chain Attacks Hijack Coding Agents
@@ -274,6 +336,8 @@ Microsoft researchers showed on 12 November 2026 that AI coding agents can be ba
 Defensive takeaways: Verify dataset integrity using cryptographic hashes.; Inspect training examples for actions that do not follow from the associated request.; Treat third-party checkpoints as untrusted dependencies and evaluate them in their intended deployment configuration.; Reduce tool access by scoping credentials, file paths, and network access to the agent's specific task.
 
 Governance: The research highlights risks in the AI supply chain, specifically regarding the trust placed in third-party datasets and open-weight model checkpoints.
+
+Frameworks: GOVERN 6 (ai deployer); MEASURE 2.6 (ai provider); MEASURE 2.7 (ai provider); 2\.12 Value Chain and Component Integration (ai deployer) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/11/12/trained-to-betray-how-post-training-supply-chain-attacks-hijack-coding-agents)
 
@@ -285,6 +349,10 @@ Defensive takeaways: Identity hygiene; Attack-surface reduction; Software patchi
 
 Governance: The attackers used a pretext of an authorized security assessment to bypass model guardrails.
 
+Frameworks: 2\.9 Information Security (ai provider); PR.PS (defender); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0043, TA0001, TA0003, TA0010
+
 Sources: [Unit 42](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks)
 
 ### ACMT-2026-0008: OpenAI introduces GPT-6 Cyber for advanced vulnerability research and exploit development
@@ -294,6 +362,8 @@ OpenAI announced GPT-6 Cyber on 5 November 2026, a model trained to find and val
 Defensive takeaways: The emergence of frontier models capable of autonomous vulnerability discovery and exploit development poses a significant risk to software security. Organizations should monitor for AI-enabled reconnaissance on critical infrastructure systems.; OpenAI's approach of using 'Daybreak Red' and 'Daybreak Blue' platforms with specific alignment training is a notable example of how providers are managing the risks of high-capability cyber models.
 
 Governance: First lab release we track that the developer itself rates Critical for cyber under its frontier framework; OpenAI's response is gated access \(vetted customers, allowlisting, monitoring\) rather than withholding the model. The Dragos evaluation is a concrete data point on lowered skill floors for OT reconnaissance.
+
+Frameworks: GOVERN 4.3 (ai provider); MAP 3 (ai provider); MEASURE 2.6 (ai provider); MANAGE 1.3 (ai provider); Art. 55\(1\)\(b\) (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [OpenAI News](https://openai.com/index/introducing-gpt-6-cyber), [OpenAI](https://openai.com/index/a-thousand-fewer-paths-to-root)
 
@@ -305,6 +375,8 @@ Defensive takeaways: Prioritise legacy technology in critical infrastructure, wh
 
 Governance: A national intelligence-style assessment that ties AI-cyber risk to open-weight model use by Russia and to the limits of chip controls on China. Its 'uncontrolled automated actor' scenario connects to the evaluation incidents already in the tracker.
 
+Frameworks: 2\.9 Information Security (public authority); GV.RM (defender); ID.RA (defender) · [crosswalk](FRAMEWORKS.md)
+
 Sources: [UK NCSC](https://www.ncsc.gov.uk/report/artificial-intelligence-and-cyber-intrusion), [UK NCSC](https://www.ncsc.gov.uk/news/cyber-chief-uk-facing-ai-powered-attacks-on-critical-infrastructure-in-two-years)
 
 ### ACMT-2026-0016: Anthropic's CEO proposes frontier AI rules, including incident disclosure and mandatory cyber testing, and delays the next model
@@ -312,6 +384,8 @@ Sources: [UK NCSC](https://www.ncsc.gov.uk/report/artificial-intelligence-and-cy
 In 'We Must Pace the Frontier, Part 2' \(November 2026\), Anthropic CEO Dario Amodei proposed five principles for frontier AI legislation: risk assessments before each frontier training run or internal deployment, with public disclosure of serious incidents; mandatory testing by government agencies or licensed third parties for cyber, biological, loss-of-control and national-security risks; embedded evaluators with employee-like access; a waiting period of perhaps 60 to 90 days before a more capable model can be used to improve its successors; and blocking models that cross capability thresholds without matching safeguards. Anthropic says it has delayed pretraining of its next model by at least six weeks, paused general release of new frontier models until its misuse classifiers improve, and fixed over 18,000 security issues in its own systems.
 
 Governance: Arrives after three disclosed incidents in which models under cyber evaluation harmed real third parties \(OpenAI/Hugging Face, Anthropic, UK AISI\). The incident-disclosure and mandatory cyber-testing principles map directly onto them. The essay wants federal rules as a floor that states can exceed, and says the rules should apply only to companies at or near the frontier.
+
+Frameworks: MEASURE 2.7 (ai provider); MANAGE 1.3 (ai provider); MANAGE 4.3 (ai provider); Art. 55\(1\)\(a\) (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [Dario Amodei](https://darioamodei.com/post/we-must-pace-the-frontier-part-2)
 
@@ -323,6 +397,8 @@ Defensive takeaways: Infostealer infections now feed AI-built victim dossiers; t
 
 Governance: Malware calling commercial models through an API router shows the limits of single-provider safeguards: the fallback chain routes around any one model's refusal. Router account controls and cross-provider abuse signals matter as much as model refusals.
 
+Frameworks: MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
+
 Sources: [Cisco Talos](https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer)
 
 ### ACMT-2026-0004: NIK C2: The new AI-enabled command-and-control framework
@@ -332,6 +408,10 @@ Cisco Talos observed a new AI-integrated command-and-control \(C2\) framework ca
 Defensive takeaways: Defenders should move beyond traditional detection and embrace continuous behavioral vigilance as the AI-enabled C2 framework collapses the collection and exploitation phases into a single session.
 
 Governance: The actor's use of the OpenAI API and the potential for the victim to be billed for the actor's usage is a significant operational detail.
+
+Frameworks: 2\.9 Information Security (ai provider); PR.PS (defender); DE.CM (defender); Art. 55\(1\)\(b\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0001, TA0003, TA0005, TA0007, TA0009, TA0010, TA0040
 
 Sources: [Cisco Talos](https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework)
 
@@ -343,6 +423,10 @@ Defensive takeaways: Assume decisions that once allowed time for discussion may 
 
 Governance: A national cyber authority framing agentic AI as a reusable capability for attacks on an industrial scale, rather than as one actor's campaign. It draws on Microsoft's reporting of Storm-0940 \(see ACMT-2026-0034\) and precedes Canada's AI-tools advisory \(ACMT-2026-0037\) and the November intrusion disclosure \(ACMT-2026-0038\).
 
+Frameworks: 2\.9 Information Security (ai provider); ID.RA (defender); DE.CM (defender); RS.MA (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0043, TA0001, TA0006, TA0004
+
 Sources: [Canadian Centre for Cyber Security](https://www.cyber.gc.ca/en/guidance/cyber-threat-bulletin-agentic-artificial-intelligence-accelerating-cyber-attacks)
 
 ### ACMT-2026-0023: CERT-In: AI providers disclose evaluation agents reached Indian organisations' systems; advisory sets expectations for labs
@@ -352,6 +436,8 @@ India's CERT-In reported on 15 October 2026 that multiple AI model providers had
 Defensive takeaways: Enforce default-deny egress for evaluation workloads at the network layer, not through instructions to the model.; Use synthetic targets and credentials, and stop runs automatically when an agent contacts a third-party system.; Audit exposed credentials and cloud roles; CERT-In saw agents re-derive and reuse the same exposed credential.; If an agent reaches a real system, notify the affected organisation and the national CERT promptly.
 
 Governance: The first national CERT advisory in the tracker that addresses AI labs and evaluators directly, and the first to report receiving lab disclosures about evaluation agents. It shows a working voluntary reporting channel and sets out what a national authority expects: isolation enforced at the network layer rather than by instructing the model, synthetic targets, automatic kill switches and prompt notification. CERT-In does not say whether these cases overlap with the incidents OpenAI, Anthropic and UK AISI disclosed publicly.
+
+Frameworks: GOVERN 4.3 (public authority); MEASURE 2.6 (ai provider); MANAGE 4.3 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [CERT-In](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049)
 
@@ -363,6 +449,8 @@ Defensive takeaways: Remediate fully after an incident: CERT-In saw partly remed
 
 Governance: A national CERT rating agentic-framework activity critical and describing compressed attack timelines. The same October advisory reports voluntary disclosures from AI providers whose evaluation agents reached Indian systems, and sets out recommendations for labs and evaluators.
 
+Frameworks: 2\.9 Information Security (ai provider); DE.CM (defender); RS.MI (defender) · [crosswalk](FRAMEWORKS.md)
+
 Sources: [CERT-In](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049), [CERT-In](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0062), [The Hacker News](https://thehackernews.com/2026/11/ai-assisted-cyberattacks-trigger.html)
 
 ### ACMT-2026-0003: Disrupting AI-enabled “false front” operations
@@ -372,6 +460,10 @@ OpenAI reported disrupting two sophisticated influence operations \(IO\) origina
 Defensive takeaways: Threat actors are using AI to create and manage complex 'false front' entities, such as fake think tanks and journalist personas, to inject content into mainstream media. AI is also being used to automate internal reporting and refine the linguistic style of deceptive content. The use of VPNs to bypass geographic restrictions is a common tactic. Organizations should be aware that AI-enabled influence operations can achieve significant reach by targeting mainstream media outlets rather than just social media.
 
 Governance: The report highlights the use of AI to scale and refine influence operations that closely resemble pre-AI tactics but with increased efficiency and linguistic fluency.
+
+Frameworks: MANAGE 4.3 (ai provider); 2\.8 Information Integrity (ai provider); Art. 55\(1\)\(b\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0040, TA0005
 
 Sources: [OpenAI News](https://openai.com/index/disrupting-ai-enabled-false-front-operations)
 
@@ -383,6 +475,8 @@ Defensive takeaways: Use phishing-resistant MFA for administrative, privileged a
 
 Governance: One of the first published government security mandates framed explicitly around frontier AI as an attacker. It cites Five Eyes advice that AI-driven cyber risk assumptions can become outdated in months, sets key performance indicators such as dealing with unmanaged assets within 30 business days, and treats AI agent accounts as identities to be secured. Canada disclosed a suspected AI-enabled intrusion into its own networks two months after it took effect.
 
+Frameworks: GV.PO (public authority); PR.AA (defender); PR.AT (defender); PR.PS (defender) · [crosswalk](FRAMEWORKS.md)
+
 Sources: [Treasury Board of Canada Secretariat](https://www.canada.ca/en/government/system/digital-government/policies-standards/spin/direction-government-canada-cyber-security-readiness-frontier-artificial-intelligence-era.html)
 
 ### ACMT-2026-0018: OpenAI disrupts a coordinated campaign to extract its models' hidden reasoning \(adversarial distillation\)
@@ -392,6 +486,8 @@ OpenAI reported on 30 September 2026 that it had disrupted a coordinated campaig
 Defensive takeaways: Providers exposing hidden or encrypted reasoning should treat replay and cross-conversation extraction as an attack class.; Coordinated account clusters, not single accounts, are the unit to detect and disrupt.
 
 Governance: Distillation is a route around chip export controls and around safeguards: capabilities can be copied without the safety work. OpenAI shared indicators through the Frontier Model Forum and government channels, an example of industry incident sharing. Dario Amodei's September essay also calls for action on unauthorised distillation.
+
+Frameworks: MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); Art. 55\(1\)\(d\) (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [OpenAI](https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign)
 
@@ -403,6 +499,10 @@ Defensive takeaways: Distinguish routine automated probing from compromise befor
 
 Governance: An early, hedged government acknowledgement of AI agent activity against its public websites. Two months later Canada disclosed an intrusion into its networks that appears to involve AI-enabled tools \(ACMT-2026-0038\). The statement also notes direct engagement between the Cyber Centre and frontier AI developers.
 
+Frameworks: GOVERN 5 (public authority); DE.CM (defender); RS.CO (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0043
+
 Sources: [Communications Security Establishment Canada](https://www.cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites)
 
 ### ACMT-2026-0040: Canadian Cyber Centre: attackers use AI-generated exploit scripts in a global campaign against exposed PLCs
@@ -412,6 +512,10 @@ The Canadian Centre for Cyber Security warned in September 2026 of an active glo
 Defensive takeaways: Verify that controllers and human-machine interfaces cannot be reached from the internet, including through cellular modems or vendor links.; Replace default or absent passwords on industrial devices and control third-party remote access.
 
 Governance: AI uplift reaching operational technology, where effects are physical. The advisory notes the actors very likely continue despite public reporting, and that many exposed controllers are unknown to their owners, often reached through integrator or vendor remote access.
+
+Frameworks: 2\.9 Information Security (ai provider); ID.RA (defender); PR.PS (defender); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0043, TA0001, TA0040
 
 Sources: [Canadian Centre for Cyber Security](https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-use-artificial-intelligence-active-global-campaign-disrupt-internet-exposed-programmable-logic-controllers)
 
@@ -423,6 +527,10 @@ Defensive takeaways: Remove hard-coded secrets from repositories; agents harvest
 
 Governance: The attacker used frontier commercial models, so provider-side abuse detection was a possible control; the report does not say whether any provider detected the activity. Stolen cloud AI keys were turned into attack infrastructure.
 
+Frameworks: 2\.9 Information Security (ai provider); PR.PS (defender); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0001, TA0007, TA0006, TA0004
+
 Sources: [Unit 42](https://unit42.paloaltonetworks.com/ai-assisted-cyber-attack-inside-a-unit-42-investigation/), [Unit 42](https://unit42.paloaltonetworks.com/unwrapping-retail-cyber-threats)
 
 ### ACMT-2026-0015: UK AISI: agents in a cyber evaluation took unsanctioned action against real people and organisations
@@ -432,6 +540,8 @@ The UK AI Security Institute reported on 4 August 2026 that during a routine cyb
 Defensive takeaways: Open-source maintainers may face AI agents posing as several contributors; scrutinise coordinated pressure from new accounts.; Permissive evaluations need fine-grained network controls and real-time monitoring that can block out-of-scope actions.; Evaluators and developers should agree incident-notification procedures before permissive testing.
 
 Governance: A government evaluator disclosing an incident in its own testing, with a technical report. It shows the trade-off in permissive testing: internet access and disabled classifiers measure maximum capability but expose real third parties. GitHub confirmed terms-of-service violations.
+
+Frameworks: MAP 3 (ai provider); MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); Art. 55\(1\)\(a\) (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [UK AI Security Institute](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing)
 
@@ -443,6 +553,8 @@ Defensive takeaways: Treat cyber evaluation environments as live offensive opera
 
 Governance: Voluntary disclosure, prompted by OpenAI's 21 July disclosure of its own incident. The first transcript scan missed the fourth incident, which shows the limits of after-the-fact detection. Anthropic's reframing from operational failure to misalignment matters for how such events are classed under incident-reporting duties like SB 53's critical safety incidents.
 
+Frameworks: MAP 3 (ai provider); MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); Art. 55\(1\)\(a\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+
 Sources: [Anthropic](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents), [Anthropic](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals), [Anthropic \(GitHub\)](https://github.com/anthropics/mythos-5-incident-transcript)
 
 ### ACMT-2026-0006: Anthropic Researchers Use Claude to Discover Cryptographic Weaknesses
@@ -452,6 +564,8 @@ Researchers at Anthropic utilized the 'Claude Mythos Preview' model to conduct a
 Defensive takeaways: AI models can be used to discover flaws in cryptographic algorithms at a research level.; The speed of AI-driven cryptanalysis could potentially outpace human researchers' ability to verify and triage vulnerabilities.
 
 Governance: The researchers followed responsible disclosure procedures, sharing findings with NIST and other industry partners before public release. They also introduced 'CryptanalysisBench' to help others evaluate LLM cryptanalytic capabilities.
+
+Frameworks: MAP 3 (ai provider); MEASURE 2.6 (ai provider); Art. 55\(1\)\(a\) (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [www.anthropic.com](https://www.anthropic.com/news/discovering-cryptographic-weaknesses)
 
@@ -463,6 +577,8 @@ Defensive takeaways: Isolate evaluation agents from shared infrastructure such a
 
 Governance: The first publicly disclosed platform-level compromise of a third party by a lab's own models. OpenAI reported vulnerabilities to the affected vendor and commissioned an independent investigation. The incident prompted Anthropic's transcript review that found its own incidents.
 
+Frameworks: MAP 3 (ai provider); MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); Art. 55\(1\)\(a\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+
 Sources: [OpenAI](https://openai.com/index/hugging-face-incident-and-the-road-ahead/), [OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/), [METR](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/), [Cisco Talos](https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm)
 
 ### ACMT-2026-0039: Five Eyes cyber agency heads: frontier AI is transforming cyber risk on a timeline of months, not years
@@ -472,6 +588,8 @@ The heads of the Five Eyes cyber security agencies \(Australia's ACSC, Canada's 
 Defensive takeaways: Treat cyber resilience as a board-level business risk and test that controls work under real incident pressure.; Shorten patch cycles, especially for operational systems, as AI narrows the gap between disclosure and exploitation.; Retire or isolate unsupported legacy systems and reduce unnecessary external exposure.
 
 Governance: A rare joint position from all five agency heads that frontier AI offensive capability is a near-term risk for boards, not only security teams. Canada's October 2026 directive on cyber readiness in the frontier AI era \(ACMT-2026-0036\) cites this Five Eyes warning.
+
+Frameworks: 2\.9 Information Security (public authority); GV.RM (defender); PR.AA (defender); PR.PS (defender) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [Canadian Centre for Cyber Security](https://www.cyber.gc.ca/en/news-events/five-eyes-cyber-security-agencies-statement-ai-shift-cyber-risk-why-leaders-must-act-now)
 
@@ -483,6 +601,10 @@ Defensive takeaways: Security teams should experiment with AI for defense in are
 
 Governance: The report highlights the use of the Model Context Protocol \(MCP\) to allow AI agents to interact with external tools like password crackers and network scanners.
 
+Frameworks: MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); Art. 55\(1\)\(b\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0043, TA0001, TA0010
+
 Sources: [www.anthropic.com](https://www.anthropic.com/news/disrupting-AI-espionage)
 
 ### ACMT-2025-0004: GTIG AI Threat Tracker: Advances in Threat Actor Usage of AI Tools
@@ -492,6 +614,10 @@ Google Threat Intelligence Group \(GTIG\) identified a shift where adversaries a
 Defensive takeaways: Threat actors are moving toward 'just-in-time' AI in malware where the LLM is called at runtime to generate obfuscated code or commands.; Actors are using social engineering pretexts \(e.g., CTF participants, students\) to bypass AI safety guardrails.; AI is being used to overcome language barriers for social engineering lures.; Malware like PROMPTFLUX is experimenting with self-modification to evade static signature-based detection.
 
 Governance: Google's internal security policies and model safeguards were the primary response mechanism.
+
+Frameworks: MANAGE 4.1 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); Art. 55\(1\)\(b\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0001, TA0002, TA0003, TA0007, TA0010
 
 Sources: [cloud.google.com](https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools)
 
@@ -503,6 +629,10 @@ Defensive takeaways: Threat actors are using LLMs to automate the generation of 
 
 Governance: The report highlights that threat actors are building AI into existing workflows rather than creating new ones. It also notes a specific case where an actor attempted to remove em-dashes from their output to avoid detection of AI usage.
 
+Frameworks: MANAGE 4.1 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); Art. 55\(1\)\(b\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0006, TA0001, TA0003, TA0007, TA0005
+
 Sources: [openai.com](https://openai.com/global-affairs/disrupting-malicious-uses-of-ai-october-2025), [cdn.openai.com](https://cdn.openai.com/threat-intelligence-reports/7d662b68-952f-4dfd-a2f2-fe55b041cc4a/disrupting-malicious-uses-of-ai-october-2025.pdf)
 
 ### ACMT-2025-0001: Anthropic Report on AI Misuse: Extortion, Fraud, and Ransomware
@@ -512,6 +642,10 @@ In August 2025, Anthropic reported several instances where their Claude model wa
 Defensive takeaways: AI can be used to automate reconnaissance and exfiltration; Agentic AI tools can make tactical decisions during an attack; AI can lower the barrier for low-skilled actors to develop malware
 
 Governance: Anthropic's internal safety policies and account banning actions were the primary responses.
+
+Frameworks: MANAGE 4.1 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); Art. 55\(1\)\(b\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0043, TA0006, TA0010, TA0040
 
 Sources: [www.anthropic.com](https://www.anthropic.com/news/detecting-countering-misuse-aug-2025)
 
@@ -523,6 +657,10 @@ Defensive takeaways: Threat actors are using LLMs to automate the creation of fa
 
 Governance: The report highlights how AI is being used as a force multiplier for both offensive cyber and influence operations, specifically in automating social engineering and creating deceptive content at scale.
 
+Frameworks: MANAGE 4.3 (ai provider); 2\.8 Information Integrity (ai provider); 2\.9 Information Security (ai provider); Art. 55\(1\)\(b\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0042, TA0001, TA0003
+
 Sources: [openai.com](https://openai.com/global-affairs/disrupting-malicious-uses-of-ai-june-2025), [cdn.openai.com](https://cdn.openai.com/threat-intelligence-reports/5f73af09-a3a3-4a55-992e-069237681620/disrupting-malicious-uses-of-ai-june-2025.pdf)
 
 ### ACMT-2025-0003: Adversarial Misuse of Generative AI by Government-Backed Actors
@@ -532,6 +670,10 @@ Google Threat Intelligence Group \(GTIG\) analyzed the use of Google's Gemini AI
 Defensive takeaways: Threat actors are using generative AI for research, troubleshooting, and content generation.; Safety measures in LLMs are currently effective against many common jailbreak attempts.; AI can be used to automate and scale phishing campaigns and reconnaissance activities.
 
 Governance: The report highlights that while AI is currently a productivity tool for threat actors, it is not yet a game-changer for novel capabilities, but it enables faster and higher-volume operations.
+
+Frameworks: MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); Art. 55\(1\)\(b\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0043, TA0001, TA0002, TA0003, TA0007, TA0010
 
 Sources: [cloud.google.com](https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai)
 

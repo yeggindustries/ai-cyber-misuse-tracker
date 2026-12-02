@@ -76,6 +76,32 @@
     "platform_policy"
   ],
   "governance_notes": "The report highlights that while AI is currently a productivity tool for threat actors, it is not yet a game-changer for novel capabilities, but it enables faster and higher-volume operations.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MEASURE 2.7",
+      "party": "ai_provider",
+      "rationale": "The report shows that Gemini's safety measures successfully restricted the generation of explicitly malicious content despite jailbreak attempts."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MANAGE 4.3",
+      "party": "ai_provider",
+      "rationale": "The provider's public disclosure of the misuse by state-backed actors illustrates an example of incident tracking and communication."
+    },
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.9 Information Security",
+      "party": "ai_provider",
+      "rationale": "The use of generative AI by threat actors for reconnaissance and vulnerability research illustrates how lowered barriers for offensive cyber capabilities are managed."
+    },
+    {
+      "framework": "eu_ai_act",
+      "ref": "Art. 55(1)(b)",
+      "party": "ai_provider",
+      "rationale": "Misuse of Google's general-purpose model for state-backed cyber operations is the kind of systemic risk Art. 55(1)(b) asks providers of models designated as having systemic risk to assess and mitigate."
+    }
+  ],
   "defensive_takeaways": [
     "Threat actors are using generative AI for research, troubleshooting, and content generation.",
     "Safety measures in LLMs are currently effective against many common jailbreak attempts.",
@@ -113,6 +139,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-28T06:08:57+00:00",
     "approved_at": "2026-11-30T05:21:24+00:00",
-    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass."
+    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

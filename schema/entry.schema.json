@@ -445,6 +445,125 @@
       },
       "maxItems": 8
     },
+    "frameworks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "framework",
+          "ref",
+          "party",
+          "rationale"
+        ],
+        "properties": {
+          "framework": {
+            "type": "string",
+            "enum": [
+              "nist_ai_rmf",
+              "nist_ai_600_1",
+              "nist_csf_2",
+              "eu_ai_act",
+              "iso_42001"
+            ]
+          },
+          "ref": {
+            "type": "string",
+            "enum": [
+              "GOVERN 1",
+              "GOVERN 1.1",
+              "GOVERN 2",
+              "GOVERN 4",
+              "GOVERN 4.3",
+              "GOVERN 5",
+              "GOVERN 6",
+              "GOVERN 6.1",
+              "MAP 1",
+              "MAP 1.1",
+              "MAP 3",
+              "MAP 4",
+              "MAP 5",
+              "MAP 5.1",
+              "MEASURE 1",
+              "MEASURE 2",
+              "MEASURE 2.6",
+              "MEASURE 2.7",
+              "MEASURE 3",
+              "MEASURE 3.1",
+              "MANAGE 1",
+              "MANAGE 1.3",
+              "MANAGE 2",
+              "MANAGE 2.4",
+              "MANAGE 3",
+              "MANAGE 3.1",
+              "MANAGE 4",
+              "MANAGE 4.1",
+              "MANAGE 4.3",
+              "2.8 Information Integrity",
+              "2.9 Information Security",
+              "2.12 Value Chain and Component Integration",
+              "GV.OC",
+              "GV.RM",
+              "GV.PO",
+              "GV.OV",
+              "GV.SC",
+              "ID.AM",
+              "ID.RA",
+              "ID.IM",
+              "PR.AA",
+              "PR.AT",
+              "PR.DS",
+              "PR.PS",
+              "PR.IR",
+              "DE.CM",
+              "DE.AE",
+              "RS.MA",
+              "RS.AN",
+              "RS.CO",
+              "RS.MI",
+              "RC.RP",
+              "RC.CO",
+              "Art. 15",
+              "Art. 50",
+              "Art. 53(1)",
+              "Art. 53(2)",
+              "Art. 55(1)(a)",
+              "Art. 55(1)(b)",
+              "Art. 55(1)(c)",
+              "Art. 55(1)(d)",
+              "Art. 56",
+              "Art. 73",
+              "A.2",
+              "A.3",
+              "A.4",
+              "A.5",
+              "A.6",
+              "A.7",
+              "A.8",
+              "A.9",
+              "A.10"
+            ],
+            "description": "A reference from the vocabulary of that framework"
+          },
+          "party": {
+            "type": "string",
+            "enum": [
+              "ai_provider",
+              "ai_deployer",
+              "public_authority",
+              "defender"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "One sentence: what the event shows about this practice or obligation"
+          }
+        }
+      },
+      "maxItems": 8,
+      "description": "Maintainer's mapping to AI governance frameworks: what the event tests, not a finding that anyone breached them"
+    },
     "id": {
       "type": "string",
       "pattern": "^ACMT-\\d{4}-\\d{4}$"
@@ -525,6 +644,12 @@
           "type": "string"
         },
         "notes": {
+          "type": "string"
+        },
+        "frameworks_drafted_by": {
+          "type": "string"
+        },
+        "frameworks_reviewed_at": {
           "type": "string"
         }
       }

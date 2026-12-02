@@ -73,6 +73,26 @@
     "platform_policy"
   ],
   "governance_notes": "The attacker used frontier commercial models, so provider-side abuse detection was a possible control; the report does not say whether any provider detected the activity. Stolen cloud AI keys were turned into attack infrastructure.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.9 Information Security",
+      "party": "ai_provider",
+      "rationale": "This incident shows how generative AI lowers barriers for offensive cyber capabilities, specifically through agentic frameworks that automate and accelerate intrusion tasks."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.PS",
+      "party": "defender",
+      "rationale": "The attacker's ability to abuse build pipelines and cloud keys illustrates the importance of platform security and configuration management for defending against AI-enabled threats."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "DE.CM",
+      "party": "defender",
+      "rationale": "The rapid progression of the intrusion, from mapping the network to taking root access in under 10 hours, tests the effectiveness of continuous monitoring for anomalies and indicators of compromise."
+    }
+  ],
   "defensive_takeaways": [
     "Remove hard-coded secrets from repositories; agents harvest them first.",
     "Protect build pipelines with branch protection, which stopped the backdoor here.",
@@ -109,6 +129,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T21:13:46+00:00",
     "approved_at": "2026-11-30T21:25:40+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

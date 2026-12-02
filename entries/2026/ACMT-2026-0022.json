@@ -65,6 +65,44 @@
     "incident_reporting"
   ],
   "governance_notes": "Prompts are now a high-value target: they carry credentials and business data, and pass through routers, resellers and hosts the customer never chose. Zero-data-retention promises went unenforced, and a researcher, not the providers, found the breaches. Several providers have not published notices.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "GOVERN 6",
+      "party": "ai_provider",
+      "rationale": "This event shows the risks associated with third-party marketplace resellers who may not adhere to security standards, highlighting the need for robust supply chain risk management."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MEASURE 2.7",
+      "party": "ai_provider",
+      "rationale": "The incident illustrates how a lack of documented security and resilience against unauthorized data extraction from inference providers can lead to significant privacy breaches."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MANAGE 3",
+      "party": "ai_deployer",
+      "rationale": "The breach illustrates how AI deployers must manage risks from third-party inference providers and resellers who may have different privacy settings than expected."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MANAGE 4.3",
+      "party": "ai_provider",
+      "rationale": "The fact that several providers did not publish notices and were only identified by a researcher shows the importance of proactive incident reporting and communication."
+    },
+    {
+      "framework": "iso_42001",
+      "ref": "A.6",
+      "party": "ai_deployer",
+      "rationale": "This event tests the deployment and monitoring of AI systems where customer prompts containing sensitive credentials are processed by third-party entities."
+    },
+    {
+      "framework": "iso_42001",
+      "ref": "A.10",
+      "party": "ai_provider",
+      "rationale": "The incident shows that providers must maintain clear and secure relationships with third-party marketplace resellers to prevent unauthorized data logging."
+    }
+  ],
   "defensive_takeaways": [
     "Choose upstream inference providers explicitly and verify that privacy settings change where requests go.",
     "Seed prompts and agent context with canary credentials and treat any use as an incident.",
@@ -115,6 +153,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T18:57:58+00:00",
     "approved_at": "2026-11-30T19:56:50+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

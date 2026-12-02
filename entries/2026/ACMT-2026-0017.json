@@ -61,6 +61,14 @@
     "critical_infrastructure"
   ],
   "governance_notes": "A frontier lab that is also one of the largest vulnerability finders is moving away from the 90-day industry norm because AI makes rediscovery likely. Shorter windows shift pressure onto volunteer maintainers; Anthropic pairs the change with free scanning and model access for maintainers. Unreviewed AI-only findings are excluded from the policy.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "GOVERN 4.3",
+      "party": "ai_provider",
+      "rationale": "Anthropic's policy change illustrates an organizational practice that enables AI testing and the identification of incidents."
+    }
+  ],
   "defensive_takeaways": [
     "Maintainers should plan for 30-day deadlines on high-severity reports from AI-assisted finders.",
     "Vendors of hard-to-patch systems should agree remediation timelines with finders early.",
@@ -88,6 +96,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T18:46:18+00:00",
     "approved_at": "2026-11-30T18:46:41+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

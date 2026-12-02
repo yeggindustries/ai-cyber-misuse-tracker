@@ -79,6 +79,32 @@
     "platform_policy"
   ],
   "governance_notes": "The report highlights how AI is being used as a force multiplier for both offensive cyber and influence operations, specifically in automating social engineering and creating deceptive content at scale.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MANAGE 4.3",
+      "party": "ai_provider",
+      "rationale": "The report illustrates how the provider responded to identified misuse by banning accounts and documenting incident tracking."
+    },
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.8 Information Integrity",
+      "party": "ai_provider",
+      "rationale": "The report illustrates how AI was used as a force multiplier to produce and spread deceptive content at scale for influence operations."
+    },
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.9 Information Security",
+      "party": "ai_provider",
+      "rationale": "This entry shows how threat actors leveraged generative AI to lower the barrier for automated social engineering and offensive cyber activities."
+    },
+    {
+      "framework": "eu_ai_act",
+      "ref": "Art. 55(1)(b)",
+      "party": "ai_provider",
+      "rationale": "Misuse of OpenAI's general-purpose model for cyber and influence operations is the kind of systemic risk Art. 55(1)(b) asks providers of models designated as having systemic risk to assess and mitigate."
+    }
+  ],
   "defensive_takeaways": [
     "Threat actors are using LLMs to automate the creation of fabricated resumes and generate bulk volumes of partisan comments. They are also using AI to create fake personas (journalists/analysts) for intelligence collection and social engineering.",
     "Actors may use AI to research remote-work setups and circumvent corporate security measures like geolocation masking."
@@ -113,6 +139,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T05:18:50+00:00",
     "approved_at": "2026-11-30T05:21:24+00:00",
-    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass."
+    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

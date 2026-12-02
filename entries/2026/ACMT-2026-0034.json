@@ -78,6 +78,20 @@
     "open_weights_policy"
   ],
   "governance_notes": "Corroborates the FBI's ARTEX FLASH (ACMT-2026-0001) and extends it to named state groups. Taking the original repository down did not stop use, because forks persist: a concrete case for how little a code takedown achieves once an offensive agent framework is public.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.9 Information Security",
+      "party": "ai_provider",
+      "rationale": "The integration of an agentic framework into state-sponsored attacks illustrates the lowered barriers for offensive cyber capabilities provided by generative AI."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "DE.CM",
+      "party": "defender",
+      "rationale": "The detection of varied requests at machine speed illustrates the importance of continuous monitoring for anomalies to identify AI-enabled offensive activity."
+    }
+  ],
   "defensive_takeaways": [
     "Detect on behaviour (bursts of varied requests at machine speed), since network indicators are easily changed.",
     "Restrict app registration and consent, and alert when an application grants itself privileged roles.",
@@ -106,6 +120,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T21:11:32+00:00",
     "approved_at": "2026-11-30T21:25:42+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

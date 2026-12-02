@@ -63,6 +63,32 @@
     "other"
   ],
   "governance_notes": "One of the first published government security mandates framed explicitly around frontier AI as an attacker. It cites Five Eyes advice that AI-driven cyber risk assumptions can become outdated in months, sets key performance indicators such as dealing with unmanaged assets within 30 business days, and treats AI agent accounts as identities to be secured. Canada disclosed a suspected AI-enabled intrusion into its own networks two months after it took effect.",
+  "frameworks": [
+    {
+      "framework": "nist_csf_2",
+      "ref": "GV.PO",
+      "party": "public_authority",
+      "rationale": "This security mandate establishes an organizational cybersecurity policy for government agencies to address the evolving threat of frontier AI-enabled attacks."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.AA",
+      "party": "defender",
+      "rationale": "The mandate requires phishing-resistant MFA for privileged accounts and AI agent accounts, illustrating a requirement for robust identity management."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.AT",
+      "party": "defender",
+      "rationale": "The policy includes awareness training on AI-enabled phishing and deepfakes as a core defensive measure against social engineering."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.PS",
+      "party": "defender",
+      "rationale": "The policy directs federal departments to apply baseline cyber controls and faster patching to mitigate risks from AI-enabled vulnerability discovery."
+    }
+  ],
   "defensive_takeaways": [
     "Use phishing-resistant MFA for administrative, privileged and AI agent accounts.",
     "Block outbound internet traffic by default in environments that host critical services.",
@@ -93,6 +119,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-12-01T19:17:16+00:00",
     "approved_at": "2026-12-01T19:23:10+00:00",
-    "notes": "Approved 2026-12-01 after a source check against the Treasury Board SPIN text (effective 1 Oct 2026)."
+    "notes": "Approved 2026-12-01 after a source check against the Treasury Board SPIN text (effective 1 Oct 2026).",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

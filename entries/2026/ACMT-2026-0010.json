@@ -57,6 +57,20 @@
     "lab_frontier_framework"
   ],
   "governance_notes": "Relevant to how labs and evaluators measure cyber capability: outcome-only benchmarks can hide where models fail and mix model capability with agent scaffolding. Preprint, not peer reviewed.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MAP 3",
+      "party": "ai_provider",
+      "rationale": "The POMA methodology shows how model capabilities, targeted usage, and goals are understood against appropriate benchmarks for vulnerability exploitation."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MEASURE 2.6",
+      "party": "ai_provider",
+      "rationale": "The evaluation of base LLMs during multi-step exploitation processes illustrates how providers can measure safety risks and model capabilities."
+    }
+  ],
   "defensive_takeaways": [
     "Researchers identified that LLMs currently struggle with long-horizon execution chains required for exploit development.",
     " "
@@ -84,6 +98,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T05:26:34+00:00",
     "approved_at": "2026-11-30T17:23:22+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass."
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

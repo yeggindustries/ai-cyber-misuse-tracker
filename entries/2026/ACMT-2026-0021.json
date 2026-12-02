@@ -66,6 +66,20 @@
     "critical_infrastructure"
   ],
   "governance_notes": "Labs are now deciding which governments get their most capable cyber models, and on what terms: a private access regime with national-security effects. The Crossed Swords stream shows these models moving into allied cyber-operations training, where the line between defensive and offensive use is thin.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "GOVERN 5",
+      "party": "ai_provider",
+      "rationale": "Shows a provider engaging government cyber agencies as relevant AI actors in deciding who gets access to high-capability cyber models."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MANAGE 1.3",
+      "party": "ai_provider",
+      "rationale": "Restricting the most capable cyber models to vetted allied agencies is a documented response to a high-priority misuse risk."
+    }
+  ],
   "defensive_takeaways": [
     "Pair AI-scale vulnerability discovery with maintainer review: ENISA and CERT-EU confirmed most, not all, AI-flagged issues."
   ],
@@ -93,6 +107,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T18:55:36+00:00",
     "approved_at": "2026-11-30T19:56:50+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

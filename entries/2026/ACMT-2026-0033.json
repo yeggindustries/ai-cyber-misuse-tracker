@@ -63,6 +63,20 @@
     "lab_frontier_framework"
   ],
   "governance_notes": "Most models did not treat a routine fraud script as harmful, and no jailbreak was needed. Shows that refusal rates are a weak safety metric for fraud. Preprint.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MAP 3",
+      "party": "ai_provider",
+      "rationale": "The research demonstrates that current model capabilities regarding social engineering are not always aligned with intended safety benchmarks."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MEASURE 2.6",
+      "party": "ai_provider",
+      "rationale": "The evaluation shows that hosted models can be easily manipulated into performing social engineering scams without requiring complex jailbreaks."
+    }
+  ],
   "defensive_takeaways": [
     "Marketplaces should expect scam conversations run by AI at scale and verify seller identity.",
     "Model providers should test fraud scenarios by outcome, not only by refusal rate."
@@ -90,6 +104,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T21:14:24+00:00",
     "approved_at": "2026-11-30T21:25:42+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

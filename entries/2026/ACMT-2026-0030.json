@@ -64,6 +64,20 @@
     "lab_frontier_framework"
   ],
   "governance_notes": "Public patches become exploit blueprints once agents can weaponise them cheaply; the gap between upstream fixes and device updates, and incomplete security bulletins, are now security problems. Preprint, not peer reviewed.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MAP 3",
+      "party": "ai_provider",
+      "rationale": "Testing the agent's ability to weaponize public kernel fixes into Android exploits helps characterize the AI system's capabilities against benchmarks."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MEASURE 2.6",
+      "party": "ai_provider",
+      "rationale": "The evaluation of an AI agent's ability to automate the creation of working exploits from public patches illustrates a test of safety risks."
+    }
+  ],
   "defensive_takeaways": [
     "Shorten the delay between upstream kernel fixes and device updates.",
     "Flag security-relevant upstream fixes in bulletins so downstream vendors can prioritise them."
@@ -91,6 +105,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T21:15:40+00:00",
     "approved_at": "2026-11-30T21:25:41+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }

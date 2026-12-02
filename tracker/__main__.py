@@ -8,6 +8,8 @@
     python -m tracker review [--low]     step through drafts: approve / edit / reject
     python -m tracker approve KEY [--force] [--notes TEXT]
     python -m tracker reject KEY [--reason TEXT]
+    python -m tracker map [ID ...] [--all] [--redo]   draft framework mappings into data/mappings
+    python -m tracker map --apply ID [...]            write reviewed mappings into entries
     python -m tracker render             rebuild docs/ from entries/
     python -m tracker run                collect + classify + render (the weekly job)
 """
@@ -33,6 +35,12 @@ def main(argv=None):
     r = sub.add_parser("review"); r.add_argument("--low", action="store_true")
     ap_ = sub.add_parser("approve"); ap_.add_argument("key"); ap_.add_argument("--force", action="store_true"); ap_.add_argument("--notes")
     rj = sub.add_parser("reject"); rj.add_argument("key"); rj.add_argument("--reason", default="")
+    mp = sub.add_parser("map", help="draft, review and apply AI governance framework mappings")
+    mp.add_argument("ids", nargs="*", help="entry ids such as ACMT-2026-0042")
+    mp.add_argument("--all", action="store_true", help="every entry without mappings")
+    mp.add_argument("--redo", action="store_true", help="draft again even if a draft or mapping exists")
+    mp.add_argument("--apply", action="store_true", help="write the reviewed drafts for the given ids into entries/")
+    mp.add_argument("--sheet", action="store_true", help="rebuild the review sheet only")
     sub.add_parser("render")
     rn = sub.add_parser("run"); rn.add_argument("-n", type=int, default=None)
     args = ap.parse_args(argv)
@@ -84,6 +92,19 @@ def main(argv=None):
         review.approve(args.key, force=args.force, notes=args.notes)
     elif args.cmd == "reject":
         review.reject(args.key, args.reason)
+    elif args.cmd == "map":
+        from . import frameworks
+        if args.sheet:
+            print(f"Review sheet: {frameworks.write_sheet()}")
+        elif args.apply:
+            if not args.ids:
+                ap.error("--apply needs the entry ids you reviewed")
+            frameworks.apply(args.ids)
+        else:
+            if not args.ids and not args.all:
+                ap.error("give entry ids, or --all")
+            n = frameworks.draft(None if args.all else args.ids, redo=args.redo)
+            print(f"Drafted {n}. Review: {frameworks.MAPPINGS / 'REVIEW.md'}")
     elif args.cmd == "render":
         render.run()
     elif args.cmd == "run":

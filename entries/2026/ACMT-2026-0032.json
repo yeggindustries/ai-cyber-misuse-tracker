@@ -68,6 +68,26 @@
     "disclosure_norms"
   ],
   "governance_notes": "Extends AI vulnerability discovery from open-source code to closed binaries, which most frontier cyber evaluations do not cover. Academic benchmarks that find real zero-days raise disclosure questions. Preprint.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MAP 3",
+      "party": "ai_provider",
+      "rationale": "The benchmark results show how frontier model capabilities are understood against appropriate benchmarks for automated vulnerability discovery."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MEASURE 2.6",
+      "party": "ai_provider",
+      "rationale": "The evaluation of frontier models' ability to discover zero-day vulnerabilities in closed-source binaries illustrates a systematic safety risk assessment."
+    },
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.9 Information Security",
+      "party": "ai_provider",
+      "rationale": "The discovery of 146 previously unknown bugs in Windows kernel binaries illustrates the lowered barriers for offensive cyber capabilities using generative AI."
+    }
+  ],
   "defensive_takeaways": [
     "Assume closed-source binaries are now within reach of AI-driven bug hunting."
   ],
@@ -94,6 +114,8 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T21:10:34+00:00",
     "approved_at": "2026-11-30T21:25:42+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections."
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
 }
