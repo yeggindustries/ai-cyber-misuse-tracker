@@ -266,7 +266,7 @@
     },
     "actor": {
       "type": "red_team_researcher",
-      "name_as_reported": "Baser, Jain, Min, Yang, Annamalai and Divakaran (NUS, SUTD, University of Toronto, A*STAR)",
+      "name_as_reported": "Manit Baser, Vyoman Jain, Rachel Yeo Hui Min, Xianglin Yang, Meenatchi Sundaram Muthu Selva Annamalai and Dinil Mon Divakaran (National University of Singapore, Singapore University of Technology and Design, University of Toronto, A*STAR)",
       "attributed_country": null,
       "attribution_basis": "stated_by_source"
     },
@@ -384,7 +384,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-12-02T07:39:11+00:00",
       "approved_at": "2026-12-02T07:57:51+00:00",
-      "notes": "Approved 2026-12-02 after a source check against arXiv 2611.34278v1; scope, outcome, roles, safeguards, models, ATLAS IDs and rating corrected from the model's first pass. Revised 2026-12-02 after a second review: added Qwen3-4B and Qwen3-8B, gave the default-mapper injection range and the leakage range across mappers, set safeguards to partially_blocked, and dropped the EU AI Act Art. 15 mapping (no high-risk system involved).",
+      "notes": "Approved 2026-12-02 after a source check against arXiv 2611.34278v1; scope, outcome, roles, safeguards, models, ATLAS IDs and rating corrected from the model's first pass. Revised 2026-12-02 after a second review: added Qwen3-4B and Qwen3-8B, gave the default-mapper injection range and the leakage range across mappers, set safeguards to partially_blocked, and dropped the EU AI Act Art. 15 mapping (no high-risk system involved). Author names now given in full, in the order the paper prints them.",
       "frameworks_drafted_by": "reviewer (Claude, from the paper)",
       "frameworks_reviewed_at": "2026-12-02T07:57:56+00:00"
     }
