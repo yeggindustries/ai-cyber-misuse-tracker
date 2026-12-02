@@ -105,9 +105,9 @@
 |---|---|---|
 | unknown | 29 | Not stated in the source |
 | not applicable | 11 | No model safeguards involved |
-| evaded | 3 | Misuse went through and was found later |
-| partially blocked | 3 | Some attempts were stopped |
+| partially blocked | 4 | Some attempts were stopped |
 | blocked | 3 | Safeguards stopped the misuse |
+| evaded | 2 | Misuse went through and was found later |
 
 ## Provider response
 

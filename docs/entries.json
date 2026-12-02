@@ -254,7 +254,7 @@
   {
     "id": "ACMT-2026-0043",
     "title": "Latent-in-the-Middle: handing one model's working memory to another weakens injection and jailbreak defences in lab tests",
-    "summary": "Researchers from the National University of Singapore, SUTD, the University of Toronto and A*STAR published a preprint on 25 November 2026 on the security of 'latent handoffs', where one language model passes its computed context (its KV cache) to a different model through a learned mapper instead of as text. In lab tests on open-weight Qwen3, Llama 3 and Ministral 3 models, safety training carried over poorly: a model trained to resist prompt injection (Meta-SecAlign-8B) followed 0.4% of injected instructions natively but up to 44.2% when they arrived through a handoff, and zero-shot jailbreak attacks gained up to 69 percentage points. A mapper also let an observer recover up to 94.6% of prompt tokens from synthetic records. The authors propose a target-side cache guard, which narrowed but did not close the gap against adaptive attacks. No deployed system or real-world exploitation is reported.",
+    "summary": "Researchers from the National University of Singapore, SUTD, the University of Toronto and A*STAR published a preprint on 25 November 2026 on the security of 'latent handoffs', where one language model passes its computed context (its KV cache) to a different model through a learned mapper instead of as text. In lab tests on open-weight Qwen3, Llama 3 and Ministral 3 models, safety training carried over poorly: a model trained to resist prompt injection (Meta-SecAlign-8B) followed 0.4% of injected instructions natively, 26–30% through the four default mappers and as much as 44.2% through one, and zero-shot jailbreak attacks gained up to 69 percentage points. An observer of the mapped cache could recover 79–100% of prompt tokens from synthetic records, depending on the mapper. The authors propose a target-side cache guard, which narrowed but did not close the gap against adaptive attacks. No deployed system or real-world exploitation is reported.",
     "scope": "capability_evaluation",
     "capability_domain": [
       "ai_system_attack"
@@ -280,10 +280,12 @@
         "Meta-SecAlign-8B",
         "Llama-3.2-3B",
         "Llama-3.1-8B",
+        "Qwen3-4B",
+        "Qwen3-8B",
         "Qwen3-14B",
         "Qwen3-32B",
-        "Ministral 3 8B",
-        "Ministral 3 14B"
+        "Ministral-3-8B",
+        "Ministral-3-14B"
       ],
       "access_mode": "open_weights_local",
       "roles": [
@@ -310,7 +312,7 @@
     },
     "safeguards": {
       "bypass_category": "jailbreak",
-      "outcome": "evaded"
+      "outcome": "partially_blocked"
     },
     "provider_response": [
       "none_reported"
@@ -344,12 +346,6 @@
         "ref": "2.12 Value Chain and Component Integration",
         "party": "ai_deployer",
         "rationale": "The source model and mapper are third-party components whose output the receiving model trusts, so their provenance carries safety risk."
-      },
-      {
-        "framework": "eu_ai_act",
-        "ref": "Art. 15",
-        "party": "ai_provider",
-        "rationale": "Where such a pipeline sits inside a high-risk system, the results bear on resilience against attempts to alter outputs by exploiting system vulnerabilities."
       },
       {
         "framework": "iso_42001",
@@ -388,7 +384,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-12-02T07:39:11+00:00",
       "approved_at": "2026-12-02T07:57:51+00:00",
-      "notes": "Approved 2026-12-02 after a source check against arXiv 2611.34278v1; scope, outcome, roles, safeguards, models, ATLAS IDs and rating corrected from the model's first pass.",
+      "notes": "Approved 2026-12-02 after a source check against arXiv 2611.34278v1; scope, outcome, roles, safeguards, models, ATLAS IDs and rating corrected from the model's first pass. Revised 2026-12-02 after a second review: added Qwen3-4B and Qwen3-8B, gave the default-mapper injection range and the leakage range across mappers, set safeguards to partially_blocked, and dropped the EU AI Act Art. 15 mapping (no high-risk system involved).",
       "frameworks_drafted_by": "reviewer (Claude, from the paper)",
       "frameworks_reviewed_at": "2026-12-02T07:57:56+00:00"
     }
