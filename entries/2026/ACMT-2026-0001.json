@@ -187,9 +187,9 @@
     },
     {
       "url": "https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools",
-      "title": "",
-      "publisher": "unit42.paloaltonetworks.com",
-      "published": null,
+      "title": "ARTEX and AI-Powered Red Teaming Tools: What Defenders Need to Know",
+      "publisher": "Palo Alto Networks Unit 42",
+      "published": "2026-11-11",
       "kind": "secondary"
     }
   ],
@@ -201,7 +201,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T04:56:55+00:00",
     "approved_at": "2026-11-30T05:09:14+00:00",
-    "notes": "Primary source: FBI FLASH-20261113-001 (TLP:CLEAR). ATT&CK IDs from the FLASH's technique table. Hooks open_weights_policy and export_controls added 2026-11-30. Actor type changed from unknown to cybercriminal 2026-11-30.",
+    "notes": "Primary source: FBI FLASH-20261113-001 (TLP:CLEAR). ATT&CK IDs from the FLASH's technique table. Hooks open_weights_policy and export_controls added 2026-11-30. Actor type changed from unknown to cybercriminal 2026-11-30. Missing source dates and titles filled in 2026-12-02 from the source pages.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }

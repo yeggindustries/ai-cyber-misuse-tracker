@@ -142,9 +142,9 @@
     },
     {
       "url": "https://phala.com/posts/phala-november-preliminary-incident-report",
-      "title": "November preliminary incident report",
+      "title": "Phala November Preliminary Incident Report",
       "publisher": "Phala",
-      "published": null,
+      "published": "2026-11-10",
       "kind": "primary"
     }
   ],
@@ -156,7 +156,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T18:57:58+00:00",
     "approved_at": "2026-11-30T19:56:50+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11.",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11. Source date 2026-12-02: Phala's preliminary report is dated 10 November 2026, nine days before Dragos's 19 November report, which is what this entry's reported date records.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
   }

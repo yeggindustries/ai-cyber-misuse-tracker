@@ -258,4 +258,7 @@ def validate(entry, full=False):
             probs.append("evidence.admiralty must be a rating like B2 before approval")
         if not g("sources"):
             probs.append("at least one source is required")
+        for n, src in enumerate(g("sources") or []):  # the lint compares primary dates with dates.reported
+            if isinstance(src, dict) and src.get("kind") == "primary" and not src.get("published"):
+                probs.append(f"sources[{n}].published: a primary source needs a date before approval")
     return probs

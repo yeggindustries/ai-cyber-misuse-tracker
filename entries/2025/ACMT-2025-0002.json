@@ -131,9 +131,9 @@
     },
     {
       "url": "https://cdn.openai.com/threat-intelligence-reports/7d662b68-952f-4dfd-a2f2-fe55b041cc4a/disrupting-malicious-uses-of-ai-october-2025.pdf",
-      "title": "",
-      "publisher": "cdn.openai.com",
-      "published": null,
+      "title": "Disrupting malicious uses of AI: October 2025 (full report, PDF)",
+      "publisher": "OpenAI",
+      "published": "2025-10",
       "kind": "secondary"
     }
   ],
@@ -145,7 +145,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T05:19:07+00:00",
     "approved_at": "2026-11-30T05:21:24+00:00",
-    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass.",
+    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass. Source date 2026-12-02: the full PDF report is dated by month only (October 2025).",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
   }

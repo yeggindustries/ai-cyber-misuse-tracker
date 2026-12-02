@@ -144,7 +144,7 @@
       "url": "https://github.com/anthropics/mythos-5-incident-transcript",
       "title": "Claude Mythos 5 incident transcript",
       "publisher": "Anthropic (GitHub)",
-      "published": null,
+      "published": "2026-09-09",
       "kind": "secondary"
     }
   ],
@@ -156,7 +156,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T17:39:08+00:00",
     "approved_at": "2026-11-30T17:42:12+00:00",
-    "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11.",
+    "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11. Source date 2026-12-02: the transcript repository shows no date; 2026-09-09 is the repository's creation date on GitHub, the day of Anthropic's follow-up post.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
   }

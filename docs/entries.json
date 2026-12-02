@@ -1853,16 +1853,16 @@
       },
       {
         "url": "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94",
-        "title": "",
-        "publisher": "github.com",
-        "published": null,
+        "title": "Path traversal in datastore upload endpoints allows arbitrary file write (GHSA-qc22-rmgc-vg94)",
+        "publisher": "Project MONAI (GitHub security advisory)",
+        "published": "2026-11-18",
         "kind": "secondary"
       },
       {
         "url": "https://thehackernews.com/2026/11/attackers-ai-agents-found-zero-day-in.html",
-        "title": "",
-        "publisher": "thehackernews.com",
-        "published": null,
+        "title": "Attackers' AI Agents Found a Zero-Day in Medical-Imaging Software and Gained Root Access",
+        "publisher": "The Hacker News",
+        "published": "2026-11-21",
         "kind": "secondary"
       }
     ],
@@ -1874,7 +1874,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T05:44:07+00:00",
       "approved_at": "2026-11-30T17:23:22+00:00",
-      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass. Source title cleaned 2026-12-01: removed icon labels picked up from the page's <svg> elements.",
+      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass. Source title cleaned 2026-12-01: removed icon labels picked up from the page's <svg> elements. Missing source dates and titles filled in 2026-12-02 from the source pages.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
     }
@@ -2023,9 +2023,9 @@
       },
       {
         "url": "https://phala.com/posts/phala-november-preliminary-incident-report",
-        "title": "November preliminary incident report",
+        "title": "Phala November Preliminary Incident Report",
         "publisher": "Phala",
-        "published": null,
+        "published": "2026-11-10",
         "kind": "primary"
       }
     ],
@@ -2037,7 +2037,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T18:57:58+00:00",
       "approved_at": "2026-11-30T19:56:50+00:00",
-      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11.",
+      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11. Source date 2026-12-02: Phala's preliminary report is dated 10 November 2026, nine days before Dragos's 19 November report, which is what this entry's reported date records.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
@@ -2145,16 +2145,16 @@
       },
       {
         "url": "https://www.brusselstimes.com/2414026/european-commission-confirms-ai-assisted-cyberattack-on-internal-systems-tbtb",
-        "title": "",
-        "publisher": "www.brusselstimes.com",
-        "published": null,
+        "title": "European Commission confirms AI-assisted cyberattack on internal systems",
+        "publisher": "The Brussels Times",
+        "published": "2026-11-19",
         "kind": "secondary"
       },
       {
         "url": "https://www.thestar.com.my/tech/tech-news/2026/11/19/eu-commission-targeted-in-cyberattack-politico-reports",
-        "title": "",
-        "publisher": "www.thestar.com.my",
-        "published": null,
+        "title": "EU Commission confirms it was targeted in cyberattack through use of AI tools",
+        "publisher": "Reuters (via The Star)",
+        "published": "2026-11-19",
         "kind": "secondary"
       }
     ],
@@ -2166,7 +2166,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T04:57:09+00:00",
       "approved_at": "2026-11-30T05:09:14+00:00",
-      "notes": "ARTEX link reported by Politico via an unnamed EU official; not confirmed by the Commission on the record. Update if CERT-EU or the Commission confirms.",
+      "notes": "ARTEX link reported by Politico via an unnamed EU official; not confirmed by the Commission on the record. Update if CERT-EU or the Commission confirms. Missing source dates and titles filled in 2026-12-02 from the source pages.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
     }
@@ -2825,9 +2825,9 @@
       },
       {
         "url": "https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools",
-        "title": "",
-        "publisher": "unit42.paloaltonetworks.com",
-        "published": null,
+        "title": "ARTEX and AI-Powered Red Teaming Tools: What Defenders Need to Know",
+        "publisher": "Palo Alto Networks Unit 42",
+        "published": "2026-11-11",
         "kind": "secondary"
       }
     ],
@@ -2839,7 +2839,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T04:56:55+00:00",
       "approved_at": "2026-11-30T05:09:14+00:00",
-      "notes": "Primary source: FBI FLASH-20261113-001 (TLP:CLEAR). ATT&CK IDs from the FLASH's technique table. Hooks open_weights_policy and export_controls added 2026-11-30. Actor type changed from unknown to cybercriminal 2026-11-30.",
+      "notes": "Primary source: FBI FLASH-20261113-001 (TLP:CLEAR). ATT&CK IDs from the FLASH's technique table. Hooks open_weights_policy and export_controls added 2026-11-30. Actor type changed from unknown to cybercriminal 2026-11-30. Missing source dates and titles filled in 2026-12-02 from the source pages.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
     }
@@ -4578,6 +4578,7 @@
         "url": "https://www.bankinfosecurity.com/openai-accuses-moonshot-ai-coordinated-model-distillation-a-32982",
         "title": "OpenAI Accuses Moonshot AI of Coordinated Model Distillation",
         "publisher": "BankInfoSecurity (ISMG)",
+        "published": "2026-09-30",
         "kind": "secondary"
       }
     ],
@@ -4589,7 +4590,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T18:57:17+00:00",
       "approved_at": "2026-11-30T19:56:49+00:00",
-      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged.",
+      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged. Missing source dates and titles filled in 2026-12-02 from the source pages.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
@@ -5279,7 +5280,7 @@
         "url": "https://github.com/anthropics/mythos-5-incident-transcript",
         "title": "Claude Mythos 5 incident transcript",
         "publisher": "Anthropic (GitHub)",
-        "published": null,
+        "published": "2026-09-09",
         "kind": "secondary"
       }
     ],
@@ -5291,7 +5292,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T17:39:08+00:00",
       "approved_at": "2026-11-30T17:42:12+00:00",
-      "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11.",
+      "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11. Source date 2026-12-02: the transcript repository shows no date; 2026-09-09 is the repository's creation date on GitHub, the day of Anthropic's follow-up post.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
@@ -6164,9 +6165,9 @@
       },
       {
         "url": "https://cdn.openai.com/threat-intelligence-reports/7d662b68-952f-4dfd-a2f2-fe55b041cc4a/disrupting-malicious-uses-of-ai-october-2025.pdf",
-        "title": "",
-        "publisher": "cdn.openai.com",
-        "published": null,
+        "title": "Disrupting malicious uses of AI: October 2025 (full report, PDF)",
+        "publisher": "OpenAI",
+        "published": "2025-10",
         "kind": "secondary"
       }
     ],
@@ -6178,7 +6179,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T05:19:07+00:00",
       "approved_at": "2026-11-30T05:21:24+00:00",
-      "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass.",
+      "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass. Source date 2026-12-02: the full PDF report is dated by month only (October 2025).",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
@@ -6472,9 +6473,9 @@
       },
       {
         "url": "https://cdn.openai.com/threat-intelligence-reports/5f73af09-a3a3-4a55-992e-069237681620/disrupting-malicious-uses-of-ai-june-2025.pdf",
-        "title": "",
-        "publisher": "cdn.openai.com",
-        "published": null,
+        "title": "Disrupting malicious uses of AI: June 2025 (full report, PDF)",
+        "publisher": "OpenAI",
+        "published": "2025-06",
         "kind": "secondary"
       }
     ],
@@ -6486,7 +6487,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T05:18:50+00:00",
       "approved_at": "2026-11-30T05:21:24+00:00",
-      "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass.",
+      "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass. Source date 2026-12-02: the full PDF report is dated by month only (June 2025).",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }

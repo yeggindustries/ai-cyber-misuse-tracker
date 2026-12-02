@@ -252,7 +252,7 @@ Governance: An autonomous agent framework found and exploited a zero-day without
 
 Frameworks: 2\.9 Information Security (ai provider); ID.RA (defender); DE.CM (defender); RS.CO (defender) · [crosswalk](FRAMEWORKS.md)
 
-Sources: [aws.amazon.com](https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own), [github.com](https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94), [thehackernews.com](https://thehackernews.com/2026/11/attackers-ai-agents-found-zero-day-in.html)
+Sources: [aws.amazon.com](https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own), [Project MONAI \(GitHub security advisory\)](https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94), [The Hacker News](https://thehackernews.com/2026/11/attackers-ai-agents-found-zero-day-in.html)
 
 ### ACMT-2026-0022: Attackers stole customer prompts from AI inference providers; OpenRouter drops three providers \(Dragos canary study\)
 
@@ -278,7 +278,7 @@ Governance: First AI-assisted attack on an EU institution to be publicly disclos
 
 Frameworks: ID.RA (defender); DE.CM (defender); RS.CO (defender) · [crosswalk](FRAMEWORKS.md)
 
-Sources: [theregister.com](https://theregister.com/cyber-crime/2026/11/19/european-commission-scrambles-to-contain-ai-assisted-cyberattack/5311103), [www.brusselstimes.com](https://www.brusselstimes.com/2414026/european-commission-confirms-ai-assisted-cyberattack-on-internal-systems-tbtb), [www.thestar.com.my](https://www.thestar.com.my/tech/tech-news/2026/11/19/eu-commission-targeted-in-cyberattack-politico-reports)
+Sources: [theregister.com](https://theregister.com/cyber-crime/2026/11/19/european-commission-scrambles-to-contain-ai-assisted-cyberattack/5311103), [The Brussels Times](https://www.brusselstimes.com/2414026/european-commission-confirms-ai-assisted-cyberattack-on-internal-systems-tbtb), [Reuters \(via The Star\)](https://www.thestar.com.my/tech/tech-news/2026/11/19/eu-commission-targeted-in-cyberattack-politico-reports)
 
 ### ACMT-2026-0027: Bazuka Android fraud framework builds AI models into its control panel to score victims \(ThreatFabric\)
 
@@ -340,7 +340,7 @@ Frameworks: MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); D
 
 ATT&CK tactics: TA0043, TA0001, TA0003, TA0004, TA0007, TA0008, TA0009, TA0011, TA0010, TA0006
 
-Sources: [www.ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf), [unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools)
+Sources: [www.ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf), [Palo Alto Networks Unit 42](https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools)
 
 ### ACMT-2026-0011: Trained to Betray: How Post-Training Supply Chain Attacks Hijack Coding Agents
 
@@ -646,7 +646,7 @@ Frameworks: MANAGE 4.1 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Information
 
 ATT&CK tactics: TA0006, TA0001, TA0003, TA0007, TA0005
 
-Sources: [openai.com](https://openai.com/global-affairs/disrupting-malicious-uses-of-ai-october-2025), [cdn.openai.com](https://cdn.openai.com/threat-intelligence-reports/7d662b68-952f-4dfd-a2f2-fe55b041cc4a/disrupting-malicious-uses-of-ai-october-2025.pdf)
+Sources: [openai.com](https://openai.com/global-affairs/disrupting-malicious-uses-of-ai-october-2025), [OpenAI](https://cdn.openai.com/threat-intelligence-reports/7d662b68-952f-4dfd-a2f2-fe55b041cc4a/disrupting-malicious-uses-of-ai-october-2025.pdf)
 
 ### ACMT-2025-0001: Anthropic Report on AI Misuse: Extortion, Fraud, and Ransomware
 
@@ -674,7 +674,7 @@ Frameworks: MANAGE 4.3 (ai provider); 2\.8 Information Integrity (ai provider); 
 
 ATT&CK tactics: TA0042, TA0001, TA0003
 
-Sources: [openai.com](https://openai.com/global-affairs/disrupting-malicious-uses-of-ai-june-2025), [cdn.openai.com](https://cdn.openai.com/threat-intelligence-reports/5f73af09-a3a3-4a55-992e-069237681620/disrupting-malicious-uses-of-ai-june-2025.pdf)
+Sources: [openai.com](https://openai.com/global-affairs/disrupting-malicious-uses-of-ai-june-2025), [OpenAI](https://cdn.openai.com/threat-intelligence-reports/5f73af09-a3a3-4a55-992e-069237681620/disrupting-malicious-uses-of-ai-june-2025.pdf)
 
 ### ACMT-2025-0003: Adversarial Misuse of Generative AI by Government-Backed Actors
 

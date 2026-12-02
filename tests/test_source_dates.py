@@ -36,6 +36,16 @@ for good in ("2025", "2025-08", "2025-08-27"):
 check("missing source date is accepted", not source_probs(
     {"dates": {}, "sources": [{"url": "https://example.org", "title": "t", "publisher": "p", "kind": "primary"}]}))
 
+# Approval: every primary source needs a date (the lint cannot compare an undated one); drafts and secondaries may lack one.
+undated = {"url": "https://example.org/u", "title": "t", "publisher": "p", "kind": "primary"}
+e = entry("2026-07-21", ("2026-07-21", "primary"))
+e["sources"].append(dict(undated))
+check("undated primary blocks approval", any(x.startswith("sources[1].published") for x in schema.validate(e, full=True)))
+check("undated primary is fine in a draft", not source_probs(e))
+e["sources"][1]["kind"] = "secondary"
+check("undated secondary does not block approval",
+      not [x for x in schema.validate(e, full=True) if x.startswith("sources[")])
+
 # Lint: earliest primary source against dates.reported.
 check("same day passes", not source_date_hits(entry("2026-07-21", ("2026-07-21", "primary"))))
 check("a few days before passes", not source_date_hits(entry("2026-10-25", ("2026-10-21", "primary"))))

@@ -114,16 +114,16 @@
     },
     {
       "url": "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94",
-      "title": "",
-      "publisher": "github.com",
-      "published": null,
+      "title": "Path traversal in datastore upload endpoints allows arbitrary file write (GHSA-qc22-rmgc-vg94)",
+      "publisher": "Project MONAI (GitHub security advisory)",
+      "published": "2026-11-18",
       "kind": "secondary"
     },
     {
       "url": "https://thehackernews.com/2026/11/attackers-ai-agents-found-zero-day-in.html",
-      "title": "",
-      "publisher": "thehackernews.com",
-      "published": null,
+      "title": "Attackers' AI Agents Found a Zero-Day in Medical-Imaging Software and Gained Root Access",
+      "publisher": "The Hacker News",
+      "published": "2026-11-21",
       "kind": "secondary"
     }
   ],
@@ -135,7 +135,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T05:44:07+00:00",
     "approved_at": "2026-11-30T17:23:22+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass. Source title cleaned 2026-12-01: removed icon labels picked up from the page's <svg> elements.",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass. Source title cleaned 2026-12-01: removed icon labels picked up from the page's <svg> elements. Missing source dates and titles filled in 2026-12-02 from the source pages.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
