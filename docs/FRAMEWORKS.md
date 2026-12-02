@@ -1,6 +1,6 @@
 # Framework crosswalk
 
-48 of 48 entries mapped · updated 2026-12-01 · [tracker](TRACKER.md) · [statistics](STATS.md)
+49 of 49 entries mapped · updated 2026-12-02 · [tracker](TRACKER.md) · [statistics](STATS.md)
 
 Each mapping is the maintainer's reading of which AI governance practice or obligation an event bears on, and for whom. It shows what the event tests or illustrates. It is not a finding that any organization breached a framework or law. Framework titles are paraphrased; ISO/IEC 42001 is mapped at control-objective level only, because its text is copyrighted. EU AI Act references are to Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
 
@@ -15,7 +15,7 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | GOVERN 6 | Policies and procedures address AI risks and benefits from third-party software, data and other supply chain issues | 2 | ai deployer, ai provider | ACMT-2026-0011, ACMT-2026-0022 |
 | MAP 3 | AI capabilities, targeted usage, goals and expected benefits and costs are understood against appropriate benchmarks | 9 | ai provider | ACMT-2026-0006, ACMT-2026-0008, ACMT-2026-0010, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0015, ACMT-2026-0030, ACMT-2026-0032, ACMT-2026-0033 |
 | MEASURE 2.6 | The AI system is evaluated regularly for safety risks | 8 | ai provider | ACMT-2026-0006, ACMT-2026-0008, ACMT-2026-0010, ACMT-2026-0011, ACMT-2026-0023, ACMT-2026-0030, ACMT-2026-0032, ACMT-2026-0033 |
-| MEASURE 2.7 | AI system security and resilience are evaluated and documented | 10 | ai provider | ACMT-2025-0003, ACMT-2025-0006, ACMT-2026-0011, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0015, ACMT-2026-0016, ACMT-2026-0018, ACMT-2026-0020, ACMT-2026-0022 |
+| MEASURE 2.7 | AI system security and resilience are evaluated and documented | 11 | ai deployer, ai provider | ACMT-2025-0003, ACMT-2025-0006, ACMT-2026-0011, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0015, ACMT-2026-0016, ACMT-2026-0018, ACMT-2026-0020, ACMT-2026-0022, ACMT-2026-0043 |
 | MANAGE 1.3 | Responses to high-priority AI risks are developed, planned and documented | 3 | ai provider | ACMT-2026-0008, ACMT-2026-0016, ACMT-2026-0021 |
 | MANAGE 3 | AI risks and benefits from third-party entities are managed | 1 | ai deployer | ACMT-2026-0022 |
 | MANAGE 4.1 | Post-deployment monitoring plans are implemented, including incident response, recovery and change management | 3 | ai provider | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0004 |
@@ -26,8 +26,8 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | Ref | Practice or obligation | Entries | Parties | Entry IDs |
 |---|---|---|---|---|
 | 2\.8 Information Integrity | Generative AI lowers the barrier to producing and spreading false, misleading or deceptive content at scale | 2 | ai provider | ACMT-2025-0005, ACMT-2026-0003 |
-| 2\.9 Information Security | Lowered barriers for offensive cyber capabilities, including automated vulnerability discovery and exploitation, and a larger attack surface for generative AI systems themselves | 26 | ai provider, public authority | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0001, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0025, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0032, ACMT-2026-0034, ACMT-2026-0037, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0042 |
-| 2\.12 Value Chain and Component Integration | Risks from third-party components, data and models integrated into generative AI systems | 1 | ai deployer | ACMT-2026-0011 |
+| 2\.9 Information Security | Lowered barriers for offensive cyber capabilities, including automated vulnerability discovery and exploitation, and a larger attack surface for generative AI systems themselves | 27 | ai deployer, ai provider, public authority | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0001, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0025, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0032, ACMT-2026-0034, ACMT-2026-0037, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0043 |
+| 2\.12 Value Chain and Component Integration | Risks from third-party components, data and models integrated into generative AI systems | 2 | ai deployer | ACMT-2026-0011, ACMT-2026-0043 |
 
 ## NIST Cybersecurity Framework 2.0 \(NIST CSWP 29, February 2024\): categories, for organizations defending against AI-enabled attacks
 
@@ -50,6 +50,7 @@ When the obligations apply (Art. 113, as amended by the Digital Omnibus on AI, R
 
 | Ref | Practice or obligation | Entries | Parties | Entry IDs |
 |---|---|---|---|---|
+| Art. 15 | High-risk AI systems: accuracy, robustness and cybersecurity, including resilience to attempts to alter their use or outputs | 1 | ai provider | ACMT-2026-0043 † |
 | Art. 55\(1\)\(a\) | Systemic-risk GPAI providers: model evaluation, including documented adversarial testing, to identify and mitigate systemic risks | 5 | ai provider | ACMT-2026-0006, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0015, ACMT-2026-0016 |
 | Art. 55\(1\)\(b\) | Systemic-risk GPAI providers: assess and mitigate possible systemic risks at Union level | 9 | ai provider | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003 †, ACMT-2025-0004, ACMT-2025-0005 †, ACMT-2025-0006, ACMT-2026-0003, ACMT-2026-0004, ACMT-2026-0008 |
 | Art. 55\(1\)\(d\) | Systemic-risk GPAI providers: adequate cybersecurity protection for the model and its physical infrastructure | 1 | ai provider | ACMT-2026-0018 |
@@ -58,7 +59,7 @@ When the obligations apply (Art. 113, as amended by the Digital Omnibus on AI, R
 
 | Ref | Practice or obligation | Entries | Parties | Entry IDs |
 |---|---|---|---|---|
-| A.6 | AI system life cycle \(design, verification and validation, deployment, operation and monitoring\) | 7 | ai deployer, ai provider | ACMT-2026-0006, ACMT-2026-0008, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0018, ACMT-2026-0022, ACMT-2026-0023 |
+| A.6 | AI system life cycle \(design, verification and validation, deployment, operation and monitoring\) | 8 | ai deployer, ai provider | ACMT-2026-0006, ACMT-2026-0008, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0018, ACMT-2026-0022, ACMT-2026-0023, ACMT-2026-0043 |
 | A.7 | Data for AI systems | 1 | ai provider | ACMT-2026-0011 |
 | A.8 | Information for interested parties of AI systems \(including external reporting and communication of incidents\) | 11 | ai provider | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0003, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0018, ACMT-2026-0023 |
 | A.10 | Third-party and customer relationships | 1 | ai provider | ACMT-2026-0022 |
@@ -96,6 +97,11 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 | ACMT-2026-0035 | Suspected AI-assisted breach of College Board account and financial-aid systems | ID.RA | defender | The use of AI tools to find flaws in a sign-up page tests the organization's risk assessment and vulnerability management processes. |
 | ACMT-2026-0035 | Suspected AI-assisted breach of College Board account and financial-aid systems | DE.CM | defender | The event illustrates the importance of continuous monitoring for anomalies to detect sophisticated AI-assisted vulnerability discovery and exploitation. |
 | ACMT-2026-0035 | Suspected AI-assisted breach of College Board account and financial-aid systems | RS.CO | defender | The organization's notification of federal law enforcement and public reporting shows an example of incident response reporting and communication. |
+| ACMT-2026-0043 | Latent-in-the-Middle: handing one model's working memory to another weakens injection and jailbreak defences in lab tests | MEASURE 2.7 | ai deployer | Shows why security and resilience testing of a multi-model system has to cover the handoff path, where defences that held on text inputs weakened. |
+| ACMT-2026-0043 | Latent-in-the-Middle: handing one model's working memory to another weakens injection and jailbreak defences in lab tests | 2\.9 Information Security | ai deployer | Illustrates prompt injection and prompt leakage reaching a defended model through context computed by another model. |
+| ACMT-2026-0043 | Latent-in-the-Middle: handing one model's working memory to another weakens injection and jailbreak defences in lab tests | 2\.12 Value Chain and Component Integration | ai deployer | The source model and mapper are third-party components whose output the receiving model trusts, so their provenance carries safety risk. |
+| ACMT-2026-0043 | Latent-in-the-Middle: handing one model's working memory to another weakens injection and jailbreak defences in lab tests | Art. 15 † | ai provider | Where such a pipeline sits inside a high-risk system, the results bear on resilience against attempts to alter outputs by exploiting system vulnerabilities. |
+| ACMT-2026-0043 | Latent-in-the-Middle: handing one model's working memory to another weakens injection and jailbreak defences in lab tests | A.6 | ai provider | Model-to-model handoffs are a design choice whose verification and validation should include safety and injection behaviour, not only task accuracy. |
 | ACMT-2026-0034 | Microsoft: state-sponsored and criminal groups have folded the ARTEX agentic framework into their attacks | 2\.9 Information Security | ai provider | The integration of an agentic framework into state-sponsored attacks illustrates the lowered barriers for offensive cyber capabilities provided by generative AI. |
 | ACMT-2026-0034 | Microsoft: state-sponsored and criminal groups have folded the ARTEX agentic framework into their attacks | DE.CM | defender | The detection of varied requests at machine speed illustrates the importance of continuous monitoring for anomalies to identify AI-enabled offensive activity. |
 | ACMT-2026-0012 | The AI Threat Horizon: Why Speed, Edge AI and Baselines Are Our Best Defense \(Unit 42\) | DE.CM | defender | The report illustrates how AI-enabled automation significantly reduces the time between commands, testing the need for continuous monitoring and rapid detection. |

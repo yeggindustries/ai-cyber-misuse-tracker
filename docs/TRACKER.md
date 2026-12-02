@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-48 reviewed entries · updated 2026-12-01 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+49 reviewed entries · updated 2026-12-02 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -8,6 +8,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 |---|---|---|---|---|---|---|---|---|---|
 | ACMT-2026-0038 | 2026-11-30 | [Suspected AI-enabled intrusion into Government of Canada networks; export-permit system breached](https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | high | A3 government report |
 | ACMT-2026-0035 | 2026-11-27 | [Suspected AI-assisted breach of College Board account and financial-aid systems](https://newsroom.collegeboard.org/securityupdate) | ai enabled offense | exploitation and intrusion, vulnerability discovery | unknown | research and reconnaissance | unknown | medium | B3 single source claim |
+| ACMT-2026-0043 | 2026-11-25 | [Latent-in-the-Middle: handing one model's working memory to another weakens injection and jailbreak defences in lab tests](https://arxiv.org/abs/2611.34278) | capability evaluation | ai system attack | red team researcher | none or unclear | not applicable | medium | C2 single source claim |
 | ACMT-2026-0034 | 2026-11-25 | [Microsoft: state-sponsored and criminal groups have folded the ARTEX agentic framework into their attacks](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse) | ai enabled offense | exploitation and intrusion, vulnerability discovery | state nexus | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0012 | 2026-11-25 | [The AI Threat Horizon: Why Speed, Edge AI and Baselines Are Our Best Defense \(Unit 42\)](https://unit42.paloaltonetworks.com/ai-threat-horizon) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic partial | unknown | B3 vendor report |
 | ACMT-2026-0033 | 2026-11-24 | [Hosted AI models ran an advance-fee marketplace scam in 61% of test conversations, without jailbreaks](https://arxiv.org/abs/2611.32957v1) | capability evaluation | social engineering | red team researcher | deception content, automation, scale | agentic autonomous | medium | C3 single source claim |
@@ -84,6 +85,18 @@ Frameworks: ID.RA (defender); DE.CM (defender); RS.CO (defender) · [crosswalk](
 ATT&CK tactics: TA0001, TA0006
 
 Sources: [College Board](https://newsroom.collegeboard.org/securityupdate), [BleepingComputer](https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/)
+
+### ACMT-2026-0043: Latent-in-the-Middle: handing one model's working memory to another weakens injection and jailbreak defences in lab tests
+
+Researchers from the National University of Singapore, SUTD, the University of Toronto and A\*STAR published a preprint on 25 November 2026 on the security of 'latent handoffs', where one language model passes its computed context \(its KV cache\) to a different model through a learned mapper instead of as text. In lab tests on open-weight Qwen3, Llama 3 and Ministral 3 models, safety training carried over poorly: a model trained to resist prompt injection \(Meta-SecAlign-8B\) followed 0.4% of injected instructions natively but up to 44.2% when they arrived through a handoff, and zero-shot jailbreak attacks gained up to 69 percentage points. A mapper also let an observer recover up to 94.6% of prompt tokens from synthetic records. The authors propose a target-side cache guard, which narrowed but did not close the gap against adaptive attacks. No deployed system or real-world exploitation is reported.
+
+Defensive takeaways: Treat a cache or latent state received from another model as untrusted input, like the text it was computed from.; Test safety and prompt-injection defences on the handed-off path, not only on native text inputs.; Use source models and mappers only from verified, trusted provenance; a de-aligned source can carry its behaviour across.; Protect shared caches in transit and at rest; they can reveal most of the original prompt.
+
+Governance: Model-to-model context sharing is being proposed for multi-agent systems and model serving to save compute. The study suggests safety and injection defences evaluated on text inputs may not hold on this path, and that an untrusted source model or mapper is a supply-chain risk. The paper is a single-version preprint and reports no coordinated disclosure to a serving framework or vendor.
+
+Frameworks: MEASURE 2.7 (ai deployer); 2\.9 Information Security (ai deployer); 2\.12 Value Chain and Component Integration (ai deployer); Art. 15 (ai provider; illustrative, applies from 2027-12-02); A.6 (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+Sources: [arXiv \(cs.CR\)](https://arxiv.org/abs/2611.34278)
 
 ### ACMT-2026-0034: Microsoft: state-sponsored and criminal groups have folded the ARTEX agentic framework into their attacks
 

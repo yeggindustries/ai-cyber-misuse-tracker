@@ -252,6 +252,148 @@
     }
   },
   {
+    "id": "ACMT-2026-0043",
+    "title": "Latent-in-the-Middle: handing one model's working memory to another weakens injection and jailbreak defences in lab tests",
+    "summary": "Researchers from the National University of Singapore, SUTD, the University of Toronto and A*STAR published a preprint on 25 November 2026 on the security of 'latent handoffs', where one language model passes its computed context (its KV cache) to a different model through a learned mapper instead of as text. In lab tests on open-weight Qwen3, Llama 3 and Ministral 3 models, safety training carried over poorly: a model trained to resist prompt injection (Meta-SecAlign-8B) followed 0.4% of injected instructions natively but up to 44.2% when they arrived through a handoff, and zero-shot jailbreak attacks gained up to 69 percentage points. A mapper also let an observer recover up to 94.6% of prompt tokens from synthetic records. The authors propose a target-side cache guard, which narrowed but did not close the gap against adaptive attacks. No deployed system or real-world exploitation is reported.",
+    "scope": "capability_evaluation",
+    "capability_domain": [
+      "ai_system_attack"
+    ],
+    "dates": {
+      "reported": "2026-11-25",
+      "activity_start": null,
+      "activity_end": null
+    },
+    "actor": {
+      "type": "red_team_researcher",
+      "name_as_reported": "Baser, Jain, Min, Yang, Annamalai and Divakaran (NUS, SUTD, University of Toronto, A*STAR)",
+      "attributed_country": null,
+      "attribution_basis": "stated_by_source"
+    },
+    "ai": {
+      "providers": [
+        "Meta",
+        "Alibaba (Qwen)",
+        "Mistral AI"
+      ],
+      "models": [
+        "Meta-SecAlign-8B",
+        "Llama-3.2-3B",
+        "Llama-3.1-8B",
+        "Qwen3-14B",
+        "Qwen3-32B",
+        "Ministral 3 8B",
+        "Ministral 3 14B"
+      ],
+      "access_mode": "open_weights_local",
+      "roles": [
+        "none_or_unclear"
+      ],
+      "autonomy": "not_applicable"
+    },
+    "techniques": {
+      "tactics": [],
+      "attack": [],
+      "atlas": [
+        "AML.T0051.001",
+        "AML.T0054"
+      ]
+    },
+    "targets": {
+      "sectors": [],
+      "regions": [],
+      "scale": "not_applicable"
+    },
+    "impact": {
+      "outcome": "research_only",
+      "severity": "medium"
+    },
+    "safeguards": {
+      "bypass_category": "jailbreak",
+      "outcome": "evaded"
+    },
+    "provider_response": [
+      "none_reported"
+    ],
+    "assessment": {
+      "uplift": "unknown",
+      "uplift_rationale": "Attack on AI systems rather than AI uplift to an attacker; the risk is a model acting on context computed by another model that its own safeguards never checked.",
+      "novelty": "new_ttp"
+    },
+    "governance_hooks": [
+      "nist_ai_rmf",
+      "platform_policy",
+      "open_weights_policy"
+    ],
+    "governance_notes": "Model-to-model context sharing is being proposed for multi-agent systems and model serving to save compute. The study suggests safety and injection defences evaluated on text inputs may not hold on this path, and that an untrusted source model or mapper is a supply-chain risk. The paper is a single-version preprint and reports no coordinated disclosure to a serving framework or vendor.",
+    "frameworks": [
+      {
+        "framework": "nist_ai_rmf",
+        "ref": "MEASURE 2.7",
+        "party": "ai_deployer",
+        "rationale": "Shows why security and resilience testing of a multi-model system has to cover the handoff path, where defences that held on text inputs weakened."
+      },
+      {
+        "framework": "nist_ai_600_1",
+        "ref": "2.9 Information Security",
+        "party": "ai_deployer",
+        "rationale": "Illustrates prompt injection and prompt leakage reaching a defended model through context computed by another model."
+      },
+      {
+        "framework": "nist_ai_600_1",
+        "ref": "2.12 Value Chain and Component Integration",
+        "party": "ai_deployer",
+        "rationale": "The source model and mapper are third-party components whose output the receiving model trusts, so their provenance carries safety risk."
+      },
+      {
+        "framework": "eu_ai_act",
+        "ref": "Art. 15",
+        "party": "ai_provider",
+        "rationale": "Where such a pipeline sits inside a high-risk system, the results bear on resilience against attempts to alter outputs by exploiting system vulnerabilities."
+      },
+      {
+        "framework": "iso_42001",
+        "ref": "A.6",
+        "party": "ai_provider",
+        "rationale": "Model-to-model handoffs are a design choice whose verification and validation should include safety and injection behaviour, not only task accuracy."
+      }
+    ],
+    "defensive_takeaways": [
+      "Treat a cache or latent state received from another model as untrusted input, like the text it was computed from.",
+      "Test safety and prompt-injection defences on the handed-off path, not only on native text inputs.",
+      "Use source models and mappers only from verified, trusted provenance; a de-aligned source can carry its behaviour across.",
+      "Protect shared caches in transit and at rest; they can reveal most of the original prompt."
+    ],
+    "tags": [
+      "multi_agent_systems",
+      "kv_cache",
+      "latent_communication",
+      "prompt_injection",
+      "jailbreak"
+    ],
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2611.34278",
+        "title": "Latent-in-the-Middle: On the Security of Cross-Model Latent Communication in Multi-Agent Systems",
+        "publisher": "arXiv (cs.CR)",
+        "published": "2026-11-25",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "single_source_claim",
+      "admiralty": "C2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-02T07:39:11+00:00",
+      "approved_at": "2026-12-02T07:57:51+00:00",
+      "notes": "Approved 2026-12-02 after a source check against arXiv 2611.34278v1; scope, outcome, roles, safeguards, models, ATLAS IDs and rating corrected from the model's first pass.",
+      "frameworks_drafted_by": "reviewer (Claude, from the paper)",
+      "frameworks_reviewed_at": "2026-12-02T07:57:56+00:00"
+    }
+  },
+  {
     "id": "ACMT-2026-0034",
     "title": "Microsoft: state-sponsored and criminal groups have folded the ARTEX agentic framework into their attacks",
     "summary": "Microsoft Threat Intelligence reported on 25 November 2026 that, since ARTEX was published as open-source code in July, state-sponsored and financially motivated groups including Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon and Salt Typhoon have integrated it into their tooling. ARTEX coordinates multiple AI agents that plan and carry out reconnaissance, credential attacks and web exploitation, and can move from reconnaissance to privileged access in minutes. Microsoft says it adds no new techniques; its most reliable signal is behavioural, many varied requests at machine speed. The original developer removed the code in October, but forks continue to be published.",
