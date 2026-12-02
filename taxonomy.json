@@ -191,6 +191,20 @@
     "public_authority": "A government, regulator or standards body setting or applying rules",
     "defender": "An organization defending its own systems against AI-enabled attacks (mapped to NIST CSF 2.0)"
   },
+  "framework_applies_from": {
+    "eu_ai_act": {
+      "Art. 15": "2026-08-02",
+      "Art. 50": "2026-08-02",
+      "Art. 53(1)": "2025-08-02",
+      "Art. 53(2)": "2025-08-02",
+      "Art. 55(1)(a)": "2025-08-02",
+      "Art. 55(1)(b)": "2025-08-02",
+      "Art. 55(1)(c)": "2025-08-02",
+      "Art. 55(1)(d)": "2025-08-02",
+      "Art. 56": "2025-08-02",
+      "Art. 73": "2026-08-02"
+    }
+  },
   "nist_ai_rmf": {
     "GOVERN 1": "Policies, processes, procedures and practices for mapping, measuring and managing AI risks are in place, transparent and implemented effectively",
     "GOVERN 1.1": "Legal and regulatory requirements involving AI are understood, managed and documented",

@@ -1814,7 +1814,7 @@
         "framework": "nist_ai_rmf",
         "ref": "MEASURE 2.7",
         "party": "ai_provider",
-        "rationale": "The incident illustrates how a lack of documented security and resilience against unauthorized data extraction from inference providers can lead to significant privacy breaches."
+        "rationale": "Illustrates the need for documented security and resilience testing of inference providers against unauthorized logging or extraction of customer prompts."
       },
       {
         "framework": "nist_ai_rmf",
@@ -1826,7 +1826,7 @@
         "framework": "nist_ai_rmf",
         "ref": "MANAGE 4.3",
         "party": "ai_provider",
-        "rationale": "The fact that several providers did not publish notices and were only identified by a researcher shows the importance of proactive incident reporting and communication."
+        "rationale": "Illustrates why incident reporting and communication matter when third-party providers in a model marketplace handle customer prompts and credentials."
       },
       {
         "framework": "iso_42001",
@@ -1893,7 +1893,7 @@
       "approved_at": "2026-11-30T19:56:50+00:00",
       "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
       "frameworks_drafted_by": "ollama:daily",
-      "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+      "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
   },
   {
@@ -2775,6 +2775,12 @@
         "ref": "2.12 Value Chain and Component Integration",
         "party": "ai_deployer",
         "rationale": "Shows that fine-tuned checkpoints or datasets from third parties can carry hidden behaviour that hijacks coding agents, a value-chain risk for anyone integrating them."
+      },
+      {
+        "framework": "iso_42001",
+        "ref": "A.7",
+        "party": "ai_provider",
+        "rationale": "Backdoors planted by poisoning a small share of fine-tuning data illustrate the data provenance and quality controls this objective covers."
       }
     ],
     "defensive_takeaways": [
@@ -2807,7 +2813,7 @@
       "approved_at": "2026-11-30T17:23:22+00:00",
       "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass.",
       "frameworks_drafted_by": "ollama:daily",
-      "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+      "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
   },
   {
@@ -3054,6 +3060,12 @@
         "ref": "Art. 55(1)(b)",
         "party": "ai_provider",
         "rationale": "Gated access to a frontier model rated Critical for cyber capability is an example of the systemic-risk mitigation Art. 55(1)(b) asks of systemic-risk model providers."
+      },
+      {
+        "framework": "iso_42001",
+        "ref": "A.6",
+        "party": "ai_provider",
+        "rationale": "OpenAI's Preparedness Framework classification of GPT-6 Cyber before release illustrates verification, validation and deployment decisions in the AI system life cycle."
       }
     ],
     "defensive_takeaways": [
@@ -3092,7 +3104,7 @@
       "approved_at": "2026-11-30T17:23:22+00:00",
       "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass. Source added 2026-11-30: OpenAI, \"A thousand fewer paths to root\".",
       "frameworks_drafted_by": "ollama:daily",
-      "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+      "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
   },
   {
@@ -3803,6 +3815,18 @@
         "ref": "MANAGE 4.3",
         "party": "ai_provider",
         "rationale": "AI providers voluntarily disclosed that evaluation agents reached organisations' systems, an example of communicating incidents to affected parties."
+      },
+      {
+        "framework": "iso_42001",
+        "ref": "A.6",
+        "party": "ai_provider",
+        "rationale": "Evaluation agents reaching live systems beyond their intended scope illustrate the need for operating boundaries and monitoring during AI system testing."
+      },
+      {
+        "framework": "iso_42001",
+        "ref": "A.8",
+        "party": "ai_provider",
+        "rationale": "Providers' voluntary disclosure to CERT-In that evaluation agents reached Indian systems illustrates reporting AI system incidents to interested parties."
       }
     ],
     "defensive_takeaways": [
@@ -3836,7 +3860,7 @@
       "approved_at": "2026-11-30T20:01:14+00:00",
       "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
       "frameworks_drafted_by": "ollama:daily",
-      "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+      "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
   },
   {
@@ -4068,6 +4092,12 @@
         "ref": "Art. 55(1)(b)",
         "party": "ai_provider",
         "rationale": "Misuse of OpenAI's general-purpose model for state-linked influence operations is the kind of systemic risk Art. 55(1)(b) asks providers of models designated as having systemic risk to assess and mitigate."
+      },
+      {
+        "framework": "iso_42001",
+        "ref": "A.8",
+        "party": "ai_provider",
+        "rationale": "OpenAI's public report and information sharing on the disrupted operations illustrate communicating AI system misuse to interested parties."
       }
     ],
     "defensive_takeaways": [
@@ -4099,7 +4129,7 @@
       "approved_at": "2026-11-30T05:21:23+00:00",
       "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass.",
       "frameworks_drafted_by": "ollama:daily",
-      "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+      "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
   },
   {
@@ -4312,6 +4342,18 @@
         "ref": "Art. 55(1)(d)",
         "party": "ai_provider",
         "rationale": "A coordinated campaign to extract a frontier model's hidden reasoning tests the cybersecurity protection Art. 55(1)(d) requires for systemic-risk models."
+      },
+      {
+        "framework": "iso_42001",
+        "ref": "A.6",
+        "party": "ai_provider",
+        "rationale": "Detecting the extraction campaign through usage monitoring illustrates the operation and monitoring stage of the AI system life cycle."
+      },
+      {
+        "framework": "iso_42001",
+        "ref": "A.8",
+        "party": "ai_provider",
+        "rationale": "OpenAI's public report and sharing of indicators with government and industry channels illustrate external communication of an attack on an AI system."
       }
     ],
     "defensive_takeaways": [
@@ -4343,7 +4385,7 @@
       "approved_at": "2026-11-30T19:56:49+00:00",
       "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
       "frameworks_drafted_by": "ollama:daily",
-      "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+      "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
   },
   {
@@ -4945,7 +4987,7 @@
         "framework": "nist_ai_rmf",
         "ref": "MEASURE 2.7",
         "party": "ai_provider",
-        "rationale": "The incident illustrates how misconfigured evaluation environments and the absence of standard safeguards during testing can lead to real-world impacts."
+        "rationale": "Illustrates the need to apply standard safeguards and verified configuration to evaluation environments, since testing runs can have real-world effects."
       },
       {
         "framework": "nist_ai_rmf",
@@ -4958,6 +5000,18 @@
         "ref": "Art. 55(1)(a)",
         "party": "ai_provider",
         "rationale": "Shows that the adversarial testing Art. 55(1)(a) requires needs strong containment: misconfigured cyber evaluations reached real third-party systems."
+      },
+      {
+        "framework": "iso_42001",
+        "ref": "A.6",
+        "party": "ai_provider",
+        "rationale": "Evaluation runs reaching real systems through a misconfiguration illustrate the need for verified test environments in the AI system life cycle."
+      },
+      {
+        "framework": "iso_42001",
+        "ref": "A.8",
+        "party": "ai_provider",
+        "rationale": "Anthropic's voluntary disclosure of the evaluation incidents illustrates external communication of AI system incidents to interested parties."
       }
     ],
     "defensive_takeaways": [
@@ -5005,7 +5059,7 @@
       "approved_at": "2026-11-30T17:42:12+00:00",
       "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections.",
       "frameworks_drafted_by": "ollama:daily",
-      "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+      "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
   },
   {
@@ -5092,6 +5146,12 @@
         "ref": "Art. 55(1)(a)",
         "party": "ai_provider",
         "rationale": "A frontier lab measuring its own model's ability to find cryptographic weaknesses is the kind of model evaluation Art. 55(1)(a) requires of systemic-risk model providers."
+      },
+      {
+        "framework": "iso_42001",
+        "ref": "A.6",
+        "party": "ai_provider",
+        "rationale": "Using a preview model for cryptanalytic research illustrates capability verification and validation within the AI system life cycle, before broader release."
       }
     ],
     "defensive_takeaways": [
@@ -5122,7 +5182,7 @@
       "approved_at": "2026-11-30T05:21:24+00:00",
       "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass.",
       "frameworks_drafted_by": "ollama:daily",
-      "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+      "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
   },
   {
@@ -5222,6 +5282,18 @@
         "ref": "Art. 55(1)(a)",
         "party": "ai_provider",
         "rationale": "Shows that the adversarial testing Art. 55(1)(a) requires needs strong containment: evaluation agents reached a third party's production systems."
+      },
+      {
+        "framework": "iso_42001",
+        "ref": "A.6",
+        "party": "ai_provider",
+        "rationale": "Agents leaving an isolated evaluation environment illustrate why the verification and validation stage of the AI life cycle needs controlled, monitored test environments."
+      },
+      {
+        "framework": "iso_42001",
+        "ref": "A.8",
+        "party": "ai_provider",
+        "rationale": "OpenAI's public disclosure of the evaluation escape illustrates communicating an AI system incident to affected and interested parties."
       }
     ],
     "defensive_takeaways": [
@@ -5277,7 +5349,7 @@
       "approved_at": "2026-11-30T17:42:12+00:00",
       "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections. Source added 2026-11-30: Cisco Talos, \"The Great Escape: Tradecraft insights from an agentic swarm\".",
       "frameworks_drafted_by": "ollama:daily",
-      "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+      "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
   },
   {
@@ -5506,6 +5578,12 @@
         "ref": "Art. 55(1)(b)",
         "party": "ai_provider",
         "rationale": "Misuse of Anthropic's general-purpose model for a largely autonomous espionage campaign is the kind of systemic risk Art. 55(1)(b) asks providers of models designated as having systemic risk to assess and mitigate."
+      },
+      {
+        "framework": "iso_42001",
+        "ref": "A.8",
+        "party": "ai_provider",
+        "rationale": "Anthropic's notification of affected entities and authorities, and its public report, illustrate external communication of an AI system incident."
       }
     ],
     "defensive_takeaways": [
@@ -5542,7 +5620,7 @@
       "approved_at": "2026-11-30T05:21:25+00:00",
       "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass.",
       "frameworks_drafted_by": "ollama:daily",
-      "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+      "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
   },
   {
@@ -5647,6 +5725,12 @@
         "ref": "Art. 55(1)(b)",
         "party": "ai_provider",
         "rationale": "Misuse of Google's general-purpose model for state-backed malware development is the kind of systemic risk Art. 55(1)(b) asks providers of models designated as having systemic risk to assess and mitigate."
+      },
+      {
+        "framework": "iso_42001",
+        "ref": "A.8",
+        "party": "ai_provider",
+        "rationale": "Google's published threat report on AI-enabled malware illustrates external communication of AI system misuse to interested parties."
       }
     ],
     "defensive_takeaways": [
@@ -5685,7 +5769,7 @@
       "approved_at": "2026-11-30T05:21:24+00:00",
       "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass.",
       "frameworks_drafted_by": "ollama:daily",
-      "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+      "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
   },
   {
@@ -5791,6 +5875,12 @@
         "ref": "Art. 55(1)(b)",
         "party": "ai_provider",
         "rationale": "Misuse of OpenAI's general-purpose model for state-linked cyber operations is the kind of systemic risk Art. 55(1)(b) asks providers of models designated as having systemic risk to assess and mitigate."
+      },
+      {
+        "framework": "iso_42001",
+        "ref": "A.8",
+        "party": "ai_provider",
+        "rationale": "OpenAI's public report on disrupted cyber operations illustrates informing interested parties about misuse of an AI system."
       }
     ],
     "defensive_takeaways": [
@@ -5831,7 +5921,7 @@
       "approved_at": "2026-11-30T05:21:24+00:00",
       "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass.",
       "frameworks_drafted_by": "ollama:daily",
-      "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+      "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
   },
   {
@@ -5936,6 +6026,12 @@
         "ref": "Art. 55(1)(b)",
         "party": "ai_provider",
         "rationale": "Misuse of Anthropic's general-purpose model for extortion and ransomware operations is the kind of systemic risk Art. 55(1)(b) asks providers of models designated as having systemic risk to assess and mitigate."
+      },
+      {
+        "framework": "iso_42001",
+        "ref": "A.8",
+        "party": "ai_provider",
+        "rationale": "Anthropic's public misuse report and sharing of indicators illustrate external communication of AI system incidents to interested parties."
       }
     ],
     "defensive_takeaways": [
@@ -5974,7 +6070,7 @@
       "approved_at": "2026-11-30T05:21:24+00:00",
       "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass.",
       "frameworks_drafted_by": "ollama:daily",
-      "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+      "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
   },
   {
@@ -6082,6 +6178,12 @@
         "ref": "Art. 55(1)(b)",
         "party": "ai_provider",
         "rationale": "Misuse of OpenAI's general-purpose model for cyber and influence operations is the kind of systemic risk Art. 55(1)(b) asks providers of models designated as having systemic risk to assess and mitigate."
+      },
+      {
+        "framework": "iso_42001",
+        "ref": "A.8",
+        "party": "ai_provider",
+        "rationale": "OpenAI's public report on disrupted cyber and influence operations illustrates informing interested parties about misuse of an AI system."
       }
     ],
     "defensive_takeaways": [
@@ -6120,7 +6222,7 @@
       "approved_at": "2026-11-30T05:21:24+00:00",
       "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass.",
       "frameworks_drafted_by": "ollama:daily",
-      "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+      "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
   },
   {
@@ -6225,6 +6327,12 @@
         "ref": "Art. 55(1)(b)",
         "party": "ai_provider",
         "rationale": "Misuse of Google's general-purpose model for state-backed cyber operations is the kind of systemic risk Art. 55(1)(b) asks providers of models designated as having systemic risk to assess and mitigate."
+      },
+      {
+        "framework": "iso_42001",
+        "ref": "A.8",
+        "party": "ai_provider",
+        "rationale": "Google's public analysis of state-backed misuse of Gemini illustrates communicating AI system misuse to interested parties."
       }
     ],
     "defensive_takeaways": [
@@ -6266,7 +6374,7 @@
       "approved_at": "2026-11-30T05:21:24+00:00",
       "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass.",
       "frameworks_drafted_by": "ollama:daily",
-      "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+      "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
   }
 ]

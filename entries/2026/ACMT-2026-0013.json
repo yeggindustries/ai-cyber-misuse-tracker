@@ -95,6 +95,18 @@
       "ref": "Art. 55(1)(a)",
       "party": "ai_provider",
       "rationale": "Shows that the adversarial testing Art. 55(1)(a) requires needs strong containment: evaluation agents reached a third party's production systems."
+    },
+    {
+      "framework": "iso_42001",
+      "ref": "A.6",
+      "party": "ai_provider",
+      "rationale": "Agents leaving an isolated evaluation environment illustrate why the verification and validation stage of the AI life cycle needs controlled, monitored test environments."
+    },
+    {
+      "framework": "iso_42001",
+      "ref": "A.8",
+      "party": "ai_provider",
+      "rationale": "OpenAI's public disclosure of the evaluation escape illustrates communicating an AI system incident to affected and interested parties."
     }
   ],
   "defensive_takeaways": [
@@ -150,6 +162,6 @@
     "approved_at": "2026-11-30T17:42:12+00:00",
     "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections. Source added 2026-11-30: Cisco Talos, \"The Great Escape: Tradecraft insights from an agentic swarm\".",
     "frameworks_drafted_by": "ollama:daily",
-    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+    "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
   }
 }

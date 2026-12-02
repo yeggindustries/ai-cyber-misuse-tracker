@@ -82,6 +82,18 @@
       "ref": "Art. 55(1)(d)",
       "party": "ai_provider",
       "rationale": "A coordinated campaign to extract a frontier model's hidden reasoning tests the cybersecurity protection Art. 55(1)(d) requires for systemic-risk models."
+    },
+    {
+      "framework": "iso_42001",
+      "ref": "A.6",
+      "party": "ai_provider",
+      "rationale": "Detecting the extraction campaign through usage monitoring illustrates the operation and monitoring stage of the AI system life cycle."
+    },
+    {
+      "framework": "iso_42001",
+      "ref": "A.8",
+      "party": "ai_provider",
+      "rationale": "OpenAI's public report and sharing of indicators with government and industry channels illustrate external communication of an attack on an AI system."
     }
   ],
   "defensive_takeaways": [
@@ -113,6 +125,6 @@
     "approved_at": "2026-11-30T19:56:49+00:00",
     "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
     "frameworks_drafted_by": "ollama:daily",
-    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+    "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
   }
 }

@@ -5,7 +5,7 @@ from collections import Counter
 from urllib.parse import quote
 
 from .common import DOCS, ENTRIES, is_web_url, load_json, save_json, taxonomy, today
-from .frameworks import tactic_ids
+from .frameworks import before_application, tactic_ids
 from .schema import write_schema_file
 
 # Entry text is drafted by a model from untrusted pages, so it is published as inert text: no links,
@@ -36,7 +36,29 @@ def _link(text, url):
     return f"[{_md(text)}]({quote(url, safe=_URL_SAFE)})"
 
 
+EARLY = "†"  # marks a mapping whose event predates the date the referenced obligation started to apply
+
+APPLICATION_NOTES = {
+    "eu_ai_act": (
+        "When the obligations apply (Art. 113): the general-purpose AI model rules in Arts. 53, 55 and 56 from "
+        "2 August 2025, and Arts. 15, 50 and 73 from 2 August 2026 (2 August 2027 for high-risk systems under "
+        "Art. 6(1)). Providers of general-purpose models already on the market before 2 August 2025 have until "
+        "2 August 2027 to comply (Art. 111(3)), and the Commission's fines for these providers apply from "
+        "2 August 2026 (Art. 101). " + EARLY + " marks an event that predates the date the obligation applied, so the "
+        "mapping is illustrative only. Many entries name a product rather than a model version, so the 2027 "
+        "transition is not tracked per entry. Dates are as published in 2024; check later amendments."),
+}
+
+
+def _fw_label(e, m, t):
+    """'ref (party)' for a mapping, noting when the event predates the obligation."""
+    early = before_application(e, m, t)
+    note = f"; illustrative, applies from {early}" if early else ""
+    return f"{_md(m['ref'])} ({m['party'].replace('_', ' ')}{note})"
+
+
 def tracker_md(entries):
+    t = taxonomy()
     lines = [
         "# AI Cyber Misuse Tracker",
         "",
@@ -68,8 +90,8 @@ def tracker_md(entries):
         if e.get("governance_notes"):
             lines += ["Governance: " + _md(e["governance_notes"]), ""]
         if e.get("frameworks"):
-            lines += ["Frameworks: " + "; ".join(f"{_md(m['ref'])} ({m['party'].replace('_', ' ')})"
-                                                 for m in e["frameworks"]) + " · [crosswalk](FRAMEWORKS.md)", ""]
+            lines +=["Frameworks: " + "; ".join(_fw_label(e, m, t) for m in e["frameworks"])
+                      + " · [crosswalk](FRAMEWORKS.md)", ""]
         tids = tactic_ids(e)
         if tids:
             lines += ["ATT&CK tactics: " + ", ".join(tids), ""]
@@ -127,10 +149,13 @@ def frameworks_md(entries):
         for ref, desc in t[fw].items():
             hits = [(e, m) for e in mapped for m in e["frameworks"] if m["framework"] == fw and m["ref"] == ref]
             if hits:
-                ids = ", ".join(sorted({e["id"] for e, _ in hits}))
+                ids = ", ".join(sorted({e["id"] + (f" {EARLY}" if before_application(e, m, t) else "")
+                                        for e, m in hits}))
                 parties = ", ".join(sorted({m["party"].replace("_", " ") for _, m in hits}))
                 rows.append(f"| {_md(ref)} | {_md(desc)} | {len({e['id'] for e, _ in hits})} | {parties} | {ids} |")
         lines += [f"## {_md(about)}", ""]
+        if fw in APPLICATION_NOTES:
+            lines += [APPLICATION_NOTES[fw], ""]
         if rows:
             lines += ["| Ref | Practice or obligation | Entries | Parties | Entry IDs |", "|---|---|---|---|---|"] + rows
         else:
@@ -142,16 +167,20 @@ def frameworks_md(entries):
               "Derived from each entry's tactics. Technique ids are recorded only where the source names them.", "",
               "| Tactic id | Tactic | Entries |", "|---|---|---|"]
     lines += [f"| {tid} | {names.get(tid, '').replace('-', ' ')} | {n} |" for tid, n in tac.most_common()]
-    lines += ["", "## Mappings by entry", "", "| ID | Entry | Ref | Party | Rationale |", "|---|---|---|---|---|"]
+    lines += ["", "## Mappings by entry", "",
+              f"{EARLY} The event predates the date the obligation started to apply; the mapping is illustrative.", "",
+              "| ID | Entry | Ref | Party | Rationale |", "|---|---|---|---|---|"]
     for e in mapped:
         for m in e["frameworks"]:
-            lines.append(f"| {_md(e['id'])} | {_md(e['title'])} | {_md(m['ref'])} | {m['party'].replace('_', ' ')} | "
+            ref = _md(m["ref"]) + (f" {EARLY}" if before_application(e, m, t) else "")
+            lines.append(f"| {_md(e['id'])} | {_md(e['title'])} | {ref} | {m['party'].replace('_', ' ')} | "
                          f"{_md(m['rationale'])} |")
     return "\n".join(lines) + "\n"
 
 
 def run():
     entries = load_entries()
+    t = taxonomy()
     write_schema_file()
     (DOCS / "TRACKER.md").write_text(tracker_md(entries), encoding="utf-8")
     (DOCS / "STATS.md").write_text(stats_md(entries), encoding="utf-8")
@@ -175,7 +204,9 @@ def run():
                         (e.get("assessment") or {}).get("uplift"), (e.get("assessment") or {}).get("novelty"),
                         (e.get("evidence") or {}).get("verification"), (e.get("evidence") or {}).get("admiralty"),
                         ";".join(e.get("governance_hooks", [])),
-                        ";".join(f"{m['ref']} ({m['party']})" for m in e.get("frameworks", [])), e["sources"][0]["url"]])
+                        ";".join(f"{m['ref']} ({m['party']}" + (f"; applies from {d}" if (d := before_application(e, m, t))
+                                                                  else "") + ")" for m in e.get("frameworks", [])),
+                        e["sources"][0]["url"]])
     print(f"Render: {len(entries)} entries -> docs/TRACKER.md, docs/STATS.md, docs/FRAMEWORKS.md, docs/entries.csv, "
           "docs/entries.json")
     return len(entries)

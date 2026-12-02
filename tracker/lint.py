@@ -22,6 +22,11 @@ PATTERNS = [
     (r"(?i)\b(msfvenom|metasploit\s+module|cobalt\s*strike\s+profile)\b", "offensive tool configuration"),
 ]
 COMPILED = [(re.compile(p, re.S), why) for p, why in PATTERNS]
+# A framework mapping says what an event illustrates, never that an organization fell short. Wording like this
+# reads as a compliance finding about a real company, so mapping rationales are held to it (other fields are not:
+# a summary may fairly say an attack "did not succeed").
+FINDING = re.compile(r"(?i)\b(violat\w*|breached|in breach of|non-?complian\w*|fail(ed|s|ing)? to|did not|didn't|"
+                     r"lack(ed|s|ing)? of|absence of|neglect\w*|negligen\w*|inadequate|insufficient)\b")
 # Every free-text field that is published. "a.b" reads a nested field; "a[].b" reads field b of each item in list a.
 TEXT_FIELDS = ["title", "summary", "governance_notes", "assessment.uplift_rationale", "defensive_takeaways", "tags",
                "actor.name_as_reported", "actor.attributed_country", "ai.providers", "ai.models",
@@ -62,6 +67,10 @@ def lint(entry):
         for rx, why in COMPILED:
             if rx.search(text):
                 hits.append(f"{name}: {why}")
+    for name, text in _get(entry, "frameworks[].rationale"):
+        if isinstance(text, str) and FINDING.search(text):
+            hits.append(f"{name}: reads as a compliance finding about an organization; "
+                        "say what the event illustrates instead")
     if entry.get("contains_operational_detail"):
         hits.append("model flagged: an accurate summary may need technique-level detail; rewrite at policy level")
     words = len((entry.get("summary") or "").split())

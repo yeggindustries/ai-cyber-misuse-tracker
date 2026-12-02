@@ -89,6 +89,12 @@
       "ref": "2.12 Value Chain and Component Integration",
       "party": "ai_deployer",
       "rationale": "Shows that fine-tuned checkpoints or datasets from third parties can carry hidden behaviour that hijacks coding agents, a value-chain risk for anyone integrating them."
+    },
+    {
+      "framework": "iso_42001",
+      "ref": "A.7",
+      "party": "ai_provider",
+      "rationale": "Backdoors planted by poisoning a small share of fine-tuning data illustrate the data provenance and quality controls this objective covers."
     }
   ],
   "defensive_takeaways": [
@@ -121,6 +127,6 @@
     "approved_at": "2026-11-30T17:23:22+00:00",
     "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass.",
     "frameworks_drafted_by": "ollama:daily",
-    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+    "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
   }
 }

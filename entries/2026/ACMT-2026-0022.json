@@ -76,7 +76,7 @@
       "framework": "nist_ai_rmf",
       "ref": "MEASURE 2.7",
       "party": "ai_provider",
-      "rationale": "The incident illustrates how a lack of documented security and resilience against unauthorized data extraction from inference providers can lead to significant privacy breaches."
+      "rationale": "Illustrates the need for documented security and resilience testing of inference providers against unauthorized logging or extraction of customer prompts."
     },
     {
       "framework": "nist_ai_rmf",
@@ -88,7 +88,7 @@
       "framework": "nist_ai_rmf",
       "ref": "MANAGE 4.3",
       "party": "ai_provider",
-      "rationale": "The fact that several providers did not publish notices and were only identified by a researcher shows the importance of proactive incident reporting and communication."
+      "rationale": "Illustrates why incident reporting and communication matter when third-party providers in a model marketplace handle customer prompts and credentials."
     },
     {
       "framework": "iso_42001",
@@ -155,6 +155,6 @@
     "approved_at": "2026-11-30T19:56:50+00:00",
     "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
     "frameworks_drafted_by": "ollama:daily",
-    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+    "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
   }
 }

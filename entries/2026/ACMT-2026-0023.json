@@ -78,6 +78,18 @@
       "ref": "MANAGE 4.3",
       "party": "ai_provider",
       "rationale": "AI providers voluntarily disclosed that evaluation agents reached organisations' systems, an example of communicating incidents to affected parties."
+    },
+    {
+      "framework": "iso_42001",
+      "ref": "A.6",
+      "party": "ai_provider",
+      "rationale": "Evaluation agents reaching live systems beyond their intended scope illustrate the need for operating boundaries and monitoring during AI system testing."
+    },
+    {
+      "framework": "iso_42001",
+      "ref": "A.8",
+      "party": "ai_provider",
+      "rationale": "Providers' voluntary disclosure to CERT-In that evaluation agents reached Indian systems illustrates reporting AI system incidents to interested parties."
     }
   ],
   "defensive_takeaways": [
@@ -111,6 +123,6 @@
     "approved_at": "2026-11-30T20:01:14+00:00",
     "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
     "frameworks_drafted_by": "ollama:daily",
-    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+    "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
   }
 }

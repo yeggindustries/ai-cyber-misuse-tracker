@@ -83,7 +83,7 @@
       "framework": "nist_ai_rmf",
       "ref": "MEASURE 2.7",
       "party": "ai_provider",
-      "rationale": "The incident illustrates how misconfigured evaluation environments and the absence of standard safeguards during testing can lead to real-world impacts."
+      "rationale": "Illustrates the need to apply standard safeguards and verified configuration to evaluation environments, since testing runs can have real-world effects."
     },
     {
       "framework": "nist_ai_rmf",
@@ -96,6 +96,18 @@
       "ref": "Art. 55(1)(a)",
       "party": "ai_provider",
       "rationale": "Shows that the adversarial testing Art. 55(1)(a) requires needs strong containment: misconfigured cyber evaluations reached real third-party systems."
+    },
+    {
+      "framework": "iso_42001",
+      "ref": "A.6",
+      "party": "ai_provider",
+      "rationale": "Evaluation runs reaching real systems through a misconfiguration illustrate the need for verified test environments in the AI system life cycle."
+    },
+    {
+      "framework": "iso_42001",
+      "ref": "A.8",
+      "party": "ai_provider",
+      "rationale": "Anthropic's voluntary disclosure of the evaluation incidents illustrates external communication of AI system incidents to interested parties."
     }
   ],
   "defensive_takeaways": [
@@ -143,6 +155,6 @@
     "approved_at": "2026-11-30T17:42:12+00:00",
     "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections.",
     "frameworks_drafted_by": "ollama:daily",
-    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+    "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
   }
 }

@@ -27,7 +27,7 @@ with or endorsed by any employer, and the views and assessments in it are the ma
 | `provider_response` | Accounts banned, safeguards updated, public disclosure, indicators shared, law-enforcement referral |
 | `assessment` | Uplift (none → significant) with a one-sentence rationale, and novelty (faster, at scale, or new) |
 | `governance_hooks` | EU AI Act GPAI duties, California SB 53, lab frontier frameworks, NIST AI RMF, incident reporting, post-quantum migration, disclosure norms, export controls, sanctions, open-weights policy… |
-| `frameworks` | The maintainer's mapping to NIST AI RMF, NIST AI 600-1, NIST CSF 2.0, the EU AI Act and ISO/IEC 42001 control objectives: which practice or obligation the event tests, for whom (AI provider, AI deployer, defender or public authority), and why. A mapping is not a finding that anyone breached a framework. See the [crosswalk](docs/FRAMEWORKS.md). |
+| `frameworks` | The maintainer's mapping to NIST AI RMF, NIST AI 600-1, NIST CSF 2.0, the EU AI Act and ISO/IEC 42001 control objectives: which practice or obligation the event tests, for whom (AI provider, AI deployer, defender or public authority), and why. A mapping is not a finding that anyone breached a framework, and the lint refuses rationales worded as one. EU AI Act mappings for events before the obligation applied are marked illustrative. See the [crosswalk](docs/FRAMEWORKS.md). |
 | `defensive_takeaways` | Up to four policy- or defender-level lessons |
 | `evidence` | Verification status and an **Admiralty rating** (source reliability A–F, information credibility 1–6) |
 | `sources` | Every claim links to a public source |

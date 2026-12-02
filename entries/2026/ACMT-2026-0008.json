@@ -105,6 +105,12 @@
       "ref": "Art. 55(1)(b)",
       "party": "ai_provider",
       "rationale": "Gated access to a frontier model rated Critical for cyber capability is an example of the systemic-risk mitigation Art. 55(1)(b) asks of systemic-risk model providers."
+    },
+    {
+      "framework": "iso_42001",
+      "ref": "A.6",
+      "party": "ai_provider",
+      "rationale": "OpenAI's Preparedness Framework classification of GPT-6 Cyber before release illustrates verification, validation and deployment decisions in the AI system life cycle."
     }
   ],
   "defensive_takeaways": [
@@ -143,6 +149,6 @@
     "approved_at": "2026-11-30T17:23:22+00:00",
     "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass. Source added 2026-11-30: OpenAI, \"A thousand fewer paths to root\".",
     "frameworks_drafted_by": "ollama:daily",
-    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+    "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
   }
 }

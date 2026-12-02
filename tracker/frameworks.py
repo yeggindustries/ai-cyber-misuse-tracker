@@ -41,6 +41,25 @@ def tactic_ids(entry, t=None):
     return out
 
 
+def event_date(entry):
+    """The latest known date of the event (activity end, else reported, else activity start) as YYYY-MM-DD.
+    A partial date is read as the end of its month or year, so an event is never called early by mistake."""
+    d = entry.get("dates") or {}
+    raw = d.get("activity_end") or d.get("reported") or d.get("activity_start")
+    if not isinstance(raw, str) or not re.fullmatch(r"\d{4}(-\d{2}(-\d{2})?)?", raw):
+        return None
+    return raw + {4: "-12-31", 7: "-31", 10: ""}[len(raw)]
+
+
+def before_application(entry, m, t=None):
+    """The date the referenced obligation started to apply, if the event predates it; otherwise None.
+    Such a mapping is illustrative only: the obligation did not yet apply when the event happened."""
+    t = t or taxonomy()
+    start = (t.get("framework_applies_from") or {}).get(m.get("framework"), {}).get(m.get("ref"))
+    when = event_date(entry)
+    return start if start and when and when < start else None
+
+
 def _entry_files():
     return {p.stem: p for p in sorted(ENTRIES.rglob("ACMT-*.json"))}
 

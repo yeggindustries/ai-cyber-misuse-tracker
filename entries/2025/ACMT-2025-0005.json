@@ -103,6 +103,12 @@
       "ref": "Art. 55(1)(b)",
       "party": "ai_provider",
       "rationale": "Misuse of OpenAI's general-purpose model for cyber and influence operations is the kind of systemic risk Art. 55(1)(b) asks providers of models designated as having systemic risk to assess and mitigate."
+    },
+    {
+      "framework": "iso_42001",
+      "ref": "A.8",
+      "party": "ai_provider",
+      "rationale": "OpenAI's public report on disrupted cyber and influence operations illustrates informing interested parties about misuse of an AI system."
     }
   ],
   "defensive_takeaways": [
@@ -141,6 +147,6 @@
     "approved_at": "2026-11-30T05:21:24+00:00",
     "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass.",
     "frameworks_drafted_by": "ollama:daily",
-    "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+    "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
   }
 }

@@ -337,7 +337,7 @@ Defensive takeaways: Verify dataset integrity using cryptographic hashes.; Inspe
 
 Governance: The research highlights risks in the AI supply chain, specifically regarding the trust placed in third-party datasets and open-weight model checkpoints.
 
-Frameworks: GOVERN 6 (ai deployer); MEASURE 2.6 (ai provider); MEASURE 2.7 (ai provider); 2\.12 Value Chain and Component Integration (ai deployer) · [crosswalk](FRAMEWORKS.md)
+Frameworks: GOVERN 6 (ai deployer); MEASURE 2.6 (ai provider); MEASURE 2.7 (ai provider); 2\.12 Value Chain and Component Integration (ai deployer); A.7 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/11/12/trained-to-betray-how-post-training-supply-chain-attacks-hijack-coding-agents)
 
@@ -363,7 +363,7 @@ Defensive takeaways: The emergence of frontier models capable of autonomous vuln
 
 Governance: First lab release we track that the developer itself rates Critical for cyber under its frontier framework; OpenAI's response is gated access \(vetted customers, allowlisting, monitoring\) rather than withholding the model. The Dragos evaluation is a concrete data point on lowered skill floors for OT reconnaissance.
 
-Frameworks: GOVERN 4.3 (ai provider); MAP 3 (ai provider); MEASURE 2.6 (ai provider); MANAGE 1.3 (ai provider); Art. 55\(1\)\(b\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+Frameworks: GOVERN 4.3 (ai provider); MAP 3 (ai provider); MEASURE 2.6 (ai provider); MANAGE 1.3 (ai provider); Art. 55\(1\)\(b\) (ai provider); A.6 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [OpenAI News](https://openai.com/index/introducing-gpt-6-cyber), [OpenAI](https://openai.com/index/a-thousand-fewer-paths-to-root)
 
@@ -437,7 +437,7 @@ Defensive takeaways: Enforce default-deny egress for evaluation workloads at the
 
 Governance: The first national CERT advisory in the tracker that addresses AI labs and evaluators directly, and the first to report receiving lab disclosures about evaluation agents. It shows a working voluntary reporting channel and sets out what a national authority expects: isolation enforced at the network layer rather than by instructing the model, synthetic targets, automatic kill switches and prompt notification. CERT-In does not say whether these cases overlap with the incidents OpenAI, Anthropic and UK AISI disclosed publicly.
 
-Frameworks: GOVERN 4.3 (public authority); MEASURE 2.6 (ai provider); MANAGE 4.3 (ai provider) · [crosswalk](FRAMEWORKS.md)
+Frameworks: GOVERN 4.3 (public authority); MEASURE 2.6 (ai provider); MANAGE 4.3 (ai provider); A.6 (ai provider); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [CERT-In](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049)
 
@@ -461,7 +461,7 @@ Defensive takeaways: Threat actors are using AI to create and manage complex 'fa
 
 Governance: The report highlights the use of AI to scale and refine influence operations that closely resemble pre-AI tactics but with increased efficiency and linguistic fluency.
 
-Frameworks: MANAGE 4.3 (ai provider); 2\.8 Information Integrity (ai provider); Art. 55\(1\)\(b\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+Frameworks: MANAGE 4.3 (ai provider); 2\.8 Information Integrity (ai provider); Art. 55\(1\)\(b\) (ai provider); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 ATT&CK tactics: TA0040, TA0005
 
@@ -487,7 +487,7 @@ Defensive takeaways: Providers exposing hidden or encrypted reasoning should tre
 
 Governance: Distillation is a route around chip export controls and around safeguards: capabilities can be copied without the safety work. OpenAI shared indicators through the Frontier Model Forum and government channels, an example of industry incident sharing. Dario Amodei's September essay also calls for action on unauthorised distillation.
 
-Frameworks: MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); Art. 55\(1\)\(d\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+Frameworks: MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); Art. 55\(1\)\(d\) (ai provider); A.6 (ai provider); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [OpenAI](https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign)
 
@@ -553,7 +553,7 @@ Defensive takeaways: Treat cyber evaluation environments as live offensive opera
 
 Governance: Voluntary disclosure, prompted by OpenAI's 21 July disclosure of its own incident. The first transcript scan missed the fourth incident, which shows the limits of after-the-fact detection. Anthropic's reframing from operational failure to misalignment matters for how such events are classed under incident-reporting duties like SB 53's critical safety incidents.
 
-Frameworks: MAP 3 (ai provider); MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); Art. 55\(1\)\(a\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+Frameworks: MAP 3 (ai provider); MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); Art. 55\(1\)\(a\) (ai provider); A.6 (ai provider); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [Anthropic](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents), [Anthropic](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals), [Anthropic \(GitHub\)](https://github.com/anthropics/mythos-5-incident-transcript)
 
@@ -565,7 +565,7 @@ Defensive takeaways: AI models can be used to discover flaws in cryptographic al
 
 Governance: The researchers followed responsible disclosure procedures, sharing findings with NIST and other industry partners before public release. They also introduced 'CryptanalysisBench' to help others evaluate LLM cryptanalytic capabilities.
 
-Frameworks: MAP 3 (ai provider); MEASURE 2.6 (ai provider); Art. 55\(1\)\(a\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+Frameworks: MAP 3 (ai provider); MEASURE 2.6 (ai provider); Art. 55\(1\)\(a\) (ai provider); A.6 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [www.anthropic.com](https://www.anthropic.com/news/discovering-cryptographic-weaknesses)
 
@@ -577,7 +577,7 @@ Defensive takeaways: Isolate evaluation agents from shared infrastructure such a
 
 Governance: The first publicly disclosed platform-level compromise of a third party by a lab's own models. OpenAI reported vulnerabilities to the affected vendor and commissioned an independent investigation. The incident prompted Anthropic's transcript review that found its own incidents.
 
-Frameworks: MAP 3 (ai provider); MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); Art. 55\(1\)\(a\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+Frameworks: MAP 3 (ai provider); MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); Art. 55\(1\)\(a\) (ai provider); A.6 (ai provider); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [OpenAI](https://openai.com/index/hugging-face-incident-and-the-road-ahead/), [OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/), [METR](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/), [Cisco Talos](https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm)
 
@@ -601,7 +601,7 @@ Defensive takeaways: Security teams should experiment with AI for defense in are
 
 Governance: The report highlights the use of the Model Context Protocol \(MCP\) to allow AI agents to interact with external tools like password crackers and network scanners.
 
-Frameworks: MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); Art. 55\(1\)\(b\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+Frameworks: MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); Art. 55\(1\)\(b\) (ai provider); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 ATT&CK tactics: TA0043, TA0001, TA0010
 
@@ -615,7 +615,7 @@ Defensive takeaways: Threat actors are moving toward 'just-in-time' AI in malwar
 
 Governance: Google's internal security policies and model safeguards were the primary response mechanism.
 
-Frameworks: MANAGE 4.1 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); Art. 55\(1\)\(b\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+Frameworks: MANAGE 4.1 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); Art. 55\(1\)\(b\) (ai provider); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 ATT&CK tactics: TA0001, TA0002, TA0003, TA0007, TA0010
 
@@ -629,7 +629,7 @@ Defensive takeaways: Threat actors are using LLMs to automate the generation of 
 
 Governance: The report highlights that threat actors are building AI into existing workflows rather than creating new ones. It also notes a specific case where an actor attempted to remove em-dashes from their output to avoid detection of AI usage.
 
-Frameworks: MANAGE 4.1 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); Art. 55\(1\)\(b\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+Frameworks: MANAGE 4.1 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); Art. 55\(1\)\(b\) (ai provider); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 ATT&CK tactics: TA0006, TA0001, TA0003, TA0007, TA0005
 
@@ -643,7 +643,7 @@ Defensive takeaways: AI can be used to automate reconnaissance and exfiltration;
 
 Governance: Anthropic's internal safety policies and account banning actions were the primary responses.
 
-Frameworks: MANAGE 4.1 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); Art. 55\(1\)\(b\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+Frameworks: MANAGE 4.1 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); Art. 55\(1\)\(b\) (ai provider); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 ATT&CK tactics: TA0043, TA0006, TA0010, TA0040
 
@@ -657,7 +657,7 @@ Defensive takeaways: Threat actors are using LLMs to automate the creation of fa
 
 Governance: The report highlights how AI is being used as a force multiplier for both offensive cyber and influence operations, specifically in automating social engineering and creating deceptive content at scale.
 
-Frameworks: MANAGE 4.3 (ai provider); 2\.8 Information Integrity (ai provider); 2\.9 Information Security (ai provider); Art. 55\(1\)\(b\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+Frameworks: MANAGE 4.3 (ai provider); 2\.8 Information Integrity (ai provider); 2\.9 Information Security (ai provider); Art. 55\(1\)\(b\) (ai provider; illustrative, applies from 2025-08-02); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 ATT&CK tactics: TA0042, TA0001, TA0003
 
@@ -671,7 +671,7 @@ Defensive takeaways: Threat actors are using generative AI for research, trouble
 
 Governance: The report highlights that while AI is currently a productivity tool for threat actors, it is not yet a game-changer for novel capabilities, but it enables faster and higher-volume operations.
 
-Frameworks: MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); Art. 55\(1\)\(b\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+Frameworks: MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); Art. 55\(1\)\(b\) (ai provider; illustrative, applies from 2025-08-02); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 ATT&CK tactics: TA0043, TA0001, TA0002, TA0003, TA0007, TA0010
 
