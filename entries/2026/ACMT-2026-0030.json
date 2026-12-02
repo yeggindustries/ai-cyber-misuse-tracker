@@ -34,7 +34,9 @@
       "privilege-escalation"
     ],
     "attack": [],
-    "atlas": []
+    "atlas": [
+      "AML.T0017.001"
+    ]
   },
   "targets": {
     "sectors": [
@@ -105,7 +107,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T21:15:40+00:00",
     "approved_at": "2026-11-30T21:25:41+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }

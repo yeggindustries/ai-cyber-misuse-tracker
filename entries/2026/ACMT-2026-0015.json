@@ -38,7 +38,11 @@
   "techniques": {
     "tactics": [],
     "attack": [],
-    "atlas": []
+    "atlas": [
+      "AML.T0052.000",
+      "AML.T0073",
+      "AML.T0117"
+    ]
   },
   "targets": {
     "sectors": [
@@ -123,7 +127,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T17:39:38+00:00",
     "approved_at": "2026-11-30T17:42:12+00:00",
-    "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections.",
+    "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }

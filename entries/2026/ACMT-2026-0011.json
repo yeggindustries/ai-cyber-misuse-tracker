@@ -36,7 +36,10 @@
   "techniques": {
     "tactics": [],
     "attack": [],
-    "atlas": []
+    "atlas": [
+      "AML.T0053",
+      "AML.T0147.000"
+    ]
   },
   "targets": {
     "sectors": [],
@@ -125,7 +128,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T05:24:56+00:00",
     "approved_at": "2026-11-30T17:23:22+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass.",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
   }
