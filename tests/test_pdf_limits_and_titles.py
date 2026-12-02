@@ -18,19 +18,19 @@ def check(name, cond):
 
 
 def pdf_checks_available():
-    """pypdf is optional, so the PDF checks skip without it. CI sets ACMT_REQUIRE_PYPDF=1 so they never skip there."""
+    """pypdf is optional, so the PDF checks skip without a usable one (7.2 or later). CI sets ACMT_REQUIRE_PYPDF=1
+    so they never skip there. It asks the tracker's own pdf_support(), so tests and code agree on what is usable."""
     global fail
-    try:
-        import pypdf  # noqa: F401
+    usable, help_text = common.pdf_support()
+    if usable:
         return True
-    except ImportError:
-        if os.environ.get("ACMT_REQUIRE_PYPDF"):
-            fail += 1
-            print("FAIL pypdf is required here (ACMT_REQUIRE_PYPDF is set) but is not installed")
-        else:
-            print("SKIP PDF checks: the optional pypdf library is not installed "
-                  "(python -m pip install -r requirements.txt)")
-        return False
+    reason = help_text.splitlines()[0]
+    if os.environ.get("ACMT_REQUIRE_PYPDF"):
+        fail += 1
+        print(f"FAIL ACMT_REQUIRE_PYPDF is set, but: {reason}")
+    else:
+        print(f"SKIP PDF checks. {reason}")
+    return False
 
 
 def build(objs):

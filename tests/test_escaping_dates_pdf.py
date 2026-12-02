@@ -4,6 +4,7 @@ import os
 import sys
 from pathlib import Path
 import tracemalloc
+import types
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # the repository root
 from tracker import classify, common, render, schema  # noqa: E402
@@ -18,19 +19,19 @@ def check(name, cond):
 
 
 def pdf_checks_available():
-    """pypdf is optional, so the PDF checks skip without it. CI sets ACMT_REQUIRE_PYPDF=1 so they never skip there."""
+    """pypdf is optional, so the PDF checks skip without a usable one (7.2 or later). CI sets ACMT_REQUIRE_PYPDF=1
+    so they never skip there. It asks the tracker's own pdf_support(), so tests and code agree on what is usable."""
     global fail
-    try:
-        import pypdf  # noqa: F401
+    usable, help_text = common.pdf_support()
+    if usable:
         return True
-    except ImportError:
-        if os.environ.get("ACMT_REQUIRE_PYPDF"):
-            fail += 1
-            print("FAIL pypdf is required here (ACMT_REQUIRE_PYPDF is set) but is not installed")
-        else:
-            print("SKIP PDF checks: the optional pypdf library is not installed "
-                  "(python -m pip install -r requirements.txt)")
-        return False
+    reason = help_text.splitlines()[0]
+    if os.environ.get("ACMT_REQUIRE_PYPDF"):
+        fail += 1
+        print(f"FAIL ACMT_REQUIRE_PYPDF is set, but: {reason}")
+    else:
+        print(f"SKIP PDF checks. {reason}")
+    return False
 
 
 # 1. '$' and hidden characters
@@ -83,6 +84,31 @@ def make_pdf(pages, text="Dummy report text for the tracker audit. " * 20):
     out += b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (max(objs) + 1, xref)
     return bytes(out)
 
+
+# pypdf missing or too old: a clear message naming what to install or upgrade (no real pypdf needed for these)
+def pdf_error_with(fake_module):
+    """The RuntimeError text pdf_to_text gives when `import pypdf` yields fake_module (None means not installed)."""
+    real = sys.modules.get("pypdf", "absent")
+    sys.modules["pypdf"] = fake_module
+    try:
+        common.pdf_to_text(b"%PDF-1.4 dummy")
+        return ""
+    except RuntimeError as err:
+        return str(err)
+    finally:
+        if real == "absent":
+            sys.modules.pop("pypdf", None)
+        else:
+            sys.modules["pypdf"] = real
+
+
+old = types.ModuleType("pypdf")
+old.__version__ = "6.17.0"  # imports fine, but has no apply_configuration
+msg = pdf_error_with(old)
+check("old pypdf: message names the installed version and says to upgrade",
+      "6.17.0" in msg and "7.2 or later" in msg and "--upgrade" in msg)
+msg = pdf_error_with(None)
+check("missing pypdf: message says to install it", "needs the pypdf library" in msg and "--upgrade" not in msg)
 
 if not pdf_checks_available():
     print(f"\n{ok} passed, {fail} failed")

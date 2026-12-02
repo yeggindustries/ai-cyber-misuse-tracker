@@ -114,6 +114,25 @@ def is_pdf(raw: bytes, ctype: str = "") -> bool:
 
 PDF_HELP = ("Reading PDFs needs the pypdf library. Install it once with:  python -m pip install --user \"pypdf>=7.2,<8\"\n"
             "  (or save the text yourself and use --text-file FILE.txt)")
+PDF_UPGRADE_HELP = ("Reading PDFs needs pypdf 7.2 or later, but pypdf {version} is installed. Upgrade it with:  "
+                    "python -m pip install --user --upgrade \"pypdf>=7.2,<8\"\n"
+                    "  (or save the text yourself and use --text-file FILE.txt)")
+
+
+def pdf_support() -> tuple[bool, str]:
+    """(True, "") if a pypdf that pdf_to_text can use is installed; otherwise (False, what to install or upgrade).
+
+    pdf_to_text needs pypdf.apply_configuration (7.2 or later) for its safety limits, so an older pypdf counts as
+    unusable even though `import pypdf` works."""
+    try:
+        import pypdf
+    except ImportError:
+        return False, PDF_HELP
+    try:
+        from pypdf import apply_configuration  # noqa: F401
+    except ImportError:
+        return False, PDF_UPGRADE_HELP.format(version=getattr(pypdf, "__version__", "unknown"))
+    return True, ""
 
 
 _JUNK_LINE = re.compile(r"(?i)^(tlp:\s*\w+|\d{1,2}\s+\w+\s+\d{4}|\w+\s+\d{1,2},?\s+\d{4}|flash number|[A-Z]+-\d{6,}-\d+|"
@@ -197,16 +216,16 @@ def _extract_pdf(raw, max_pages, max_chars):
 
 
 def pdf_to_text(raw: bytes, max_pages=PDF_MAX_PAGES, max_chars=PDF_MAX_CHARS) -> tuple[str, str]:
-    """Return (title, text) from PDF bytes. Needs pypdf; raises RuntimeError with install help if missing.
+    """Return (title, text) from PDF bytes. Needs pypdf 7.2+; raises RuntimeError with install or upgrade help.
 
     Extraction runs under lowered pypdf limits and stops at max_pages pages, max_chars characters,
     PDF_MAX_EMPTY_PAGES pages in a row without text, or PDF_DECODED_BUDGET bytes of decoded data, so a crafted
     PDF cannot make the process decode and hold far more than the tracker will ever use.
     """
-    try:
-        from pypdf import apply_configuration
-    except ImportError:
-        raise RuntimeError(PDF_HELP) from None
+    usable, help_text = pdf_support()
+    if not usable:
+        raise RuntimeError(help_text)
+    from pypdf import apply_configuration
     import gc
     with apply_configuration(**PDF_LIMITS):
         title, pages, _why = _extract_pdf(raw, max_pages, max_chars)
