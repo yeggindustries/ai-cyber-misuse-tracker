@@ -114,7 +114,8 @@ runs the same thing on each push and pull request:
 - framework mappings: vocabularies, party rules, the finding-style lint, and EU AI Act application dates;
 - regression checks for the security fixes: URL allowlist, Markdown escaping, date and ID formats, PDF size limits and title cleaning.
 
-The tests use dummy data and make no network calls. CodeQL code scanning runs separately ([codeql.yml](.github/workflows/codeql.yml)).
+The tests use dummy data and make no network calls. Without the optional pypdf library the PDF checks are skipped
+with a SKIP line; the workflow installs it and requires them to run. CodeQL code scanning runs separately ([codeql.yml](.github/workflows/codeql.yml)).
 
 ### Folders
 | Path | Contents | Public? |

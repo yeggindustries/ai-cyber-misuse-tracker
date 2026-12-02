@@ -33,3 +33,5 @@ jobs:
 
       - name: Run all checks
         run: python tests/run_all.py
+        env:
+          ACMT_REQUIRE_PYPDF: "1"  # pypdf is installed above, so the PDF checks must run here, never skip

@@ -1,4 +1,5 @@
 """Checks for the run-3 fixes: decoded-byte PDF limits and title cleaning. Dummy data only, no network."""
+import os
 import sys
 from pathlib import Path
 import tracemalloc
@@ -14,6 +15,22 @@ def check(name, cond):
     global ok, fail
     ok, fail = ok + bool(cond), fail + (not cond)
     print(("PASS " if cond else "FAIL ") + name)
+
+
+def pdf_checks_available():
+    """pypdf is optional, so the PDF checks skip without it. CI sets ACMT_REQUIRE_PYPDF=1 so they never skip there."""
+    global fail
+    try:
+        import pypdf  # noqa: F401
+        return True
+    except ImportError:
+        if os.environ.get("ACMT_REQUIRE_PYPDF"):
+            fail += 1
+            print("FAIL pypdf is required here (ACMT_REQUIRE_PYPDF is set) but is not installed")
+        else:
+            print("SKIP PDF checks: the optional pypdf library is not installed "
+                  "(python -m pip install -r requirements.txt)")
+        return False
 
 
 def build(objs):
@@ -79,31 +96,6 @@ def run(raw, **kw):
 
 TEXT = b"BT /F1 10 Tf 40 700 Td (Dummy report text for the tracker audit, page content.) Tj ET\n"
 
-# Text-free pages, each with its own 3 MB stream (the verifier's surviving variant, scaled down)
-raw = pages_pdf([b" " * 3_000_000] * 40)
-print(f"  text-free fixture: {len(raw) / 1e3:.0f} KB compressed, 40 pages x 3 MB decoded")
-text, peak = run(raw)
-check(f"40 text-free pages stop early (peak {peak:.0f} MB, < 60 MB)", peak < 60)
-
-# One stream above the 4 MB per-stream limit is refused by pypdf, not decoded
-text, peak = run(pages_pdf([TEXT * 40, b" " * 20_000_000] + [TEXT * 40] * 5))
-check(f"a 20 MB stream is refused, other pages still read (peak {peak:.0f} MB)", text and "Dummy report" in text and peak < 30)
-
-# One page invoking 60 forms of 3 MB each: the 50-invocation limit applies
-text, peak = run(forms_pdf(60, 3_000_000))
-check(f"60 x 3 MB forms on one page stay bounded (peak {peak:.0f} MB, < 200 MB)", peak < 200)
-
-# Decoded-byte budget: pages with a little text but 3 MB of padding each
-old = common.PDF_DECODED_BUDGET
-common.PDF_DECODED_BUDGET = 10_000_000
-text, peak = run(pages_pdf([TEXT * 3 + b" " * 3_000_000] * 30))
-common.PDF_DECODED_BUDGET = old
-check(f"decoded-byte budget stops low-text pages (peak {peak:.0f} MB, < 40 MB)", peak < 40)
-
-# Normal PDFs still work
-text, _ = run(pages_pdf([TEXT * 40] * 5))
-check("normal 5-page PDF extracts", text and text.count("Dummy report") >= 5)
-
 # Titles
 padded = "Real report headline" + "\u2800" * 4000 + "HIDDEN-MARKER"
 c = common.clean_title(padded)
@@ -120,4 +112,33 @@ check(f"an unclosed <title> stops at the first block tag ({t!r})", t == "Unclose
 rss = ("<rss><channel><item><title>  Headline \u2800\u2800\u2800 tail  </title><link>https://example.invalid/a</link>"
        "<description>AI exploit</description></item></channel></rss>")
 check("RSS titles are cleaned at ingest", collect.parse_feed(rss)[0]["title"] == "Headline tail")
+
+# PDF limits (need the optional pypdf library)
+if pdf_checks_available():
+    # Text-free pages, each with its own 3 MB stream (the verifier's surviving variant, scaled down)
+    raw = pages_pdf([b" " * 3_000_000] * 40)
+    print(f"  text-free fixture: {len(raw) / 1e3:.0f} KB compressed, 40 pages x 3 MB decoded")
+    text, peak = run(raw)
+    check(f"40 text-free pages stop early (peak {peak:.0f} MB, < 60 MB)", peak < 60)
+
+    # One stream above the 4 MB per-stream limit is refused by pypdf, not decoded
+    text, peak = run(pages_pdf([TEXT * 40, b" " * 20_000_000] + [TEXT * 40] * 5))
+    check(f"a 20 MB stream is refused, other pages still read (peak {peak:.0f} MB)", text and "Dummy report" in text and peak < 30)
+
+    # One page invoking 60 forms of 3 MB each: the 50-invocation limit applies
+    text, peak = run(forms_pdf(60, 3_000_000))
+    check(f"60 x 3 MB forms on one page stay bounded (peak {peak:.0f} MB, < 200 MB)", peak < 200)
+
+    # Decoded-byte budget: pages with a little text but 3 MB of padding each
+    old = common.PDF_DECODED_BUDGET
+    common.PDF_DECODED_BUDGET = 10_000_000
+    text, peak = run(pages_pdf([TEXT * 3 + b" " * 3_000_000] * 30))
+    common.PDF_DECODED_BUDGET = old
+    check(f"decoded-byte budget stops low-text pages (peak {peak:.0f} MB, < 40 MB)", peak < 40)
+
+    # Normal PDFs still work
+    text, _ = run(pages_pdf([TEXT * 40] * 5))
+    check("normal 5-page PDF extracts", text and text.count("Dummy report") >= 5)
+
 print(f"\n{ok} passed, {fail} failed")
+sys.exit(1 if fail else 0)

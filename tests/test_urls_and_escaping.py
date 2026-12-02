@@ -97,3 +97,4 @@ bad = [s["url"] for x in ents for s in x["sources"] if not common.is_web_url(s["
 check(f"all {sum(len(x['sources']) for x in ents)} published source URLs pass is_web_url", not bad)
 print(bad[:5])
 print(f"\n{ok} passed, {fail} failed")
+sys.exit(1 if fail else 0)

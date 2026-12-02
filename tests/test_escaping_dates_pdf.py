@@ -1,5 +1,6 @@
 """Checks for the run-2 fixes: '$' and hidden-character escaping, date/ID checks, PDF caps. Dummy data only."""
 import copy
+import os
 import sys
 from pathlib import Path
 import tracemalloc
@@ -14,6 +15,22 @@ def check(name, cond):
     global ok, fail
     ok, fail = ok + bool(cond), fail + (not cond)
     print(("PASS " if cond else "FAIL ") + name)
+
+
+def pdf_checks_available():
+    """pypdf is optional, so the PDF checks skip without it. CI sets ACMT_REQUIRE_PYPDF=1 so they never skip there."""
+    global fail
+    try:
+        import pypdf  # noqa: F401
+        return True
+    except ImportError:
+        if os.environ.get("ACMT_REQUIRE_PYPDF"):
+            fail += 1
+            print("FAIL pypdf is required here (ACMT_REQUIRE_PYPDF is set) but is not installed")
+        else:
+            print("SKIP PDF checks: the optional pypdf library is not installed "
+                  "(python -m pip install -r requirements.txt)")
+        return False
 
 
 # 1. '$' and hidden characters
@@ -67,6 +84,10 @@ def make_pdf(pages, text="Dummy report text for the tracker audit. " * 20):
     return bytes(out)
 
 
+if not pdf_checks_available():
+    print(f"\n{ok} passed, {fail} failed")
+    sys.exit(1 if fail else 0)
+
 title, text = common.pdf_to_text(make_pdf(3))
 check("small PDF still extracts text", "Dummy report text" in text and len(text) > 200)
 calls = {"n": 0}
@@ -91,3 +112,4 @@ title, text = common.pdf_to_text(make_pdf(500), max_chars=5_000)
 check(f"char budget stops early ({calls['n']} pages read)", calls["n"] < 10 and len(text) <= 5_000)
 print(f"peak memory for the 500-page PDF: {peak / 1e6:.1f} MB")
 print(f"\n{ok} passed, {fail} failed")
+sys.exit(1 if fail else 0)
