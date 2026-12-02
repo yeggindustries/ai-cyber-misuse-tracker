@@ -112,6 +112,7 @@ python -m tracker classify -n 10                      # draft at most 10 items
 runs the same thing on each push and pull request:
 - every published entry passes schema validation and the uplift lint, IDs are unique, and `docs/entries.json` matches `entries/`;
 - framework mappings: vocabularies, party rules, the finding-style lint, and EU AI Act application dates;
+- source dates: every `sources[].published` is a YYYY, YYYY-MM or YYYY-MM-DD date, and the lint flags an entry whose earliest primary source is dated after `dates.reported` or more than 30 days before it, unless `review.notes` explains it with "date gap: ...";
 - regression checks for the security fixes: URL allowlist, Markdown escaping, date and ID formats, PDF size limits and title cleaning.
 
 The tests use dummy data and make no network calls. Without the optional pypdf library, or with a version older than

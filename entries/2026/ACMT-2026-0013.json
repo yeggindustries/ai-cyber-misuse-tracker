@@ -128,17 +128,17 @@
   ],
   "sources": [
     {
-      "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
-      "title": "The Hugging Face incident and the road ahead",
-      "publisher": "OpenAI",
-      "published": "2026-08-26",
-      "kind": "primary"
-    },
-    {
       "url": "https://openai.com/index/hugging-face-model-evaluation-security-incident/",
       "title": "OpenAI and Hugging Face partner to address security incident during model evaluation",
       "publisher": "OpenAI",
       "published": "2026-07-21",
+      "kind": "primary"
+    },
+    {
+      "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
+      "title": "The Hugging Face incident and the road ahead",
+      "publisher": "OpenAI",
+      "published": "2026-08-26",
       "kind": "primary"
     },
     {

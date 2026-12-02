@@ -125,7 +125,7 @@
       "url": "https://www.anthropic.com/news/detecting-countering-misuse-aug-2025",
       "title": "Detecting and countering misuse of AI: August 2025 \\ Anthropic",
       "publisher": "www.anthropic.com",
-      "published": "August 2025",
+      "published": "2025-08-27",
       "kind": "primary"
     },
     {
@@ -149,7 +149,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-28T06:09:58+00:00",
     "approved_at": "2026-11-30T05:21:24+00:00",
-    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged.",
+    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged. Primary source date corrected 2026-12-02 from 'August 2025' to 2025-08-27.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
   }

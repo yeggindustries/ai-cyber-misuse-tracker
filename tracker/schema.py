@@ -244,6 +244,10 @@ def validate(entry, full=False):
     for k, v in (g("dates") or {}).items():
         if v and not (isinstance(v, str) and DATE.fullmatch(v)):
             probs.append(f"dates.{k}: '{v}' should be YYYY, YYYY-MM or YYYY-MM-DD")
+    for n, src in enumerate(g("sources") or []):
+        v = src.get("published") if isinstance(src, dict) else None
+        if v and not (isinstance(v, str) and DATE.fullmatch(v)):
+            probs.append(f"sources[{n}].published: '{v}' should be YYYY, YYYY-MM or YYYY-MM-DD")
     if full:
         ev = g("evidence") or {}
         if ev.get("verification") in (None, "unknown"):

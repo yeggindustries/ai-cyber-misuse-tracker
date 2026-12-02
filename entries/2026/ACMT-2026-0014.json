@@ -127,17 +127,17 @@
   ],
   "sources": [
     {
-      "url": "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
-      "title": "An alignment assessment of recent cybersecurity incidents",
-      "publisher": "Anthropic",
-      "published": "2026-09-09",
-      "kind": "primary"
-    },
-    {
       "url": "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals",
       "title": "Investigating three real-world incidents in our cybersecurity evaluations",
       "publisher": "Anthropic",
       "published": "2026-07-30",
+      "kind": "primary"
+    },
+    {
+      "url": "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents",
+      "title": "An alignment assessment of recent cybersecurity incidents",
+      "publisher": "Anthropic",
+      "published": "2026-09-09",
       "kind": "primary"
     },
     {

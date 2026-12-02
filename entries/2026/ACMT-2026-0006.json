@@ -116,14 +116,14 @@
     }
   ],
   "evidence": {
-    "verification": "multi_source_corroborated",
+    "verification": "vendor_report",
     "admiralty": "B2"
   },
   "review": {
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T03:56:49+00:00",
     "approved_at": "2026-11-30T05:21:24+00:00",
-    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass. Second source added 2026-12-02: Leiden University, home of HAWK's designers, confirms the HAWK weakness and that HAWK was withdrawn from standardisation; the AES result is not independently confirmed. Rating raised from B3 to B2 and verification to multi_source_corroborated. The Anthropic source date was corrected from 2024-07-29 to 2026-07-28.",
+    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass. Second source added 2026-12-02: Leiden University, home of HAWK's designers, confirms the HAWK weakness and that HAWK was withdrawn from standardisation; the AES result is not independently confirmed. Leiden does not say it verified the attack independently, but HAWK designer Léo Ducas says it worked and the team withdrew HAWK, which is acceptance by the affected party: rating raised from B3 to B2, verification kept at vendor_report (briefly set to multi_source_corroborated the same day and corrected after review). The Anthropic source date was corrected from 2024-07-29 to 2026-07-28.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
   }

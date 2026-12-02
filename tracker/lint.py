@@ -5,6 +5,7 @@ The tracker records *that* something happened and *why it matters*, never
 must look", not "this is dangerous".
 """
 import re
+from datetime import date, timedelta
 
 PATTERNS = [
     (r"```|~~~", "code block"),
@@ -61,8 +62,48 @@ def _texts(entry):
                 yield name, str(v)
 
 
+GAP_DAYS = 30  # every entry's earliest primary source is within days of its reported date; a month out is a wrong
+              # date or the wrong source (a 59-day error got through review, so 60 would be too loose)
+GAP_NOTE = re.compile(r"(?i)\bdate gap\b")  # a review note naming the gap ("date gap: ...") explains it
+
+
+def _date_range(value):
+    """The first and last day a YYYY, YYYY-MM or YYYY-MM-DD string could mean, or None if it is not one."""
+    m = re.fullmatch(r"(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?", value or "", re.ASCII)
+    if not m:
+        return None
+    y, mo, d = int(m[1]), m[2] and int(m[2]), m[3] and int(m[3])
+    try:
+        if d:
+            return date(y, mo, d), date(y, mo, d)
+        if mo:
+            nxt = date(y + (mo == 12), mo % 12 + 1, 1)
+            return date(y, mo, 1), nxt - timedelta(days=1)
+        return date(y, 1, 1), date(y, 12, 31)
+    except ValueError:
+        return None
+
+
+def source_date_hits(entry):
+    """Flag an earliest primary source dated after dates.reported, or more than GAP_DAYS before it, unless the
+    review notes explain the gap. Partial dates count only when every day they could mean is out of range."""
+    reported = _date_range((entry.get("dates") or {}).get("reported"))
+    prim = [r for s in entry.get("sources") or [] if isinstance(s, dict) and s.get("kind") == "primary"
+            for r in [_date_range(s.get("published"))] if r]
+    if not reported or not prim or GAP_NOTE.search((entry.get("review") or {}).get("notes") or ""):
+        return []
+    first, last = min(r[0] for r in prim), min(r[1] for r in prim)
+    if first > reported[1]:
+        return [f"sources: earliest primary source ({first}) is after dates.reported; fix the date or the source, "
+                "or explain it in review.notes with 'date gap: ...'"]
+    if last < reported[0] - timedelta(days=GAP_DAYS):
+        return [f"sources: earliest primary source ({last}) is over {GAP_DAYS} days before dates.reported; fix the "
+                "date or the source, or explain it in review.notes with 'date gap: ...'"]
+    return []
+
+
 def lint(entry):
-    hits = []
+    hits = source_date_hits(entry)
     for name, text in _texts(entry):
         for rx, why in COMPILED:
             if rx.search(text):
