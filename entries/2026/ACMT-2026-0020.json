@@ -110,6 +110,13 @@
       "publisher": "Cisco Talos",
       "published": "2026-10-31",
       "kind": "primary"
+    },
+    {
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-volta-llm-victim-ranking-infostealer-20261/",
+      "title": "VOLTA: Infostealers That Use Commercial LLMs to Appraise Victims",
+      "publisher": "Cloud Security Alliance AI Safety Initiative",
+      "published": "2026-11-04",
+      "kind": "secondary"
     }
   ],
   "evidence": {
@@ -120,7 +127,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T18:55:47+00:00",
     "approved_at": "2026-11-30T19:56:49+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }

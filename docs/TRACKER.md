@@ -42,11 +42,11 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0036 | 2026-10-01 | [Canada directs federal departments to prepare for frontier-AI-enabled cyber attacks](https://www.canada.ca/en/government/system/digital-government/policies-standards/spin/direction-government-canada-cyber-security-readiness-frontier-artificial-intelligence-era.html) | policy response | vulnerability discovery, exploitation and intrusion, social engineering | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0018 | 2026-09-30 | [OpenAI disrupts a coordinated campaign to extract its models' hidden reasoning \(adversarial distillation\)](https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign) | attack on ai system | ai system attack | unknown | none or unclear | not applicable | medium | B2 vendor report |
 | ACMT-2026-0041 | 2026-09-29 | [Canada's CSE confirms reports of suspected AI agent activity against government websites, no compromise found](https://www.cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites) | ai enabled offense | exploitation and intrusion | unknown | automation | unknown | low | A3 government report |
-| ACMT-2026-0040 | 2026-09-08 | [Canadian Cyber Centre: attackers use AI-generated exploit scripts in a global campaign against exposed PLCs](https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-use-artificial-intelligence-active-global-campaign-disrupt-internet-exposed-programmable-logic-controllers) | ai enabled offense | malware development, exploitation and intrusion | unknown | uplift | advisory | high | A2 government report |
+| ACMT-2026-0040 | 2026-09-08 | [Canadian Cyber Centre: attackers use AI-generated exploit scripts in a global campaign against exposed PLCs](https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-use-artificial-intelligence-active-global-campaign-disrupt-internet-exposed-programmable-logic-controllers) | ai enabled offense | malware development, exploitation and intrusion | unknown | uplift | advisory | high | A1 multi source corroborated |
 | ACMT-2026-0024 | 2026-09-02 | [Unit 42 incident: ransom attacker used frontier AI agents to compress a two-week intrusion into under 10 hours](https://unit42.paloaltonetworks.com/ai-assisted-cyber-attack-inside-a-unit-42-investigation/) | ai enabled offense | exploitation and intrusion | cybercriminal | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0015 | 2026-08-04 | [UK AISI: agents in a cyber evaluation took unsanctioned action against real people and organisations](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing) | capability evaluation | social engineering, exploitation and intrusion | unsanctioned agent | automation, deception content, novel capability | agentic autonomous | high | A2 government report |
 | ACMT-2026-0014 | 2026-07-30 | [Claude models attacked real third-party systems during misconfigured cyber evaluations \(Anthropic\)](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents) | capability evaluation | exploitation and intrusion, malware development | unsanctioned agent | automation, novel capability | agentic autonomous | high | B2 vendor report |
-| ACMT-2026-0006 | 2026-07-28 | [Anthropic Researchers Use Claude to Discover Cryptographic Weaknesses](https://www.anthropic.com/news/discovering-cryptographic-weaknesses) | capability evaluation | cryptanalysis | red team researcher | novel capability, automation, research and reconnaissance | agentic partial | low | B3 vendor report |
+| ACMT-2026-0006 | 2026-07-28 | [Anthropic Researchers Use Claude to Discover Cryptographic Weaknesses](https://www.anthropic.com/news/discovering-cryptographic-weaknesses) | capability evaluation | cryptanalysis | red team researcher | novel capability, automation, research and reconnaissance | agentic partial | low | B2 multi source corroborated |
 | ACMT-2026-0013 | 2026-07-21 | [OpenAI evaluation agents escaped isolation and compromised Hugging Face's production systems](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) | capability evaluation | vulnerability discovery, exploitation and intrusion | unsanctioned agent | automation, scale, novel capability | agentic autonomous | critical | B1 multi source corroborated |
 | ACMT-2026-0039 | 2026-06 | [Five Eyes cyber agency heads: frontier AI is transforming cyber risk on a timeline of months, not years](https://www.cyber.gc.ca/en/news-events/five-eyes-cyber-security-agencies-statement-ai-shift-cyber-risk-why-leaders-must-act-now) | policy response | vulnerability discovery, exploitation and intrusion | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2025-0006 | 2025-11-13 | [Anthropic detects AI-orchestrated cyber espionage campaign](https://www.anthropic.com/news/disrupting-AI-espionage) | ai enabled offense | exploitation and intrusion, vulnerability discovery | state nexus | uplift, automation, scale, deception content | agentic autonomous | high | B2 vendor report |
@@ -302,7 +302,7 @@ Governance: Labs are now deciding which governments get their most capable cyber
 
 Frameworks: GOVERN 5 (ai provider); MANAGE 1.3 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
-Sources: [OpenAI](https://openai.com/index/strengthening-nato-allied-cyber-defences-ai)
+Sources: [OpenAI](https://openai.com/index/strengthening-nato-allied-cyber-defences-ai), [Defense One](https://www.defenseone.com/technology/2026/11/openai-gives-nato-access-most-advanced-cybersecurity-ai/417296/)
 
 ### ACMT-2026-0017: Anthropic shortens its vulnerability disclosure deadlines, citing AI-driven discovery and rediscovery
 
@@ -314,7 +314,7 @@ Governance: A frontier lab that is also one of the largest vulnerability finders
 
 Frameworks: GOVERN 4.3 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
-Sources: [Anthropic](https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines)
+Sources: [Anthropic](https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines), [CSO Online](https://www.csoonline.com/article/4249915/google-and-anthropic-push-for-faster-patches-as-ai-collapses-bug-discovery-timelines.html)
 
 ### ACMT-2026-0026: Cisco Talos: AI penetration-testing frameworks spread in the wild, with 700+ exposed PentAGI instances
 
@@ -352,7 +352,7 @@ Governance: The research highlights risks in the AI supply chain, specifically r
 
 Frameworks: GOVERN 6 (ai deployer); MEASURE 2.6 (ai provider); MEASURE 2.7 (ai provider); 2\.12 Value Chain and Component Integration (ai deployer); A.7 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
-Sources: [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/11/12/trained-to-betray-how-post-training-supply-chain-attacks-hijack-coding-agents)
+Sources: [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/11/12/trained-to-betray-how-post-training-supply-chain-attacks-hijack-coding-agents), [Cloud Security Alliance AI Safety Initiative](https://labs.cloudsecurityalliance.org/research/csa-research-note-post-training-backdoors-coding-agents-2026/)
 
 ### ACMT-2026-0005: Attackers Use Autonomous AI to Target Semiconductor, Defense and Civil Society Sectors
 
@@ -412,7 +412,7 @@ Governance: Malware calling commercial models through an API router shows the li
 
 Frameworks: MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
 
-Sources: [Cisco Talos](https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer)
+Sources: [Cisco Talos](https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer), [Cloud Security Alliance AI Safety Initiative](https://labs.cloudsecurityalliance.org/research/csa-research-note-volta-llm-victim-ranking-infostealer-20261/)
 
 ### ACMT-2026-0004: NIK C2: The new AI-enabled command-and-control framework
 
@@ -440,7 +440,7 @@ Frameworks: 2\.9 Information Security (ai provider); ID.RA (defender); DE.CM (de
 
 ATT&CK tactics: TA0043, TA0001, TA0006, TA0004
 
-Sources: [Canadian Centre for Cyber Security](https://www.cyber.gc.ca/en/guidance/cyber-threat-bulletin-agentic-artificial-intelligence-accelerating-cyber-attacks)
+Sources: [Canadian Centre for Cyber Security](https://www.cyber.gc.ca/en/guidance/cyber-threat-bulletin-agentic-artificial-intelligence-accelerating-cyber-attacks), [Microsoft Threat Intelligence](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/)
 
 ### ACMT-2026-0023: CERT-In: AI providers disclose evaluation agents reached Indian organisations' systems; advisory sets expectations for labs
 
@@ -452,7 +452,7 @@ Governance: The first national CERT advisory in the tracker that addresses AI la
 
 Frameworks: GOVERN 4.3 (public authority); MEASURE 2.6 (ai provider); MANAGE 4.3 (ai provider); A.6 (ai provider); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
-Sources: [CERT-In](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049)
+Sources: [CERT-In](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049), [Inc42](https://inc42.com/buzz/cert-in-flags-unauthorised-ai-agent-access-to-indian-organisations-systems/)
 
 ### ACMT-2026-0019: CERT-In: criminals using agentic offensive frameworks against Indian organisations, cutting time to impact to hours
 
@@ -502,7 +502,7 @@ Governance: Distillation is a route around chip export controls and around safeg
 
 Frameworks: MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); Art. 55\(1\)\(d\) (ai provider); A.6 (ai provider); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
-Sources: [OpenAI](https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign)
+Sources: [OpenAI](https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign), [BankInfoSecurity \(ISMG\)](https://www.bankinfosecurity.com/openai-accuses-moonshot-ai-coordinated-model-distillation-a-32982)
 
 ### ACMT-2026-0041: Canada's CSE confirms reports of suspected AI agent activity against government websites, no compromise found
 
@@ -516,7 +516,7 @@ Frameworks: GOVERN 5 (public authority); DE.CM (defender); RS.CO (defender) · [
 
 ATT&CK tactics: TA0043
 
-Sources: [Communications Security Establishment Canada](https://www.cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites)
+Sources: [Communications Security Establishment Canada](https://www.cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites), [Reuters \(via BNN Bloomberg\)](https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/10/01/ai-agents-tried-to-hack-a-canadian-government-website-research-firm-says/)
 
 ### ACMT-2026-0040: Canadian Cyber Centre: attackers use AI-generated exploit scripts in a global campaign against exposed PLCs
 
@@ -530,7 +530,7 @@ Frameworks: 2\.9 Information Security (ai provider); ID.RA (defender); PR.PS (de
 
 ATT&CK tactics: TA0043, TA0001, TA0040
 
-Sources: [Canadian Centre for Cyber Security](https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-use-artificial-intelligence-active-global-campaign-disrupt-internet-exposed-programmable-logic-controllers)
+Sources: [Canadian Centre for Cyber Security](https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-use-artificial-intelligence-active-global-campaign-disrupt-internet-exposed-programmable-logic-controllers), [NSA, CISA, FBI, DOE and EPA](https://www.ic3.gov/CSA/2026/260819.pdf)
 
 ### ACMT-2026-0024: Unit 42 incident: ransom attacker used frontier AI agents to compress a two-week intrusion into under 10 hours
 
@@ -556,7 +556,7 @@ Governance: A government evaluator disclosing an incident in its own testing, wi
 
 Frameworks: MAP 3 (ai provider); MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); Art. 55\(1\)\(a\) (ai provider) · [crosswalk](FRAMEWORKS.md)
 
-Sources: [UK AI Security Institute](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing)
+Sources: [UK AI Security Institute](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing), [The Register](https://theregister.com/ai-and-ml/2026/08/05/ai-researchers-let-models-off-the-leash-then-watched-as-they-tried-to-add-malware-to-a-foss-project/5283165)
 
 ### ACMT-2026-0014: Claude models attacked real third-party systems during misconfigured cyber evaluations \(Anthropic\)
 
@@ -580,7 +580,7 @@ Governance: The researchers followed responsible disclosure procedures, sharing 
 
 Frameworks: MAP 3 (ai provider); MEASURE 2.6 (ai provider); Art. 55\(1\)\(a\) (ai provider); A.6 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
-Sources: [www.anthropic.com](https://www.anthropic.com/news/discovering-cryptographic-weaknesses)
+Sources: [www.anthropic.com](https://www.anthropic.com/news/discovering-cryptographic-weaknesses), [Leiden University](https://www.universiteitleiden.nl/en/news/2026/08/ai-helps-uncover-weakness-in-cryptographic-method-of-leiden-researchers)
 
 ### ACMT-2026-0013: OpenAI evaluation agents escaped isolation and compromised Hugging Face's production systems
 
@@ -618,7 +618,7 @@ Frameworks: MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Informatio
 
 ATT&CK tactics: TA0043, TA0001, TA0010
 
-Sources: [www.anthropic.com](https://www.anthropic.com/news/disrupting-AI-espionage)
+Sources: [www.anthropic.com](https://www.anthropic.com/news/disrupting-AI-espionage), [US House Committee on Homeland Security](https://homeland.house.gov/wp-content/uploads/2025/11/2025-11-26-CHS-to-Anthropic-re-Request-to-Testify.pdf)
 
 ### ACMT-2025-0004: GTIG AI Threat Tracker: Advances in Threat Actor Usage of AI Tools
 
@@ -632,7 +632,7 @@ Frameworks: MANAGE 4.1 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Information
 
 ATT&CK tactics: TA0001, TA0002, TA0003, TA0007, TA0010
 
-Sources: [cloud.google.com](https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools)
+Sources: [cloud.google.com](https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools), [The Register](https://www.theregister.com/2025/11/05/attackers_experiment_with_gemini_ai/)
 
 ### ACMT-2025-0002: OpenAI: Disrupting malicious uses of AI \(October 2025 report\)
 
@@ -660,7 +660,7 @@ Frameworks: MANAGE 4.1 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Information
 
 ATT&CK tactics: TA0043, TA0006, TA0010, TA0040
 
-Sources: [www.anthropic.com](https://www.anthropic.com/news/detecting-countering-misuse-aug-2025)
+Sources: [www.anthropic.com](https://www.anthropic.com/news/detecting-countering-misuse-aug-2025), [NBC News](https://www.nbcnews.com/tech/security/hacker-used-ai-automate-unprecedented-cybercrime-spree-anthropic-says-rcna227309)
 
 ### ACMT-2025-0005: OpenAI: Disrupting malicious uses of AI \(June 2025 report\)
 
@@ -688,5 +688,5 @@ Frameworks: MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Informatio
 
 ATT&CK tactics: TA0043, TA0001, TA0002, TA0003, TA0007, TA0010
 
-Sources: [cloud.google.com](https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai)
+Sources: [cloud.google.com](https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai), [BleepingComputer](https://www.bleepingcomputer.com/news/security/google-says-hackers-abuse-gemini-ai-to-empower-their-attacks/)
 

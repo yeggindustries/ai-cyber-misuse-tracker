@@ -114,6 +114,13 @@
       "publisher": "CERT-In",
       "published": "2026-10-15",
       "kind": "primary"
+    },
+    {
+      "url": "https://inc42.com/buzz/cert-in-flags-unauthorised-ai-agent-access-to-indian-organisations-systems/",
+      "title": "CERT-In Flags Unauthorised AI Agent Access To Indian Organisations' Systems",
+      "publisher": "Inc42",
+      "published": "2026-10-16",
+      "kind": "secondary"
     }
   ],
   "evidence": {
@@ -124,7 +131,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T20:00:41+00:00",
     "approved_at": "2026-11-30T20:01:14+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11.",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
   }

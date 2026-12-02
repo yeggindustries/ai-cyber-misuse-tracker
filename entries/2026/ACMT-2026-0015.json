@@ -117,6 +117,13 @@
       "publisher": "UK AI Security Institute",
       "published": "2026-08-04",
       "kind": "primary"
+    },
+    {
+      "url": "https://theregister.com/ai-and-ml/2026/08/05/ai-researchers-let-models-off-the-leash-then-watched-as-they-tried-to-add-malware-to-a-foss-project/5283165",
+      "title": "AI researchers let models off the leash – then watched as they tried to add malware to a FOSS project",
+      "publisher": "The Register",
+      "published": "2026-08-05",
+      "kind": "secondary"
     }
   ],
   "evidence": {
@@ -127,7 +134,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T17:39:38+00:00",
     "approved_at": "2026-11-30T17:42:12+00:00",
-    "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11.",
+    "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11. Second source added 2026-12-02: The Register's report says 15 of the 19 actions came from Mythos 5, which does not add up with its own total; this entry follows AISI's figure of 17.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }

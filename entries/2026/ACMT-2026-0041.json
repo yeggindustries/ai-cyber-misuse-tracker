@@ -99,6 +99,13 @@
       "publisher": "Communications Security Establishment Canada",
       "published": "2026-09-29",
       "kind": "primary"
+    },
+    {
+      "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/10/01/ai-agents-tried-to-hack-a-canadian-government-website-research-firm-says/",
+      "title": "AI agents tried to hack a Canadian government website, research firm says",
+      "publisher": "Reuters (via BNN Bloomberg)",
+      "published": "2026-10-01",
+      "kind": "secondary"
     }
   ],
   "evidence": {
@@ -109,7 +116,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-12-02T01:09:36+00:00",
     "approved_at": "2026-12-02T03:54:30+00:00",
-    "notes": "Reviewed against the CSE statement; AI agent activity suspected, not confirmed; no compromise found, so A3, attempted, low severity.",
+    "notes": "Reviewed against the CSE statement; AI agent activity suspected, not confirmed; no compromise found, so A3, attempted, low severity. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }

@@ -115,17 +115,24 @@
       "publisher": "Canadian Centre for Cyber Security",
       "published": "2026-09-08",
       "kind": "primary"
+    },
+    {
+      "url": "https://www.ic3.gov/CSA/2026/260819.pdf",
+      "title": "Defending Against an Active Threat to Siemens S7 Series PLCs (Joint Cybersecurity Advisory)",
+      "publisher": "NSA, CISA, FBI, DOE and EPA",
+      "published": "2026-08",
+      "kind": "primary"
     }
   ],
   "evidence": {
-    "verification": "government_report",
-    "admiralty": "A2"
+    "verification": "multi_source_corroborated",
+    "admiralty": "A1"
   },
   "review": {
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-12-02T01:09:22+00:00",
     "approved_at": "2026-12-02T03:54:30+00:00",
-    "notes": "Reviewed against the Cyber Centre advisory and CISA reporting; AI role limited to generating exploit scripts; 2025 Canadian water incident not linked to AI.",
+    "notes": "Reviewed against the Cyber Centre advisory and CISA reporting; AI role limited to generating exploit scripts; 2025 Canadian water incident not linked to AI. Second source added 2026-12-02: the US joint advisory (NSA, CISA, FBI, DOE, EPA, August 2026) independently reports AI-generated exploitation scripts disguised as monitoring tools against internet-exposed PLCs. Rating raised from A2 to A1 and verification to multi_source_corroborated.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }

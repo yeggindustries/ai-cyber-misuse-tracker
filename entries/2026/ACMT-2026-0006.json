@@ -104,19 +104,26 @@
       "url": "https://www.anthropic.com/news/discovering-cryptographic-weaknesses",
       "title": "Discovering cryptographic weaknesses with Claude \\ Anthropic",
       "publisher": "www.anthropic.com",
-      "published": "2024-07-29",
+      "published": "2026-07-28",
       "kind": "primary"
+    },
+    {
+      "url": "https://www.universiteitleiden.nl/en/news/2026/08/ai-helps-uncover-weakness-in-cryptographic-method-of-leiden-researchers",
+      "title": "AI helps uncover weakness in cryptographic method of Leiden researchers",
+      "publisher": "Leiden University",
+      "published": "2026-08-04",
+      "kind": "secondary"
     }
   ],
   "evidence": {
-    "verification": "vendor_report",
-    "admiralty": "B3"
+    "verification": "multi_source_corroborated",
+    "admiralty": "B2"
   },
   "review": {
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T03:56:49+00:00",
     "approved_at": "2026-11-30T05:21:24+00:00",
-    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass.",
+    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass. Second source added 2026-12-02: Leiden University, home of HAWK's designers, confirms the HAWK weakness and that HAWK was withdrawn from standardisation; the AES result is not independently confirmed. Rating raised from B3 to B2 and verification to multi_source_corroborated. The Anthropic source date was corrected from 2024-07-29 to 2026-07-28.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
   }

@@ -111,6 +111,13 @@
       "publisher": "Canadian Centre for Cyber Security",
       "published": "2026-10-25",
       "kind": "primary"
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+      "title": "AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise",
+      "publisher": "Microsoft Threat Intelligence",
+      "published": "2026-10-21",
+      "kind": "primary"
     }
   ],
   "evidence": {
@@ -121,7 +128,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-12-02T01:09:05+00:00",
     "approved_at": "2026-12-02T03:54:30+00:00",
-    "notes": "Reviewed against the Cyber Centre bulletin; Storm-0940 named as reported, no attribution to a country added.",
+    "notes": "Reviewed against the Cyber Centre bulletin; Storm-0940 named as reported, no attribution to a country added. Second source added 2026-12-02: Microsoft's own 21 October 2026 report, which the bulletin cites for the Storm-0940 and ARTEX findings.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }

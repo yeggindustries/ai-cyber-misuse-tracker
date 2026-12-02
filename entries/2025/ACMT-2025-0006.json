@@ -124,6 +124,13 @@
       "publisher": "www.anthropic.com",
       "published": "2025-09-15",
       "kind": "primary"
+    },
+    {
+      "url": "https://homeland.house.gov/wp-content/uploads/2025/11/2025-11-26-CHS-to-Anthropic-re-Request-to-Testify.pdf",
+      "title": "House Committee on Homeland Security letter to Anthropic requesting testimony",
+      "publisher": "US House Committee on Homeland Security",
+      "published": "2025-11-26",
+      "kind": "secondary"
     }
   ],
   "evidence": {
@@ -138,7 +145,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-28T06:06:28+00:00",
     "approved_at": "2026-11-30T05:21:25+00:00",
-    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass.",
+    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
   }
