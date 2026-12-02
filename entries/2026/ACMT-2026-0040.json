@@ -1,0 +1,104 @@
+{
+  "id": "ACMT-2026-0040",
+  "title": "Canadian Cyber Centre: attackers use AI-generated exploit scripts in a global campaign against exposed PLCs",
+  "summary": "The Canadian Centre for Cyber Security warned in September 2026 of an active global campaign against internet-exposed programmable logic controllers, in which threat actors use AI to generate exploitation scripts disguised as legitimate monitoring software, sharply reducing the expertise and time needed to build working attack tools. Targeted sectors include critical manufacturing, energy, water and wastewater, chemical, and food and agriculture. It cites CISA reporting of PLC attacks at US water utilities that locked operators out and led to boil-water advisories, and assesses that future incidents in Canada will likely be more severe.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "malware_development",
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-09-08",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": null,
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "uplift"
+    ],
+    "autonomy": "advisory"
+  },
+  "techniques": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access",
+      "impact"
+    ],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "water and wastewater",
+      "energy",
+      "critical manufacturing",
+      "chemical",
+      "food and agriculture"
+    ],
+    "regions": [
+      "Canada",
+      "global"
+    ],
+    "scale": "sector_wide"
+  },
+  "impact": {
+    "outcome": "partially_successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "not_applicable"
+  ],
+  "assessment": {
+    "uplift": "significant",
+    "novelty": "known_ttp_faster",
+    "uplift_rationale": "The Cyber Centre says AI-generated scripts let even low-sophistication actors build working attack tools against industrial controllers with far less expertise and time."
+  },
+  "governance_hooks": [
+    "critical_infrastructure"
+  ],
+  "governance_notes": "AI uplift reaching operational technology, where effects are physical. The advisory notes the actors very likely continue despite public reporting, and that many exposed controllers are unknown to their owners, often reached through integrator or vendor remote access.",
+  "defensive_takeaways": [
+    "Verify that controllers and human-machine interfaces cannot be reached from the internet, including through cellular modems or vendor links.",
+    "Replace default or absent passwords on industrial devices and control third-party remote access."
+  ],
+  "tags": [
+    "canada",
+    "cyber-centre",
+    "ics-ot",
+    "plc",
+    "critical-infrastructure",
+    "water"
+  ],
+  "sources": [
+    {
+      "url": "https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-use-artificial-intelligence-active-global-campaign-disrupt-internet-exposed-programmable-logic-controllers",
+      "title": "Cyber threat actors use artificial intelligence in an active global campaign to disrupt internet-exposed programmable logic controllers",
+      "publisher": "Canadian Centre for Cyber Security",
+      "published": "2026-09-08",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "government_report",
+    "admiralty": "A2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-02T01:09:22+00:00",
+    "approved_at": "2026-12-02T03:54:30+00:00",
+    "notes": "Reviewed against the Cyber Centre advisory and CISA reporting; AI role limited to generating exploit scripts; 2025 Canadian water incident not linked to AI."
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "ACMT-2026-0041",
+  "title": "Canada's CSE confirms reports of suspected AI agent activity against government websites, no compromise found",
+  "summary": "The Communications Security Establishment said on 29 September 2026 that it was aware of reports of suspicious activity, including suspected AI agent activity, targeting publicly accessible websites such as the Government of Canada's. It said there was no indication that government systems had been compromised, that public websites routinely receive automated and potentially malicious requests, and that the Cyber Centre was assessing the reports with partners. It added that the Cyber Centre works with developers of advanced AI models on the security risks of the technology.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-09-29",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": null,
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "automation"
+    ],
+    "autonomy": "unknown"
+  },
+  "techniques": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "government"
+    ],
+    "regions": [
+      "Canada"
+    ],
+    "scale": "national"
+  },
+  "impact": {
+    "outcome": "attempted",
+    "severity": "low"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "unknown"
+  ],
+  "assessment": {
+    "uplift": "unknown",
+    "novelty": "unknown",
+    "uplift_rationale": "The statement confirms only suspected AI agent activity and no compromise, so uplift cannot be judged."
+  },
+  "governance_hooks": [
+    "incident_reporting"
+  ],
+  "governance_notes": "An early, hedged government acknowledgement of AI agent activity against its public websites. Two months later Canada disclosed an intrusion into its networks that appears to involve AI-enabled tools (ACMT-2026-0038). The statement also notes direct engagement between the Cyber Centre and frontier AI developers.",
+  "defensive_takeaways": [
+    "Distinguish routine automated probing from compromise before announcing an incident, and say which it is."
+  ],
+  "tags": [
+    "canada",
+    "cse",
+    "government-websites",
+    "suspected-ai",
+    "ai-agents"
+  ],
+  "sources": [
+    {
+      "url": "https://www.cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites",
+      "title": "Statement regarding reported activity targeting Government of Canada websites",
+      "publisher": "Communications Security Establishment Canada",
+      "published": "2026-09-29",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "government_report",
+    "admiralty": "A3"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-02T01:09:36+00:00",
+    "approved_at": "2026-12-02T03:54:30+00:00",
+    "notes": "Reviewed against the CSE statement; AI agent activity suspected, not confirmed; no compromise found, so A3, attempted, low severity."
+  }
+}

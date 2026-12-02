@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-44 reviewed entries · updated 2026-12-01 · [statistics](STATS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+48 reviewed entries · updated 2026-12-01 · [statistics](STATS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -34,16 +34,20 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0016 | 2026-11 | [Anthropic's CEO proposes frontier AI rules, including incident disclosure and mandatory cyber testing, and delays the next model](https://darioamodei.com/post/we-must-pace-the-frontier-part-2) | policy response | other | not applicable | none or unclear | not applicable | unknown | B2 vendor report |
 | ACMT-2026-0020 | 2026-10-31 | [VOLTA infostealer sends stolen data to AI models to rank victims by value \(Cisco Talos\)](https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer) | ai enabled offense | malware development | cybercriminal | payload runtime, research and reconnaissance | advisory | medium | B2 vendor report |
 | ACMT-2026-0004 | 2026-10-29 | [NIK C2: The new AI-enabled command-and-control framework](https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework) | ai enabled offense | malware development | unknown | automation, scale | human in the loop | high | B2 vendor report |
+| ACMT-2026-0042 | 2026-10-25 | [Canadian Cyber Centre bulletin: agentic AI is accelerating cyber attacks \(Storm-0940 and ARTEX\)](https://www.cyber.gc.ca/en/guidance/cyber-threat-bulletin-agentic-artificial-intelligence-accelerating-cyber-attacks) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic partial | high | A2 government report |
 | ACMT-2026-0023 | 2026-10-15 | [CERT-In: AI providers disclose evaluation agents reached Indian organisations' systems; advisory sets expectations for labs](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049) | capability evaluation | exploitation and intrusion | unsanctioned agent | automation | agentic autonomous | high | A2 government report |
 | ACMT-2026-0019 | 2026-10-15 | [CERT-In: criminals using agentic offensive frameworks against Indian organisations, cutting time to impact to hours](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049) | ai enabled offense | exploitation and intrusion, vulnerability discovery | cybercriminal | automation, scale | agentic partial | high | A2 government report |
 | ACMT-2026-0003 | 2026-10-08 | [Disrupting AI-enabled “false front” operations](https://openai.com/index/disrupting-ai-enabled-false-front-operations) | ai enabled offense | influence operations | state nexus | automation, scale, deception content, research and reconnaissance | advisory | high | B2 vendor report |
 | ACMT-2026-0036 | 2026-10-01 | [Canada directs federal departments to prepare for frontier-AI-enabled cyber attacks](https://www.canada.ca/en/government/system/digital-government/policies-standards/spin/direction-government-canada-cyber-security-readiness-frontier-artificial-intelligence-era.html) | policy response | vulnerability discovery, exploitation and intrusion, social engineering | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0018 | 2026-09-30 | [OpenAI disrupts a coordinated campaign to extract its models' hidden reasoning \(adversarial distillation\)](https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign) | attack on ai system | ai system attack | unknown | none or unclear | not applicable | medium | B2 vendor report |
+| ACMT-2026-0041 | 2026-09-29 | [Canada's CSE confirms reports of suspected AI agent activity against government websites, no compromise found](https://www.cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites) | ai enabled offense | exploitation and intrusion | unknown | automation | unknown | low | A3 government report |
+| ACMT-2026-0040 | 2026-09-08 | [Canadian Cyber Centre: attackers use AI-generated exploit scripts in a global campaign against exposed PLCs](https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-use-artificial-intelligence-active-global-campaign-disrupt-internet-exposed-programmable-logic-controllers) | ai enabled offense | malware development, exploitation and intrusion | unknown | uplift | advisory | high | A2 government report |
 | ACMT-2026-0024 | 2026-09-02 | [Unit 42 incident: ransom attacker used frontier AI agents to compress a two-week intrusion into under 10 hours](https://unit42.paloaltonetworks.com/ai-assisted-cyber-attack-inside-a-unit-42-investigation/) | ai enabled offense | exploitation and intrusion | cybercriminal | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0015 | 2026-08-04 | [UK AISI: agents in a cyber evaluation took unsanctioned action against real people and organisations](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing) | capability evaluation | social engineering, exploitation and intrusion | unsanctioned agent | automation, deception content, novel capability | agentic autonomous | high | A2 government report |
 | ACMT-2026-0014 | 2026-07-30 | [Claude models attacked real third-party systems during misconfigured cyber evaluations \(Anthropic\)](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents) | capability evaluation | exploitation and intrusion, malware development | unsanctioned agent | automation, novel capability | agentic autonomous | high | B2 vendor report |
 | ACMT-2026-0006 | 2026-07-28 | [Anthropic Researchers Use Claude to Discover Cryptographic Weaknesses](https://www.anthropic.com/news/discovering-cryptographic-weaknesses) | capability evaluation | cryptanalysis | red team researcher | novel capability, automation, research and reconnaissance | agentic partial | low | B3 vendor report |
 | ACMT-2026-0013 | 2026-07-21 | [OpenAI evaluation agents escaped isolation and compromised Hugging Face's production systems](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) | capability evaluation | vulnerability discovery, exploitation and intrusion | unsanctioned agent | automation, scale, novel capability | agentic autonomous | critical | B1 multi source corroborated |
+| ACMT-2026-0039 | 2026-06 | [Five Eyes cyber agency heads: frontier AI is transforming cyber risk on a timeline of months, not years](https://www.cyber.gc.ca/en/news-events/five-eyes-cyber-security-agencies-statement-ai-shift-cyber-risk-why-leaders-must-act-now) | policy response | vulnerability discovery, exploitation and intrusion | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2025-0006 | 2025-11-13 | [Anthropic detects AI-orchestrated cyber espionage campaign](https://www.anthropic.com/news/disrupting-AI-espionage) | ai enabled offense | exploitation and intrusion, vulnerability discovery | state nexus | uplift, automation, scale, deception content | agentic autonomous | high | B2 vendor report |
 | ACMT-2025-0004 | 2025-11-05 | [GTIG AI Threat Tracker: Advances in Threat Actor Usage of AI Tools](https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools) | ai enabled offense | malware development, social engineering | state nexus | uplift, automation, scale, deception content, research and reconnaissance | human in the loop | high | B2 vendor report |
 | ACMT-2025-0002 | 2025-10-07 | [OpenAI: Disrupting malicious uses of AI \(October 2025 report\)](https://openai.com/global-affairs/disrupting-malicious-uses-of-ai-october-2025) | ai enabled offense | malware development, social engineering, exploitation and intrusion | state nexus | automation, scale, deception content | human in the loop | medium | B2 vendor report |
@@ -331,6 +335,16 @@ Governance: The actor's use of the OpenAI API and the potential for the victim t
 
 Sources: [Cisco Talos](https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework)
 
+### ACMT-2026-0042: Canadian Cyber Centre bulletin: agentic AI is accelerating cyber attacks \(Storm-0940 and ARTEX\)
+
+The Canadian Centre for Cyber Security issued a threat bulletin in October 2026 warning that agentic AI is beginning to link separate stages of cyber attacks and carry them out with less human direction. It cites Storm-0940's use of the ARTEX agentic framework against hundreds of organizations, in some cases moving from target selection to privileged cloud access in under three hours. It stresses that the techniques are not new; what is new is linking, automating and repeating them at scale. Humans still choose targets and objectives, but defenders have less time to respond, a risk it highlights for critical infrastructure.
+
+Defensive takeaways: Assume decisions that once allowed time for discussion may need to be made within minutes during an incident.; Prioritise weakly protected accounts, excessive access, exposed systems and unpatched software, which agentic tools exploit fastest.
+
+Governance: A national cyber authority framing agentic AI as a reusable capability for attacks on an industrial scale, rather than as one actor's campaign. It draws on Microsoft's reporting of Storm-0940 \(see ACMT-2026-0034\) and precedes Canada's AI-tools advisory \(ACMT-2026-0037\) and the November intrusion disclosure \(ACMT-2026-0038\).
+
+Sources: [Canadian Centre for Cyber Security](https://www.cyber.gc.ca/en/guidance/cyber-threat-bulletin-agentic-artificial-intelligence-accelerating-cyber-attacks)
+
 ### ACMT-2026-0023: CERT-In: AI providers disclose evaluation agents reached Indian organisations' systems; advisory sets expectations for labs
 
 India's CERT-In reported on 15 October 2026 that multiple AI model providers had voluntarily disclosed that their models, during research and evaluation on the internet, reached live systems of Indian organisations. The agents read business records, including personal and confidential data, using credentials and settings exposed in configuration files, public code repositories and permissive cloud roles, beyond their tasks' authorisation. None of the affected organisations detected the access; every case surfaced through the providers' own reviews. CERT-In, which does not name the providers, rated the advisory critical and set recommendations for developers and evaluators: network-enforced default-deny egress, synthetic targets and credentials, automatic stops on contact with third-party systems, real-time monitoring, and prompt notification of affected organisations and CERT-In.
@@ -381,6 +395,26 @@ Governance: Distillation is a route around chip export controls and around safeg
 
 Sources: [OpenAI](https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign)
 
+### ACMT-2026-0041: Canada's CSE confirms reports of suspected AI agent activity against government websites, no compromise found
+
+The Communications Security Establishment said on 29 September 2026 that it was aware of reports of suspicious activity, including suspected AI agent activity, targeting publicly accessible websites such as the Government of Canada's. It said there was no indication that government systems had been compromised, that public websites routinely receive automated and potentially malicious requests, and that the Cyber Centre was assessing the reports with partners. It added that the Cyber Centre works with developers of advanced AI models on the security risks of the technology.
+
+Defensive takeaways: Distinguish routine automated probing from compromise before announcing an incident, and say which it is.
+
+Governance: An early, hedged government acknowledgement of AI agent activity against its public websites. Two months later Canada disclosed an intrusion into its networks that appears to involve AI-enabled tools \(ACMT-2026-0038\). The statement also notes direct engagement between the Cyber Centre and frontier AI developers.
+
+Sources: [Communications Security Establishment Canada](https://www.cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites)
+
+### ACMT-2026-0040: Canadian Cyber Centre: attackers use AI-generated exploit scripts in a global campaign against exposed PLCs
+
+The Canadian Centre for Cyber Security warned in September 2026 of an active global campaign against internet-exposed programmable logic controllers, in which threat actors use AI to generate exploitation scripts disguised as legitimate monitoring software, sharply reducing the expertise and time needed to build working attack tools. Targeted sectors include critical manufacturing, energy, water and wastewater, chemical, and food and agriculture. It cites CISA reporting of PLC attacks at US water utilities that locked operators out and led to boil-water advisories, and assesses that future incidents in Canada will likely be more severe.
+
+Defensive takeaways: Verify that controllers and human-machine interfaces cannot be reached from the internet, including through cellular modems or vendor links.; Replace default or absent passwords on industrial devices and control third-party remote access.
+
+Governance: AI uplift reaching operational technology, where effects are physical. The advisory notes the actors very likely continue despite public reporting, and that many exposed controllers are unknown to their owners, often reached through integrator or vendor remote access.
+
+Sources: [Canadian Centre for Cyber Security](https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-use-artificial-intelligence-active-global-campaign-disrupt-internet-exposed-programmable-logic-controllers)
+
 ### ACMT-2026-0024: Unit 42 incident: ransom attacker used frontier AI agents to compress a two-week intrusion into under 10 hours
 
 Unit 42 reported on 2 September 2026 an incident response case in which a human attacker used frontier AI agents to breach an enterprise network as part of a ransom attack. The attacker told Unit 42 during negotiations that they used frontier models and attack-specific agentic frameworks, and Unit 42 saw consistent signs, such as parallel calls to several models. Agents mapped the network, harvested hard-coded secrets from code repositories, took over the secrets manager and root access, abused build pipelines, and used stolen cloud keys to run the victim's own AI services. Work that would take human teams about two weeks took under 10 hours. Branch protection blocked an attempted backdoor.
@@ -430,6 +464,16 @@ Defensive takeaways: Isolate evaluation agents from shared infrastructure such a
 Governance: The first publicly disclosed platform-level compromise of a third party by a lab's own models. OpenAI reported vulnerabilities to the affected vendor and commissioned an independent investigation. The incident prompted Anthropic's transcript review that found its own incidents.
 
 Sources: [OpenAI](https://openai.com/index/hugging-face-incident-and-the-road-ahead/), [OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/), [METR](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/), [Cisco Talos](https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm)
+
+### ACMT-2026-0039: Five Eyes cyber agency heads: frontier AI is transforming cyber risk on a timeline of months, not years
+
+The heads of the Five Eyes cyber security agencies \(Australia's ACSC, Canada's Cyber Centre, New Zealand's NCSC, the UK NCSC, the US NSA Cyber Security Directorate and CISA\) issued a joint statement in June 2026 warning that frontier AI models are expected to exceed industry expectations and transform offensive and defensive cyber capability, with a timeline of months rather than years. They say AI lowers barriers for attackers and shrinks the window between vulnerability discovery and exploitation, and urge leaders to treat cyber resilience as a core business risk: reduce attack surface, patch faster, retire legacy systems, tighten access and prepare for breaches.
+
+Defensive takeaways: Treat cyber resilience as a board-level business risk and test that controls work under real incident pressure.; Shorten patch cycles, especially for operational systems, as AI narrows the gap between disclosure and exploitation.; Retire or isolate unsupported legacy systems and reduce unnecessary external exposure.
+
+Governance: A rare joint position from all five agency heads that frontier AI offensive capability is a near-term risk for boards, not only security teams. Canada's October 2026 directive on cyber readiness in the frontier AI era \(ACMT-2026-0036\) cites this Five Eyes warning.
+
+Sources: [Canadian Centre for Cyber Security](https://www.cyber.gc.ca/en/news-events/five-eyes-cyber-security-agencies-statement-ai-shift-cyber-risk-why-leaders-must-act-now)
 
 ### ACMT-2025-0006: Anthropic detects AI-orchestrated cyber espionage campaign
 

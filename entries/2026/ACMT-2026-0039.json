@@ -1,0 +1,98 @@
+{
+  "id": "ACMT-2026-0039",
+  "title": "Five Eyes cyber agency heads: frontier AI is transforming cyber risk on a timeline of months, not years",
+  "summary": "The heads of the Five Eyes cyber security agencies (Australia's ACSC, Canada's Cyber Centre, New Zealand's NCSC, the UK NCSC, the US NSA Cyber Security Directorate and CISA) issued a joint statement in June 2026 warning that frontier AI models are expected to exceed industry expectations and transform offensive and defensive cyber capability, with a timeline of months rather than years. They say AI lowers barriers for attackers and shrinks the window between vulnerability discovery and exploitation, and urge leaders to treat cyber resilience as a core business risk: reduce attack surface, patch faster, retire legacy systems, tighten access and prepare for breaches.",
+  "scope": "policy_response",
+  "capability_domain": [
+    "vulnerability_discovery",
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-06",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "not_applicable",
+    "name_as_reported": null,
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "not_applicable",
+    "roles": [
+      "none_or_unclear"
+    ],
+    "autonomy": "not_applicable"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [],
+    "regions": [
+      "Australia",
+      "Canada",
+      "New Zealand",
+      "United Kingdom",
+      "United States"
+    ],
+    "scale": "not_applicable"
+  },
+  "impact": {
+    "outcome": "unknown",
+    "severity": "unknown"
+  },
+  "safeguards": {
+    "bypass_category": "not_applicable",
+    "outcome": "not_applicable"
+  },
+  "provider_response": [
+    "not_applicable"
+  ],
+  "assessment": {
+    "uplift": "unknown",
+    "novelty": "not_applicable",
+    "uplift_rationale": "A policy statement; it anticipates frontier AI offensive capability but measures no specific uplift."
+  },
+  "governance_hooks": [
+    "critical_infrastructure",
+    "other"
+  ],
+  "governance_notes": "A rare joint position from all five agency heads that frontier AI offensive capability is a near-term risk for boards, not only security teams. Canada's October 2026 directive on cyber readiness in the frontier AI era (ACMT-2026-0036) cites this Five Eyes warning.",
+  "defensive_takeaways": [
+    "Treat cyber resilience as a board-level business risk and test that controls work under real incident pressure.",
+    "Shorten patch cycles, especially for operational systems, as AI narrows the gap between disclosure and exploitation.",
+    "Retire or isolate unsupported legacy systems and reduce unnecessary external exposure."
+  ],
+  "tags": [
+    "five-eyes",
+    "frontier-ai",
+    "policy",
+    "leadership",
+    "joint-statement"
+  ],
+  "sources": [
+    {
+      "url": "https://www.cyber.gc.ca/en/news-events/five-eyes-cyber-security-agencies-statement-ai-shift-cyber-risk-why-leaders-must-act-now",
+      "title": "Five Eyes cyber security agencies statement on the AI shift in cyber risk: why leaders must act now",
+      "publisher": "Canadian Centre for Cyber Security",
+      "published": "2026-06-22",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "government_report",
+    "admiralty": "A1"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-02T01:09:50+00:00",
+    "approved_at": "2026-12-02T03:54:30+00:00",
+    "notes": "Reviewed against the joint Five Eyes statement; six signatory agencies listed; A1 policy statement."
+  }
+}

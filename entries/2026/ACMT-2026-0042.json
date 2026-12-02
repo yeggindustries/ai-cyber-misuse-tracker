@@ -1,0 +1,100 @@
+{
+  "id": "ACMT-2026-0042",
+  "title": "Canadian Cyber Centre bulletin: agentic AI is accelerating cyber attacks (Storm-0940 and ARTEX)",
+  "summary": "The Canadian Centre for Cyber Security issued a threat bulletin in October 2026 warning that agentic AI is beginning to link separate stages of cyber attacks and carry them out with less human direction. It cites Storm-0940's use of the ARTEX agentic framework against hundreds of organizations, in some cases moving from target selection to privileged cloud access in under three hours. It stresses that the techniques are not new; what is new is linking, automating and repeating them at scale. Humans still choose targets and objectives, but defenders have less time to respond, a risk it highlights for critical infrastructure.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-10-25",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": "Storm-0940",
+    "attributed_country": null,
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "automation",
+      "scale"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access",
+      "credential-access",
+      "privilege-escalation"
+    ],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "multiple sectors"
+    ],
+    "regions": [
+      "global"
+    ],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "not_applicable"
+  ],
+  "assessment": {
+    "uplift": "significant",
+    "novelty": "known_ttp_at_scale",
+    "uplift_rationale": "The bulletin assesses that agentic frameworks let one operator link and repeat known techniques across many targets, in some cases reaching privileged access within three hours."
+  },
+  "governance_hooks": [
+    "critical_infrastructure",
+    "open_weights_policy"
+  ],
+  "governance_notes": "A national cyber authority framing agentic AI as a reusable capability for attacks on an industrial scale, rather than as one actor's campaign. It draws on Microsoft's reporting of Storm-0940 (see ACMT-2026-0034) and precedes Canada's AI-tools advisory (ACMT-2026-0037) and the November intrusion disclosure (ACMT-2026-0038).",
+  "defensive_takeaways": [
+    "Assume decisions that once allowed time for discussion may need to be made within minutes during an incident.",
+    "Prioritise weakly protected accounts, excessive access, exposed systems and unpatched software, which agentic tools exploit fastest."
+  ],
+  "tags": [
+    "canada",
+    "cyber-centre",
+    "agentic",
+    "artex",
+    "storm-0940"
+  ],
+  "sources": [
+    {
+      "url": "https://www.cyber.gc.ca/en/guidance/cyber-threat-bulletin-agentic-artificial-intelligence-accelerating-cyber-attacks",
+      "title": "Cyber threat bulletin: Agentic artificial intelligence is accelerating cyber attacks",
+      "publisher": "Canadian Centre for Cyber Security",
+      "published": "2026-10-25",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "government_report",
+    "admiralty": "A2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-02T01:09:05+00:00",
+    "approved_at": "2026-12-02T03:54:30+00:00",
+    "notes": "Reviewed against the Cyber Centre bulletin; Storm-0940 named as reported, no attribution to a country added."
+  }
+}
