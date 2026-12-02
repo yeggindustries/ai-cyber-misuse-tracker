@@ -109,7 +109,24 @@ t, _ = common.html_to_text("<html><head><title>Real page title</title></head><bo
 check(f"svg icon labels are not added to the page title ({t!r})", t == "Real page title")
 t, body = common.html_to_text("<title>Unclosed title<p>Body text here</p><script>var x=1;</script>")
 check(f"an unclosed <title> stops at the first block tag ({t!r})", t == "Unclosed title" and "Body text here" in body)
-rss = ("<rss><channel><item><title>  Headline \u2800\u2800\u2800 tail  </title><link>https://example.invalid/a</link>"
+
+# Newer Python patch releases parse <title> and <textarea> as raw text, so an unclosed one could hide the page.
+# Emulate that parser on any Python version by marking both as raw-text elements, then check the page still reads.
+saved = common._TextExtractor.CDATA_CONTENT_ELEMENTS
+common._TextExtractor.CDATA_CONTENT_ELEMENTS = tuple(saved) + ("title", "textarea")
+try:
+    t, body = common.html_to_text("<title>Unclosed title<p>Body text here</p><script>var x=1;</script>")
+    check(f"raw-text <title> parser: unclosed title still ends at a block tag ({t!r})",
+          t == "Unclosed title" and "Body text here" in body and "var x" not in body)
+    t, body = common.html_to_text("<title>T</title><p>Before</p><textarea>Draft<p>After the box</p>")
+    check("raw-text <textarea> parser: an unclosed box does not hide the rest", "After the box" in body and t == "T")
+finally:
+    common._TextExtractor.CDATA_CONTENT_ELEMENTS = saved
+t, body = common.html_to_text("<title>T</title><p>Body</p>closing text after the last tag")
+check("text after the last tag is kept", "closing text after the last tag" in body)
+check("similar tag names are left alone", common._neutralise_raw_text_tags("<titlebar><Title x=1></TITLE>")
+      == "<titlebar><acmt-title x=1></acmt-title>")
+rss =("<rss><channel><item><title>  Headline \u2800\u2800\u2800 tail  </title><link>https://example.invalid/a</link>"
        "<description>AI exploit</description></item></channel></rss>")
 check("RSS titles are cleaned at ingest", collect.parse_feed(rss)[0]["title"] == "Headline tail")
 

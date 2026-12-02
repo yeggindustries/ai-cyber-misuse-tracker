@@ -231,6 +231,17 @@ def http_get(url: str, timeout=30, max_bytes=3_000_000) -> tuple[str, str]:
     return raw.decode(charset, errors="replace"), ctype
 
 
+# Recent Python patch releases parse <title> and <textarea> as raw text up to the matching end tag, so an unclosed
+# <title> would hide the rest of the page from the extractor. Renaming both tags before parsing keeps them ordinary
+# elements on every Python version, and the extractor ends an unclosed title at the first block tag itself.
+_RAW_TEXT_TAGS = re.compile(r"<(/?)(title|textarea)(?=[\s/>]|$)", re.I)
+TITLE_TAG = "acmt-title"
+
+
+def _neutralise_raw_text_tags(html: str) -> str:
+    return _RAW_TEXT_TAGS.sub(lambda m: f"<{m.group(1)}acmt-{m.group(2).lower()}", html)
+
+
 class _TextExtractor(HTMLParser):
     SKIP = {"script", "style", "noscript", "svg", "nav", "footer", "header", "form", "aside", "iframe"}
     BLOCK = {"p", "div", "br", "li", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "section", "article", "blockquote", "pre"}
@@ -244,7 +255,7 @@ class _TextExtractor(HTMLParser):
             self._in_title = False  # an unclosed <title> must not swallow the page
         if tag in self.SKIP:
             self.skip += 1
-        if tag == "title" and not self.skip and not self.title:
+        if tag == TITLE_TAG and not self.skip and not self.title:
             self._in_title = True  # only the first document title, never <svg><title> icon labels
         if tag in self.BLOCK:
             self.parts.append("\n")
@@ -252,7 +263,7 @@ class _TextExtractor(HTMLParser):
     def handle_endtag(self, tag):
         if tag in self.SKIP and self.skip:
             self.skip -= 1
-        if tag == "title":
+        if tag == TITLE_TAG:
             self._in_title = False
 
     def handle_data(self, data):
@@ -266,7 +277,8 @@ def html_to_text(html: str) -> tuple[str, str]:
     """Return (title, readable text) from an HTML page."""
     p = _TextExtractor()
     try:
-        p.feed(html)
+        p.feed(_neutralise_raw_text_tags(html))
+        p.close()  # flush text the parser is still holding at the end of the page
     except Exception:
         pass
     text = "".join(p.parts)
