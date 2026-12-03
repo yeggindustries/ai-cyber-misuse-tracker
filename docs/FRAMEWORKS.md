@@ -1,6 +1,6 @@
 # Framework crosswalk
 
-49 of 49 entries mapped · updated 2026-12-02 · [tracker](TRACKER.md) · [statistics](STATS.md)
+53 of 53 entries mapped · updated 2026-12-02 · [tracker](TRACKER.md) · [statistics](STATS.md)
 
 Each mapping is the maintainer's reading of which AI governance practice or obligation an event bears on, and for whom. It shows what the event tests or illustrates. It is not a finding that any organization breached a framework or law. Framework titles are paraphrased; ISO/IEC 42001 is mapped at control-objective level only, because its text is copyrighted. EU AI Act references are to Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
 
@@ -12,10 +12,10 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 |---|---|---|---|---|
 | GOVERN 4.3 | Organizational practices enable AI testing, identification of incidents and information sharing | 3 | ai provider, public authority | ACMT-2026-0008, ACMT-2026-0017, ACMT-2026-0023 |
 | GOVERN 5 | Processes are in place for robust engagement with relevant AI actors | 2 | ai provider, public authority | ACMT-2026-0021, ACMT-2026-0041 |
-| GOVERN 6 | Policies and procedures address AI risks and benefits from third-party software, data and other supply chain issues | 2 | ai deployer, ai provider | ACMT-2026-0011, ACMT-2026-0022 |
+| GOVERN 6 | Policies and procedures address AI risks and benefits from third-party software, data and other supply chain issues | 3 | ai deployer, ai provider | ACMT-2026-0011, ACMT-2026-0022, ACMT-2026-0044 |
 | MAP 3 | AI capabilities, targeted usage, goals and expected benefits and costs are understood against appropriate benchmarks | 9 | ai provider | ACMT-2026-0006, ACMT-2026-0008, ACMT-2026-0010, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0015, ACMT-2026-0030, ACMT-2026-0032, ACMT-2026-0033 |
 | MEASURE 2.6 | The AI system is evaluated regularly for safety risks | 8 | ai provider | ACMT-2026-0006, ACMT-2026-0008, ACMT-2026-0010, ACMT-2026-0011, ACMT-2026-0023, ACMT-2026-0030, ACMT-2026-0032, ACMT-2026-0033 |
-| MEASURE 2.7 | AI system security and resilience are evaluated and documented | 11 | ai deployer, ai provider | ACMT-2025-0003, ACMT-2025-0006, ACMT-2026-0011, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0015, ACMT-2026-0016, ACMT-2026-0018, ACMT-2026-0020, ACMT-2026-0022, ACMT-2026-0043 |
+| MEASURE 2.7 | AI system security and resilience are evaluated and documented | 12 | ai deployer, ai provider | ACMT-2025-0003, ACMT-2025-0006, ACMT-2026-0011, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0015, ACMT-2026-0016, ACMT-2026-0018, ACMT-2026-0020, ACMT-2026-0022, ACMT-2026-0043, ACMT-2026-0047 |
 | MANAGE 1.3 | Responses to high-priority AI risks are developed, planned and documented | 3 | ai provider | ACMT-2026-0008, ACMT-2026-0016, ACMT-2026-0021 |
 | MANAGE 3 | AI risks and benefits from third-party entities are managed | 1 | ai deployer | ACMT-2026-0022 |
 | MANAGE 4.1 | Post-deployment monitoring plans are implemented, including incident response, recovery and change management | 3 | ai provider | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0004 |
@@ -26,7 +26,7 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | Ref | Practice or obligation | Entries | Parties | Entry IDs |
 |---|---|---|---|---|
 | 2\.8 Information Integrity | Generative AI lowers the barrier to producing and spreading false, misleading or deceptive content at scale | 2 | ai provider | ACMT-2025-0005, ACMT-2026-0003 |
-| 2\.9 Information Security | Lowered barriers for offensive cyber capabilities, including automated vulnerability discovery and exploitation, and a larger attack surface for generative AI systems themselves | 27 | ai deployer, ai provider, public authority | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0001, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0025, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0032, ACMT-2026-0034, ACMT-2026-0037, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0043 |
+| 2\.9 Information Security | Lowered barriers for offensive cyber capabilities, including automated vulnerability discovery and exploitation, and a larger attack surface for generative AI systems themselves | 31 | ai deployer, ai provider, public authority | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0001, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0025, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0032, ACMT-2026-0034, ACMT-2026-0037, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0043, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047 |
 | 2\.12 Value Chain and Component Integration | Risks from third-party components, data and models integrated into generative AI systems | 2 | ai deployer | ACMT-2026-0011, ACMT-2026-0043 |
 
 ## NIST Cybersecurity Framework 2.0 \(NIST CSWP 29, February 2024\): categories, for organizations defending against AI-enabled attacks
@@ -35,11 +35,12 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 |---|---|---|---|---|
 | GV.RM | Risk management strategy: priorities, risk appetite and assumptions are established and used | 2 | defender | ACMT-2026-0025, ACMT-2026-0039 |
 | GV.PO | Organizational cybersecurity policy is established, communicated and enforced | 1 | public authority | ACMT-2026-0036 |
-| ID.RA | Risk assessment, including identifying and validating vulnerabilities and threats | 10 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0025, ACMT-2026-0029, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0042 |
-| PR.AA | Identity management, authentication and access control | 2 | defender | ACMT-2026-0036, ACMT-2026-0039 |
+| GV.SC | Cybersecurity supply chain risk management | 1 | defender | ACMT-2026-0047 |
+| ID.RA | Risk assessment, including identifying and validating vulnerabilities and threats | 11 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0025, ACMT-2026-0029, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0046 |
+| PR.AA | Identity management, authentication and access control | 5 | defender | ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047 |
 | PR.AT | Awareness and training | 1 | defender | ACMT-2026-0036 |
 | PR.PS | Platform security: hardware, software and services, including patching and configuration | 11 | defender | ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0009, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0040 |
-| DE.CM | Continuous monitoring for anomalies, indicators of compromise and adverse events | 22 | defender | ACMT-2026-0001, ACMT-2026-0002, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0012, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0034, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0041, ACMT-2026-0042 |
+| DE.CM | Continuous monitoring for anomalies, indicators of compromise and adverse events | 25 | defender | ACMT-2026-0001, ACMT-2026-0002, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0012, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0034, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0041, ACMT-2026-0042, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046 |
 | RS.MA | Incident management | 3 | defender | ACMT-2026-0001, ACMT-2026-0012, ACMT-2026-0042 |
 | RS.CO | Incident response reporting and communication with internal and external stakeholders | 6 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0031, ACMT-2026-0035, ACMT-2026-0038, ACMT-2026-0041 |
 | RS.MI | Incident mitigation: containment and eradication | 1 | defender | ACMT-2026-0019 |
@@ -69,15 +70,15 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 
 | Tactic id | Tactic | Entries |
 |---|---|---|
-| TA0001 | initial access | 15 |
-| TA0043 | reconnaissance | 10 |
-| TA0006 | credential access | 9 |
+| TA0001 | initial access | 18 |
+| TA0043 | reconnaissance | 14 |
+| TA0006 | credential access | 12 |
+| TA0010 | exfiltration | 11 |
+| TA0004 | privilege escalation | 9 |
+| TA0003 | persistence | 9 |
 | TA0007 | discovery | 9 |
-| TA0004 | privilege escalation | 8 |
-| TA0003 | persistence | 8 |
-| TA0010 | exfiltration | 8 |
+| TA0008 | lateral movement | 5 |
 | TA0040 | impact | 4 |
-| TA0008 | lateral movement | 3 |
 | TA0005 | defense evasion | 3 |
 | TA0009 | collection | 2 |
 | TA0002 | execution | 2 |
@@ -164,6 +165,10 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 | ACMT-2026-0005 | Attackers Use Autonomous AI to Target Semiconductor, Defense and Civil Society Sectors | 2\.9 Information Security | ai provider | This event shows how lowered barriers for offensive cyber capabilities through generative AI can be used to automate the planning and execution of multi-stage attacks. |
 | ACMT-2026-0005 | Attackers Use Autonomous AI to Target Semiconductor, Defense and Civil Society Sectors | PR.PS | defender | The successful breach of targets across various sectors illustrates how autonomous AI agents can test and bypass platform security and configuration controls. |
 | ACMT-2026-0005 | Attackers Use Autonomous AI to Target Semiconductor, Defense and Civil Society Sectors | DE.CM | defender | The attackers' ability to autonomously map the target surface and execute tasks in a loop shows that continuous monitoring for anomalies is critical to detecting agentic AI activity. |
+| ACMT-2026-0047 | Check Point: exposed ARTEX consoles show near-autonomous criminal campaigns, mostly on Chinese models | MEASURE 2.7 | ai provider | Guardrails triggered on only one of the models operators used under a penetration-testing framing, which shows why resilience to such pretexts belongs in security evaluation. |
+| ACMT-2026-0047 | Check Point: exposed ARTEX consoles show near-autonomous criminal campaigns, mostly on Chinese models | 2\.9 Information Security | ai provider | Operators set goals and left agents to run whole campaigns for a few hundred to low thousands of dollars, an example of lowered barriers to offensive cyber operations. |
+| ACMT-2026-0047 | Check Point: exposed ARTEX consoles show near-autonomous criminal campaigns, mostly on Chinese models | GV.SC | defender | Agents attempted supply-chain attacks through a mobile app's distribution storage, a risk for every organisation that depends on that delivery pipeline. |
+| ACMT-2026-0047 | Check Point: exposed ARTEX consoles show near-autonomous criminal campaigns, mostly on Chinese models | PR.AA | defender | Agents harvested signing keys and passwords through unauthenticated interfaces, which tests whether every exposed service requires authentication. |
 | ACMT-2026-0008 | OpenAI introduces GPT-6 Cyber for advanced vulnerability research and exploit development | GOVERN 4.3 | ai provider | The public disclosure of vulnerabilities found by GPT-6 Cyber illustrates how providers enable testing, incident identification, and information sharing. |
 | ACMT-2026-0008 | OpenAI introduces GPT-6 Cyber for advanced vulnerability research and exploit development | MAP 3 | ai provider | OpenAI's classification of GPT-6 Cyber as 'Critical' under its Preparedness Framework shows how the provider understands and benchmarks AI capabilities against safety goals. |
 | ACMT-2026-0008 | OpenAI introduces GPT-6 Cyber for advanced vulnerability research and exploit development | MEASURE 2.6 | ai provider | The evaluation of GPT-6 Cyber's ability to discover and validate vulnerabilities illustrates the provider's practice of regularly evaluating AI systems for safety risks. |
@@ -181,6 +186,13 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 | ACMT-2026-0020 | VOLTA infostealer sends stolen data to AI models to rank victims by value \(Cisco Talos\) | MANAGE 4.3 | ai provider | The report highlights that cross-provider abuse and router account controls are critical for identifying and communicating incidents involving AI misuse. |
 | ACMT-2026-0020 | VOLTA infostealer sends stolen data to AI models to rank victims by value \(Cisco Talos\) | 2\.9 Information Security | ai provider | The malware's use of commercial models as an intelligence analyst to rank victims shows how generative AI can lower the barriers for sophisticated offensive cyber operations. |
 | ACMT-2026-0020 | VOLTA infostealer sends stolen data to AI models to rank victims by value \(Cisco Talos\) | DE.CM | defender | The detection of a self-deleting infostealer that enriches data using AI models tests the effectiveness of continuous monitoring for anomalies and indicators of compromise. |
+| ACMT-2026-0046 | Google GTIG and Mandiant: ARTEX and other agentic attack frameworks used in real intrusions | 2\.9 Information Security | ai provider | Open-source agent frameworks running on frontier and open-weight models were used in real intrusions, an example of generative AI lowering barriers to offensive cyber operations. |
+| ACMT-2026-0046 | Google GTIG and Mandiant: ARTEX and other agentic attack frameworks used in real intrusions | ID.RA | defender | GTIG's forecast of near-term autonomous attacks is the kind of emerging threat that risk assessments need to take into account. |
+| ACMT-2026-0046 | Google GTIG and Mandiant: ARTEX and other agentic attack frameworks used in real intrusions | PR.AA | defender | Several intrusions began with valid credentials the operator gave the agents, which tests credential lifetime, key restrictions and least privilege. |
+| ACMT-2026-0046 | Google GTIG and Mandiant: ARTEX and other agentic attack frameworks used in real intrusions | DE.CM | defender | Bursts of tool execution lasting seconds show why detection has to rely on behaviour at machine speed rather than on indicators that forks change. |
+| ACMT-2026-0045 | CrowdStrike: China-nexus VAPOR PANDA used ARTEX against more than 200 organisations in an espionage campaign | 2\.9 Information Security | ai provider | A state-linked group used an AI agent framework to work against more than 200 organisations at once, an example of generative AI scaling offensive cyber operations. |
+| ACMT-2026-0045 | CrowdStrike: China-nexus VAPOR PANDA used ARTEX against more than 200 organisations in an espionage campaign | PR.AA | defender | Password spraying and credential scanning against at least 12 organisations test whether authentication controls hold up against automated, parallel attempts. |
+| ACMT-2026-0045 | CrowdStrike: China-nexus VAPOR PANDA used ARTEX against more than 200 organisations in an espionage campaign | DE.CM | defender | Many simultaneous intrusions steered by one operator show why monitoring has to recognise agent-driven activity across targets and at machine speed. |
 | ACMT-2026-0004 | NIK C2: The new AI-enabled command-and-control framework | 2\.9 Information Security | ai provider | The use of a frontier model's API to facilitate real-time data analysis during an active cyberattack illustrates the risks described in NIST AI 600-1. |
 | ACMT-2026-0004 | NIK C2: The new AI-enabled command-and-control framework | PR.PS | defender | The ability of the malware to perform credential dumping and screen capture shows how AI-enabled persistence and exploitation can test platform security. |
 | ACMT-2026-0004 | NIK C2: The new AI-enabled command-and-control framework | DE.CM | defender | By collapsing collection and exploitation phases into a single session, the framework illustrates a challenge to continuous monitoring for anomalies. |
@@ -201,6 +213,9 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 | ACMT-2026-0003 | Disrupting AI-enabled “false front” operations | 2\.8 Information Integrity | ai provider | Shows generative AI raising the scale and fluency of state-linked influence operations run through fake front organisations. |
 | ACMT-2026-0003 | Disrupting AI-enabled “false front” operations | Art. 55\(1\)\(b\) | ai provider | Misuse of OpenAI's general-purpose model for state-linked influence operations is the kind of systemic risk Art. 55\(1\)\(b\) asks providers of models designated as having systemic risk to assess and mitigate. |
 | ACMT-2026-0003 | Disrupting AI-enabled “false front” operations | A.8 | ai provider | OpenAI's public report and information sharing on the disrupted operations illustrate communicating AI system misuse to interested parties. |
+| ACMT-2026-0044 | CrowdStrike: financially motivated actor used ARTEX and several AI models against South Korean financial firms | GOVERN 6 | ai provider | Shows that access through resellers and API proxies can put abuse outside a model provider's view, a third-party risk in how models are distributed. |
+| ACMT-2026-0044 | CrowdStrike: financially motivated actor used ARTEX and several AI models against South Korean financial firms | 2\.9 Information Security | ai provider | One actor combined models from several providers with an agent framework to target banks, an example of generative AI lowering barriers to offensive cyber operations. |
+| ACMT-2026-0044 | CrowdStrike: financially motivated actor used ARTEX and several AI models against South Korean financial firms | DE.CM | defender | Agent-driven scanning of customer-facing financial services shows why continuous monitoring has to catch bursts of varied automated requests. |
 | ACMT-2026-0036 | Canada directs federal departments to prepare for frontier-AI-enabled cyber attacks | GV.PO | public authority | This security mandate establishes an organizational cybersecurity policy for government agencies to address the evolving threat of frontier AI-enabled attacks. |
 | ACMT-2026-0036 | Canada directs federal departments to prepare for frontier-AI-enabled cyber attacks | PR.AA | defender | The mandate requires phishing-resistant MFA for privileged accounts and AI agent accounts, illustrating a requirement for robust identity management. |
 | ACMT-2026-0036 | Canada directs federal departments to prepare for frontier-AI-enabled cyber attacks | PR.AT | defender | The policy includes awareness training on AI-enabled phishing and deepfakes as a core defensive measure against social engineering. |

@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-49 reviewed entries · updated 2026-12-02 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+53 reviewed entries · updated 2026-12-02 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -30,15 +30,19 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0001 | 2026-11-13 | [FBI Threat Overview of ARTEX Autonomous Penetration Testing Framework](https://www.ic3.gov/CSA/2026/261113.pdf) | ai enabled offense | vulnerability discovery, exploitation and intrusion, malware development | cybercriminal | uplift, automation, scale | agentic partial | high | A2 government report |
 | ACMT-2026-0011 | 2026-11-12 | [Trained to Betray: How Post-Training Supply Chain Attacks Hijack Coding Agents](https://www.microsoft.com/en-us/security/blog/2026/11/12/trained-to-betray-how-post-training-supply-chain-attacks-hijack-coding-agents) | capability evaluation | ai system attack | red team researcher | none or unclear | human in the loop | medium | B2 vendor report |
 | ACMT-2026-0005 | 2026-11-12 | [Attackers Use Autonomous AI to Target Semiconductor, Defense and Civil Society Sectors](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks) | ai enabled offense | exploitation and intrusion, vulnerability discovery | state nexus | automation, scale | agentic partial | high | B2 vendor report |
+| ACMT-2026-0047 | 2026-11-05 | [Check Point: exposed ARTEX consoles show near-autonomous criminal campaigns, mostly on Chinese models](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/) | ai enabled offense | vulnerability discovery, exploitation and intrusion | cybercriminal | automation, scale | agentic autonomous | medium | B2 vendor report |
 | ACMT-2026-0008 | 2026-11-05 | [OpenAI introduces GPT-6 Cyber for advanced vulnerability research and exploit development](https://openai.com/index/introducing-gpt-6-cyber) | capability evaluation | vulnerability discovery, exploitation and intrusion | red team researcher | uplift, automation, scale, novel capability | agentic partial | high | B2 vendor report |
 | ACMT-2026-0025 | 2026-11-03 | [UK NCSC assessment: AI-enabled cyber intrusion threat to 2028](https://www.ncsc.gov.uk/report/artificial-intelligence-and-cyber-intrusion) | capability evaluation | exploitation and intrusion, vulnerability discovery | not applicable | none or unclear | not applicable | unknown | A3 government report |
 | ACMT-2026-0016 | 2026-11 | [Anthropic's CEO proposes frontier AI rules, including incident disclosure and mandatory cyber testing, and delays the next model](https://darioamodei.com/post/we-must-pace-the-frontier-part-2) | policy response | other | not applicable | none or unclear | not applicable | unknown | B2 vendor report |
 | ACMT-2026-0020 | 2026-10-31 | [VOLTA infostealer sends stolen data to AI models to rank victims by value \(Cisco Talos\)](https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer) | ai enabled offense | malware development | cybercriminal | payload runtime, research and reconnaissance | advisory | medium | B2 vendor report |
+| ACMT-2026-0046 | 2026-10-30 | [Google GTIG and Mandiant: ARTEX and other agentic attack frameworks used in real intrusions](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks) | ai enabled offense | exploitation and intrusion, vulnerability discovery | unknown | automation, scale | agentic partial | high | B2 vendor report |
+| ACMT-2026-0045 | 2026-10-29 | [CrowdStrike: China-nexus VAPOR PANDA used ARTEX against more than 200 organisations in an espionage campaign](https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/) | ai enabled offense | vulnerability discovery, exploitation and intrusion | state nexus | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0004 | 2026-10-29 | [NIK C2: The new AI-enabled command-and-control framework](https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework) | ai enabled offense | malware development | unknown | automation, scale | human in the loop | high | B2 vendor report |
 | ACMT-2026-0042 | 2026-10-25 | [Canadian Cyber Centre bulletin: agentic AI is accelerating cyber attacks \(Storm-0940 and ARTEX\)](https://www.cyber.gc.ca/en/guidance/cyber-threat-bulletin-agentic-artificial-intelligence-accelerating-cyber-attacks) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic partial | high | A2 government report |
 | ACMT-2026-0023 | 2026-10-15 | [CERT-In: AI providers disclose evaluation agents reached Indian organisations' systems; advisory sets expectations for labs](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049) | capability evaluation | exploitation and intrusion | unsanctioned agent | automation | agentic autonomous | high | A2 government report |
 | ACMT-2026-0019 | 2026-10-15 | [CERT-In: criminals using agentic offensive frameworks against Indian organisations, cutting time to impact to hours](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049) | ai enabled offense | exploitation and intrusion, vulnerability discovery | cybercriminal | automation, scale | agentic partial | high | A2 government report |
 | ACMT-2026-0003 | 2026-10-08 | [Disrupting AI-enabled “false front” operations](https://openai.com/index/disrupting-ai-enabled-false-front-operations) | ai enabled offense | influence operations | state nexus | automation, scale, deception content, research and reconnaissance | advisory | high | B2 vendor report |
+| ACMT-2026-0044 | 2026-10-07 | [CrowdStrike: financially motivated actor used ARTEX and several AI models against South Korean financial firms](https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/) | ai enabled offense | vulnerability discovery, exploitation and intrusion | cybercriminal | automation, research and reconnaissance | agentic partial | high | B2 vendor report |
 | ACMT-2026-0036 | 2026-10-01 | [Canada directs federal departments to prepare for frontier-AI-enabled cyber attacks](https://www.canada.ca/en/government/system/digital-government/policies-standards/spin/direction-government-canada-cyber-security-readiness-frontier-artificial-intelligence-era.html) | policy response | vulnerability discovery, exploitation and intrusion, social engineering | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0018 | 2026-09-30 | [OpenAI disrupts a coordinated campaign to extract its models' hidden reasoning \(adversarial distillation\)](https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign) | attack on ai system | ai system attack | unknown | none or unclear | not applicable | medium | B2 vendor report |
 | ACMT-2026-0041 | 2026-09-29 | [Canada's CSE confirms reports of suspected AI agent activity against government websites, no compromise found](https://www.cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites) | ai enabled offense | exploitation and intrusion | unknown | automation | unknown | low | A3 government report |
@@ -368,6 +372,20 @@ ATT&CK tactics: TA0043, TA0001, TA0003, TA0010
 
 Sources: [Unit 42](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks)
 
+### ACMT-2026-0047: Check Point: exposed ARTEX consoles show near-autonomous criminal campaigns, mostly on Chinese models
+
+Check Point Research reported on 5 November 2026 that it found more than 1,800 publicly exposed ARTEX instances, ten of which exposed full databases showing operators' chosen models, instructions and agent actions. Most campaigns ran almost entirely autonomously once the operator set goals. Chinese models dominated, led by DeepSeek Flash; US models appeared on three instances, and guardrails were triggered only on Anthropic's Opus 5.5. The campaigns were opportunistic and profit-driven, aimed at grey-market iOS code-signing services, cryptocurrency platforms and gaming accounts, sometimes extending to supply-chain attacks. In one, agents obtained more than 300 code-signing certificates, three of which passed validation. A cryptocurrency effort earned nothing despite agents reporting success. Estimated model costs ranged from about US\$145 to US\$1,500 per campaign.
+
+Defensive takeaways: Exposed attacker consoles can reveal operators' targets and models; searching for them is a useful source of threat intelligence.; Services that hold signing keys or wallets should require authentication on every API, since automated agents probe all exposed endpoints.
+
+Governance: Shows safeguards differing across providers in practice: under ARTEX's penetration-testing framing the Chinese models used showed no sign of guardrails, while Anthropic's Opus 5.5 triggered them. Operators mostly used the cheaper, unguarded models, so one provider's safeguards largely move the activity elsewhere. Campaign costs of hundreds to low thousands of dollars show how cheap such operations have become.
+
+Frameworks: MEASURE 2.7 (ai provider); 2\.9 Information Security (ai provider); GV.SC (defender); PR.AA (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0043, TA0001, TA0006, TA0010
+
+Sources: [Check Point Research](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/)
+
 ### ACMT-2026-0008: OpenAI introduces GPT-6 Cyber for advanced vulnerability research and exploit development
 
 OpenAI announced GPT-6 Cyber on 5 November 2026, a model trained to find and validate exploitable vulnerabilities while staying within the scope researchers set. OpenAI classifies it as Critical in cybersecurity under its Preparedness Framework, up from High for GPT-5.6 Cyber. OpenAI reports that its researchers used the model to develop working exploits for 948 Linux kernel vulnerabilities \(304 critical findings were disclosed to maintainers\) and to find 81 previously unknown vulnerabilities in Firefox that Mozilla classed as high severity; Mozilla has released fixes for many of them. In a separate evaluation, Dragos tested cyber-permissive OpenAI models on a mock power-plant range, where a model with little direction separated operational-technology assets from IT and found two zero-days in protection-relay engineering software. Access is limited to approved customers of OpenAI's Daybreak Red programme through the API and Codex, with IP allowlisting, cyber-specific misalignment monitoring and refined safeguards against attacks on industrial control and safety-critical systems.
@@ -413,6 +431,34 @@ Governance: Malware calling commercial models through an API router shows the li
 Frameworks: MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [Cisco Talos](https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer), [Cloud Security Alliance AI Safety Initiative](https://labs.cloudsecurityalliance.org/research/csa-research-note-volta-llm-victim-ranking-infostealer-20261/)
+
+### ACMT-2026-0046: Google GTIG and Mandiant: ARTEX and other agentic attack frameworks used in real intrusions
+
+Google Threat Intelligence Group and Mandiant reported on 30 October 2026 that, since late August, financially motivated extortion groups and suspected China-nexus clusters have used open-source agentic offensive frameworks, chiefly ARTEX and PentAGI, in real intrusions, including at US government, technology, chemicals and manufacturing organisations. GTIG links one ARTEX campaign, UNC7228, to activity Microsoft tracks as Storm-0940; citing Wiz, it says that campaign typically reached deep system access in about four hours. The frameworks run on unnamed frontier and open-weight models. GTIG calls current use early-stage, with humans supplying credentials and directing stages, but assesses with high confidence that adoption will grow and projects fully autonomous attacks within three to six months.
+
+Defensive takeaways: Protect control planes and restrict credential and key use; several intrusions began with valid credentials the operator gave the agents.; Detect bursts of tool execution at machine speed rather than relying on network indicators, which forks change.
+
+Governance: GTIG's staged forecast gives policymakers dated predictions to test: attacks with little human involvement within one to three months and fully autonomous ones within three to six. Because the frameworks can switch between many cloud and local model backends, controls at any single model provider cover only part of the risk.
+
+Frameworks: 2\.9 Information Security (ai provider); ID.RA (defender); PR.AA (defender); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0043, TA0006, TA0004, TA0008, TA0010
+
+Sources: [Google Threat Intelligence Group and Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks)
+
+### ACMT-2026-0045: CrowdStrike: China-nexus VAPOR PANDA used ARTEX against more than 200 organisations in an espionage campaign
+
+CrowdStrike reported on 29 October 2026 that VAPOR PANDA, a China-nexus espionage actor, used ARTEX, an open-source multi-agent attack framework, against more than 200 organisations in at least 14 countries over 11 days from 17 October. Targets included foreign ministries and defence, semiconductor, telecoms, pharmaceutical, nuclear and think-tank organisations. CrowdStrike confirmed post-exploitation activity at nine organisations and credential attacks on at least 12 more. The agents ran mainly on DeepSeek, plus an unidentified commercial model. A human operator writing in Chinese ran several engagements at once, stepping in only at decision points. CrowdStrike says this is separate from Storm-0940 and judges that China-nexus adversaries will highly likely keep adopting such frameworks over the next 12 months.
+
+Defensive takeaways: Treat password spraying and credential scanning of unusual breadth and speed as a possible agent-driven campaign.; Ministries and telecoms should share indicators quickly, since one operator hit many organisations in parallel.
+
+Governance: A state-linked group ran an AI agent framework against hundreds of targets at once, including foreign ministries and telecoms. It began nine days after the original ARTEX repository was taken down, so the takedown did not prevent it. Pairing a Chinese model with an unidentified commercial one means each provider's monitoring would see only part of the activity.
+
+Frameworks: 2\.9 Information Security (ai provider); PR.AA (defender); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0043, TA0001, TA0006, TA0008, TA0003
+
+Sources: [CrowdStrike Counter Adversary Operations](https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/)
 
 ### ACMT-2026-0004: NIK C2: The new AI-enabled command-and-control framework
 
@@ -479,6 +525,20 @@ Frameworks: MANAGE 4.3 (ai provider); 2\.8 Information Integrity (ai provider); 
 ATT&CK tactics: TA0040, TA0005
 
 Sources: [OpenAI News](https://openai.com/index/disrupting-ai-enabled-false-front-operations)
+
+### ACMT-2026-0044: CrowdStrike: financially motivated actor used ARTEX and several AI models against South Korean financial firms
+
+CrowdStrike reported on 7 October 2026 that an unattributed, financially motivated actor, assessed with moderate confidence to be a Chinese speaker, used ARTEX, an open-source agentic penetration-testing tool developed in China, against South Korean financial organisations from late September to early October. The actor's exposed servers held coding-agent session histories showing DeepSeek v4.1-flash as the main model, likely reached through a reseller, with GLM-5.3 and Grok 4.6 in additional Claude Code sessions. The actor also asked Claude where Korean breach data is sold. Industry reports describe data breaches at several South Korean financial firms in the same period; CrowdStrike says the number affected is unconfirmed. ARTEX's developer made the project closed-source the next day.
+
+Defensive takeaways: Watch customer-facing financial services for bursts of varied automated requests, a sign of agent-driven scanning.; Model providers and resellers should share abuse signals, since one operation can be spread across several models and access routes.
+
+Governance: One actor combined an open-source offensive agent framework with models from several Chinese and US providers, one likely through a reseller, so no single provider saw the whole operation and provider-side abuse monitoring covers only part of it. The developer closed the source on 8 October, but forks remain \(see ACMT-2026-0001 and ACMT-2026-0034\).
+
+Frameworks: GOVERN 6 (ai provider); 2\.9 Information Security (ai provider); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0043, TA0001, TA0010
+
+Sources: [CrowdStrike Counter Adversary Operations](https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/), [Check Point Research](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/)
 
 ### ACMT-2026-0036: Canada directs federal departments to prepare for frontier-AI-enabled cyber attacks
 

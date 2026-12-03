@@ -3138,6 +3138,147 @@
     }
   },
   {
+    "id": "ACMT-2026-0047",
+    "title": "Check Point: exposed ARTEX consoles show near-autonomous criminal campaigns, mostly on Chinese models",
+    "summary": "Check Point Research reported on 5 November 2026 that it found more than 1,800 publicly exposed ARTEX instances, ten of which exposed full databases showing operators' chosen models, instructions and agent actions. Most campaigns ran almost entirely autonomously once the operator set goals. Chinese models dominated, led by DeepSeek Flash; US models appeared on three instances, and guardrails were triggered only on Anthropic's Opus 5.5. The campaigns were opportunistic and profit-driven, aimed at grey-market iOS code-signing services, cryptocurrency platforms and gaming accounts, sometimes extending to supply-chain attacks. In one, agents obtained more than 300 code-signing certificates, three of which passed validation. A cryptocurrency effort earned nothing despite agents reporting success. Estimated model costs ranged from about US$145 to US$1,500 per campaign.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "vulnerability_discovery",
+      "exploitation_and_intrusion"
+    ],
+    "dates": {
+      "reported": "2026-11-05",
+      "activity_start": "2026-10",
+      "activity_end": null
+    },
+    "actor": {
+      "type": "cybercriminal",
+      "name_as_reported": "Unnamed ARTEX operators",
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [
+        "DeepSeek",
+        "Moonshot AI",
+        "Anthropic"
+      ],
+      "models": [
+        "DeepSeek v4.1 Flash",
+        "DeepSeek v4 Pro",
+        "Kimi K3.1 Pro",
+        "Claude Opus 5.5"
+      ],
+      "access_mode": "api",
+      "roles": [
+        "automation",
+        "scale"
+      ],
+      "autonomy": "agentic_autonomous"
+    },
+    "techniques": {
+      "tactics": [
+        "reconnaissance",
+        "initial-access",
+        "credential-access",
+        "exfiltration"
+      ],
+      "attack": [
+        "T1588.007",
+        "T1195"
+      ],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "cryptocurrency",
+        "grey-market iOS signing services",
+        "gaming"
+      ],
+      "regions": [],
+      "scale": "multiple_organizations"
+    },
+    "impact": {
+      "outcome": "partially_successful",
+      "severity": "medium"
+    },
+    "safeguards": {
+      "bypass_category": "pretext",
+      "outcome": "partially_blocked"
+    },
+    "provider_response": [
+      "none_reported"
+    ],
+    "assessment": {
+      "uplift": "moderate",
+      "uplift_rationale": "Operators barely interacted with their agents and several campaigns failed; the gain is mainly in labour and scale rather than new capability.",
+      "novelty": "known_ttp_at_scale"
+    },
+    "governance_hooks": [
+      "platform_policy",
+      "open_weights_policy"
+    ],
+    "governance_notes": "Shows safeguards differing across providers in practice: under ARTEX's penetration-testing framing the Chinese models used showed no sign of guardrails, while Anthropic's Opus 5.5 triggered them. Operators mostly used the cheaper, unguarded models, so one provider's safeguards largely move the activity elsewhere. Campaign costs of hundreds to low thousands of dollars show how cheap such operations have become.",
+    "frameworks": [
+      {
+        "framework": "nist_ai_rmf",
+        "ref": "MEASURE 2.7",
+        "party": "ai_provider",
+        "rationale": "Guardrails triggered on only one of the models operators used under a penetration-testing framing, which shows why resilience to such pretexts belongs in security evaluation."
+      },
+      {
+        "framework": "nist_ai_600_1",
+        "ref": "2.9 Information Security",
+        "party": "ai_provider",
+        "rationale": "Operators set goals and left agents to run whole campaigns for a few hundred to low thousands of dollars, an example of lowered barriers to offensive cyber operations."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "GV.SC",
+        "party": "defender",
+        "rationale": "Agents attempted supply-chain attacks through a mobile app's distribution storage, a risk for every organisation that depends on that delivery pipeline."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.AA",
+        "party": "defender",
+        "rationale": "Agents harvested signing keys and passwords through unauthenticated interfaces, which tests whether every exposed service requires authentication."
+      }
+    ],
+    "defensive_takeaways": [
+      "Exposed attacker consoles can reveal operators' targets and models; searching for them is a useful source of threat intelligence.",
+      "Services that hold signing keys or wallets should require authentication on every API, since automated agents probe all exposed endpoints."
+    ],
+    "tags": [
+      "artex",
+      "check_point",
+      "guardrails",
+      "cybercrime",
+      "code_signing"
+    ],
+    "sources": [
+      {
+        "url": "https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/",
+        "title": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns",
+        "publisher": "Check Point Research",
+        "published": "2026-11-05",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "vendor_report",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-03T02:24:04+00:00",
+      "approved_at": "2026-12-03T02:59:00+00:00",
+      "notes": "Approved 2026-12-02 after a source check. Lead came from a ZeroHedge republication of an Epoch Times story (not cited); facts checked against the primary report 2026-12-02. Read in Chrome (the page returns an empty response to automated fetches). Check Point says 'more than 1,800' exposed instances; some secondary coverage gives 1,608 live of 2,557. It does not say whether Opus 5.5 blocked the task outright, so safeguards.outcome is partially_blocked across the campaigns. The 14-29 October window covers one operator's consoles only, so activity_start is the month.",
+      "frameworks_drafted_by": "ollama:daily, revised by reviewer (Claude) against the entry",
+      "frameworks_reviewed_at": "2026-12-03T03:00:01+00:00"
+    }
+  },
+  {
     "id": "ACMT-2026-0008",
     "title": "OpenAI introduces GPT-6 Cyber for advanced vulnerability research and exploit development",
     "summary": "OpenAI announced GPT-6 Cyber on 5 November 2026, a model trained to find and validate exploitable vulnerabilities while staying within the scope researchers set. OpenAI classifies it as Critical in cybersecurity under its Preparedness Framework, up from High for GPT-5.6 Cyber. OpenAI reports that its researchers used the model to develop working exploits for 948 Linux kernel vulnerabilities (304 critical findings were disclosed to maintainers) and to find 81 previously unknown vulnerabilities in Firefox that Mozilla classed as high severity; Mozilla has released fixes for many of them. In a separate evaluation, Dragos tested cyber-permissive OpenAI models on a mock power-plant range, where a model with little direction separated operational-technology assets from IT and found two zero-days in protection-relay engineering software. Access is limited to approved customers of OpenAI's Daybreak Red programme through the API and Codex, with IP allowlisting, cyber-specific misalignment monitoring and refined safeguards against attacks on industrial control and safety-critical systems.",
@@ -3669,6 +3810,291 @@
       "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+    }
+  },
+  {
+    "id": "ACMT-2026-0046",
+    "title": "Google GTIG and Mandiant: ARTEX and other agentic attack frameworks used in real intrusions",
+    "summary": "Google Threat Intelligence Group and Mandiant reported on 30 October 2026 that, since late August, financially motivated extortion groups and suspected China-nexus clusters have used open-source agentic offensive frameworks, chiefly ARTEX and PentAGI, in real intrusions, including at US government, technology, chemicals and manufacturing organisations. GTIG links one ARTEX campaign, UNC7228, to activity Microsoft tracks as Storm-0940; citing Wiz, it says that campaign typically reached deep system access in about four hours. The frameworks run on unnamed frontier and open-weight models. GTIG calls current use early-stage, with humans supplying credentials and directing stages, but assesses with high confidence that adoption will grow and projects fully autonomous attacks within three to six months.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "exploitation_and_intrusion",
+      "vulnerability_discovery"
+    ],
+    "dates": {
+      "reported": "2026-10-30",
+      "activity_start": "2026-08",
+      "activity_end": null
+    },
+    "actor": {
+      "type": "unknown",
+      "name_as_reported": "Financially motivated extortion groups and suspected PRC-nexus clusters, including UNC7228 (overlaps Microsoft's Storm-0940)",
+      "attributed_country": null,
+      "attribution_basis": "stated_by_source"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "unknown",
+      "roles": [
+        "automation",
+        "scale"
+      ],
+      "autonomy": "agentic_partial"
+    },
+    "techniques": {
+      "tactics": [
+        "reconnaissance",
+        "credential-access",
+        "privilege-escalation",
+        "lateral-movement",
+        "exfiltration"
+      ],
+      "attack": [
+        "T1588.007"
+      ],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "government",
+        "technology",
+        "chemicals and materials",
+        "manufacturing",
+        "semiconductors",
+        "telecommunications",
+        "industrial automation"
+      ],
+      "regions": [
+        "United States",
+        "Europe",
+        "Asia"
+      ],
+      "scale": "multiple_organizations"
+    },
+    "impact": {
+      "outcome": "successful",
+      "severity": "high"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "none_reported"
+    ],
+    "assessment": {
+      "uplift": "moderate",
+      "uplift_rationale": "The frameworks speed up and parallelise known intrusion steps; GTIG describes current use as early-stage and low in sophistication.",
+      "novelty": "known_ttp_faster"
+    },
+    "governance_hooks": [
+      "platform_policy",
+      "open_weights_policy"
+    ],
+    "governance_notes": "GTIG's staged forecast gives policymakers dated predictions to test: attacks with little human involvement within one to three months and fully autonomous ones within three to six. Because the frameworks can switch between many cloud and local model backends, controls at any single model provider cover only part of the risk.",
+    "frameworks": [
+      {
+        "framework": "nist_ai_600_1",
+        "ref": "2.9 Information Security",
+        "party": "ai_provider",
+        "rationale": "Open-source agent frameworks running on frontier and open-weight models were used in real intrusions, an example of generative AI lowering barriers to offensive cyber operations."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "ID.RA",
+        "party": "defender",
+        "rationale": "GTIG's forecast of near-term autonomous attacks is the kind of emerging threat that risk assessments need to take into account."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.AA",
+        "party": "defender",
+        "rationale": "Several intrusions began with valid credentials the operator gave the agents, which tests credential lifetime, key restrictions and least privilege."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "DE.CM",
+        "party": "defender",
+        "rationale": "Bursts of tool execution lasting seconds show why detection has to rely on behaviour at machine speed rather than on indicators that forks change."
+      }
+    ],
+    "defensive_takeaways": [
+      "Protect control planes and restrict credential and key use; several intrusions began with valid credentials the operator gave the agents.",
+      "Detect bursts of tool execution at machine speed rather than relying on network indicators, which forks change."
+    ],
+    "tags": [
+      "artex",
+      "pentagi",
+      "google",
+      "mandiant",
+      "agentic_frameworks"
+    ],
+    "sources": [
+      {
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+        "title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+        "publisher": "Google Threat Intelligence Group and Mandiant",
+        "published": "2026-10-30",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "vendor_report",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-03T02:23:51+00:00",
+      "approved_at": "2026-12-03T02:59:00+00:00",
+      "notes": "Approved 2026-12-02 after a source check. Lead came from a ZeroHedge republication of an Epoch Times story (not cited); facts checked against the primary report 2026-12-02. The four-hour and 15-minute figures come from Wiz reporting that GTIG cites, for one campaign; the summary uses the typical figure. GTIG names no AI models or providers and reports no provider response.",
+      "frameworks_drafted_by": "ollama:daily, revised by reviewer (Claude) against the entry",
+      "frameworks_reviewed_at": "2026-12-03T03:00:01+00:00"
+    }
+  },
+  {
+    "id": "ACMT-2026-0045",
+    "title": "CrowdStrike: China-nexus VAPOR PANDA used ARTEX against more than 200 organisations in an espionage campaign",
+    "summary": "CrowdStrike reported on 29 October 2026 that VAPOR PANDA, a China-nexus espionage actor, used ARTEX, an open-source multi-agent attack framework, against more than 200 organisations in at least 14 countries over 11 days from 17 October. Targets included foreign ministries and defence, semiconductor, telecoms, pharmaceutical, nuclear and think-tank organisations. CrowdStrike confirmed post-exploitation activity at nine organisations and credential attacks on at least 12 more. The agents ran mainly on DeepSeek, plus an unidentified commercial model. A human operator writing in Chinese ran several engagements at once, stepping in only at decision points. CrowdStrike says this is separate from Storm-0940 and judges that China-nexus adversaries will highly likely keep adopting such frameworks over the next 12 months.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "vulnerability_discovery",
+      "exploitation_and_intrusion"
+    ],
+    "dates": {
+      "reported": "2026-10-29",
+      "activity_start": "2026-10-17",
+      "activity_end": "2026-10"
+    },
+    "actor": {
+      "type": "state_nexus",
+      "name_as_reported": "VAPOR PANDA (CrowdStrike name)",
+      "attributed_country": "China",
+      "attribution_basis": "stated_by_source"
+    },
+    "ai": {
+      "providers": [
+        "DeepSeek"
+      ],
+      "models": [
+        "DeepSeek (version not stated)",
+        "unidentified subscription-based commercial LLM"
+      ],
+      "access_mode": "unknown",
+      "roles": [
+        "automation",
+        "scale"
+      ],
+      "autonomy": "agentic_partial"
+    },
+    "techniques": {
+      "tactics": [
+        "reconnaissance",
+        "initial-access",
+        "credential-access",
+        "lateral-movement",
+        "persistence"
+      ],
+      "attack": [
+        "T1588.007",
+        "T1110.003",
+        "T1078"
+      ],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "government (foreign and interior ministries)",
+        "defence",
+        "semiconductors",
+        "telecommunications",
+        "pharmaceuticals",
+        "nuclear",
+        "think tanks",
+        "financial services"
+      ],
+      "regions": [
+        "Latin America",
+        "Europe",
+        "Asia",
+        "Middle East",
+        "United States"
+      ],
+      "scale": "multiple_organizations"
+    },
+    "impact": {
+      "outcome": "successful",
+      "severity": "high"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "none_reported"
+    ],
+    "assessment": {
+      "uplift": "moderate",
+      "uplift_rationale": "The framework let a small team run many intrusions in parallel; the techniques are known ones, applied faster and across far more targets.",
+      "novelty": "known_ttp_at_scale"
+    },
+    "governance_hooks": [
+      "platform_policy",
+      "open_weights_policy",
+      "critical_infrastructure"
+    ],
+    "governance_notes": "A state-linked group ran an AI agent framework against hundreds of targets at once, including foreign ministries and telecoms. It began nine days after the original ARTEX repository was taken down, so the takedown did not prevent it. Pairing a Chinese model with an unidentified commercial one means each provider's monitoring would see only part of the activity.",
+    "frameworks": [
+      {
+        "framework": "nist_ai_600_1",
+        "ref": "2.9 Information Security",
+        "party": "ai_provider",
+        "rationale": "A state-linked group used an AI agent framework to work against more than 200 organisations at once, an example of generative AI scaling offensive cyber operations."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.AA",
+        "party": "defender",
+        "rationale": "Password spraying and credential scanning against at least 12 organisations test whether authentication controls hold up against automated, parallel attempts."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "DE.CM",
+        "party": "defender",
+        "rationale": "Many simultaneous intrusions steered by one operator show why monitoring has to recognise agent-driven activity across targets and at machine speed."
+      }
+    ],
+    "defensive_takeaways": [
+      "Treat password spraying and credential scanning of unusual breadth and speed as a possible agent-driven campaign.",
+      "Ministries and telecoms should share indicators quickly, since one operator hit many organisations in parallel."
+    ],
+    "tags": [
+      "artex",
+      "crowdstrike",
+      "vapor_panda",
+      "espionage",
+      "china_nexus"
+    ],
+    "sources": [
+      {
+        "url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
+        "title": "VAPOR PANDA Uses AI-Driven ARTEX to Scale a Global Espionage Campaign",
+        "publisher": "CrowdStrike Counter Adversary Operations",
+        "published": "2026-10-29",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "vendor_report",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-03T02:23:37+00:00",
+      "approved_at": "2026-12-03T02:59:00+00:00",
+      "notes": "Approved 2026-12-02 after a source check. Lead came from a ZeroHedge republication of an Epoch Times story (not cited); facts checked against the primary report 2026-12-02. CrowdStrike gives a start date and an 11-day window but no end date, so activity_end is the month. It gives no formal confidence level for the VAPOR PANDA link, which rests on exposed tooling and transcripts. Whether the compromised telecoms and the Middle East ministry fall within the nine confirmed organisations is unclear.",
+      "frameworks_drafted_by": "ollama:daily, revised by reviewer (Claude) against the entry",
+      "frameworks_reviewed_at": "2026-12-03T03:00:01+00:00"
     }
   },
   {
@@ -4340,6 +4766,148 @@
       "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
+    }
+  },
+  {
+    "id": "ACMT-2026-0044",
+    "title": "CrowdStrike: financially motivated actor used ARTEX and several AI models against South Korean financial firms",
+    "summary": "CrowdStrike reported on 7 October 2026 that an unattributed, financially motivated actor, assessed with moderate confidence to be a Chinese speaker, used ARTEX, an open-source agentic penetration-testing tool developed in China, against South Korean financial organisations from late September to early October. The actor's exposed servers held coding-agent session histories showing DeepSeek v4.1-flash as the main model, likely reached through a reseller, with GLM-5.3 and Grok 4.6 in additional Claude Code sessions. The actor also asked Claude where Korean breach data is sold. Industry reports describe data breaches at several South Korean financial firms in the same period; CrowdStrike says the number affected is unconfirmed. ARTEX's developer made the project closed-source the next day.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "vulnerability_discovery",
+      "exploitation_and_intrusion"
+    ],
+    "dates": {
+      "reported": "2026-10-07",
+      "activity_start": "2026-09",
+      "activity_end": "2026-10"
+    },
+    "actor": {
+      "type": "cybercriminal",
+      "name_as_reported": "Unattributed financially motivated actor (likely Chinese speaker, moderate confidence)",
+      "attributed_country": null,
+      "attribution_basis": "stated_by_source"
+    },
+    "ai": {
+      "providers": [
+        "DeepSeek",
+        "Zhipu AI",
+        "xAI",
+        "Anthropic"
+      ],
+      "models": [
+        "DeepSeek v4.1-flash",
+        "GLM-5.3",
+        "Grok 4.6",
+        "Claude Code"
+      ],
+      "access_mode": "api",
+      "roles": [
+        "automation",
+        "research_and_reconnaissance"
+      ],
+      "autonomy": "agentic_partial"
+    },
+    "techniques": {
+      "tactics": [
+        "reconnaissance",
+        "initial-access",
+        "exfiltration"
+      ],
+      "attack": [
+        "T1588.007",
+        "T1090"
+      ],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "financial services"
+      ],
+      "regions": [
+        "South Korea"
+      ],
+      "scale": "multiple_organizations"
+    },
+    "impact": {
+      "outcome": "successful",
+      "severity": "high"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "none_reported"
+    ],
+    "assessment": {
+      "uplift": "moderate",
+      "uplift_rationale": "CrowdStrike says the tooling let one actor carry out multiple intrusions in a short time; it does not say the actor could not have done so without it.",
+      "novelty": "known_ttp_faster"
+    },
+    "governance_hooks": [
+      "platform_policy",
+      "open_weights_policy"
+    ],
+    "governance_notes": "One actor combined an open-source offensive agent framework with models from several Chinese and US providers, one likely through a reseller, so no single provider saw the whole operation and provider-side abuse monitoring covers only part of it. The developer closed the source on 8 October, but forks remain (see ACMT-2026-0001 and ACMT-2026-0034).",
+    "frameworks": [
+      {
+        "framework": "nist_ai_rmf",
+        "ref": "GOVERN 6",
+        "party": "ai_provider",
+        "rationale": "Shows that access through resellers and API proxies can put abuse outside a model provider's view, a third-party risk in how models are distributed."
+      },
+      {
+        "framework": "nist_ai_600_1",
+        "ref": "2.9 Information Security",
+        "party": "ai_provider",
+        "rationale": "One actor combined models from several providers with an agent framework to target banks, an example of generative AI lowering barriers to offensive cyber operations."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "DE.CM",
+        "party": "defender",
+        "rationale": "Agent-driven scanning of customer-facing financial services shows why continuous monitoring has to catch bursts of varied automated requests."
+      }
+    ],
+    "defensive_takeaways": [
+      "Watch customer-facing financial services for bursts of varied automated requests, a sign of agent-driven scanning.",
+      "Model providers and resellers should share abuse signals, since one operation can be spread across several models and access routes."
+    ],
+    "tags": [
+      "artex",
+      "crowdstrike",
+      "south_korea",
+      "financial_sector",
+      "multi_model"
+    ],
+    "sources": [
+      {
+        "url": "https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/",
+        "title": "Unknown Threat Actor Uses AI-Driven ARTEX to Target South Korean Finance",
+        "publisher": "CrowdStrike Counter Adversary Operations",
+        "published": "2026-10-07",
+        "kind": "primary"
+      },
+      {
+        "url": "https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/",
+        "title": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns",
+        "publisher": "Check Point Research",
+        "published": "2026-11-05",
+        "kind": "secondary"
+      }
+    ],
+    "evidence": {
+      "verification": "vendor_report",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-03T02:23:22+00:00",
+      "approved_at": "2026-12-03T02:59:00+00:00",
+      "notes": "Approved 2026-12-02 after a source check. Lead came from a ZeroHedge republication of an Epoch Times story (not cited); facts checked against the primary report 2026-12-02. Exfiltration rests on industry reports CrowdStrike cites, not its own finding. The 67,000-68,000 victim figure in press coverage is not in CrowdStrike's report and is left out. Check Point is cited only for the 8 October closed-source date.",
+      "frameworks_drafted_by": "ollama:daily, revised by reviewer (Claude) against the entry",
+      "frameworks_reviewed_at": "2026-12-03T03:00:01+00:00"
     }
   },
   {

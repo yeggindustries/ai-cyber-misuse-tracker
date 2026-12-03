@@ -1,0 +1,140 @@
+{
+  "id": "ACMT-2026-0046",
+  "title": "Google GTIG and Mandiant: ARTEX and other agentic attack frameworks used in real intrusions",
+  "summary": "Google Threat Intelligence Group and Mandiant reported on 30 October 2026 that, since late August, financially motivated extortion groups and suspected China-nexus clusters have used open-source agentic offensive frameworks, chiefly ARTEX and PentAGI, in real intrusions, including at US government, technology, chemicals and manufacturing organisations. GTIG links one ARTEX campaign, UNC7228, to activity Microsoft tracks as Storm-0940; citing Wiz, it says that campaign typically reached deep system access in about four hours. The frameworks run on unnamed frontier and open-weight models. GTIG calls current use early-stage, with humans supplying credentials and directing stages, but assesses with high confidence that adoption will grow and projects fully autonomous attacks within three to six months.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion",
+    "vulnerability_discovery"
+  ],
+  "dates": {
+    "reported": "2026-10-30",
+    "activity_start": "2026-08",
+    "activity_end": null
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": "Financially motivated extortion groups and suspected PRC-nexus clusters, including UNC7228 (overlaps Microsoft's Storm-0940)",
+    "attributed_country": null,
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "automation",
+      "scale"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [
+      "reconnaissance",
+      "credential-access",
+      "privilege-escalation",
+      "lateral-movement",
+      "exfiltration"
+    ],
+    "attack": [
+      "T1588.007"
+    ],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "government",
+      "technology",
+      "chemicals and materials",
+      "manufacturing",
+      "semiconductors",
+      "telecommunications",
+      "industrial automation"
+    ],
+    "regions": [
+      "United States",
+      "Europe",
+      "Asia"
+    ],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "none_reported"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "uplift_rationale": "The frameworks speed up and parallelise known intrusion steps; GTIG describes current use as early-stage and low in sophistication.",
+    "novelty": "known_ttp_faster"
+  },
+  "governance_hooks": [
+    "platform_policy",
+    "open_weights_policy"
+  ],
+  "governance_notes": "GTIG's staged forecast gives policymakers dated predictions to test: attacks with little human involvement within one to three months and fully autonomous ones within three to six. Because the frameworks can switch between many cloud and local model backends, controls at any single model provider cover only part of the risk.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.9 Information Security",
+      "party": "ai_provider",
+      "rationale": "Open-source agent frameworks running on frontier and open-weight models were used in real intrusions, an example of generative AI lowering barriers to offensive cyber operations."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "ID.RA",
+      "party": "defender",
+      "rationale": "GTIG's forecast of near-term autonomous attacks is the kind of emerging threat that risk assessments need to take into account."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.AA",
+      "party": "defender",
+      "rationale": "Several intrusions began with valid credentials the operator gave the agents, which tests credential lifetime, key restrictions and least privilege."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "DE.CM",
+      "party": "defender",
+      "rationale": "Bursts of tool execution lasting seconds show why detection has to rely on behaviour at machine speed rather than on indicators that forks change."
+    }
+  ],
+  "defensive_takeaways": [
+    "Protect control planes and restrict credential and key use; several intrusions began with valid credentials the operator gave the agents.",
+    "Detect bursts of tool execution at machine speed rather than relying on network indicators, which forks change."
+  ],
+  "tags": [
+    "artex",
+    "pentagi",
+    "google",
+    "mandiant",
+    "agentic_frameworks"
+  ],
+  "sources": [
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+      "title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+      "publisher": "Google Threat Intelligence Group and Mandiant",
+      "published": "2026-10-30",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-03T02:23:51+00:00",
+    "approved_at": "2026-12-03T02:59:00+00:00",
+    "notes": "Approved 2026-12-02 after a source check. Lead came from a ZeroHedge republication of an Epoch Times story (not cited); facts checked against the primary report 2026-12-02. The four-hour and 15-minute figures come from Wiz reporting that GTIG cites, for one campaign; the summary uses the typical figure. GTIG names no AI models or providers and reports no provider response.",
+    "frameworks_drafted_by": "ollama:daily, revised by reviewer (Claude) against the entry",
+    "frameworks_reviewed_at": "2026-12-03T03:00:01+00:00"
+  }
+}

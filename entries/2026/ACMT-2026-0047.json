@@ -1,0 +1,141 @@
+{
+  "id": "ACMT-2026-0047",
+  "title": "Check Point: exposed ARTEX consoles show near-autonomous criminal campaigns, mostly on Chinese models",
+  "summary": "Check Point Research reported on 5 November 2026 that it found more than 1,800 publicly exposed ARTEX instances, ten of which exposed full databases showing operators' chosen models, instructions and agent actions. Most campaigns ran almost entirely autonomously once the operator set goals. Chinese models dominated, led by DeepSeek Flash; US models appeared on three instances, and guardrails were triggered only on Anthropic's Opus 5.5. The campaigns were opportunistic and profit-driven, aimed at grey-market iOS code-signing services, cryptocurrency platforms and gaming accounts, sometimes extending to supply-chain attacks. In one, agents obtained more than 300 code-signing certificates, three of which passed validation. A cryptocurrency effort earned nothing despite agents reporting success. Estimated model costs ranged from about US$145 to US$1,500 per campaign.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "vulnerability_discovery",
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-11-05",
+    "activity_start": "2026-10",
+    "activity_end": null
+  },
+  "actor": {
+    "type": "cybercriminal",
+    "name_as_reported": "Unnamed ARTEX operators",
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [
+      "DeepSeek",
+      "Moonshot AI",
+      "Anthropic"
+    ],
+    "models": [
+      "DeepSeek v4.1 Flash",
+      "DeepSeek v4 Pro",
+      "Kimi K3.1 Pro",
+      "Claude Opus 5.5"
+    ],
+    "access_mode": "api",
+    "roles": [
+      "automation",
+      "scale"
+    ],
+    "autonomy": "agentic_autonomous"
+  },
+  "techniques": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access",
+      "credential-access",
+      "exfiltration"
+    ],
+    "attack": [
+      "T1588.007",
+      "T1195"
+    ],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "cryptocurrency",
+      "grey-market iOS signing services",
+      "gaming"
+    ],
+    "regions": [],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "partially_successful",
+    "severity": "medium"
+  },
+  "safeguards": {
+    "bypass_category": "pretext",
+    "outcome": "partially_blocked"
+  },
+  "provider_response": [
+    "none_reported"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "uplift_rationale": "Operators barely interacted with their agents and several campaigns failed; the gain is mainly in labour and scale rather than new capability.",
+    "novelty": "known_ttp_at_scale"
+  },
+  "governance_hooks": [
+    "platform_policy",
+    "open_weights_policy"
+  ],
+  "governance_notes": "Shows safeguards differing across providers in practice: under ARTEX's penetration-testing framing the Chinese models used showed no sign of guardrails, while Anthropic's Opus 5.5 triggered them. Operators mostly used the cheaper, unguarded models, so one provider's safeguards largely move the activity elsewhere. Campaign costs of hundreds to low thousands of dollars show how cheap such operations have become.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MEASURE 2.7",
+      "party": "ai_provider",
+      "rationale": "Guardrails triggered on only one of the models operators used under a penetration-testing framing, which shows why resilience to such pretexts belongs in security evaluation."
+    },
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.9 Information Security",
+      "party": "ai_provider",
+      "rationale": "Operators set goals and left agents to run whole campaigns for a few hundred to low thousands of dollars, an example of lowered barriers to offensive cyber operations."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "GV.SC",
+      "party": "defender",
+      "rationale": "Agents attempted supply-chain attacks through a mobile app's distribution storage, a risk for every organisation that depends on that delivery pipeline."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.AA",
+      "party": "defender",
+      "rationale": "Agents harvested signing keys and passwords through unauthenticated interfaces, which tests whether every exposed service requires authentication."
+    }
+  ],
+  "defensive_takeaways": [
+    "Exposed attacker consoles can reveal operators' targets and models; searching for them is a useful source of threat intelligence.",
+    "Services that hold signing keys or wallets should require authentication on every API, since automated agents probe all exposed endpoints."
+  ],
+  "tags": [
+    "artex",
+    "check_point",
+    "guardrails",
+    "cybercrime",
+    "code_signing"
+  ],
+  "sources": [
+    {
+      "url": "https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/",
+      "title": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns",
+      "publisher": "Check Point Research",
+      "published": "2026-11-05",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-03T02:24:04+00:00",
+    "approved_at": "2026-12-03T02:59:00+00:00",
+    "notes": "Approved 2026-12-02 after a source check. Lead came from a ZeroHedge republication of an Epoch Times story (not cited); facts checked against the primary report 2026-12-02. Read in Chrome (the page returns an empty response to automated fetches). Check Point says 'more than 1,800' exposed instances; some secondary coverage gives 1,608 live of 2,557. It does not say whether Opus 5.5 blocked the task outright, so safeguards.outcome is partially_blocked across the campaigns. The 14-29 October window covers one operator's consoles only, so activity_start is the month.",
+    "frameworks_drafted_by": "ollama:daily, revised by reviewer (Claude) against the entry",
+    "frameworks_reviewed_at": "2026-12-03T03:00:01+00:00"
+  }
+}

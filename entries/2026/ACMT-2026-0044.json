@@ -1,0 +1,142 @@
+{
+  "id": "ACMT-2026-0044",
+  "title": "CrowdStrike: financially motivated actor used ARTEX and several AI models against South Korean financial firms",
+  "summary": "CrowdStrike reported on 7 October 2026 that an unattributed, financially motivated actor, assessed with moderate confidence to be a Chinese speaker, used ARTEX, an open-source agentic penetration-testing tool developed in China, against South Korean financial organisations from late September to early October. The actor's exposed servers held coding-agent session histories showing DeepSeek v4.1-flash as the main model, likely reached through a reseller, with GLM-5.3 and Grok 4.6 in additional Claude Code sessions. The actor also asked Claude where Korean breach data is sold. Industry reports describe data breaches at several South Korean financial firms in the same period; CrowdStrike says the number affected is unconfirmed. ARTEX's developer made the project closed-source the next day.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "vulnerability_discovery",
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-10-07",
+    "activity_start": "2026-09",
+    "activity_end": "2026-10"
+  },
+  "actor": {
+    "type": "cybercriminal",
+    "name_as_reported": "Unattributed financially motivated actor (likely Chinese speaker, moderate confidence)",
+    "attributed_country": null,
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [
+      "DeepSeek",
+      "Zhipu AI",
+      "xAI",
+      "Anthropic"
+    ],
+    "models": [
+      "DeepSeek v4.1-flash",
+      "GLM-5.3",
+      "Grok 4.6",
+      "Claude Code"
+    ],
+    "access_mode": "api",
+    "roles": [
+      "automation",
+      "research_and_reconnaissance"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access",
+      "exfiltration"
+    ],
+    "attack": [
+      "T1588.007",
+      "T1090"
+    ],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "financial services"
+    ],
+    "regions": [
+      "South Korea"
+    ],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "none_reported"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "uplift_rationale": "CrowdStrike says the tooling let one actor carry out multiple intrusions in a short time; it does not say the actor could not have done so without it.",
+    "novelty": "known_ttp_faster"
+  },
+  "governance_hooks": [
+    "platform_policy",
+    "open_weights_policy"
+  ],
+  "governance_notes": "One actor combined an open-source offensive agent framework with models from several Chinese and US providers, one likely through a reseller, so no single provider saw the whole operation and provider-side abuse monitoring covers only part of it. The developer closed the source on 8 October, but forks remain (see ACMT-2026-0001 and ACMT-2026-0034).",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "GOVERN 6",
+      "party": "ai_provider",
+      "rationale": "Shows that access through resellers and API proxies can put abuse outside a model provider's view, a third-party risk in how models are distributed."
+    },
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.9 Information Security",
+      "party": "ai_provider",
+      "rationale": "One actor combined models from several providers with an agent framework to target banks, an example of generative AI lowering barriers to offensive cyber operations."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "DE.CM",
+      "party": "defender",
+      "rationale": "Agent-driven scanning of customer-facing financial services shows why continuous monitoring has to catch bursts of varied automated requests."
+    }
+  ],
+  "defensive_takeaways": [
+    "Watch customer-facing financial services for bursts of varied automated requests, a sign of agent-driven scanning.",
+    "Model providers and resellers should share abuse signals, since one operation can be spread across several models and access routes."
+  ],
+  "tags": [
+    "artex",
+    "crowdstrike",
+    "south_korea",
+    "financial_sector",
+    "multi_model"
+  ],
+  "sources": [
+    {
+      "url": "https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/",
+      "title": "Unknown Threat Actor Uses AI-Driven ARTEX to Target South Korean Finance",
+      "publisher": "CrowdStrike Counter Adversary Operations",
+      "published": "2026-10-07",
+      "kind": "primary"
+    },
+    {
+      "url": "https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/",
+      "title": "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns",
+      "publisher": "Check Point Research",
+      "published": "2026-11-05",
+      "kind": "secondary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-03T02:23:22+00:00",
+    "approved_at": "2026-12-03T02:59:00+00:00",
+    "notes": "Approved 2026-12-02 after a source check. Lead came from a ZeroHedge republication of an Epoch Times story (not cited); facts checked against the primary report 2026-12-02. Exfiltration rests on industry reports CrowdStrike cites, not its own finding. The 67,000-68,000 victim figure in press coverage is not in CrowdStrike's report and is left out. Check Point is cited only for the 8 October closed-source date.",
+    "frameworks_drafted_by": "ollama:daily, revised by reviewer (Claude) against the entry",
+    "frameworks_reviewed_at": "2026-12-03T03:00:01+00:00"
+  }
+}
