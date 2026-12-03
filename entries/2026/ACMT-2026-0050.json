@@ -56,7 +56,7 @@
     "pqc_migration",
     "disclosure_norms"
   ],
-  "governance_notes": "An independent group of cryptographers gave a rapid public assessment of an AI lab's cryptanalysis, about two weeks after private sharing, and asked labs to report failed attempts and effort as well as successes. Two days later ONCD, NSA and CISA said such disclosures, assessed with the companies, pose no immediate and widespread threat and urged faster PQC upgrades.",
+  "governance_notes": "An independent group of cryptographers gave a rapid public assessment of an AI lab's cryptanalysis, about two weeks after private sharing, and asked labs to report failed attempts and effort as well as successes. Two days later ONCD, NSA and CISA reported other, undisclosed AI-found cryptographic discoveries, which the UK NCSC says are separate from Anthropic's papers.",
   "frameworks": [
     {
       "framework": "nist_ai_rmf",
@@ -114,7 +114,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-12-03T17:57:55+00:00",
     "approved_at": "2026-12-03T18:12:27+00:00",
-    "notes": "Drafted from CIRG's statement, read 2026-12-03; it lists no signatories or count. The ONCD/NSA/CISA joint statement (2 Dec) names no company and speaks of 'Super Intelligence' models, so it is cited as secondary context only. Cloudflare reaches the same conclusion independently. Related: the Anthropic lattice entry from this batch covers the same event. Rating revised 2026-12-03 after review: the event is CIRG's own statement, and its page is the only primary evidence that it was made. The ONCD/NSA/CISA statement names neither Anthropic nor CIRG, and Cloudflare confirms the assessment rather than the statement, so single_source_claim. B1 as for other self-published statements (e.g. ACMT-2026-0017): the statement is read directly from its source.",
+    "notes": "Drafted from CIRG's statement, read 2026-12-03; it lists no signatories or count. The ONCD/NSA/CISA joint statement (2 Dec) names no company and speaks of 'Super Intelligence' models, so it is cited as secondary context only. Cloudflare reaches the same conclusion independently. Related: the Anthropic lattice entry from this batch covers the same event. Rating revised 2026-12-03 after review: the event is CIRG's own statement, and its page is the only primary evidence that it was made. The ONCD/NSA/CISA statement names neither Anthropic nor CIRG, and Cloudflare confirms the assessment rather than the statement, so single_source_claim. B1 as for other self-published statements (e.g. ACMT-2026-0017): the statement is read directly from its source. Corrected 2026-12-03: earlier wording implied the 2 December ONCD/NSA/CISA statement concerned these papers. The NSA's 2 December press release cites undisclosed discoveries by frontier AI companies, and on 3 December the UK NCSC's CTO told journalists (The Record) that the finding behind it is separate from Anthropic's research, so the governance notes no longer link the two. The NSA advisory is ACMT-2026-0056, deliberately not listed as related.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-03T18:13:56+00:00"
   },

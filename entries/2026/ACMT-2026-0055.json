@@ -1,0 +1,164 @@
+{
+  "id": "ACMT-2026-0055",
+  "title": "Binance says attackers pivoted through an internal AI tool in a US$6.3bn wallet-signing breach attributed to North Korea",
+  "summary": "Binance reported that attackers took about US$6.34 billion in crypto assets on 30 October 2026 (UTC+8) by abusing its internal wallet-signing service. Its preliminary report describes a months-long campaign: an earlier lure aimed at an engineer seeking an AI coding tool, a fake job interview whose coding task infected an engineer's work computer, then use of an internal AI tool to take control of two wallet engineers' devices, where a deployment credential was found and used. About US$2.85 billion was frozen and Binance says users will not bear the loss. Citing the FBI, it attributes the attack to North Korea. Binance does not name the AI tool or say how it was compromised, and reports no attacker use of AI.",
+  "scope": "attack_on_ai_system",
+  "capability_domain": [
+    "social_engineering",
+    "exploitation_and_intrusion",
+    "ai_system_attack"
+  ],
+  "dates": {
+    "reported": "2026-11-03",
+    "activity_start": "2026-06",
+    "activity_end": "2026-10-30"
+  },
+  "actor": {
+    "type": "state_nexus",
+    "name_as_reported": "Democratic People's Republic of Korea (per the FBI, as cited by Binance)",
+    "attributed_country": "North Korea",
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "none_or_unclear"
+    ],
+    "autonomy": "unknown"
+  },
+  "techniques": {
+    "tactics": [
+      "initial-access",
+      "execution",
+      "lateral-movement",
+      "credential-access",
+      "impact"
+    ],
+    "attack": [
+      "T1204.002",
+      "T1552",
+      "T1657"
+    ],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "cryptocurrency",
+      "financial services"
+    ],
+    "regions": [
+      "Global"
+    ],
+    "scale": "single_organization"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "critical"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "unknown"
+  ],
+  "assessment": {
+    "uplift": "unknown",
+    "uplift_rationale": "The AI system was the victim's own internal tool, used as a route between devices; no AI uplift to the attackers is reported.",
+    "novelty": "unknown"
+  },
+  "governance_hooks": [
+    "sanctions",
+    "incident_reporting",
+    "nist_ai_rmf"
+  ],
+  "governance_notes": "A victim's internal AI tool with reach into engineers' devices became a lateral-movement path in one of the largest reported thefts. Deployer-side governance of internal AI tools (permission scoping, monitoring, treating them as privileged identities) is the gap, not the model's safeguards; Binance has not said what the tool was or how it was compromised.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MEASURE 2.7",
+      "party": "ai_deployer",
+      "rationale": "An internal AI tool able to reach engineers' devices was used to move between them, so its security and resilience are part of what the deployer has to evaluate."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MANAGE 4.1",
+      "party": "ai_deployer",
+      "rationale": "Binance rebuilt the affected AI tool and tightened its access controls after the breach; monitoring what an internal AI tool does after deployment is the practice tested."
+    },
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.9 Information Security",
+      "party": "ai_deployer",
+      "rationale": "A generative AI tool inside the enterprise became a step in the attack path, an information-security risk of integrating AI tools with broad reach."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.AA",
+      "party": "defender",
+      "rationale": "A deployment credential left on an engineer's device and an AI tool able to reach other devices point to scoped access and short-lived credentials."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.AT",
+      "party": "defender",
+      "rationale": "The intrusion began with a fake job interview whose coding task an engineer ran on a work computer."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "RS.MI",
+      "party": "defender",
+      "rationale": "Binance froze about US$2.85bn, rebuilt the affected wallet systems and AI tool, and revoked the affected credentials."
+    }
+  ],
+  "defensive_takeaways": [
+    "Treat internal AI tools that can act on other devices or systems as privileged identities: scope their permissions, log their actions and review their reach.",
+    "Keep hiring-style coding tasks and unvetted installers off work devices, especially for staff with signing or deployment access.",
+    "Make deployment credentials short-lived and keep them off endpoints that can reach signing infrastructure."
+  ],
+  "tags": [
+    "Binance",
+    "cryptocurrency exchange",
+    "North Korea",
+    "fake job interview",
+    "internal AI tool",
+    "hot wallet"
+  ],
+  "sources": [
+    {
+      "url": "https://www.binance.com/square/post/384314395829022",
+      "title": "Binance Security Incident on October 30, 2026: Update on Preliminary Investigation Findings and Response",
+      "publisher": "Binance (Binance Square)",
+      "published": "2026-11-03",
+      "kind": "primary"
+    },
+    {
+      "url": "https://theblock.co/news/business/2026-11-03-binance-hack-incident-report-north-korea-fake-job-interview-ai-tool-432406",
+      "title": "Binance says hackers used fake job interview, internal AI tool in $6.3 billion breach",
+      "publisher": "The Block",
+      "published": "2026-11-03",
+      "kind": "secondary"
+    },
+    {
+      "url": "https://www.csoonline.com/article/4245354/binance-heist-is-stark-example-of-ai-governance-gaps-and-basic-security-failures.html",
+      "title": "Binance heist is stark example of AI governance gaps and basic security failures",
+      "publisher": "CSO Online",
+      "published": "2026-11-05",
+      "kind": "secondary"
+    }
+  ],
+  "evidence": {
+    "verification": "single_source_claim",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-03T20:53:57+00:00",
+    "approved_at": "2026-12-03T20:57:12+00:00",
+    "notes": "Drafted from Binance's preliminary report on Binance Square (read 2026-12-03; the page shows no date, 3 November is the date The Block and CSO Online give for its release), with The Block and CSO Online for context. Scope attack_on_ai_system: the AI element is the victim's internal AI tool, used to reach other engineers' devices; Binance reports no attacker use of AI, so ai.roles is none_or_unclear and uplift unknown. No ATLAS ID: Binance does not say how the tool was compromised or used, and AML.T0053 would be a guess. B2 single_source_claim: the victim's own account of its incident; the AI-tool step rests on Binance's word. Attribution to North Korea is Binance citing the FBI; the FBI alert (fbi.gov) returned 403 and was not read. Activity start June 2026 is the earlier lure Binance describes. Resolves the Binance part of the 2026-12-01 watch-list item (the ZeroHedge 'US$6bn Binance theft').",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-03T20:57:46+00:00"
+  }
+}

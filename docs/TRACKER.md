@@ -1,11 +1,12 @@
 # AI Cyber Misuse Tracker
 
-60 reviewed entries · updated 2026-12-03 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+62 reviewed entries · updated 2026-12-03 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
+| ACMT-2026-0056 | 2026-12-02 | [NSA tells national security system operators to speed up post-quantum migration after frontier AI companies disclose cryptographic discoveries](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation) | policy response | cryptanalysis | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0053 | 2026-12-02 | [Unit 42: Neural Override RAT lets an LLM choose its next actions on infected Windows hosts](https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/) | ai enabled offense | malware development | unknown | payload runtime, automation | agentic autonomous | medium | B2 vendor report |
 | ACMT-2026-0048 | 2026-12-02 | [Perplexity contained an autonomous Cairn-driven agent hunting for Amazon Bedrock credentials](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) | ai enabled offense | vulnerability discovery, exploitation and intrusion | unknown | automation, scale, research and reconnaissance | agentic autonomous | medium | B2 vendor report |
 | ACMT-2026-0052 | 2026-12-01 | [Microsoft: CyberStrikeAI-linked intrusion reached an ISP's subscriber records in minutes; seven more suspected AI-tool intrusions](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/) | ai enabled offense | exploitation and intrusion | unknown | automation | agentic partial | high | B2 vendor report |
@@ -39,6 +40,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0005 | 2026-11-12 | [Attackers Use Autonomous AI to Target Semiconductor, Defense and Civil Society Sectors](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks) | ai enabled offense | exploitation and intrusion, vulnerability discovery | state nexus | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0047 | 2026-11-05 | [Check Point: exposed ARTEX consoles show near-autonomous criminal campaigns, mostly on Chinese models](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/) | ai enabled offense | vulnerability discovery, exploitation and intrusion | cybercriminal | automation, scale | agentic autonomous | medium | B2 vendor report |
 | ACMT-2026-0008 | 2026-11-05 | [OpenAI introduces GPT-6 Cyber for advanced vulnerability research and exploit development](https://openai.com/index/introducing-gpt-6-cyber) | capability evaluation | vulnerability discovery, exploitation and intrusion | red team researcher | uplift, automation, scale, novel capability | agentic partial | high | B2 vendor report |
+| ACMT-2026-0055 | 2026-11-03 | [Binance says attackers pivoted through an internal AI tool in a US\$6.3bn wallet-signing breach attributed to North Korea](https://www.binance.com/square/post/384314395829022) | attack on ai system | social engineering, exploitation and intrusion, ai system attack | state nexus | none or unclear | unknown | critical | B2 single source claim |
 | ACMT-2026-0025 | 2026-11-03 | [UK NCSC assessment: AI-enabled cyber intrusion threat to 2028](https://www.ncsc.gov.uk/report/artificial-intelligence-and-cyber-intrusion) | capability evaluation | exploitation and intrusion, vulnerability discovery | not applicable | none or unclear | not applicable | unknown | A3 government report |
 | ACMT-2026-0016 | 2026-11 | [Anthropic's CEO proposes frontier AI rules, including incident disclosure and mandatory cyber testing, and delays the next model](https://darioamodei.com/post/we-must-pace-the-frontier-part-2) | policy response | other | not applicable | none or unclear | not applicable | unknown | B2 vendor report |
 | ACMT-2026-0020 | 2026-10-31 | [VOLTA infostealer sends stolen data to AI models to rank victims by value \(Cisco Talos\)](https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer) | ai enabled offense | malware development | cybercriminal | payload runtime, research and reconnaissance | advisory | medium | B2 vendor report |
@@ -68,6 +70,18 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2025-0003 | 2025-01-29 | [Adversarial Misuse of Generative AI by Government-Backed Actors](https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai) | ai enabled offense | social engineering, malware development, vulnerability discovery | state nexus | automation, scale, research and reconnaissance, deception content | advisory | unknown | B2 vendor report |
 
 ## Entry details
+
+### ACMT-2026-0056: NSA tells national security system operators to speed up post-quantum migration after frontier AI companies disclose cryptographic discoveries
+
+On 2 December 2026 the NSA told owners, operators and vendors of US National Security Systems to immediately accelerate the move to post-quantum cryptography. It says frontier 'SI' companies responsibly disclosed recent discoveries affecting some cryptography currently in use, which, with quantum computing, it calls a significant threat. It names no company, algorithm or finding. It prioritises CNSA 2.0, cryptographic inventories, quantum-resistant firmware signatures and roots of trust, acquisition requirements and crypto-agility. A same-day ONCD, NSA and CISA statement says the advances pose no immediate and widespread threat. On 3 December the UK NCSC's CTO told journalists the finding is new, valid, concerns other algorithms in use and is unrelated to Anthropic's lattice papers.
+
+Defensive takeaways: Inventory where public-key encryption, signatures and firmware validation are relied on, including devices that are hard to update.; Write post-quantum and crypto-agility requirements into acquisitions now, especially for firmware and hardware roots of trust.
+
+Governance: A government moved migration policy on the strength of AI-found cryptographic results disclosed privately by AI companies and not published. Allies were told through classified channels; the public, NIST's process and most defenders cannot see what was found, which tests how disclosure of AI-found cryptanalysis should work when results are not released.
+
+Frameworks: GOVERN 4.3 (ai provider); GV.SC (defender); ID.AM (defender); ID.RA (defender) · [crosswalk](FRAMEWORKS.md)
+
+Sources: [National Security Agency](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation), [ONCD, NSA and CISA](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities), [The Record](https://therecord.media/uk-cryptography-cyber-encryption)
 
 ### ACMT-2026-0053: Unit 42: Neural Override RAT lets an LLM choose its next actions on infected Windows hosts
 
@@ -157,7 +171,7 @@ The Cryptography Incident Review Group \(CIRG\) published its first statement on
 
 Defensive takeaways: Continue the post-quantum transition; neither ML-KEM nor ML-DSA is practically weakened by this result.; Use the highest feasible security level, combine schemes with different mathematical bases, and design for crypto-agility.
 
-Governance: An independent group of cryptographers gave a rapid public assessment of an AI lab's cryptanalysis, about two weeks after private sharing, and asked labs to report failed attempts and effort as well as successes. Two days later ONCD, NSA and CISA said such disclosures, assessed with the companies, pose no immediate and widespread threat and urged faster PQC upgrades.
+Governance: An independent group of cryptographers gave a rapid public assessment of an AI lab's cryptanalysis, about two weeks after private sharing, and asked labs to report failed attempts and effort as well as successes. Two days later ONCD, NSA and CISA reported other, undisclosed AI-found cryptographic discoveries, which the UK NCSC says are separate from Anthropic's papers.
 
 Frameworks: GOVERN 4.3 (ai provider); ID.RA (defender) · [crosswalk](FRAMEWORKS.md)
 
@@ -171,7 +185,7 @@ Anthropic published four mathematics papers on lattice cryptography, with Lean 4
 
 Defensive takeaways: Keep migrating to post-quantum cryptography; these results do not weaken ML-KEM or ML-DSA in practice.; Choose the highest ML-KEM or ML-DSA security level an application can bear, and prefer hybrid schemes.; Build crypto-agility so algorithms and parameters can be changed quickly if AI-accelerated research finds more.
 
-Governance: An AI lab released AI-discovered cryptanalysis bearing on the new post-quantum standards after about two weeks of private sharing with cryptographers. US agencies \(ONCD, NSA and CISA\) said companies had disclosed such discoveries and that, assessed jointly, they pose no immediate and widespread threat. Norms for disclosing AI-found cryptanalysis are being set case by case.
+Governance: An AI lab released AI-discovered cryptanalysis bearing on the new post-quantum standards after about two weeks of private sharing with cryptographers. Two days later US agencies \(ONCD, NSA and CISA\) said AI companies had privately disclosed discoveries affecting cryptography in use; the UK NCSC says that finding is separate from these papers. Norms for disclosing AI-found cryptanalysis are being set case by case.
 
 Frameworks: MEASURE 2.6 (ai provider); 2\.9 Information Security (ai provider); ID.RA (defender) · [crosswalk](FRAMEWORKS.md)
 
@@ -536,6 +550,22 @@ Frameworks: GOVERN 4.3 (ai provider); MAP 3 (ai provider); MEASURE 2.6 (ai provi
 ATLAS techniques (MITRE ATLAS 2026.11): AML.T0017.001 Develop Capabilities: Autonomous Exploit Development
 
 Sources: [OpenAI News](https://openai.com/index/introducing-gpt-6-cyber), [OpenAI](https://openai.com/index/a-thousand-fewer-paths-to-root)
+
+### ACMT-2026-0055: Binance says attackers pivoted through an internal AI tool in a US\$6.3bn wallet-signing breach attributed to North Korea
+
+Binance reported that attackers took about US\$6.34 billion in crypto assets on 30 October 2026 \(UTC+8\) by abusing its internal wallet-signing service. Its preliminary report describes a months-long campaign: an earlier lure aimed at an engineer seeking an AI coding tool, a fake job interview whose coding task infected an engineer's work computer, then use of an internal AI tool to take control of two wallet engineers' devices, where a deployment credential was found and used. About US\$2.85 billion was frozen and Binance says users will not bear the loss. Citing the FBI, it attributes the attack to North Korea. Binance does not name the AI tool or say how it was compromised, and reports no attacker use of AI.
+
+Defensive takeaways: Treat internal AI tools that can act on other devices or systems as privileged identities: scope their permissions, log their actions and review their reach.; Keep hiring-style coding tasks and unvetted installers off work devices, especially for staff with signing or deployment access.; Make deployment credentials short-lived and keep them off endpoints that can reach signing infrastructure.
+
+Governance: A victim's internal AI tool with reach into engineers' devices became a lateral-movement path in one of the largest reported thefts. Deployer-side governance of internal AI tools \(permission scoping, monitoring, treating them as privileged identities\) is the gap, not the model's safeguards; Binance has not said what the tool was or how it was compromised.
+
+Frameworks: MEASURE 2.7 (ai deployer); MANAGE 4.1 (ai deployer); 2\.9 Information Security (ai deployer); PR.AA (defender); PR.AT (defender); RS.MI (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0001, TA0002, TA0008, TA0006, TA0040
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1204.002 User Execution: Malicious File, T1552 Unsecured Credentials, T1657 Financial Theft
+
+Sources: [Binance \(Binance Square\)](https://www.binance.com/square/post/384314395829022), [The Block](https://theblock.co/news/business/2026-11-03-binance-hack-incident-report-north-korea-fake-job-interview-ai-tool-432406), [CSO Online](https://www.csoonline.com/article/4245354/binance-heist-is-stark-example-of-ai-governance-gaps-and-basic-security-failures.html)
 
 ### ACMT-2026-0025: UK NCSC assessment: AI-enabled cyber intrusion threat to 2028
 

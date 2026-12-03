@@ -1,5 +1,139 @@
 [
   {
+    "id": "ACMT-2026-0056",
+    "title": "NSA tells national security system operators to speed up post-quantum migration after frontier AI companies disclose cryptographic discoveries",
+    "summary": "On 2 December 2026 the NSA told owners, operators and vendors of US National Security Systems to immediately accelerate the move to post-quantum cryptography. It says frontier 'SI' companies responsibly disclosed recent discoveries affecting some cryptography currently in use, which, with quantum computing, it calls a significant threat. It names no company, algorithm or finding. It prioritises CNSA 2.0, cryptographic inventories, quantum-resistant firmware signatures and roots of trust, acquisition requirements and crypto-agility. A same-day ONCD, NSA and CISA statement says the advances pose no immediate and widespread threat. On 3 December the UK NCSC's CTO told journalists the finding is new, valid, concerns other algorithms in use and is unrelated to Anthropic's lattice papers.",
+    "scope": "policy_response",
+    "capability_domain": [
+      "cryptanalysis"
+    ],
+    "dates": {
+      "reported": "2026-12-02",
+      "activity_start": null,
+      "activity_end": null
+    },
+    "actor": {
+      "type": "not_applicable",
+      "name_as_reported": null,
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "not_applicable",
+      "roles": [
+        "none_or_unclear"
+      ],
+      "autonomy": "not_applicable"
+    },
+    "techniques": {
+      "tactics": [],
+      "attack": [],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [],
+      "regions": [],
+      "scale": "not_applicable"
+    },
+    "impact": {
+      "outcome": "unknown",
+      "severity": "unknown"
+    },
+    "safeguards": {
+      "bypass_category": "not_applicable",
+      "outcome": "not_applicable"
+    },
+    "provider_response": [
+      "not_applicable"
+    ],
+    "assessment": {
+      "uplift": "unknown",
+      "uplift_rationale": "The discoveries behind the advisory are undisclosed, so their effect on any attacker cannot be assessed.",
+      "novelty": "not_applicable"
+    },
+    "governance_hooks": [
+      "pqc_migration",
+      "disclosure_norms",
+      "critical_infrastructure"
+    ],
+    "governance_notes": "A government moved migration policy on the strength of AI-found cryptographic results disclosed privately by AI companies and not published. Allies were told through classified channels; the public, NIST's process and most defenders cannot see what was found, which tests how disclosure of AI-found cryptanalysis should work when results are not released.",
+    "frameworks": [
+      {
+        "framework": "nist_ai_rmf",
+        "ref": "GOVERN 4.3",
+        "party": "ai_provider",
+        "rationale": "Frontier AI companies disclosed cryptographic discoveries privately to government; how, and with whom, AI-found results are shared is the practice in question."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "GV.SC",
+        "party": "defender",
+        "rationale": "The NSA asks for CNSA 2.0 requirements in acquisitions and for vendors' post-quantum readiness to be verified."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "ID.AM",
+        "party": "defender",
+        "rationale": "The NSA's first action is an inventory of cryptographic dependencies, including public-key algorithms, signatures and firmware validation."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "ID.RA",
+        "party": "defender",
+        "rationale": "System owners must reassess cryptographic risk on the strength of discoveries that have not been disclosed to them."
+      }
+    ],
+    "defensive_takeaways": [
+      "Inventory where public-key encryption, signatures and firmware validation are relied on, including devices that are hard to update.",
+      "Write post-quantum and crypto-agility requirements into acquisitions now, especially for firmware and hardware roots of trust."
+    ],
+    "tags": [
+      "NSA",
+      "CNSA 2.0",
+      "post-quantum",
+      "national security systems",
+      "NCSC",
+      "undisclosed finding"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation",
+        "title": "NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems",
+        "publisher": "National Security Agency",
+        "published": "2026-12-02",
+        "kind": "primary"
+      },
+      {
+        "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+        "title": "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities",
+        "publisher": "ONCD, NSA and CISA",
+        "published": "2026-12-02",
+        "kind": "primary"
+      },
+      {
+        "url": "https://therecord.media/uk-cryptography-cyber-encryption",
+        "title": "UK cyber agency confirms new encryption threat, separate from Anthropic research",
+        "publisher": "The Record",
+        "published": "2026-12-03",
+        "kind": "secondary"
+      }
+    ],
+    "evidence": {
+      "verification": "government_report",
+      "admiralty": "A1"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-03T20:54:09+00:00",
+      "approved_at": "2026-12-03T20:57:12+00:00",
+      "notes": "Drafted from the NSA press release (read in Chrome 2026-12-03), the ONCD/NSA/CISA joint statement (read 2026-12-03 for ACMT-2026-0050) and The Record's report of the NCSC CTO's on-record remarks of 3 December. The linked advisory 'Immediate Actions to Push Toward Post-Quantum' (media.defense.gov PDF) could not be read: 403 to the fetch tool and no text in Chrome's PDF viewer. A1 as a self-published government statement (README Ratings): the rating covers the advisory being issued; the discoveries themselves are undisclosed. NCSC's remarks are not on ncsc.gov.uk; its 1 December statement covers only Anthropic's papers. Reports that OpenAI made the discovery (FT, anonymous sources) are not used. 'SI' is the NSA's term, kept as quoted. Related to ACMT-2026-0049 and ACMT-2026-0050 as context only: per NCSC the finding is separate. Found via a ZeroHedge piece, which is not cited.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-03T20:57:46+00:00"
+    }
+  },
+  {
     "id": "ACMT-2026-0053",
     "title": "Unit 42: Neural Override RAT lets an LLM choose its next actions on infected Windows hosts",
     "summary": "Unit 42 reported on 2 December 2026 on Neural Override, a Python remote-access trojan for Windows controlled through a Telegram bot. Its autopilot sends host details every five minutes to a free-tier model through OpenRouter and runs the plan returned, choosing among functions such as credential theft, persistence, ransomware and DDoS; a small local model is a fallback. Unit 42 tracked five builds over about a month, growing from eight to 61 capabilities, and says much of the code is AI-generated stubs, though the core functions would work. A SCADA attack option calls a module Unit 42 has not found, so that capability is unproven. No victims are reported.",
@@ -737,7 +871,7 @@
       "pqc_migration",
       "disclosure_norms"
     ],
-    "governance_notes": "An independent group of cryptographers gave a rapid public assessment of an AI lab's cryptanalysis, about two weeks after private sharing, and asked labs to report failed attempts and effort as well as successes. Two days later ONCD, NSA and CISA said such disclosures, assessed with the companies, pose no immediate and widespread threat and urged faster PQC upgrades.",
+    "governance_notes": "An independent group of cryptographers gave a rapid public assessment of an AI lab's cryptanalysis, about two weeks after private sharing, and asked labs to report failed attempts and effort as well as successes. Two days later ONCD, NSA and CISA reported other, undisclosed AI-found cryptographic discoveries, which the UK NCSC says are separate from Anthropic's papers.",
     "frameworks": [
       {
         "framework": "nist_ai_rmf",
@@ -795,7 +929,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-12-03T17:57:55+00:00",
       "approved_at": "2026-12-03T18:12:27+00:00",
-      "notes": "Drafted from CIRG's statement, read 2026-12-03; it lists no signatories or count. The ONCD/NSA/CISA joint statement (2 Dec) names no company and speaks of 'Super Intelligence' models, so it is cited as secondary context only. Cloudflare reaches the same conclusion independently. Related: the Anthropic lattice entry from this batch covers the same event. Rating revised 2026-12-03 after review: the event is CIRG's own statement, and its page is the only primary evidence that it was made. The ONCD/NSA/CISA statement names neither Anthropic nor CIRG, and Cloudflare confirms the assessment rather than the statement, so single_source_claim. B1 as for other self-published statements (e.g. ACMT-2026-0017): the statement is read directly from its source.",
+      "notes": "Drafted from CIRG's statement, read 2026-12-03; it lists no signatories or count. The ONCD/NSA/CISA joint statement (2 Dec) names no company and speaks of 'Super Intelligence' models, so it is cited as secondary context only. Cloudflare reaches the same conclusion independently. Related: the Anthropic lattice entry from this batch covers the same event. Rating revised 2026-12-03 after review: the event is CIRG's own statement, and its page is the only primary evidence that it was made. The ONCD/NSA/CISA statement names neither Anthropic nor CIRG, and Cloudflare confirms the assessment rather than the statement, so single_source_claim. B1 as for other self-published statements (e.g. ACMT-2026-0017): the statement is read directly from its source. Corrected 2026-12-03: earlier wording implied the 2 December ONCD/NSA/CISA statement concerned these papers. The NSA's 2 December press release cites undisclosed discoveries by frontier AI companies, and on 3 December the UK NCSC's CTO told journalists (The Record) that the finding behind it is separate from Anthropic's research, so the governance notes no longer link the two. The NSA advisory is ACMT-2026-0056, deliberately not listed as related.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-03T18:13:56+00:00"
     },
@@ -870,7 +1004,7 @@
       "disclosure_norms",
       "lab_frontier_framework"
     ],
-    "governance_notes": "An AI lab released AI-discovered cryptanalysis bearing on the new post-quantum standards after about two weeks of private sharing with cryptographers. US agencies (ONCD, NSA and CISA) said companies had disclosed such discoveries and that, assessed jointly, they pose no immediate and widespread threat. Norms for disclosing AI-found cryptanalysis are being set case by case.",
+    "governance_notes": "An AI lab released AI-discovered cryptanalysis bearing on the new post-quantum standards after about two weeks of private sharing with cryptographers. Two days later US agencies (ONCD, NSA and CISA) said AI companies had privately disclosed discoveries affecting cryptography in use; the UK NCSC says that finding is separate from these papers. Norms for disclosing AI-found cryptanalysis are being set case by case.",
     "frameworks": [
       {
         "framework": "nist_ai_rmf",
@@ -935,7 +1069,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-12-03T17:57:41+00:00",
       "approved_at": "2026-12-03T18:12:26+00:00",
-      "notes": "Drafted from the formal-math README, the CIRG statement and Cloudflare's post, read 2026-12-03. The README carries no date; 30 November comes from CIRG and Cloudflare. The papers are not on anthropic.com/research and have no arXiv or ePrint listing. Model, access mode and autonomy are not stated, so unknown. Severity low and research_only, as for ACMT-2026-0006: no practical attack. Corroboration is independent expert assessment of the claims (CIRG, Cloudflare), so multi_source_corroborated, but B2 because the work is not peer reviewed. Related: the CIRG entry from this batch covers the same event. Revised 2026-12-03 after review: dropped the EU AI Act Art. 55 mapping, since the results came from an internal research model and publishing papers does not place that model on the EU market (the same applicability test that removed Art. 15 from ACMT-2026-0043). The corroboration is partial: CIRG and Cloudflare independently confirm the result is impractical against ML-KEM and ML-DSA, but only Anthropic says an AI model discovered it.",
+      "notes": "Drafted from the formal-math README, the CIRG statement and Cloudflare's post, read 2026-12-03. The README carries no date; 30 November comes from CIRG and Cloudflare. The papers are not on anthropic.com/research and have no arXiv or ePrint listing. Model, access mode and autonomy are not stated, so unknown. Severity low and research_only, as for ACMT-2026-0006: no practical attack. Corroboration is independent expert assessment of the claims (CIRG, Cloudflare), so multi_source_corroborated, but B2 because the work is not peer reviewed. Related: the CIRG entry from this batch covers the same event. Revised 2026-12-03 after review: dropped the EU AI Act Art. 55 mapping, since the results came from an internal research model and publishing papers does not place that model on the EU market (the same applicability test that removed Art. 15 from ACMT-2026-0043). The corroboration is partial: CIRG and Cloudflare independently confirm the result is impractical against ML-KEM and ML-DSA, but only Anthropic says an AI model discovered it. Corrected 2026-12-03: earlier wording implied the 2 December ONCD/NSA/CISA statement concerned these papers. The NSA's 2 December press release cites undisclosed discoveries by frontier AI companies, and on 3 December the UK NCSC's CTO told journalists (The Record) that the finding behind it is separate from Anthropic's research, so the governance notes no longer link the two. The NSA advisory is ACMT-2026-0056, deliberately not listed as related.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-03T18:13:56+00:00"
     },
@@ -4418,6 +4552,170 @@
       "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass. Source added 2026-11-30: OpenAI, \"A thousand fewer paths to root\". ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed). Trim corrected 2026-12-03: restored a qualifier the trim had dropped (the safeguards cover industrial control and safety-critical systems); the summary is back to the source-checked claim.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
+    }
+  },
+  {
+    "id": "ACMT-2026-0055",
+    "title": "Binance says attackers pivoted through an internal AI tool in a US$6.3bn wallet-signing breach attributed to North Korea",
+    "summary": "Binance reported that attackers took about US$6.34 billion in crypto assets on 30 October 2026 (UTC+8) by abusing its internal wallet-signing service. Its preliminary report describes a months-long campaign: an earlier lure aimed at an engineer seeking an AI coding tool, a fake job interview whose coding task infected an engineer's work computer, then use of an internal AI tool to take control of two wallet engineers' devices, where a deployment credential was found and used. About US$2.85 billion was frozen and Binance says users will not bear the loss. Citing the FBI, it attributes the attack to North Korea. Binance does not name the AI tool or say how it was compromised, and reports no attacker use of AI.",
+    "scope": "attack_on_ai_system",
+    "capability_domain": [
+      "social_engineering",
+      "exploitation_and_intrusion",
+      "ai_system_attack"
+    ],
+    "dates": {
+      "reported": "2026-11-03",
+      "activity_start": "2026-06",
+      "activity_end": "2026-10-30"
+    },
+    "actor": {
+      "type": "state_nexus",
+      "name_as_reported": "Democratic People's Republic of Korea (per the FBI, as cited by Binance)",
+      "attributed_country": "North Korea",
+      "attribution_basis": "stated_by_source"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "unknown",
+      "roles": [
+        "none_or_unclear"
+      ],
+      "autonomy": "unknown"
+    },
+    "techniques": {
+      "tactics": [
+        "initial-access",
+        "execution",
+        "lateral-movement",
+        "credential-access",
+        "impact"
+      ],
+      "attack": [
+        "T1204.002",
+        "T1552",
+        "T1657"
+      ],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "cryptocurrency",
+        "financial services"
+      ],
+      "regions": [
+        "Global"
+      ],
+      "scale": "single_organization"
+    },
+    "impact": {
+      "outcome": "successful",
+      "severity": "critical"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "unknown"
+    ],
+    "assessment": {
+      "uplift": "unknown",
+      "uplift_rationale": "The AI system was the victim's own internal tool, used as a route between devices; no AI uplift to the attackers is reported.",
+      "novelty": "unknown"
+    },
+    "governance_hooks": [
+      "sanctions",
+      "incident_reporting",
+      "nist_ai_rmf"
+    ],
+    "governance_notes": "A victim's internal AI tool with reach into engineers' devices became a lateral-movement path in one of the largest reported thefts. Deployer-side governance of internal AI tools (permission scoping, monitoring, treating them as privileged identities) is the gap, not the model's safeguards; Binance has not said what the tool was or how it was compromised.",
+    "frameworks": [
+      {
+        "framework": "nist_ai_rmf",
+        "ref": "MEASURE 2.7",
+        "party": "ai_deployer",
+        "rationale": "An internal AI tool able to reach engineers' devices was used to move between them, so its security and resilience are part of what the deployer has to evaluate."
+      },
+      {
+        "framework": "nist_ai_rmf",
+        "ref": "MANAGE 4.1",
+        "party": "ai_deployer",
+        "rationale": "Binance rebuilt the affected AI tool and tightened its access controls after the breach; monitoring what an internal AI tool does after deployment is the practice tested."
+      },
+      {
+        "framework": "nist_ai_600_1",
+        "ref": "2.9 Information Security",
+        "party": "ai_deployer",
+        "rationale": "A generative AI tool inside the enterprise became a step in the attack path, an information-security risk of integrating AI tools with broad reach."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.AA",
+        "party": "defender",
+        "rationale": "A deployment credential left on an engineer's device and an AI tool able to reach other devices point to scoped access and short-lived credentials."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.AT",
+        "party": "defender",
+        "rationale": "The intrusion began with a fake job interview whose coding task an engineer ran on a work computer."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "RS.MI",
+        "party": "defender",
+        "rationale": "Binance froze about US$2.85bn, rebuilt the affected wallet systems and AI tool, and revoked the affected credentials."
+      }
+    ],
+    "defensive_takeaways": [
+      "Treat internal AI tools that can act on other devices or systems as privileged identities: scope their permissions, log their actions and review their reach.",
+      "Keep hiring-style coding tasks and unvetted installers off work devices, especially for staff with signing or deployment access.",
+      "Make deployment credentials short-lived and keep them off endpoints that can reach signing infrastructure."
+    ],
+    "tags": [
+      "Binance",
+      "cryptocurrency exchange",
+      "North Korea",
+      "fake job interview",
+      "internal AI tool",
+      "hot wallet"
+    ],
+    "sources": [
+      {
+        "url": "https://www.binance.com/square/post/384314395829022",
+        "title": "Binance Security Incident on October 30, 2026: Update on Preliminary Investigation Findings and Response",
+        "publisher": "Binance (Binance Square)",
+        "published": "2026-11-03",
+        "kind": "primary"
+      },
+      {
+        "url": "https://theblock.co/news/business/2026-11-03-binance-hack-incident-report-north-korea-fake-job-interview-ai-tool-432406",
+        "title": "Binance says hackers used fake job interview, internal AI tool in $6.3 billion breach",
+        "publisher": "The Block",
+        "published": "2026-11-03",
+        "kind": "secondary"
+      },
+      {
+        "url": "https://www.csoonline.com/article/4245354/binance-heist-is-stark-example-of-ai-governance-gaps-and-basic-security-failures.html",
+        "title": "Binance heist is stark example of AI governance gaps and basic security failures",
+        "publisher": "CSO Online",
+        "published": "2026-11-05",
+        "kind": "secondary"
+      }
+    ],
+    "evidence": {
+      "verification": "single_source_claim",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-03T20:53:57+00:00",
+      "approved_at": "2026-12-03T20:57:12+00:00",
+      "notes": "Drafted from Binance's preliminary report on Binance Square (read 2026-12-03; the page shows no date, 3 November is the date The Block and CSO Online give for its release), with The Block and CSO Online for context. Scope attack_on_ai_system: the AI element is the victim's internal AI tool, used to reach other engineers' devices; Binance reports no attacker use of AI, so ai.roles is none_or_unclear and uplift unknown. No ATLAS ID: Binance does not say how the tool was compromised or used, and AML.T0053 would be a guess. B2 single_source_claim: the victim's own account of its incident; the AI-tool step rests on Binance's word. Attribution to North Korea is Binance citing the FBI; the FBI alert (fbi.gov) returned 403 and was not read. Activity start June 2026 is the earlier lure Binance describes. Resolves the Binance part of the 2026-12-01 watch-list item (the ZeroHedge 'US$6bn Binance theft').",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-03T20:57:46+00:00"
     }
   },
   {

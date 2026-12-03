@@ -1,0 +1,134 @@
+{
+  "id": "ACMT-2026-0056",
+  "title": "NSA tells national security system operators to speed up post-quantum migration after frontier AI companies disclose cryptographic discoveries",
+  "summary": "On 2 December 2026 the NSA told owners, operators and vendors of US National Security Systems to immediately accelerate the move to post-quantum cryptography. It says frontier 'SI' companies responsibly disclosed recent discoveries affecting some cryptography currently in use, which, with quantum computing, it calls a significant threat. It names no company, algorithm or finding. It prioritises CNSA 2.0, cryptographic inventories, quantum-resistant firmware signatures and roots of trust, acquisition requirements and crypto-agility. A same-day ONCD, NSA and CISA statement says the advances pose no immediate and widespread threat. On 3 December the UK NCSC's CTO told journalists the finding is new, valid, concerns other algorithms in use and is unrelated to Anthropic's lattice papers.",
+  "scope": "policy_response",
+  "capability_domain": [
+    "cryptanalysis"
+  ],
+  "dates": {
+    "reported": "2026-12-02",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "not_applicable",
+    "name_as_reported": null,
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "not_applicable",
+    "roles": [
+      "none_or_unclear"
+    ],
+    "autonomy": "not_applicable"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [],
+    "regions": [],
+    "scale": "not_applicable"
+  },
+  "impact": {
+    "outcome": "unknown",
+    "severity": "unknown"
+  },
+  "safeguards": {
+    "bypass_category": "not_applicable",
+    "outcome": "not_applicable"
+  },
+  "provider_response": [
+    "not_applicable"
+  ],
+  "assessment": {
+    "uplift": "unknown",
+    "uplift_rationale": "The discoveries behind the advisory are undisclosed, so their effect on any attacker cannot be assessed.",
+    "novelty": "not_applicable"
+  },
+  "governance_hooks": [
+    "pqc_migration",
+    "disclosure_norms",
+    "critical_infrastructure"
+  ],
+  "governance_notes": "A government moved migration policy on the strength of AI-found cryptographic results disclosed privately by AI companies and not published. Allies were told through classified channels; the public, NIST's process and most defenders cannot see what was found, which tests how disclosure of AI-found cryptanalysis should work when results are not released.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "GOVERN 4.3",
+      "party": "ai_provider",
+      "rationale": "Frontier AI companies disclosed cryptographic discoveries privately to government; how, and with whom, AI-found results are shared is the practice in question."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "GV.SC",
+      "party": "defender",
+      "rationale": "The NSA asks for CNSA 2.0 requirements in acquisitions and for vendors' post-quantum readiness to be verified."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "ID.AM",
+      "party": "defender",
+      "rationale": "The NSA's first action is an inventory of cryptographic dependencies, including public-key algorithms, signatures and firmware validation."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "ID.RA",
+      "party": "defender",
+      "rationale": "System owners must reassess cryptographic risk on the strength of discoveries that have not been disclosed to them."
+    }
+  ],
+  "defensive_takeaways": [
+    "Inventory where public-key encryption, signatures and firmware validation are relied on, including devices that are hard to update.",
+    "Write post-quantum and crypto-agility requirements into acquisitions now, especially for firmware and hardware roots of trust."
+  ],
+  "tags": [
+    "NSA",
+    "CNSA 2.0",
+    "post-quantum",
+    "national security systems",
+    "NCSC",
+    "undisclosed finding"
+  ],
+  "sources": [
+    {
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation",
+      "title": "NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems",
+      "publisher": "National Security Agency",
+      "published": "2026-12-02",
+      "kind": "primary"
+    },
+    {
+      "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+      "title": "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities",
+      "publisher": "ONCD, NSA and CISA",
+      "published": "2026-12-02",
+      "kind": "primary"
+    },
+    {
+      "url": "https://therecord.media/uk-cryptography-cyber-encryption",
+      "title": "UK cyber agency confirms new encryption threat, separate from Anthropic research",
+      "publisher": "The Record",
+      "published": "2026-12-03",
+      "kind": "secondary"
+    }
+  ],
+  "evidence": {
+    "verification": "government_report",
+    "admiralty": "A1"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-03T20:54:09+00:00",
+    "approved_at": "2026-12-03T20:57:12+00:00",
+    "notes": "Drafted from the NSA press release (read in Chrome 2026-12-03), the ONCD/NSA/CISA joint statement (read 2026-12-03 for ACMT-2026-0050) and The Record's report of the NCSC CTO's on-record remarks of 3 December. The linked advisory 'Immediate Actions to Push Toward Post-Quantum' (media.defense.gov PDF) could not be read: 403 to the fetch tool and no text in Chrome's PDF viewer. A1 as a self-published government statement (README Ratings): the rating covers the advisory being issued; the discoveries themselves are undisclosed. NCSC's remarks are not on ncsc.gov.uk; its 1 December statement covers only Anthropic's papers. Reports that OpenAI made the discovery (FT, anonymous sources) are not used. 'SI' is the NSA's term, kept as quoted. Related to ACMT-2026-0049 and ACMT-2026-0050 as context only: per NCSC the finding is separate. Found via a ZeroHedge piece, which is not cited.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-03T20:57:46+00:00"
+  }
+}
