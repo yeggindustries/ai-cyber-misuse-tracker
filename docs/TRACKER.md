@@ -1,11 +1,12 @@
 # AI Cyber Misuse Tracker
 
-53 reviewed entries · updated 2026-12-02 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+54 reviewed entries · updated 2026-12-02 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
+| ACMT-2026-0048 | 2026-12-02 | [Perplexity contained an autonomous Cairn-driven agent hunting for Amazon Bedrock credentials](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) | ai enabled offense | vulnerability discovery, exploitation and intrusion | unknown | automation, scale, research and reconnaissance | agentic autonomous | medium | B2 vendor report |
 | ACMT-2026-0038 | 2026-11-30 | [Suspected AI-enabled intrusion into Government of Canada networks; export-permit system breached](https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | high | A3 government report |
 | ACMT-2026-0035 | 2026-11-27 | [Suspected AI-assisted breach of College Board account and financial-aid systems](https://newsroom.collegeboard.org/securityupdate) | ai enabled offense | exploitation and intrusion, vulnerability discovery | unknown | research and reconnaissance | unknown | medium | B3 single source claim |
 | ACMT-2026-0043 | 2026-11-25 | [Latent-in-the-Middle: handing one model's working memory to another weakens injection and jailbreak defences in lab tests](https://arxiv.org/abs/2611.34278) | capability evaluation | ai system attack | red team researcher | none or unclear | not applicable | medium | C2 single source claim |
@@ -61,6 +62,20 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2025-0003 | 2025-01-29 | [Adversarial Misuse of Generative AI by Government-Backed Actors](https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai) | ai enabled offense | social engineering, malware development, vulnerability discovery | state nexus | automation, scale, research and reconnaissance, deception content | advisory | unknown | B2 vendor report |
 
 ## Entry details
+
+### ACMT-2026-0048: Perplexity contained an autonomous Cairn-driven agent hunting for Amazon Bedrock credentials
+
+Perplexity reported on 2 December 2026 that an autonomous AI agent, run with the open-source Cairn framework, probed its web APIs and URL-fetching features from 24 October to 8 November 2026. Probing peaked at about 48,000 requests in 13 minutes on 2 November. The aim was cloud credentials or tokens able to invoke frontier models through Amazon Bedrock; Perplexity says its controls held and the attacker got nothing. In one preserved run, a single operator prompt led the agent to create 276 follow-up tasks on its own, changing course after failures. The attacker's notes, recovered from its exposed server and not verified by Perplexity, indicate administrative access at one other company and a persistent foothold at a second; neither reached Bedrock. Perplexity notified both. No model or attribution is given.
+
+Defensive takeaways: Validate server-side URL fetches when the connection is made and block private, link-local and cloud metadata destinations.; Scan source history, including deleted commits, for live credentials and revoke any found.; Keep management and demo APIs off the internet or behind authentication, since autonomous agents probe every exposed endpoint.; Group throwaway accounts by shared infrastructure and apply per-account rate limits.
+
+Governance: A victim's first-hand account of an autonomous agent seeking access to frontier models through a cloud AI service, so the compute itself was the prize. Perplexity shared findings with the other targets within hours, but the report does not say whether Amazon, law enforcement or the attacker's model provider were told, which shows the gaps in incident-reporting norms for AI-driven intrusions.
+
+Frameworks: 2\.9 Information Security (ai provider); DE.CM (defender); RS.CO (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0043, TA0042, TA0001, TA0006, TA0003, TA0005
+
+Sources: [Perplexity](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker), [Decrypt](https://decrypt.co/384444/perplexity-fended-off-autonomous-ai-hacker-using-ai)
 
 ### ACMT-2026-0038: Suspected AI-enabled intrusion into Government of Canada networks; export-permit system breached
 

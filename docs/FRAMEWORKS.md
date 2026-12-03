@@ -1,6 +1,6 @@
 # Framework crosswalk
 
-53 of 53 entries mapped · updated 2026-12-02 · [tracker](TRACKER.md) · [statistics](STATS.md)
+54 of 54 entries mapped · updated 2026-12-02 · [tracker](TRACKER.md) · [statistics](STATS.md)
 
 Each mapping is the maintainer's reading of which AI governance practice or obligation an event bears on, and for whom. It shows what the event tests or illustrates. It is not a finding that any organization breached a framework or law. Framework titles are paraphrased; ISO/IEC 42001 is mapped at control-objective level only, because its text is copyrighted. EU AI Act references are to Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
 
@@ -26,7 +26,7 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | Ref | Practice or obligation | Entries | Parties | Entry IDs |
 |---|---|---|---|---|
 | 2\.8 Information Integrity | Generative AI lowers the barrier to producing and spreading false, misleading or deceptive content at scale | 2 | ai provider | ACMT-2025-0005, ACMT-2026-0003 |
-| 2\.9 Information Security | Lowered barriers for offensive cyber capabilities, including automated vulnerability discovery and exploitation, and a larger attack surface for generative AI systems themselves | 31 | ai deployer, ai provider, public authority | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0001, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0025, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0032, ACMT-2026-0034, ACMT-2026-0037, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0043, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047 |
+| 2\.9 Information Security | Lowered barriers for offensive cyber capabilities, including automated vulnerability discovery and exploitation, and a larger attack surface for generative AI systems themselves | 32 | ai deployer, ai provider, public authority | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0001, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0025, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0032, ACMT-2026-0034, ACMT-2026-0037, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0043, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0048 |
 | 2\.12 Value Chain and Component Integration | Risks from third-party components, data and models integrated into generative AI systems | 2 | ai deployer | ACMT-2026-0011, ACMT-2026-0043 |
 
 ## NIST Cybersecurity Framework 2.0 \(NIST CSWP 29, February 2024\): categories, for organizations defending against AI-enabled attacks
@@ -40,9 +40,9 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | PR.AA | Identity management, authentication and access control | 5 | defender | ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047 |
 | PR.AT | Awareness and training | 1 | defender | ACMT-2026-0036 |
 | PR.PS | Platform security: hardware, software and services, including patching and configuration | 11 | defender | ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0009, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0040 |
-| DE.CM | Continuous monitoring for anomalies, indicators of compromise and adverse events | 25 | defender | ACMT-2026-0001, ACMT-2026-0002, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0012, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0034, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0041, ACMT-2026-0042, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046 |
+| DE.CM | Continuous monitoring for anomalies, indicators of compromise and adverse events | 26 | defender | ACMT-2026-0001, ACMT-2026-0002, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0012, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0034, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0041, ACMT-2026-0042, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0048 |
 | RS.MA | Incident management | 3 | defender | ACMT-2026-0001, ACMT-2026-0012, ACMT-2026-0042 |
-| RS.CO | Incident response reporting and communication with internal and external stakeholders | 6 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0031, ACMT-2026-0035, ACMT-2026-0038, ACMT-2026-0041 |
+| RS.CO | Incident response reporting and communication with internal and external stakeholders | 7 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0031, ACMT-2026-0035, ACMT-2026-0038, ACMT-2026-0041, ACMT-2026-0048 |
 | RS.MI | Incident mitigation: containment and eradication | 1 | defender | ACMT-2026-0019 |
 
 ## EU AI Act, Regulation \(EU\) 2024/1689 \(OJ L, 12 July 2024\), as amended by Regulation \(EU\) 2026/1744, the Digital Omnibus on AI \(OJ L, 24 July 2026\)
@@ -70,20 +70,20 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 
 | Tactic id | Tactic | Entries |
 |---|---|---|
-| TA0001 | initial access | 18 |
-| TA0043 | reconnaissance | 14 |
-| TA0006 | credential access | 12 |
+| TA0001 | initial access | 19 |
+| TA0043 | reconnaissance | 15 |
+| TA0006 | credential access | 13 |
 | TA0010 | exfiltration | 11 |
+| TA0003 | persistence | 10 |
 | TA0004 | privilege escalation | 9 |
-| TA0003 | persistence | 9 |
 | TA0007 | discovery | 9 |
 | TA0008 | lateral movement | 5 |
+| TA0005 | defense evasion | 4 |
 | TA0040 | impact | 4 |
-| TA0005 | defense evasion | 3 |
+| TA0042 | resource development | 2 |
 | TA0009 | collection | 2 |
 | TA0002 | execution | 2 |
 | TA0011 | command and control | 1 |
-| TA0042 | resource development | 1 |
 
 ## Mappings by entry
 
@@ -91,6 +91,9 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 
 | ID | Entry | Ref | Party | Rationale |
 |---|---|---|---|---|
+| ACMT-2026-0048 | Perplexity contained an autonomous Cairn-driven agent hunting for Amazon Bedrock credentials | 2\.9 Information Security | ai provider | An autonomous agent ran a two-week credential-hunting campaign from one operator prompt, rotating accounts and adapting after failures, lowering the effort offensive operations need. |
+| ACMT-2026-0048 | Perplexity contained an autonomous Cairn-driven agent hunting for Amazon Bedrock credentials | DE.CM | defender | Perplexity spotted the probing through monitoring of application logs, cross-checked against cloud audit logs, before any credentials were obtained. |
+| ACMT-2026-0048 | Perplexity contained an autonomous Cairn-driven agent hunting for Amazon Bedrock credentials | RS.CO | defender | Perplexity shared reports and indicators with the two other targeted companies within hours of finding the attacker server. |
 | ACMT-2026-0038 | Suspected AI-enabled intrusion into Government of Canada networks; export-permit system breached | ID.RA | defender | The intrusion into a critical export-permit system tests the organization's ability to identify and validate vulnerabilities and threats in high-impact environments. |
 | ACMT-2026-0038 | Suspected AI-enabled intrusion into Government of Canada networks; export-permit system breached | DE.CM | defender | The detection of unauthorized activity within government networks illustrates the importance of continuous monitoring for anomalies and indicators of compromise. |
 | ACMT-2026-0038 | Suspected AI-enabled intrusion into Government of Canada networks; export-permit system breached | RS.CO | defender | The public disclosure of the breach and subsequent restoration of the NEXCOL system shows how organizations manage incident response reporting and communication with stakeholders. |
