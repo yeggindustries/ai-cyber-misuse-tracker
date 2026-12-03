@@ -107,14 +107,14 @@
     }
   ],
   "evidence": {
-    "verification": "multi_source_corroborated",
-    "admiralty": "B2"
+    "verification": "single_source_claim",
+    "admiralty": "B1"
   },
   "review": {
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-12-03T17:57:55+00:00",
     "approved_at": "2026-12-03T18:12:27+00:00",
-    "notes": "Drafted from CIRG's statement, read 2026-12-03; it lists no signatories or count. The ONCD/NSA/CISA joint statement (2 Dec) names no company and speaks of 'Super Intelligence' models, so it is cited as secondary context only. Cloudflare reaches the same conclusion independently. Related: the Anthropic lattice entry from this batch covers the same event.",
+    "notes": "Drafted from CIRG's statement, read 2026-12-03; it lists no signatories or count. The ONCD/NSA/CISA joint statement (2 Dec) names no company and speaks of 'Super Intelligence' models, so it is cited as secondary context only. Cloudflare reaches the same conclusion independently. Related: the Anthropic lattice entry from this batch covers the same event. Rating revised 2026-12-03 after review: the event is CIRG's own statement, and its page is the only primary evidence that it was made. The ONCD/NSA/CISA statement names neither Anthropic nor CIRG, and Cloudflare confirms the assessment rather than the statement, so single_source_claim. B1 as for other self-published statements (e.g. ACMT-2026-0017): the statement is read directly from its source.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-03T18:13:56+00:00"
   },
