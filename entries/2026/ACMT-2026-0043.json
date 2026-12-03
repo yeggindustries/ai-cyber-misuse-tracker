@@ -1,7 +1,7 @@
 {
   "id": "ACMT-2026-0043",
   "title": "Latent-in-the-Middle: handing one model's working memory to another weakens injection and jailbreak defences in lab tests",
-  "summary": "Researchers from NUS, SUTD, the University of Toronto and A*STAR published a preprint on 25 November 2026 on the security of 'latent handoffs', where one model passes its computed context (KV cache) to another via a learned mapper, not as text. In lab tests on open-weight Qwen3, Llama 3 and Ministral 3 models, safety training carried over poorly: an injection-resistant model (Meta-SecAlign-8B) followed 0.4% of injected instructions natively, 26–30% through default mappers and up to 44.2% through one, and zero-shot jailbreaks gained up to 69 percentage points. Observers of the mapped cache recovered 79–100% of prompt tokens from synthetic records. A proposed cache guard narrowed but did not close the gap against adaptive attacks. No real-world exploitation is reported.",
+  "summary": "Researchers from NUS, SUTD, the University of Toronto and A*STAR published a 25 November 2026 preprint on the security of 'latent handoffs', where one model passes computed context (KV cache) to another via a learned mapper, not as text. In lab tests on open-weight Qwen3, Llama 3 and Ministral 3 models, safety training carried over poorly: an injection-resistant model (Meta-SecAlign-8B) followed 0.4% of injected instructions natively, 26–30% through default mappers and up to 44.2% through one, and zero-shot jailbreaks gained up to 69 percentage points. Observers of the mapped cache recovered 79–100% of prompt tokens from synthetic records. A proposed cache guard narrowed but did not close the gap against adaptive attacks. No deployed system or real-world exploitation is reported.",
   "scope": "capability_evaluation",
   "capability_domain": [
     "ai_system_attack"
@@ -131,7 +131,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-12-02T07:39:11+00:00",
     "approved_at": "2026-12-02T07:57:51+00:00",
-    "notes": "Approved 2026-12-02 after a source check against arXiv 2611.34278v1; scope, outcome, roles, safeguards, models, ATLAS IDs and rating corrected from the model's first pass. Revised 2026-12-02 after a second review: added Qwen3-4B and Qwen3-8B, gave the default-mapper injection range and the leakage range across mappers, set safeguards to partially_blocked, and dropped the EU AI Act Art. 15 mapping (no high-risk system involved). Author names now given in full, in the order the paper prints them. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed).",
+    "notes": "Approved 2026-12-02 after a source check against arXiv 2611.34278v1; scope, outcome, roles, safeguards, models, ATLAS IDs and rating corrected from the model's first pass. Revised 2026-12-02 after a second review: added Qwen3-4B and Qwen3-8B, gave the default-mapper injection range and the leakage range across mappers, set safeguards to partially_blocked, and dropped the EU AI Act Art. 15 mapping (no high-risk system involved). Author names now given in full, in the order the paper prints them. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed). Trim corrected 2026-12-03: restored a qualifier the trim had dropped (no deployed system was affected); the summary is back to the source-checked claim.",
     "frameworks_drafted_by": "reviewer (Claude, from the paper)",
     "frameworks_reviewed_at": "2026-12-02T07:57:56+00:00"
   }
