@@ -5,6 +5,7 @@ outputs) and is written to schema/entry.schema.json for documentation.
 """
 import re
 
+from . import catalogs
 from .common import ROOT, save_json, taxonomy
 
 ATTACK_ID = re.compile(r"^T\d{4}(\.\d{3})?$", re.ASCII)  # use with fullmatch: ASCII digits, no trailing newline
@@ -267,12 +268,12 @@ def validate(entry, full=False):
         chk_list(ai.get("roles"), "ai_role", "ai.roles")
     te = g("techniques") or {}
     chk_list(te.get("tactics"), "tactics", "techniques.tactics")
-    for x in te.get("attack", []):
-        if not (isinstance(x, str) and ATTACK_ID.fullmatch(x)):
-            probs.append(f"techniques.attack: '{x}' is not a valid ATT&CK id")
-    for x in te.get("atlas", []):
-        if not (isinstance(x, str) and ATLAS_ID.fullmatch(x)):
-            probs.append(f"techniques.atlas: '{x}' is not a valid ATLAS id")
+    for field, rx, what in (("attack", ATTACK_ID, "ATT&CK"), ("atlas", ATLAS_ID, "ATLAS")):
+        for x in te.get(field, []):
+            if not (isinstance(x, str) and rx.fullmatch(x)):
+                probs.append(f"techniques.{field}: '{x}' is not a valid {what} id")
+            elif (why := catalogs.check(field, x)):
+                probs.append(f"techniques.{field}: '{x}' is {why}")
     if g("targets"):
         chk(g("targets").get("scale"), "target_scale", "targets.scale")
     if g("impact"):

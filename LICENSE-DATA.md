@@ -11,4 +11,7 @@ link to the licence, and indicate if you made changes.
 Each entry summarizes and links to third-party public sources. Those sources remain under their own terms; this
 licence covers only the tracker's own summaries, classifications and assessments.
 
+The technique catalogs in `catalogs/` are extracts of MITRE ATT&CK and MITRE ATLAS and remain under MITRE's terms;
+see `catalogs/README.md`.
+
 The code (the `tracker/` package and scripts) is licensed separately under the MIT licence in `LICENSE`.

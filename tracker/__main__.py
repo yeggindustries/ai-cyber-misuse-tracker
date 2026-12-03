@@ -42,7 +42,10 @@ def main(argv=None):
     mp.add_argument("--apply", action="store_true", help="write the reviewed drafts for the given ids into entries/")
     mp.add_argument("--sheet", action="store_true", help="rebuild the review sheet only")
     sub.add_parser("render")
-    rn = sub.add_parser("run"); rn.add_argument("-n", type=int, default=None)
+    ct = sub.add_parser("catalogs", help="rebuild the ATT&CK and ATLAS id catalogs from MITRE release files you downloaded")
+    ct.add_argument("--attack", metavar="FILE", help="enterprise-attack-<version>.json (STIX 2.1 bundle)")
+    ct.add_argument("--atlas", metavar="FILE", help="ATLAS.yaml from mitre-atlas/atlas-data dist/")
+    rn =sub.add_parser("run"); rn.add_argument("-n", type=int, default=None)
     args = ap.parse_args(argv)
 
     if args.cmd == "collect":
@@ -107,6 +110,11 @@ def main(argv=None):
             print(f"Drafted {n}. Review: {frameworks.MAPPINGS / 'REVIEW.md'}")
     elif args.cmd == "render":
         render.run()
+    elif args.cmd == "catalogs":
+        if not (args.attack or args.atlas):
+            ap.error("give --attack and/or --atlas")
+        from . import catalogs
+        catalogs.rebuild(args.attack, args.atlas)
     elif args.cmd == "run":
         collect.run()
         classify.run(limit=args.n)

@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent  # the repository root
 sys.path.insert(0, str(ROOT))
 from tracker.common import is_web_url, taxonomy  # noqa: E402
-from tracker.lint import lint  # noqa: E402
+from tracker.lint import LONG_SUMMARY_EXCEPTIONS, SUMMARY_MAX, lint  # noqa: E402
 from tracker.render import load_entries  # noqa: E402
 from tracker.schema import related_problems, validate  # noqa: E402
 
@@ -36,6 +36,11 @@ for p in files:
     check(f"{p.stem} id matches its file name", e.get("id") == p.stem)
     check(f"{p.stem} sources are web links", all(is_web_url(s.get("url")) for s in e.get("sources") or [{}]))
 check("ids are unique", len(ids) == len(set(ids)))
+long_ids = {e["id"] for e in (json.loads(p.read_text(encoding="utf-8")) for p in files)
+            if len((e.get("summary") or "").split()) > SUMMARY_MAX}
+stale = sorted(LONG_SUMMARY_EXCEPTIONS - long_ids)
+check("summary-length exceptions list only entries still over the limit", not stale,
+      "remove from LONG_SUMMARY_EXCEPTIONS in tracker/lint.py: " + ", ".join(stale))
 rel = related_problems([json.loads(p.read_text(encoding="utf-8")) for p in files])
 check("related links exist and go both ways", not rel, "; ".join(rel))
 

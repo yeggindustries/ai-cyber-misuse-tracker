@@ -22,9 +22,9 @@ with or endorsed by any employer, and the views and assessments in it are the ma
 | `ai.autonomy` | Advisory → human-in-the-loop → partly agentic → largely autonomous |
 | `ai.access_mode` | Consumer app, API, coding agent, local open weights, fine-tuned to remove safeguards, criminal LLM service, embedded in malware |
 | `ai.providers`, `ai.models` | As named in the source |
-| `techniques` | ATT&CK tactics (published with their TA IDs), plus ATT&CK and MITRE ATLAS technique IDs where the source supports them |
+| `techniques` | ATT&CK tactics (published with their TA IDs), plus ATT&CK and MITRE ATLAS technique IDs where the source supports them. IDs must exist in the MITRE releases recorded in [catalogs/](catalogs/README.md), and TRACKER.md shows each with its name |
 | `targets` | Sectors, regions and scale |
-| `impact` | Outcome (attempted → successful, or disrupted before impact) and severity |
+| `impact` | Outcome (attempted → successful, or disrupted before impact) and severity, across all targets the source describes (see [Outcomes](#outcomes)) |
 | `safeguards` | How model safeguards were bypassed, as a category only (jailbreak, task decomposition, pretext, safeguards removed…), and whether they held |
 | `provider_response` | Accounts banned, safeguards updated, public disclosure, indicators shared, law-enforcement referral |
 | `assessment` | Uplift (none → significant) with a one-sentence rationale, and novelty (faster, at scale, or new) |
@@ -48,6 +48,13 @@ The full vocabularies and their definitions are in [taxonomy.json](taxonomy.json
 Claims of AI-found breaks, cryptographic ones especially, often circulate on social media and aggregator sites before (or instead of)
 any primary source. They are leads, not sources: an entry needs a paper, a lab or vendor disclosure, a standards body, a court or agency
 document, or a recognized review group such as the Cryptography Incident Review Group. Aggregator sites are pre-rated `E` (unreliable).
+
+### Outcomes
+`impact.outcome` covers every target the source describes, not only the organization reporting it. Evidence the
+source recovered from the attacker's own infrastructure (exposed servers, consoles, agent notes or logs) counts
+toward the outcome, as in ACMT-2026-0007, ACMT-2026-0047 and ACMT-2026-0048. When the source says it has not
+verified that evidence, the summary says so and `review.notes` explains the choice. If no source reports any target
+being breached, the outcome is `attempted` or `disrupted_before_impact`.
 
 ### Publication policy
 This tracker records *that* something happened and *why it matters*, never *how to do it*. If the reviewer
@@ -103,16 +110,17 @@ python -m tracker classify -n 10                      # draft at most 10 items
 `review` shows each draft with a **to-fix** list. Before approving:
 - Open the source (`o`) and check every field. The model is a first pass, not an analyst.
 - Set `evidence.verification` and `evidence.admiralty` (for example `B2`). The feed's trust letter is pre-filled with a `?` for you to confirm.
-- Add ATT&CK or ATLAS IDs by hand if they apply. Invalid IDs from the model are dropped automatically and listed as auto-fixes.
-- Make sure the summary is policy-level. The lint blocks approval if it finds operational patterns; `--force` exists for false positives you have checked.
+- Add ATT&CK or ATLAS IDs by hand if they apply. IDs from the model that are malformed, unknown, or deprecated in the [catalogs](catalogs/README.md) are dropped automatically and listed as auto-fixes.
+- Make sure the summary is policy-level and no longer than 120 words. The lint blocks approval if it finds operational patterns or a longer summary; `--force` exists for false positives you have checked.
 
 `edit` opens the draft JSON in Notepad (or `$env:EDITOR`, e.g. `code --wait`).
 
 ### Checks
 `python tests/run_all.py` runs every check in `tests/`, and the [Checks workflow](.github/workflows/checks.yml)
 runs the same thing on each push and pull request:
-- every published entry passes schema validation and the uplift lint, IDs are unique, related links point to real entries and go both ways, and `docs/entries.json` matches `entries/`;
+- every published entry passes schema validation and the uplift lint (including the 120-word summary limit; entries approved before 2026-12-03 that are still over it are listed in `tracker/lint.py` until trimmed), IDs are unique, related links point to real entries and go both ways, and `docs/entries.json` matches `entries/`;
 - framework mappings: vocabularies, party rules, the finding-style lint, and EU AI Act application dates;
+- technique IDs: every ATT&CK and ATLAS ID in every entry is a current technique in the committed MITRE catalogs (ATT&CK Enterprise 20.1, ATLAS 2026.11), and the catalog builders parse MITRE's release formats;
 - source dates: every `sources[].published` is a YYYY, YYYY-MM or YYYY-MM-DD date, every primary source has one, and the lint flags an entry whose earliest primary source is dated after `dates.reported` or more than 30 days before it, unless `review.notes` explains it with "date gap: ...";
 - regression checks for the security fixes: URL allowlist, Markdown escaping, date and ID formats, PDF size limits and title cleaning.
 
@@ -126,6 +134,7 @@ requires them to run. CodeQL code scanning runs separately ([codeql.yml](.github
 | `entries/<year>/ACMT-YYYY-NNNN.json` | Approved entries | Yes |
 | `docs/` | Generated tables, stats, CSV and JSON | Yes |
 | `schema/entry.schema.json` | Generated JSON Schema | Yes |
+| `catalogs/` | ATT&CK and ATLAS technique IDs and names from MITRE releases; rebuild with `python -m tracker catalogs` | Yes (MITRE's terms) |
 | `tests/` | Checks run by `python tests/run_all.py` and the Checks workflow | Yes |
 | `data/` | Inbox, unreviewed drafts, rejections, seen list | **No** (git-ignored) |
 

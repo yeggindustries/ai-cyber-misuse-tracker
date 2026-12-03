@@ -4,6 +4,7 @@ import re
 from collections import Counter
 from urllib.parse import quote
 
+from . import catalogs
 from .common import DOCS, ENTRIES, is_web_url, load_json, save_json, taxonomy, today
 from .frameworks import before_application, tactic_ids
 from .schema import write_schema_file
@@ -34,6 +35,18 @@ def _link(text, url):
     if not is_web_url(url):
         return _md(text)
     return f"[{_md(text)}]({quote(url, safe=_URL_SAFE)})"
+
+
+def technique_lines(e):
+    """'ATT&CK techniques: T1595 Active Scanning, ...' and the same for ATLAS, named from the committed catalogs."""
+    out = []
+    te = e.get("techniques") or {}
+    for field, head in (("attack", "ATT&CK techniques"), ("atlas", "ATLAS techniques")):
+        ids = te.get(field) or []
+        if ids:
+            names = ", ".join(f"{_md(t)} {_md(catalogs.name(field, t) or '(not in catalog)')}" for t in ids)
+            out += [f"{head} ({_md(catalogs.label(field))}): {names}", ""]
+    return out
 
 
 EARLY = "†"  # marks a mapping whose event predates the date the referenced obligation started to apply
@@ -99,6 +112,7 @@ def tracker_md(entries):
         tids = tactic_ids(e)
         if tids:
             lines += ["ATT&CK tactics: " + ", ".join(tids), ""]
+        lines += technique_lines(e)
         if e.get("related"):
             lines += ["Related (overlapping events): " + "; ".join(f"{_md(r['id'])} ({_md(r['note'])})"
                                                                   for r in e["related"]), ""]

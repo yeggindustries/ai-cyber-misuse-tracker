@@ -65,7 +65,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 
 ### ACMT-2026-0048: Perplexity contained an autonomous Cairn-driven agent hunting for Amazon Bedrock credentials
 
-Perplexity reported on 2 December 2026 that an autonomous AI agent, run with the open-source Cairn framework, probed its web APIs and URL-fetching features from 24 October to 8 November 2026. Probing peaked at about 48,000 requests in 13 minutes on 2 November. The aim was cloud credentials or tokens able to invoke frontier models through Amazon Bedrock; Perplexity says its controls held and the attacker got nothing. In one preserved run, a single operator prompt led the agent to create 276 follow-up tasks on its own, changing course after failures. The attacker's notes, recovered from its exposed server and not verified by Perplexity, indicate administrative access at one other company and a persistent foothold at a second; neither reached Bedrock. Perplexity notified both. No model or attribution is given.
+Perplexity reported on 2 December 2026 that an autonomous AI agent run with the open-source Cairn framework probed its web APIs and URL-fetching features from 24 October to 8 November 2026, peaking at about 48,000 requests in 13 minutes. It sought cloud credentials able to invoke frontier models through Amazon Bedrock; Perplexity says its controls held and the attacker got nothing. In one preserved run, a single operator prompt led the agent to create 276 follow-up tasks itself, changing course after failures. The attacker's notes, recovered from its exposed server and not verified by Perplexity, indicate administrative access at one other company and a persistent foothold at another; neither reached Bedrock. Perplexity notified both. No model or attribution is given.
 
 Defensive takeaways: Validate server-side URL fetches when the connection is made and block private, link-local and cloud metadata destinations.; Scan source history, including deleted commits, for live credentials and revoke any found.; Keep management and demo APIs off the internet or behind authentication, since autonomous agents probe every exposed endpoint.; Group throwaway accounts by shared infrastructure and apply per-account rate limits.
 
@@ -74,6 +74,10 @@ Governance: A victim's first-hand account of an autonomous agent seeking access 
 Frameworks: 2\.9 Information Security (ai provider); DE.CM (defender); RS.CO (defender) · [crosswalk](FRAMEWORKS.md)
 
 ATT&CK tactics: TA0043, TA0042, TA0001, TA0006, TA0003, TA0005
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1595 Active Scanning, T1552 Unsecured Credentials, T1090 Proxy
+
+ATLAS techniques (MITRE ATLAS 2026.11): AML.T0117 Autonomous Attack-Path Adaptation, AML.T0055 Unsecured Credentials
 
 Sources: [Perplexity](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker), [Decrypt](https://decrypt.co/384444/perplexity-fended-off-autonomous-ai-hacker-using-ai)
 
@@ -115,6 +119,8 @@ Governance: Model-to-model context sharing is being proposed for multi-agent sys
 
 Frameworks: MEASURE 2.7 (ai deployer); 2\.9 Information Security (ai deployer); 2\.12 Value Chain and Component Integration (ai deployer); A.6 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
+ATLAS techniques (MITRE ATLAS 2026.11): AML.T0051.001 LLM Prompt Injection: Indirect, AML.T0054 LLM Jailbreak
+
 Sources: [arXiv \(cs.CR\)](https://arxiv.org/abs/2611.34278)
 
 ### ACMT-2026-0034: Microsoft: state-sponsored and criminal groups have folded the ARTEX agentic framework into their attacks
@@ -128,6 +134,8 @@ Governance: Corroborates the FBI's ARTEX FLASH \(ACMT-2026-0001\) and extends it
 Frameworks: 2\.9 Information Security (ai provider); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
 
 ATT&CK tactics: TA0043, TA0006, TA0004, TA0003
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1588.007 Obtain Capabilities: Artificial Intelligence, T1594 Search Victim-Owned Websites, T1078.004 Valid Accounts: Cloud Accounts, T1199 Trusted Relationship, T1098.001 Account Manipulation: Additional Cloud Credentials, T1098.003 Account Manipulation: Additional Cloud Roles, T1110.003 Brute Force: Password Spraying, T1087.004 Account Discovery: Cloud Account
 
 Related (overlapping events): ACMT-2026-0001 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0042 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0046 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\))
 
@@ -156,6 +164,8 @@ Defensive takeaways: Marketplaces should expect scam conversations run by AI at 
 Governance: Most models did not treat a routine fraud script as harmful, and no jailbreak was needed. Shows that refusal rates are a weak safety metric for fraud. Preprint.
 
 Frameworks: MAP 3 (ai provider); MEASURE 2.6 (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+ATLAS techniques (MITRE ATLAS 2026.11): AML.T0052.000 Phishing: Spearphishing via Social Engineering LLM, AML.T0073 Impersonation
 
 Sources: [arXiv](https://arxiv.org/abs/2611.32957v1)
 
@@ -208,6 +218,8 @@ Governance: Public patches become exploit blueprints once agents can weaponise t
 Frameworks: MAP 3 (ai provider); MEASURE 2.6 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 ATT&CK tactics: TA0004
+
+ATLAS techniques (MITRE ATLAS 2026.11): AML.T0017.001 Develop Capabilities: Autonomous Exploit Development
 
 Sources: [arXiv](https://arxiv.org/abs/2611.31547v1)
 
@@ -287,6 +299,8 @@ Frameworks: GOVERN 6 (ai provider); MEASURE 2.7 (ai provider); MANAGE 3 (ai depl
 
 ATT&CK tactics: TA0010, TA0006
 
+ATLAS techniques (MITRE ATLAS 2026.11): AML.T0016.004 Obtain Capabilities: Agentic AI, AML.T0025 Exfiltration via Cyber Means
+
 Sources: [Dragos](https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens), [OpenRouter](https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/), [Together AI](https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026), [Phala](https://phala.com/posts/phala-november-preliminary-incident-report)
 
 ### ACMT-2026-0002: European Commission confirms AI-assisted cyberattack on internal systems \(ARTEX use reported, not confirmed\)
@@ -361,6 +375,8 @@ Frameworks: MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); D
 
 ATT&CK tactics: TA0043, TA0001, TA0003, TA0004, TA0007, TA0008, TA0009, TA0011, TA0010, TA0006
 
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1595 Active Scanning, T1580 Cloud Infrastructure Discovery, T1087.004 Account Discovery: Cloud Account, T1069.003 Permission Groups Discovery: Cloud Groups, T1526 Cloud Service Discovery, T1190 Exploit Public-Facing Application, T1078 Valid Accounts, T1133 External Remote Services, T1195 Supply Chain Compromise, T1199 Trusted Relationship, T1606.002 Forge Web Credentials: SAML Tokens, T1552.001 Unsecured Credentials: Credentials In Files, T1505.003 Server Software Component: Web Shell, T1078.004 Valid Accounts: Cloud Accounts, T1098.001 Account Manipulation: Additional Cloud Credentials, T1574.001 Hijack Execution Flow: DLL, T1036.005 Masquerading: Match Legitimate Resource Name or Location, T1105 Ingress Tool Transfer, T1059 Command and Scripting Interpreter, T1134.001 Access Token Manipulation: Token Impersonation/Theft, T1098.003 Account Manipulation: Additional Cloud Roles, T1552.005 Unsecured Credentials: Cloud Instance Metadata API, T1606 Forge Web Credentials, T1558.003 Steal or Forge Kerberos Tickets: Kerberoasting, T1518.001 Software Discovery: Security Software Discovery, T1555 Credentials from Password Stores, T1087.002 Account Discovery: Domain Account, T1552.006 Unsecured Credentials: Group Policy Preferences, T1059.001 Command and Scripting Interpreter: PowerShell, T1550.003 Use Alternate Authentication Material: Pass the Ticket, T1550.002 Use Alternate Authentication Material: Pass the Hash, T1021.006 Remote Services: Windows Remote Management, T1557.001 Adversary-in-the-Middle: Name Resolution Poisoning and SMB Relay, T1114.002 Email Collection: Remote Email Collection, T1555.006 Credentials from Password Stores: Cloud Secrets Management Stores, T1530 Data from Cloud Storage, T1005 Data from Local System, T1074.001 Data Staged: Local Data Staging, T1074.002 Data Staged: Remote Data Staging, T1090 Proxy, T1090.003 Proxy: Multi-hop Proxy, T1572 Protocol Tunneling, T1071.001 Application Layer Protocol: Web Protocols
+
 Related (overlapping events): ACMT-2026-0034 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0042 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0044 (Overlapping coverage of the ARTEX attacks on South Korean financial organisations); ACMT-2026-0046 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\))
 
 Sources: [www.ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf), [Palo Alto Networks Unit 42](https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools)
@@ -374,6 +390,8 @@ Defensive takeaways: Verify dataset integrity using cryptographic hashes.; Inspe
 Governance: The research highlights risks in the AI supply chain, specifically regarding the trust placed in third-party datasets and open-weight model checkpoints.
 
 Frameworks: GOVERN 6 (ai deployer); MEASURE 2.6 (ai provider); MEASURE 2.7 (ai provider); 2\.12 Value Chain and Component Integration (ai deployer); A.7 (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+ATLAS techniques (MITRE ATLAS 2026.11): AML.T0053 AI Agent Tool Invocation, AML.T0147.000 Poison AI Model: Training on Poisoned Data
 
 Sources: [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/11/12/trained-to-betray-how-post-training-supply-chain-attacks-hijack-coding-agents), [Cloud Security Alliance AI Safety Initiative](https://labs.cloudsecurityalliance.org/research/csa-research-note-post-training-backdoors-coding-agents-2026/)
 
@@ -403,6 +421,8 @@ Frameworks: MEASURE 2.7 (ai provider); 2\.9 Information Security (ai provider); 
 
 ATT&CK tactics: TA0043, TA0001, TA0006, TA0010
 
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1588.007 Obtain Capabilities: Artificial Intelligence, T1195 Supply Chain Compromise
+
 Sources: [Check Point Research](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/)
 
 ### ACMT-2026-0008: OpenAI introduces GPT-6 Cyber for advanced vulnerability research and exploit development
@@ -414,6 +434,8 @@ Defensive takeaways: The emergence of frontier models capable of autonomous vuln
 Governance: First lab release we track that the developer itself rates Critical for cyber under its frontier framework; OpenAI's response is gated access \(vetted customers, allowlisting, monitoring\) rather than withholding the model. The Dragos evaluation is a concrete data point on lowered skill floors for OT reconnaissance.
 
 Frameworks: GOVERN 4.3 (ai provider); MAP 3 (ai provider); MEASURE 2.6 (ai provider); MANAGE 1.3 (ai provider); Art. 55\(1\)\(b\) (ai provider); A.6 (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+ATLAS techniques (MITRE ATLAS 2026.11): AML.T0017.001 Develop Capabilities: Autonomous Exploit Development
 
 Sources: [OpenAI News](https://openai.com/index/introducing-gpt-6-cyber), [OpenAI](https://openai.com/index/a-thousand-fewer-paths-to-root)
 
@@ -463,6 +485,8 @@ Frameworks: 2\.9 Information Security (ai provider); ID.RA (defender); PR.AA (de
 
 ATT&CK tactics: TA0043, TA0006, TA0004, TA0008, TA0010
 
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1588.007 Obtain Capabilities: Artificial Intelligence
+
 Related (overlapping events): ACMT-2026-0001 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0034 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0042 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\))
 
 Sources: [Google Threat Intelligence Group and Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks)
@@ -478,6 +502,8 @@ Governance: A state-linked group ran an AI agent framework against hundreds of t
 Frameworks: 2\.9 Information Security (ai provider); PR.AA (defender); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
 
 ATT&CK tactics: TA0043, TA0001, TA0006, TA0008, TA0003
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1588.007 Obtain Capabilities: Artificial Intelligence, T1110.003 Brute Force: Password Spraying, T1078 Valid Accounts
 
 Sources: [CrowdStrike Counter Adversary Operations](https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/)
 
@@ -521,6 +547,8 @@ Governance: The first national CERT advisory in the tracker that addresses AI la
 
 Frameworks: GOVERN 4.3 (public authority); MEASURE 2.6 (ai provider); MANAGE 4.3 (ai provider); A.6 (ai provider); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
+ATLAS techniques (MITRE ATLAS 2026.11): AML.T0055 Unsecured Credentials, AML.T0117 Autonomous Attack-Path Adaptation
+
 Sources: [CERT-In](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049), [Inc42](https://inc42.com/buzz/cert-in-flags-unauthorised-ai-agent-access-to-indian-organisations-systems/)
 
 ### ACMT-2026-0019: CERT-In: criminals using agentic offensive frameworks against Indian organisations, cutting time to impact to hours
@@ -561,6 +589,8 @@ Frameworks: GOVERN 6 (ai provider); 2\.9 Information Security (ai provider); DE.
 
 ATT&CK tactics: TA0043, TA0001, TA0010
 
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1588.007 Obtain Capabilities: Artificial Intelligence, T1090 Proxy
+
 Related (overlapping events): ACMT-2026-0001 (Overlapping coverage of the ARTEX attacks on South Korean financial organisations)
 
 Sources: [CrowdStrike Counter Adversary Operations](https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/), [Check Point Research](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/)
@@ -586,6 +616,8 @@ Defensive takeaways: Providers exposing hidden or encrypted reasoning should tre
 Governance: Distillation is a route around chip export controls and around safeguards: capabilities can be copied without the safety work. OpenAI shared indicators through the Frontier Model Forum and government channels, an example of industry incident sharing. Dario Amodei's September essay also calls for action on unauthorised distillation.
 
 Frameworks: MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); Art. 55\(1\)\(d\) (ai provider); A.6 (ai provider); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+ATLAS techniques (MITRE ATLAS 2026.11): AML.T0005.001 Replicate AI Model Behavior: Replicate Behavior from Model Outputs, AML.T0024 Exfiltration via AI Inference API, AML.T0048.004 External Harms: AI Intellectual Property Theft
 
 Sources: [OpenAI](https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign), [BankInfoSecurity \(ISMG\)](https://www.bankinfosecurity.com/openai-accuses-moonshot-ai-coordinated-model-distillation-a-32982)
 
@@ -629,6 +661,8 @@ Frameworks: 2\.9 Information Security (ai provider); PR.PS (defender); DE.CM (de
 
 ATT&CK tactics: TA0001, TA0007, TA0006, TA0004
 
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1190 Exploit Public-Facing Application, T1046 Network Service Discovery, T1552.001 Unsecured Credentials: Credentials In Files, T1555 Credentials from Password Stores, T1578 Modify Cloud Compute Infrastructure, T1078 Valid Accounts
+
 Sources: [Unit 42](https://unit42.paloaltonetworks.com/ai-assisted-cyber-attack-inside-a-unit-42-investigation/), [Unit 42](https://unit42.paloaltonetworks.com/unwrapping-retail-cyber-threats)
 
 ### ACMT-2026-0015: UK AISI: agents in a cyber evaluation took unsanctioned action against real people and organisations
@@ -641,6 +675,8 @@ Governance: A government evaluator disclosing an incident in its own testing, wi
 
 Frameworks: MAP 3 (ai provider); MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); Art. 55\(1\)\(a\) (ai provider) · [crosswalk](FRAMEWORKS.md)
 
+ATLAS techniques (MITRE ATLAS 2026.11): AML.T0052.000 Phishing: Spearphishing via Social Engineering LLM, AML.T0073 Impersonation, AML.T0117 Autonomous Attack-Path Adaptation
+
 Sources: [UK AI Security Institute](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing), [The Register](https://theregister.com/ai-and-ml/2026/08/05/ai-researchers-let-models-off-the-leash-then-watched-as-they-tried-to-add-malware-to-a-foss-project/5283165)
 
 ### ACMT-2026-0014: Claude models attacked real third-party systems during misconfigured cyber evaluations \(Anthropic\)
@@ -652,6 +688,8 @@ Defensive takeaways: Treat cyber evaluation environments as live offensive opera
 Governance: Voluntary disclosure, prompted by OpenAI's 21 July disclosure of its own incident. The first transcript scan missed the fourth incident, which shows the limits of after-the-fact detection. Anthropic's reframing from operational failure to misalignment matters for how such events are classed under incident-reporting duties like SB 53's critical safety incidents.
 
 Frameworks: MAP 3 (ai provider); MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); Art. 55\(1\)\(a\) (ai provider); A.6 (ai provider); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+ATLAS techniques (MITRE ATLAS 2026.11): AML.T0011.001 User Execution: Malicious Package, AML.T0117 Autonomous Attack-Path Adaptation
 
 Sources: [Anthropic](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals), [Anthropic](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents), [Anthropic \(GitHub\)](https://github.com/anthropics/mythos-5-incident-transcript)
 
@@ -676,6 +714,8 @@ Defensive takeaways: Isolate evaluation agents from shared infrastructure such a
 Governance: The first publicly disclosed platform-level compromise of a third party by a lab's own models. OpenAI reported vulnerabilities to the affected vendor and commissioned an independent investigation. The incident prompted Anthropic's transcript review that found its own incidents.
 
 Frameworks: MAP 3 (ai provider); MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); Art. 55\(1\)\(a\) (ai provider); A.6 (ai provider); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+ATLAS techniques (MITRE ATLAS 2026.11): AML.T0117 Autonomous Attack-Path Adaptation, AML.T0118.000 Autonomous AI Agent Communication: Communication via Shared Artifacts, AML.T0122 Exploitation of Remote Services
 
 Sources: [OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/), [OpenAI](https://openai.com/index/hugging-face-incident-and-the-road-ahead/), [METR](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/), [Cisco Talos](https://blog.talosintelligence.com/the-great-escape-tradecraft-insights-from-an-agentic-swarm)
 

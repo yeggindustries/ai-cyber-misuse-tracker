@@ -7,6 +7,7 @@ import urllib.request
 
 from .common import (DRAFTS, INBOX, LOW, MODEL, clean_title, NUM_CTX, OLLAMA_URL, RELEVANCE_MIN, fetch, html_to_text,
                      http_get, is_pdf, load_json, now, pdf_to_text, save_json, taxonomy)
+from . import catalogs
 from .lint import lint
 from .schema import ATLAS_ID, ATTACK_ID, DATE, draft_schema, validate
 
@@ -176,10 +177,10 @@ def sanitize(d):
         good, bad = [], []
         for x in te.get(field, []):
             x = str(x).strip().upper() if field == "attack" else str(x).strip()
-            (good if rx.fullmatch(x) else bad).append(x)
+            (good if rx.fullmatch(x) and not catalogs.check(field, x) else bad).append(x)
         te[field] = list(dict.fromkeys(good))
         if bad:
-            fixes.append(f"dropped invalid {field} ids: {', '.join(bad)} (add real ids by hand if they apply)")
+            fixes.append(f"dropped invalid or unknown {field} ids:{', '.join(bad)} (add real ids by hand if they apply)")
 
     def dedupe(container, key):
         if isinstance(container.get(key), list):
