@@ -330,7 +330,7 @@ Governance: Shows proliferation rather than a single tool: hundreds of exposed f
 
 Frameworks: 2\.9 Information Security (ai provider); PR.PS (defender); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
 
-Sources: [Cisco Talos](https://blog.talosintelligence.com/artex-and-beyond)
+Sources: [Cisco Talos](https://blog.talosintelligence.com/artex-and-beyond), [Cloudflare](https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/)
 
 ### ACMT-2026-0001: FBI Threat Overview of ARTEX Autonomous Penetration Testing Framework
 
