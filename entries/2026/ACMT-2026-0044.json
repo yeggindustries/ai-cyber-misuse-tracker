@@ -29,7 +29,7 @@
       "DeepSeek v4.1-flash",
       "GLM-5.3",
       "Grok 4.6",
-      "Claude Code"
+      "Claude (model not stated)"
     ],
     "access_mode": "api",
     "roles": [
@@ -127,6 +127,12 @@
       "kind": "secondary"
     }
   ],
+  "related": [
+    {
+      "id": "ACMT-2026-0001",
+      "note": "Overlapping coverage of the ARTEX attacks on South Korean financial organisations"
+    }
+  ],
   "evidence": {
     "verification": "vendor_report",
     "admiralty": "B2"
@@ -135,7 +141,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-12-03T02:23:22+00:00",
     "approved_at": "2026-12-03T02:59:00+00:00",
-    "notes": "Approved 2026-12-02 after a source check. Lead came from a ZeroHedge republication of an Epoch Times story (not cited); facts checked against the primary report 2026-12-02. Exfiltration rests on industry reports CrowdStrike cites, not its own finding. The 67,000-68,000 victim figure in press coverage is not in CrowdStrike's report and is left out. Check Point is cited only for the 8 October closed-source date.",
+    "notes": "Approved 2026-12-02 after a source check. Lead came from a ZeroHedge republication of an Epoch Times story (not cited); facts checked against the primary report 2026-12-02. CrowdStrike's own opening sentence says the campaign 'resulted in exfiltrated data'; the number of organisations affected is unconfirmed. The 67,000-68,000 victim figure in press coverage is not in CrowdStrike's report and is left out. Check Point is cited only for the 8 October closed-source date. Revised 2026-12-02 after review: 'Claude Code' (a coding tool, not a model) replaced in ai.models by 'Claude (model not stated)'. CrowdStrike says the actor 'asked Claude' about selling breach data but also that the Claude Code sessions ran on GLM-5.3 and Grok 4.6, so which model answered is unclear, and the report does not say whether it answered or refused; safeguards stay unknown. T1090 kept: CrowdStrike lists proxy IP addresses the actor used during the ARTEX activity, separate from the DeepSeek reseller. impact.outcome kept as successful on CrowdStrike's own statement of exfiltration. Related entries linked 2026-12-02.",
     "frameworks_drafted_by": "ollama:daily, revised by reviewer (Claude) against the entry",
     "frameworks_reviewed_at": "2026-12-03T03:00:01+00:00"
   }

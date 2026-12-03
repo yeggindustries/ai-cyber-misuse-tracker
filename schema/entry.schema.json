@@ -605,6 +605,27 @@
         }
       }
     },
+    "related": {
+      "type": "array",
+      "description": "Other entries whose reports cover overlapping events (the same campaign or incident), so readers and statistics do not count one event twice. Links go both ways.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^ACMT-\\d{4}-\\d{4}$"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "evidence": {
       "type": "object",
       "required": [

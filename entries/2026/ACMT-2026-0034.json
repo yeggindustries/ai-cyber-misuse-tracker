@@ -112,6 +112,20 @@
       "kind": "primary"
     }
   ],
+  "related": [
+    {
+      "id": "ACMT-2026-0001",
+      "note": "Overlapping coverage of Storm-0940's use of ARTEX (Google tracks the activity as UNC7228)"
+    },
+    {
+      "id": "ACMT-2026-0042",
+      "note": "Overlapping coverage of Storm-0940's use of ARTEX (Google tracks the activity as UNC7228)"
+    },
+    {
+      "id": "ACMT-2026-0046",
+      "note": "Overlapping coverage of Storm-0940's use of ARTEX (Google tracks the activity as UNC7228)"
+    }
+  ],
   "evidence": {
     "verification": "vendor_report",
     "admiralty": "B2"
@@ -120,7 +134,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T21:11:32+00:00",
     "approved_at": "2026-11-30T21:25:42+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. Related entries linked 2026-12-02.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }

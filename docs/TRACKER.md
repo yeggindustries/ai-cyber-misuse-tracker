@@ -114,6 +114,8 @@ Frameworks: 2\.9 Information Security (ai provider); DE.CM (defender) · [crossw
 
 ATT&CK tactics: TA0043, TA0006, TA0004, TA0003
 
+Related (overlapping events): ACMT-2026-0001 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0042 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0046 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\))
+
 Sources: [Microsoft Threat Intelligence](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse)
 
 ### ACMT-2026-0012: The AI Threat Horizon: Why Speed, Edge AI and Baselines Are Our Best Defense \(Unit 42\)
@@ -344,6 +346,8 @@ Frameworks: MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); D
 
 ATT&CK tactics: TA0043, TA0001, TA0003, TA0004, TA0007, TA0008, TA0009, TA0011, TA0010, TA0006
 
+Related (overlapping events): ACMT-2026-0034 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0042 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0044 (Overlapping coverage of the ARTEX attacks on South Korean financial organisations); ACMT-2026-0046 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\))
+
 Sources: [www.ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf), [Palo Alto Networks Unit 42](https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools)
 
 ### ACMT-2026-0011: Trained to Betray: How Post-Training Supply Chain Attacks Hijack Coding Agents
@@ -444,6 +448,8 @@ Frameworks: 2\.9 Information Security (ai provider); ID.RA (defender); PR.AA (de
 
 ATT&CK tactics: TA0043, TA0006, TA0004, TA0008, TA0010
 
+Related (overlapping events): ACMT-2026-0001 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0034 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0042 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\))
+
 Sources: [Google Threat Intelligence Group and Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks)
 
 ### ACMT-2026-0045: CrowdStrike: China-nexus VAPOR PANDA used ARTEX against more than 200 organisations in an espionage campaign
@@ -485,6 +491,8 @@ Governance: A national cyber authority framing agentic AI as a reusable capabili
 Frameworks: 2\.9 Information Security (ai provider); ID.RA (defender); DE.CM (defender); RS.MA (defender) · [crosswalk](FRAMEWORKS.md)
 
 ATT&CK tactics: TA0043, TA0001, TA0006, TA0004
+
+Related (overlapping events): ACMT-2026-0001 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0034 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0046 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\))
 
 Sources: [Canadian Centre for Cyber Security](https://www.cyber.gc.ca/en/guidance/cyber-threat-bulletin-agentic-artificial-intelligence-accelerating-cyber-attacks), [Microsoft Threat Intelligence](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/)
 
@@ -537,6 +545,8 @@ Governance: One actor combined an open-source offensive agent framework with mod
 Frameworks: GOVERN 6 (ai provider); 2\.9 Information Security (ai provider); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
 
 ATT&CK tactics: TA0043, TA0001, TA0010
+
+Related (overlapping events): ACMT-2026-0001 (Overlapping coverage of the ARTEX attacks on South Korean financial organisations)
 
 Sources: [CrowdStrike Counter Adversary Operations](https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/), [Check Point Research](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/)
 

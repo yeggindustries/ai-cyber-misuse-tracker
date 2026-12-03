@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT))
 from tracker.common import is_web_url, taxonomy  # noqa: E402
 from tracker.lint import lint  # noqa: E402
 from tracker.render import load_entries  # noqa: E402
-from tracker.schema import validate  # noqa: E402
+from tracker.schema import related_problems, validate  # noqa: E402
 
 ok = fail = 0
 
@@ -36,6 +36,8 @@ for p in files:
     check(f"{p.stem} id matches its file name", e.get("id") == p.stem)
     check(f"{p.stem} sources are web links", all(is_web_url(s.get("url")) for s in e.get("sources") or [{}]))
 check("ids are unique", len(ids) == len(set(ids)))
+rel = related_problems([json.loads(p.read_text(encoding="utf-8")) for p in files])
+check("related links exist and go both ways", not rel, "; ".join(rel))
 
 published = json.loads((ROOT / "docs" / "entries.json").read_text(encoding="utf-8"))
 check("docs/entries.json matches entries/ (run: python -m tracker render)", published == load_entries())

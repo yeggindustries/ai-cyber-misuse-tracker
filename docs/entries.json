@@ -503,6 +503,20 @@
         "kind": "primary"
       }
     ],
+    "related": [
+      {
+        "id": "ACMT-2026-0001",
+        "note": "Overlapping coverage of Storm-0940's use of ARTEX (Google tracks the activity as UNC7228)"
+      },
+      {
+        "id": "ACMT-2026-0042",
+        "note": "Overlapping coverage of Storm-0940's use of ARTEX (Google tracks the activity as UNC7228)"
+      },
+      {
+        "id": "ACMT-2026-0046",
+        "note": "Overlapping coverage of Storm-0940's use of ARTEX (Google tracks the activity as UNC7228)"
+      }
+    ],
     "evidence": {
       "verification": "vendor_report",
       "admiralty": "B2"
@@ -511,7 +525,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T21:11:32+00:00",
       "approved_at": "2026-11-30T21:25:42+00:00",
-      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
+      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. Related entries linked 2026-12-02.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
     }
@@ -2852,6 +2866,24 @@
         "kind": "secondary"
       }
     ],
+    "related": [
+      {
+        "id": "ACMT-2026-0034",
+        "note": "Overlapping coverage of Storm-0940's use of ARTEX (Google tracks the activity as UNC7228)"
+      },
+      {
+        "id": "ACMT-2026-0042",
+        "note": "Overlapping coverage of Storm-0940's use of ARTEX (Google tracks the activity as UNC7228)"
+      },
+      {
+        "id": "ACMT-2026-0044",
+        "note": "Overlapping coverage of the ARTEX attacks on South Korean financial organisations"
+      },
+      {
+        "id": "ACMT-2026-0046",
+        "note": "Overlapping coverage of Storm-0940's use of ARTEX (Google tracks the activity as UNC7228)"
+      }
+    ],
     "evidence": {
       "verification": "government_report",
       "admiralty": "A2"
@@ -2860,7 +2892,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T04:56:55+00:00",
       "approved_at": "2026-11-30T05:09:14+00:00",
-      "notes": "Primary source: FBI FLASH-20261113-001 (TLP:CLEAR). ATT&CK IDs from the FLASH's technique table. Hooks open_weights_policy and export_controls added 2026-11-30. Actor type changed from unknown to cybercriminal 2026-11-30. Missing source dates and titles filled in 2026-12-02 from the source pages.",
+      "notes": "Primary source: FBI FLASH-20261113-001 (TLP:CLEAR). ATT&CK IDs from the FLASH's technique table. Hooks open_weights_policy and export_controls added 2026-11-30. Actor type changed from unknown to cybercriminal 2026-11-30. Missing source dates and titles filled in 2026-12-02 from the source pages. Related entries linked 2026-12-02.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
     }
@@ -3946,6 +3978,20 @@
         "kind": "primary"
       }
     ],
+    "related": [
+      {
+        "id": "ACMT-2026-0001",
+        "note": "Overlapping coverage of Storm-0940's use of ARTEX (Google tracks the activity as UNC7228)"
+      },
+      {
+        "id": "ACMT-2026-0034",
+        "note": "Overlapping coverage of Storm-0940's use of ARTEX (Google tracks the activity as UNC7228)"
+      },
+      {
+        "id": "ACMT-2026-0042",
+        "note": "Overlapping coverage of Storm-0940's use of ARTEX (Google tracks the activity as UNC7228)"
+      }
+    ],
     "evidence": {
       "verification": "vendor_report",
       "admiralty": "B2"
@@ -3954,7 +4000,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-12-03T02:23:51+00:00",
       "approved_at": "2026-12-03T02:59:00+00:00",
-      "notes": "Approved 2026-12-02 after a source check. Lead came from a ZeroHedge republication of an Epoch Times story (not cited); facts checked against the primary report 2026-12-02. The four-hour and 15-minute figures come from Wiz reporting that GTIG cites, for one campaign; the summary uses the typical figure. GTIG names no AI models or providers and reports no provider response.",
+      "notes": "Approved 2026-12-02 after a source check. Lead came from a ZeroHedge republication of an Epoch Times story (not cited); facts checked against the primary report 2026-12-02. The four-hour and 15-minute figures come from Wiz reporting that GTIG cites, for one campaign; the summary uses the typical figure. GTIG names no AI models or providers and reports no provider response. Related entries linked 2026-12-02.",
       "frameworks_drafted_by": "ollama:daily, revised by reviewer (Claude) against the entry",
       "frameworks_reviewed_at": "2026-12-03T03:00:01+00:00"
     }
@@ -4355,6 +4401,20 @@
         "kind": "primary"
       }
     ],
+    "related": [
+      {
+        "id": "ACMT-2026-0001",
+        "note": "Overlapping coverage of Storm-0940's use of ARTEX (Google tracks the activity as UNC7228)"
+      },
+      {
+        "id": "ACMT-2026-0034",
+        "note": "Overlapping coverage of Storm-0940's use of ARTEX (Google tracks the activity as UNC7228)"
+      },
+      {
+        "id": "ACMT-2026-0046",
+        "note": "Overlapping coverage of Storm-0940's use of ARTEX (Google tracks the activity as UNC7228)"
+      }
+    ],
     "evidence": {
       "verification": "government_report",
       "admiralty": "A2"
@@ -4363,7 +4423,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-12-02T01:09:05+00:00",
       "approved_at": "2026-12-02T03:54:30+00:00",
-      "notes": "Reviewed against the Cyber Centre bulletin; Storm-0940 named as reported, no attribution to a country added. Second source added 2026-12-02: Microsoft's own 21 October 2026 report, which the bulletin cites for the Storm-0940 and ARTEX findings.",
+      "notes": "Reviewed against the Cyber Centre bulletin; Storm-0940 named as reported, no attribution to a country added. Second source added 2026-12-02: Microsoft's own 21 October 2026 report, which the bulletin cites for the Storm-0940 and ARTEX findings. Related entries linked 2026-12-02.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
     }
@@ -4806,7 +4866,7 @@
         "DeepSeek v4.1-flash",
         "GLM-5.3",
         "Grok 4.6",
-        "Claude Code"
+        "Claude (model not stated)"
       ],
       "access_mode": "api",
       "roles": [
@@ -4904,6 +4964,12 @@
         "kind": "secondary"
       }
     ],
+    "related": [
+      {
+        "id": "ACMT-2026-0001",
+        "note": "Overlapping coverage of the ARTEX attacks on South Korean financial organisations"
+      }
+    ],
     "evidence": {
       "verification": "vendor_report",
       "admiralty": "B2"
@@ -4912,7 +4978,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-12-03T02:23:22+00:00",
       "approved_at": "2026-12-03T02:59:00+00:00",
-      "notes": "Approved 2026-12-02 after a source check. Lead came from a ZeroHedge republication of an Epoch Times story (not cited); facts checked against the primary report 2026-12-02. Exfiltration rests on industry reports CrowdStrike cites, not its own finding. The 67,000-68,000 victim figure in press coverage is not in CrowdStrike's report and is left out. Check Point is cited only for the 8 October closed-source date.",
+      "notes": "Approved 2026-12-02 after a source check. Lead came from a ZeroHedge republication of an Epoch Times story (not cited); facts checked against the primary report 2026-12-02. CrowdStrike's own opening sentence says the campaign 'resulted in exfiltrated data'; the number of organisations affected is unconfirmed. The 67,000-68,000 victim figure in press coverage is not in CrowdStrike's report and is left out. Check Point is cited only for the 8 October closed-source date. Revised 2026-12-02 after review: 'Claude Code' (a coding tool, not a model) replaced in ai.models by 'Claude (model not stated)'. CrowdStrike says the actor 'asked Claude' about selling breach data but also that the Claude Code sessions ran on GLM-5.3 and Grok 4.6, so which model answered is unclear, and the report does not say whether it answered or refused; safeguards stay unknown. T1090 kept: CrowdStrike lists proxy IP addresses the actor used during the ARTEX activity, separate from the DeepSeek reseller. impact.outcome kept as successful on CrowdStrike's own statement of exfiltration. Related entries linked 2026-12-02.",
       "frameworks_drafted_by": "ollama:daily, revised by reviewer (Claude) against the entry",
       "frameworks_reviewed_at": "2026-12-03T03:00:01+00:00"
     }

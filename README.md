@@ -30,6 +30,7 @@ with or endorsed by any employer, and the views and assessments in it are the ma
 | `assessment` | Uplift (none → significant) with a one-sentence rationale, and novelty (faster, at scale, or new) |
 | `governance_hooks` | EU AI Act GPAI duties, California SB 53, lab frontier frameworks, NIST AI RMF, incident reporting, post-quantum migration, disclosure norms, export controls, sanctions, open-weights policy… |
 | `frameworks` | The maintainer's mapping to NIST AI RMF, NIST AI 600-1, NIST CSF 2.0, the EU AI Act and ISO/IEC 42001 control objectives: which practice or obligation the event tests, for whom (AI provider, AI deployer, defender or public authority), and why. A mapping is not a finding that anyone breached a framework, and the lint refuses rationales worded as one. EU AI Act mappings for events before the obligation applied are marked illustrative. See the [crosswalk](docs/FRAMEWORKS.md). |
+| `related` | Other entries whose reports cover overlapping events (the same campaign or incident), each with a one-line note. Links go both ways, so readers and statistics don't count one event twice. |
 | `defensive_takeaways` | Up to four policy- or defender-level lessons |
 | `evidence` | Verification status and an **Admiralty rating** (source reliability A–F, information credibility 1–6) |
 | `sources` | Every claim links to a public source |
@@ -110,7 +111,7 @@ python -m tracker classify -n 10                      # draft at most 10 items
 ### Checks
 `python tests/run_all.py` runs every check in `tests/`, and the [Checks workflow](.github/workflows/checks.yml)
 runs the same thing on each push and pull request:
-- every published entry passes schema validation and the uplift lint, IDs are unique, and `docs/entries.json` matches `entries/`;
+- every published entry passes schema validation and the uplift lint, IDs are unique, related links point to real entries and go both ways, and `docs/entries.json` matches `entries/`;
 - framework mappings: vocabularies, party rules, the finding-style lint, and EU AI Act application dates;
 - source dates: every `sources[].published` is a YYYY, YYYY-MM or YYYY-MM-DD date, every primary source has one, and the lint flags an entry whose earliest primary source is dated after `dates.reported` or more than 30 days before it, unless `review.notes` explains it with "date gap: ...";
 - regression checks for the security fixes: URL allowlist, Markdown escaping, date and ID formats, PDF size limits and title cleaning.

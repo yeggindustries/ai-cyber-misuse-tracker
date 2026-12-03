@@ -123,6 +123,11 @@ def entry_schema():
         "type": "object", "required": ["url", "publisher", "kind"],
         "properties": {"url": STR, "title": STR, "publisher": STR, "published": NULLABLE_DATE,
                        "kind": {"type": "string", "enum": ["primary", "secondary"]}}}}
+    props["related"] = {"type": "array", "description": (
+        "Other entries whose reports cover overlapping events (the same campaign or incident), so readers and "
+        "statistics do not count one event twice. Links go both ways."), "items": {
+        "type": "object", "additionalProperties": False, "required": ["id", "note"],
+        "properties": {"id": {"type": "string", "pattern": r"^ACMT-\d{4}-\d{4}$"}, "note": STR}}}
     props["evidence"] = {"type": "object", "required": ["verification", "admiralty"], "properties": {
         "verification": _enum(t, "verification"),
         "admiralty": {"type": "string", "pattern": "^[A-F][1-6]$"}}}
@@ -189,6 +194,47 @@ def validate_frameworks(items, t=None):
     return probs
 
 
+ENTRY_ID = re.compile(r"^ACMT-\d{4}-\d{4}$", re.ASCII)
+
+
+def validate_related(entry):
+    """Problems with one entry's related links: format, self-links and duplicates (an absent list is fine)."""
+    items = entry.get("related")
+    if items is None:
+        return []
+    if not isinstance(items, list):
+        return ["related must be a list"]
+    probs, seen = [], set()
+    for n, r in enumerate(items):
+        where = f"related[{n}]"
+        if not isinstance(r, dict) or set(r) != {"id", "note"}:
+            probs.append(f"{where}: needs exactly an id and a note")
+            continue
+        if not (isinstance(r["id"], str) and ENTRY_ID.fullmatch(r["id"])):
+            probs.append(f"{where}.id: '{r['id']}' is not an entry id like ACMT-2026-0001")
+        elif r["id"] == entry.get("id"):
+            probs.append(f"{where}.id: an entry cannot be related to itself")
+        elif r["id"] in seen:
+            probs.append(f"{where}.id: {r['id']} is listed twice")
+        seen.add(r["id"])
+        if not (isinstance(r["note"], str) and r["note"].strip()):
+            probs.append(f"{where}.note: say in one line how the events overlap")
+    return probs
+
+
+def related_problems(entries):
+    """Cross-entry checks: every related id exists, and every link is listed on both entries."""
+    links = {e.get("id"): {r.get("id") for r in e.get("related") or [] if isinstance(r, dict)} for e in entries}
+    probs = []
+    for i, targets in sorted(links.items()):
+        for j in sorted(targets):
+            if j not in links:
+                probs.append(f"{i}: related entry {j} does not exist")
+            elif i not in links[j]:
+                probs.append(f"{i} lists {j} as related, but {j} does not list {i}")
+    return probs
+
+
 def validate(entry, full=False):
     """Return a list of problems (empty = valid). Checks enums, ids and dates."""
     t = taxonomy()
@@ -244,6 +290,7 @@ def validate(entry, full=False):
     for k, v in (g("dates") or {}).items():
         if v and not (isinstance(v, str) and DATE.fullmatch(v)):
             probs.append(f"dates.{k}: '{v}' should be YYYY, YYYY-MM or YYYY-MM-DD")
+    probs += validate_related(entry)
     for n, src in enumerate(g("sources") or []):
         v = src.get("published") if isinstance(src, dict) else None
         if v and not (isinstance(v, str) and DATE.fullmatch(v)):

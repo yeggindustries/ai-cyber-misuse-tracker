@@ -99,6 +99,9 @@ def tracker_md(entries):
         tids = tactic_ids(e)
         if tids:
             lines += ["ATT&CK tactics: " + ", ".join(tids), ""]
+        if e.get("related"):
+            lines += ["Related (overlapping events): " + "; ".join(f"{_md(r['id'])} ({_md(r['note'])})"
+                                                                  for r in e["related"]), ""]
         lines += ["Sources: " + ", ".join(_link(s.get("publisher") or s["url"], s["url"]) for s in e["sources"]), ""]
     return "\n".join(lines) + "\n"
 
@@ -118,7 +121,11 @@ def stats_md(entries):
         ("Uplift", lambda e: [(e.get("assessment") or {}).get("uplift")], "uplift"),
         ("Governance hooks", lambda e: e.get("governance_hooks", []), "governance_hooks"),
     ]
-    lines = ["# Tracker statistics", "", f"{len(entries)} entries · updated {today()}", ""]
+    linked = sum(1 for e in entries if e.get("related"))
+    lines = ["# Tracker statistics", "", f"{len(entries)} entries · updated {today()}", "",
+             f"Counts are per entry, and each entry covers one report. {linked} entries are linked to others whose "
+             "reports cover overlapping events (see each entry's Related line in [TRACKER.md](TRACKER.md)), so the "
+             "number of distinct campaigns is lower than the number of entries.", ""]
     years = Counter(((e.get("dates") or {}).get("reported") or "unknown")[:4] for e in entries)
     lines += ["## Entries by year reported", "", "| Year | Entries |", "|---|---|"]
     lines += [f"| {y} | {n} |" for y, n in sorted(years.items())] + [""]
@@ -193,7 +200,7 @@ def run():
     save_json(DOCS / "entries.json", entries)
     cols = ["id", "reported", "title", "scope", "capability_domain", "actor_type", "actor_name", "country", "ai_roles", "autonomy",
             "access_mode", "providers", "tactics", "attack_tactic_ids", "attack", "atlas", "outcome", "severity", "uplift",
-            "novelty", "verification", "admiralty", "governance_hooks", "frameworks", "source_url"]
+            "novelty", "verification", "admiralty", "governance_hooks", "frameworks", "source_url", "related"]
     with open(DOCS / "entries.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(cols)
@@ -211,7 +218,7 @@ def run():
                         ";".join(e.get("governance_hooks", [])),
                         ";".join(f"{m['ref']} ({m['party']}" + (f"; applies from {d}" if (d := before_application(e, m, t))
                                                                   else "") + ")" for m in e.get("frameworks", [])),
-                        e["sources"][0]["url"]])
+                        e["sources"][0]["url"], ";".join(r["id"] for r in e.get("related") or [])])
     print(f"Render: {len(entries)} entries -> docs/TRACKER.md, docs/STATS.md, docs/FRAMEWORKS.md, docs/entries.csv, "
           "docs/entries.json")
     return len(entries)
