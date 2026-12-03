@@ -1,12 +1,18 @@
 # AI Cyber Misuse Tracker
 
-54 reviewed entries · updated 2026-12-02 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+60 reviewed entries · updated 2026-12-03 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
+| ACMT-2026-0053 | 2026-12-02 | [Unit 42: Neural Override RAT lets an LLM choose its next actions on infected Windows hosts](https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/) | ai enabled offense | malware development | unknown | payload runtime, automation | agentic autonomous | medium | B2 vendor report |
 | ACMT-2026-0048 | 2026-12-02 | [Perplexity contained an autonomous Cairn-driven agent hunting for Amazon Bedrock credentials](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) | ai enabled offense | vulnerability discovery, exploitation and intrusion | unknown | automation, scale, research and reconnaissance | agentic autonomous | medium | B2 vendor report |
+| ACMT-2026-0052 | 2026-12-01 | [Microsoft: CyberStrikeAI-linked intrusion reached an ISP's subscriber records in minutes; seven more suspected AI-tool intrusions](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/) | ai enabled offense | exploitation and intrusion | unknown | automation | agentic partial | high | B2 vendor report |
+| ACMT-2026-0054 | 2026-11-30 | [UK benefits department says an attack enabled by AI tools reached back-end credentials and forced services offline](https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | high | A2 government report |
+| ACMT-2026-0051 | 2026-11-30 | [CISA: agentic offensive frameworks used in numerous incidents at US federal, state and critical-infrastructure networks](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks) | ai enabled offense | exploitation and intrusion, vulnerability discovery | unknown | automation, scale | agentic partial | high | A2 government report |
+| ACMT-2026-0050 | 2026-11-30 | [Cryptographers' review group finds Anthropic's AI-discovered lattice attack no practical threat to ML-KEM or ML-DSA](https://cirg.org/statements/1/) | policy response | cryptanalysis | not applicable | none or unclear | not applicable | unknown | B2 multi source corroborated |
+| ACMT-2026-0049 | 2026-11-30 | [Anthropic publishes AI-discovered quantum algorithms for structured lattice problems; ML-KEM and ML-DSA not practically affected](https://github.com/anthropics/formal-math/tree/main/lattices) | capability evaluation | cryptanalysis | red team researcher | novel capability, automation | unknown | low | B2 multi source corroborated |
 | ACMT-2026-0038 | 2026-11-30 | [Suspected AI-enabled intrusion into Government of Canada networks; export-permit system breached](https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | high | A3 government report |
 | ACMT-2026-0035 | 2026-11-27 | [Suspected AI-assisted breach of College Board account and financial-aid systems](https://newsroom.collegeboard.org/securityupdate) | ai enabled offense | exploitation and intrusion, vulnerability discovery | unknown | research and reconnaissance | unknown | medium | B3 single source claim |
 | ACMT-2026-0043 | 2026-11-25 | [Latent-in-the-Middle: handing one model's working memory to another weakens injection and jailbreak defences in lab tests](https://arxiv.org/abs/2611.34278) | capability evaluation | ai system attack | red team researcher | none or unclear | not applicable | medium | C2 single source claim |
@@ -63,6 +69,22 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 
 ## Entry details
 
+### ACMT-2026-0053: Unit 42: Neural Override RAT lets an LLM choose its next actions on infected Windows hosts
+
+Unit 42 reported on 2 December 2026 on Neural Override, a Python remote-access trojan for Windows controlled through a Telegram bot. Its autopilot sends host details every five minutes to a free-tier model through OpenRouter and runs the plan returned, choosing among functions such as credential theft, persistence, ransomware and DDoS; a small local model is a fallback. Unit 42 tracked five builds over about a month, growing from eight to 61 capabilities, and says much of the code is AI-generated stubs, though the core functions would work. A SCADA attack option calls a module Unit 42 has not found, so that capability is unproven. No victims are reported.
+
+Defensive takeaways: Watch for unexpected outbound calls to AI model APIs from endpoints that have no business reason to make them.; Treat Telegram bot traffic from servers and workstations as suspicious where it is not sanctioned.
+
+Governance: Malware that calls a model aggregator's free tier at runtime puts AI API providers and routers in the position of hosting a malware decision service. Unit 42 shared findings with the Cyber Threat Alliance, but the report does not say OpenRouter was told, which shows the gap in notification routes to AI intermediaries.
+
+Frameworks: MANAGE 4.1 (ai provider); 2\.9 Information Security (ai provider); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0011, TA0003, TA0006, TA0040
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1102 Web Service, T1547 Boot or Logon Autostart Execution, T1486 Data Encrypted for Impact, T1498 Network Denial of Service
+
+Sources: [Unit 42 \(Palo Alto Networks\)](https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/)
+
 ### ACMT-2026-0048: Perplexity contained an autonomous Cairn-driven agent hunting for Amazon Bedrock credentials
 
 Perplexity reported on 2 December 2026 that an autonomous AI agent run with the open-source Cairn framework probed its web APIs and URL-fetching features from 24 October to 8 November 2026, peaking at about 48,000 requests in 13 minutes. It sought cloud credentials able to invoke frontier models through Amazon Bedrock; Perplexity says its controls held and the attacker got nothing. In one preserved run, a single operator prompt led the agent to create 276 follow-up tasks itself, changing course after failures. The attacker's notes, recovered from its exposed server and not verified by Perplexity, indicate administrative access at one other company and a persistent foothold at another; neither reached Bedrock. Perplexity notified both. No model or attribution is given.
@@ -80,6 +102,82 @@ ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1595 Active Scanning, T1552 
 ATLAS techniques (MITRE ATLAS 2026.11): AML.T0117 Autonomous Attack-Path Adaptation, AML.T0055 Unsecured Credentials
 
 Sources: [Perplexity](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker), [Decrypt](https://decrypt.co/384444/perplexity-fended-off-autonomous-ai-hacker-using-ai)
+
+### ACMT-2026-0052: Microsoft: CyberStrikeAI-linked intrusion reached an ISP's subscriber records in minutes; seven more suspected AI-tool intrusions
+
+Microsoft reported on 1 December 2026 that an unnamed actor operating a CyberStrikeAI console, a self-hosted AI penetration-testing platform, broke into an internet service provider. About seven minutes after the first recovered command it was querying subscriber records, and within 13 minutes it had placed web shells on three peer servers; it was contained within hours. Microsoft says rapid adaptation after failures suggests AI-assisted orchestration, but the evidence does not establish full autonomy and the human role is unclear. It also describes seven other intrusions, at government, retail, telecoms, rail, education and hosting organisations, that it assesses were driven by AI-enabled tooling but could not link to one console or campaign.
+
+Defensive takeaways: Patch internet-facing applications and keep admin interfaces off the internet.; Rotate credentials, keys and sessions after any compromise, and limit trust between peer servers.; Alert on adaptive, high-tempo behaviour such as rapid retries across accounts, ports and routes.
+
+Governance: A dual-use penetration-testing platform was run by an attacker against a telecoms provider. Microsoft is careful to separate what the evidence shows from claims of autonomy, a useful standard for reporting AI-enabled intrusions. No model or AI provider is named, so model-level controls cannot be assessed.
+
+Frameworks: 2\.9 Information Security (ai provider); PR.AA (defender); DE.CM (defender); RS.MI (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0001, TA0003, TA0008, TA0009, TA0006, TA0011
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1190 Exploit Public-Facing Application, T1505.003 Server Software Component: Web Shell, T1213 Data from Information Repositories, T1090 Proxy
+
+ATLAS techniques (MITRE ATLAS 2026.11): AML.T0117 Autonomous Attack-Path Adaptation
+
+Sources: [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/), [BleepingComputer](https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/)
+
+### ACMT-2026-0054: UK benefits department says an attack enabled by AI tools reached back-end credentials and forced services offline
+
+The UK Department for Work and Pensions took online services offline after an attack detected around 26 November 2026; online Universal Credit access returned on 2 December. DWP now calls it a deliberate cyber-attack enabled by AI tools. Its joint investigation with the NCSC and the Government Cyber Coordination Centre found the attackers accessed some back-end digital credentials, but no evidence that customer data or passwords were accessed, and DWP has added controls. Benefit and pension payments continued. On 30 November Prime Minister Andy Burnham said the attack's speed and nature suggested AI tools, and ordered an investigation and a review of all departments' cyber defences. No attacker is named, and how AI was used is not described.
+
+Defensive takeaways: Plan for taking citizen-facing services offline safely, with phone and backdating routes so payments and urgent claims continue.; Expect governments and boards to ask whether an attack was AI-enabled; record the evidence that would answer it.
+
+Governance: A head of government publicly attributed an attack on a national benefits system to AI tools before any technical account was published. Attribution of AI involvement by political statement, without stated evidence, makes such incidents hard to verify or compare.
+
+Frameworks: DE.CM (defender); RS.MI (defender); RC.CO (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0006
+
+Sources: [Department for Work and Pensions \(GOV.UK\)](https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services), [Prime Minister's Office \(GOV.UK\)](https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai), [The Record](https://therecord.media/cyberattack-on-dwp-was-AI-enabled-says-PM)
+
+### ACMT-2026-0051: CISA: agentic offensive frameworks used in numerous incidents at US federal, state and critical-infrastructure networks
+
+CISA said in an alert on 30 November 2026 that, as of November, it had observed and responded to numerous US incidents involving agentic offensive frameworks, LLM-driven tools that automate stages of an attack. They involved federal civilian agencies, state, local, tribal and territorial governments, and critical-infrastructure organisations. It names ARTEX, Cairn, PentAGI, HexStrike and CyberStrikeAI. CISA says the frameworks do not change attackers' techniques or the vulnerabilities they target but let them work faster and at greater scale. It gives no incident count, outcomes or attribution, and recommends less internet exposure, prompt patching, phishing-resistant MFA, least privilege, segmentation, central logging and rehearsed incident response. The Canadian Cyber Centre contributed.
+
+Defensive takeaways: Shrink internet-facing exposure and patch exposed systems fast; these tools find and exploit known flaws quickly.; Adopt phishing-resistant MFA, retire legacy authentication, and apply least privilege and segmentation.; Centralise logs and rehearse response playbooks for fast, automated intrusions.
+
+Governance: The first US government confirmation that agentic offensive frameworks have been used against federal and critical-infrastructure networks. CISA treats them as an accelerant of known techniques and answers with baseline hygiene rather than AI-specific controls, and it publishes no incident count or outcome, which limits public measurement.
+
+Frameworks: PR.AA (defender); PR.PS (defender); DE.CM (defender); RS.MA (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0001
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1190 Exploit Public-Facing Application
+
+Sources: [CISA](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks)
+
+### ACMT-2026-0050: Cryptographers' review group finds Anthropic's AI-discovered lattice attack no practical threat to ML-KEM or ML-DSA
+
+The Cryptography Incident Review Group \(CIRG\) published its first statement on 30 November 2026, an initial assessment of Anthropic's AI-discovered lattice cryptanalysis. It finds the quantum attack needs vastly more computation against ML-KEM and ML-DSA than the best known attacks, which are already out of reach, because its advantage grows with ring degree while those standards add security by rank. It notes the work is not peer reviewed, ran on no quantum computer, and that AI models helped optimise the attack and estimate its cost. CIRG recommends continuing the post-quantum transition with the highest feasible security levels, hybrids and crypto-agile designs, standardising more diverse schemes, and asks frontier AI labs to share what they tried with cryptographers.
+
+Defensive takeaways: Continue the post-quantum transition; neither ML-KEM nor ML-DSA is practically weakened by this result.; Use the highest feasible security level, combine schemes with different mathematical bases, and design for crypto-agility.
+
+Governance: An independent group of cryptographers gave a rapid public assessment of an AI lab's cryptanalysis, about two weeks after private sharing, and asked labs to report failed attempts and effort as well as successes. Two days later ONCD, NSA and CISA said such disclosures, assessed with the companies, pose no immediate and widespread threat and urged faster PQC upgrades.
+
+Frameworks: GOVERN 4.3 (ai provider); ID.RA (defender) · [crosswalk](FRAMEWORKS.md)
+
+Related (overlapping events): ACMT-2026-0049 (Same event: CIRG's statement assesses Anthropic's AI-discovered lattice results)
+
+Sources: [Cryptography Incident Review Group](https://cirg.org/statements/1/), [ONCD, NSA and CISA](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities), [Cloudflare](https://blog.cloudflare.com/pq-is-still-safe/)
+
+### ACMT-2026-0049: Anthropic publishes AI-discovered quantum algorithms for structured lattice problems; ML-KEM and ML-DSA not practically affected
+
+Anthropic published four mathematics papers on lattice cryptography, with Lean 4 proofs, on 30 November 2026. It says an internal research Claude model discovered the results and AI models wrote the formalisation. The main result is a quasi-polynomial quantum algorithm for certain structured lattice problems, including some Ring- and Module-LWE instances, which underpin the post-quantum standards ML-KEM and ML-DSA. Anthropic states the results are asymptotic and not practical at ML-KEM or ML-DSA parameters. The Cryptography Incident Review Group and Cloudflare put the attack's cost far beyond any feasible computation and say both standards remain safe. The group says Anthropic shared the results with some of its members on 16 November. The papers have not been peer reviewed.
+
+Defensive takeaways: Keep migrating to post-quantum cryptography; these results do not weaken ML-KEM or ML-DSA in practice.; Choose the highest ML-KEM or ML-DSA security level an application can bear, and prefer hybrid schemes.; Build crypto-agility so algorithms and parameters can be changed quickly if AI-accelerated research finds more.
+
+Governance: An AI lab released AI-discovered cryptanalysis bearing on the new post-quantum standards after about two weeks of private sharing with cryptographers. US agencies \(ONCD, NSA and CISA\) said companies had disclosed such discoveries and that, assessed jointly, they pose no immediate and widespread threat. Norms for disclosing AI-found cryptanalysis are being set case by case.
+
+Frameworks: MEASURE 2.6 (ai provider); 2\.9 Information Security (ai provider); ID.RA (defender); Art. 55\(1\)\(b\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+Related (overlapping events): ACMT-2026-0050 (Same event: CIRG's statement assesses Anthropic's AI-discovered lattice results)
+
+Sources: [Anthropic \(GitHub\)](https://github.com/anthropics/formal-math/tree/main/lattices), [Cryptography Incident Review Group](https://cirg.org/statements/1/), [Cloudflare](https://blog.cloudflare.com/pq-is-still-safe/)
 
 ### ACMT-2026-0038: Suspected AI-enabled intrusion into Government of Canada networks; export-permit system breached
 

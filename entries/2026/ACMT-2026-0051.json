@@ -1,0 +1,132 @@
+{
+  "id": "ACMT-2026-0051",
+  "title": "CISA: agentic offensive frameworks used in numerous incidents at US federal, state and critical-infrastructure networks",
+  "summary": "CISA said in an alert on 30 November 2026 that, as of November, it had observed and responded to numerous US incidents involving agentic offensive frameworks, LLM-driven tools that automate stages of an attack. They involved federal civilian agencies, state, local, tribal and territorial governments, and critical-infrastructure organisations. It names ARTEX, Cairn, PentAGI, HexStrike and CyberStrikeAI. CISA says the frameworks do not change attackers' techniques or the vulnerabilities they target but let them work faster and at greater scale. It gives no incident count, outcomes or attribution, and recommends less internet exposure, prompt patching, phishing-resistant MFA, least privilege, segmentation, central logging and rehearsed incident response. The Canadian Cyber Centre contributed.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion",
+    "vulnerability_discovery"
+  ],
+  "dates": {
+    "reported": "2026-11-30",
+    "activity_start": null,
+    "activity_end": "2026-11"
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": null,
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "automation",
+      "scale"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [
+      "initial-access"
+    ],
+    "attack": [
+      "T1190"
+    ],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "government",
+      "critical infrastructure"
+    ],
+    "regions": [
+      "United States"
+    ],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "unknown",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "not_applicable"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "uplift_rationale": "CISA says the frameworks add speed and scale, not new techniques or vulnerabilities.",
+    "novelty": "known_ttp_at_scale"
+  },
+  "governance_hooks": [
+    "critical_infrastructure",
+    "incident_reporting"
+  ],
+  "governance_notes": "The first US government confirmation that agentic offensive frameworks have been used against federal and critical-infrastructure networks. CISA treats them as an accelerant of known techniques and answers with baseline hygiene rather than AI-specific controls, and it publishes no incident count or outcome, which limits public measurement.",
+  "frameworks": [
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.AA",
+      "party": "defender",
+      "rationale": "CISA's response centres on phishing-resistant MFA, retiring legacy authentication and least privilege against fast automated intrusions."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.PS",
+      "party": "defender",
+      "rationale": "CISA ties the threat to known vulnerabilities in internet-facing systems and calls for less exposure and prompt patching."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "DE.CM",
+      "party": "defender",
+      "rationale": "CISA asks for centralised logging and monitoring of outbound traffic to detect automated intrusions."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "RS.MA",
+      "party": "defender",
+      "rationale": "CISA recommends rehearsed playbooks specific to agentic frameworks, with named owners for containment."
+    }
+  ],
+  "defensive_takeaways": [
+    "Shrink internet-facing exposure and patch exposed systems fast; these tools find and exploit known flaws quickly.",
+    "Adopt phishing-resistant MFA, retire legacy authentication, and apply least privilege and segmentation.",
+    "Centralise logs and rehearse response playbooks for fast, automated intrusions."
+  ],
+  "tags": [
+    "CISA",
+    "agentic offensive framework",
+    "ARTEX",
+    "Cairn",
+    "PentAGI",
+    "HexStrike",
+    "CyberStrikeAI"
+  ],
+  "sources": [
+    {
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+      "title": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+      "publisher": "CISA",
+      "published": "2026-11-30",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "government_report",
+    "admiralty": "A2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-03T18:00:31+00:00",
+    "approved_at": "2026-12-03T18:12:27+00:00",
+    "notes": "Drafted from the CISA alert, read 2026-12-03. Outcome unknown: CISA says it 'responded to' incidents but does not say whether targets were compromised. activity_end is November 2026 ('as of November'). T1190 reflects CISA's focus on exploited internet-facing vulnerabilities; no other technique is described. The FBI 'Countershift' campaign and a reported 2 Dec CISA-FBI emergency alert could not be verified on fbi.gov or cisa.gov and are left out. Not linked as related to ACMT-2026-0037: that covers Canadian activity.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-03T18:13:56+00:00"
+  }
+}

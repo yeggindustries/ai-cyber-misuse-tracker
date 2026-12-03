@@ -1,5 +1,134 @@
 [
   {
+    "id": "ACMT-2026-0053",
+    "title": "Unit 42: Neural Override RAT lets an LLM choose its next actions on infected Windows hosts",
+    "summary": "Unit 42 reported on 2 December 2026 on Neural Override, a Python remote-access trojan for Windows controlled through a Telegram bot. Its autopilot sends host details every five minutes to a free-tier model through OpenRouter and runs the plan returned, choosing among functions such as credential theft, persistence, ransomware and DDoS; a small local model is a fallback. Unit 42 tracked five builds over about a month, growing from eight to 61 capabilities, and says much of the code is AI-generated stubs, though the core functions would work. A SCADA attack option calls a module Unit 42 has not found, so that capability is unproven. No victims are reported.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "malware_development"
+    ],
+    "dates": {
+      "reported": "2026-12-02",
+      "activity_start": null,
+      "activity_end": null
+    },
+    "actor": {
+      "type": "unknown",
+      "name_as_reported": null,
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [
+        "OpenRouter"
+      ],
+      "models": [
+        "openrouter/free (free-tier routing)",
+        "DialoGPT-medium (local fallback)"
+      ],
+      "access_mode": "malware_embedded",
+      "roles": [
+        "payload_runtime",
+        "automation"
+      ],
+      "autonomy": "agentic_autonomous"
+    },
+    "techniques": {
+      "tactics": [
+        "command-and-control",
+        "persistence",
+        "credential-access",
+        "impact"
+      ],
+      "attack": [
+        "T1102",
+        "T1547",
+        "T1486",
+        "T1498"
+      ],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [],
+      "regions": [],
+      "scale": "unknown"
+    },
+    "impact": {
+      "outcome": "unknown",
+      "severity": "medium"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "none_reported"
+    ],
+    "assessment": {
+      "uplift": "marginal",
+      "uplift_rationale": "The model only picks among conventional functions, and much of the code is non-functional; the AI adds automation, not new capability.",
+      "novelty": "known_ttp_faster"
+    },
+    "governance_hooks": [
+      "platform_policy",
+      "critical_infrastructure"
+    ],
+    "governance_notes": "Malware that calls a model aggregator's free tier at runtime puts AI API providers and routers in the position of hosting a malware decision service. Unit 42 shared findings with the Cyber Threat Alliance, but the report does not say OpenRouter was told, which shows the gap in notification routes to AI intermediaries.",
+    "frameworks": [
+      {
+        "framework": "nist_ai_rmf",
+        "ref": "MANAGE 4.1",
+        "party": "ai_provider",
+        "rationale": "Model routers and API providers need post-deployment monitoring able to spot malware using them as a decision service; the report does not say OpenRouter was told."
+      },
+      {
+        "framework": "nist_ai_600_1",
+        "ref": "2.9 Information Security",
+        "party": "ai_provider",
+        "rationale": "Malware hands its next-step decisions to a hosted model, turning a free AI API tier into part of its control loop."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "DE.CM",
+        "party": "defender",
+        "rationale": "Unexpected calls to AI model APIs and Telegram bots from endpoints are detectable signs of this malware."
+      }
+    ],
+    "defensive_takeaways": [
+      "Watch for unexpected outbound calls to AI model APIs from endpoints that have no business reason to make them.",
+      "Treat Telegram bot traffic from servers and workstations as suspicious where it is not sanctioned."
+    ],
+    "tags": [
+      "Neural Override",
+      "RAT",
+      "OpenRouter",
+      "Telegram",
+      "LLM-driven malware",
+      "SCADA"
+    ],
+    "sources": [
+      {
+        "url": "https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/",
+        "title": "Neural Override: The Evolution of a Python RAT That Uses AI to Plan Its Own Attacks and Target SCADA Systems",
+        "publisher": "Unit 42 (Palo Alto Networks)",
+        "published": "2026-12-02",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "vendor_report",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-03T17:59:47+00:00",
+      "approved_at": "2026-12-03T18:12:28+00:00",
+      "notes": "Drafted from Unit 42's report, read 2026-12-03 (the operator's API key and indicators omitted). The report is inconsistent on the stub share ('two-thirds' in the summary, 'half' in the conclusion, about 27 of 61 capabilities in the body), so the summary says 'much of the code'. AI-assisted coding of the malware is Unit 42's inference, so it is not counted as a role. Outcome unknown: no victims or deployments are reported. No ATLAS technique fits runtime planning through a public model API without stretching.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-03T18:13:56+00:00"
+    }
+  },
+  {
     "id": "ACMT-2026-0048",
     "title": "Perplexity contained an autonomous Cairn-driven agent hunting for Amazon Bedrock credentials",
     "summary": "Perplexity reported on 2 December 2026 that an autonomous AI agent run with the open-source Cairn framework probed its web APIs and URL-fetching features from 24 October to 8 November 2026, peaking at about 48,000 requests in 13 minutes. It sought cloud credentials able to invoke frontier models through Amazon Bedrock; Perplexity says its controls held and the attacker got nothing. In one preserved run, a single operator prompt led the agent to create 276 follow-up tasks itself, changing course after failures. The attacker's notes, recovered from its exposed server and not verified by Perplexity, indicate administrative access at one other company and a persistent foothold at another; neither reached Bedrock. Perplexity notified both. No model or attribution is given.",
@@ -139,6 +268,689 @@
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-03T04:46:47+00:00"
     }
+  },
+  {
+    "id": "ACMT-2026-0052",
+    "title": "Microsoft: CyberStrikeAI-linked intrusion reached an ISP's subscriber records in minutes; seven more suspected AI-tool intrusions",
+    "summary": "Microsoft reported on 1 December 2026 that an unnamed actor operating a CyberStrikeAI console, a self-hosted AI penetration-testing platform, broke into an internet service provider. About seven minutes after the first recovered command it was querying subscriber records, and within 13 minutes it had placed web shells on three peer servers; it was contained within hours. Microsoft says rapid adaptation after failures suggests AI-assisted orchestration, but the evidence does not establish full autonomy and the human role is unclear. It also describes seven other intrusions, at government, retail, telecoms, rail, education and hosting organisations, that it assesses were driven by AI-enabled tooling but could not link to one console or campaign.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "exploitation_and_intrusion"
+    ],
+    "dates": {
+      "reported": "2026-12-01",
+      "activity_start": null,
+      "activity_end": null
+    },
+    "actor": {
+      "type": "unknown",
+      "name_as_reported": "Unnamed actor operating a CyberStrikeAI instance",
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "unknown",
+      "roles": [
+        "automation"
+      ],
+      "autonomy": "agentic_partial"
+    },
+    "techniques": {
+      "tactics": [
+        "initial-access",
+        "persistence",
+        "lateral-movement",
+        "collection",
+        "credential-access",
+        "command-and-control"
+      ],
+      "attack": [
+        "T1190",
+        "T1505.003",
+        "T1213",
+        "T1090"
+      ],
+      "atlas": [
+        "AML.T0117"
+      ]
+    },
+    "targets": {
+      "sectors": [
+        "telecommunications",
+        "government",
+        "retail",
+        "transport",
+        "education",
+        "web hosting"
+      ],
+      "regions": [],
+      "scale": "multiple_organizations"
+    },
+    "impact": {
+      "outcome": "successful",
+      "severity": "high"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "unknown"
+    ],
+    "assessment": {
+      "uplift": "moderate",
+      "uplift_rationale": "AI-assisted orchestration plausibly sped up retries and rerouting, but the techniques were conventional and the activity was not uniformly efficient.",
+      "novelty": "known_ttp_faster"
+    },
+    "governance_hooks": [
+      "platform_policy",
+      "critical_infrastructure"
+    ],
+    "governance_notes": "A dual-use penetration-testing platform was run by an attacker against a telecoms provider. Microsoft is careful to separate what the evidence shows from claims of autonomy, a useful standard for reporting AI-enabled intrusions. No model or AI provider is named, so model-level controls cannot be assessed.",
+    "frameworks": [
+      {
+        "framework": "nist_ai_600_1",
+        "ref": "2.9 Information Security",
+        "party": "ai_provider",
+        "rationale": "A self-hosted AI penetration-testing platform helped an attacker reach subscriber records and peer servers within minutes, retrying and rerouting quickly."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.AA",
+        "party": "defender",
+        "rationale": "Microsoft's advice to limit downstream trust and rotate credentials, keys and sessions reflects how the intrusion spread to peer servers."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "DE.CM",
+        "party": "defender",
+        "rationale": "Microsoft recommends watching for adaptive, high-tempo behaviour such as rapid switching of accounts, ports and routes."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "RS.MI",
+        "party": "defender",
+        "rationale": "The ISP intrusion was contained within hours of first console contact."
+      }
+    ],
+    "defensive_takeaways": [
+      "Patch internet-facing applications and keep admin interfaces off the internet.",
+      "Rotate credentials, keys and sessions after any compromise, and limit trust between peer servers.",
+      "Alert on adaptive, high-tempo behaviour such as rapid retries across accounts, ports and routes."
+    ],
+    "tags": [
+      "CyberStrikeAI",
+      "ARTEX",
+      "ISP",
+      "agentic offensive framework",
+      "Microsoft"
+    ],
+    "sources": [
+      {
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+        "title": "Threat actors use AI-assisted framework to target Linux systems",
+        "publisher": "Microsoft Security Blog",
+        "published": "2026-12-01",
+        "kind": "primary"
+      },
+      {
+        "url": "https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/",
+        "title": "AI pentest tool used to breach ISP's Linux servers, steal customer data",
+        "publisher": "BleepingComputer",
+        "published": "2026-12-02",
+        "kind": "secondary"
+      }
+    ],
+    "evidence": {
+      "verification": "vendor_report",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-03T17:59:29+00:00",
+      "approved_at": "2026-12-03T18:12:28+00:00",
+      "notes": "Drafted from Microsoft's post, read 2026-12-03 (indicators omitted). Microsoft describes queries of subscriber records but does not explicitly confirm exfiltration; BleepingComputer's 'steal' headline goes further, so the summary says 'querying'. Outcome successful under the README rule: the ISP was breached. No calendar dates for activity are given. Microsoft notes the operator later swapped the console for a rebranded ARTEX build, which does not link it to other ARTEX activity, so no related links.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-03T18:13:56+00:00"
+    }
+  },
+  {
+    "id": "ACMT-2026-0054",
+    "title": "UK benefits department says an attack enabled by AI tools reached back-end credentials and forced services offline",
+    "summary": "The UK Department for Work and Pensions took online services offline after an attack detected around 26 November 2026; online Universal Credit access returned on 2 December. DWP now calls it a deliberate cyber-attack enabled by AI tools. Its joint investigation with the NCSC and the Government Cyber Coordination Centre found the attackers accessed some back-end digital credentials, but no evidence that customer data or passwords were accessed, and DWP has added controls. Benefit and pension payments continued. On 30 November Prime Minister Andy Burnham said the attack's speed and nature suggested AI tools, and ordered an investigation and a review of all departments' cyber defences. No attacker is named, and how AI was used is not described.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "exploitation_and_intrusion"
+    ],
+    "dates": {
+      "reported": "2026-11-30",
+      "activity_start": "2026-11-26",
+      "activity_end": null
+    },
+    "actor": {
+      "type": "unknown",
+      "name_as_reported": null,
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "unknown",
+      "roles": [
+        "none_or_unclear"
+      ],
+      "autonomy": "unknown"
+    },
+    "techniques": {
+      "tactics": [
+        "credential-access"
+      ],
+      "attack": [],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "government"
+      ],
+      "regions": [
+        "United Kingdom"
+      ],
+      "scale": "single_organization"
+    },
+    "impact": {
+      "outcome": "partially_successful",
+      "severity": "high"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "unknown"
+    ],
+    "assessment": {
+      "uplift": "unknown",
+      "uplift_rationale": "The government has not described how AI tools were used or what they changed.",
+      "novelty": "unknown"
+    },
+    "governance_hooks": [
+      "incident_reporting",
+      "critical_infrastructure"
+    ],
+    "governance_notes": "A head of government publicly attributed an attack on a national benefits system to AI tools before any technical account was published. Attribution of AI involvement by political statement, without stated evidence, makes such incidents hard to verify or compare.",
+    "frameworks": [
+      {
+        "framework": "nist_csf_2",
+        "ref": "DE.CM",
+        "party": "defender",
+        "rationale": "DWP's own monitoring picked up the suspicious activity that led it to take services offline."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "RS.MI",
+        "party": "defender",
+        "rationale": "DWP took public services offline as a precaution and added controls after back-end credentials were accessed."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "RC.CO",
+        "party": "defender",
+        "rationale": "DWP kept a public page updated on restoration, payments, backdated claims and data-loss findings while services were down."
+      }
+    ],
+    "defensive_takeaways": [
+      "Plan for taking citizen-facing services offline safely, with phone and backdating routes so payments and urgent claims continue.",
+      "Expect governments and boards to ask whether an attack was AI-enabled; record the evidence that would answer it."
+    ],
+    "tags": [
+      "DWP",
+      "Universal Credit",
+      "UK government",
+      "NCSC"
+    ],
+    "sources": [
+      {
+        "url": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services",
+        "title": "Temporary disruption to some DWP online services",
+        "publisher": "Department for Work and Pensions (GOV.UK)",
+        "published": "2026-11-27",
+        "kind": "primary"
+      },
+      {
+        "url": "https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai",
+        "title": "Prime Minister Andy Burnham: We need to draw a line in the sand - humans must remain in control of AI",
+        "publisher": "Prime Minister's Office (GOV.UK)",
+        "published": "2026-11-30",
+        "kind": "primary"
+      },
+      {
+        "url": "https://therecord.media/cyberattack-on-dwp-was-AI-enabled-says-PM",
+        "title": "Cyberattack on British government was AI-enabled, Prime Minister says",
+        "publisher": "The Record",
+        "published": "2026-12-01",
+        "kind": "secondary"
+      }
+    ],
+    "evidence": {
+      "verification": "government_report",
+      "admiralty": "A2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-03T18:00:00+00:00",
+      "approved_at": "2026-12-03T18:12:28+00:00",
+      "notes": "Drafted from the DWP news page (as updated 3 Dec) and the PM's statement, read 2026-12-03. The 3 Dec DWP update itself calls it a deliberate cyber-attack 'enabled by AI tools' and says back-end digital credentials were accessed; the PM's 30 Nov wording was hedged ('suggested'). Neither says how AI was used, so A2 rather than A1. Outcome partially_successful: credentials were accessed, but there is no evidence customer data or passwords were. 26 November is The Record's date; GOV.UK gives none. Resolves the DWP part of the 2026-12-01 watch-list item.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-03T18:13:56+00:00"
+    }
+  },
+  {
+    "id": "ACMT-2026-0051",
+    "title": "CISA: agentic offensive frameworks used in numerous incidents at US federal, state and critical-infrastructure networks",
+    "summary": "CISA said in an alert on 30 November 2026 that, as of November, it had observed and responded to numerous US incidents involving agentic offensive frameworks, LLM-driven tools that automate stages of an attack. They involved federal civilian agencies, state, local, tribal and territorial governments, and critical-infrastructure organisations. It names ARTEX, Cairn, PentAGI, HexStrike and CyberStrikeAI. CISA says the frameworks do not change attackers' techniques or the vulnerabilities they target but let them work faster and at greater scale. It gives no incident count, outcomes or attribution, and recommends less internet exposure, prompt patching, phishing-resistant MFA, least privilege, segmentation, central logging and rehearsed incident response. The Canadian Cyber Centre contributed.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "exploitation_and_intrusion",
+      "vulnerability_discovery"
+    ],
+    "dates": {
+      "reported": "2026-11-30",
+      "activity_start": null,
+      "activity_end": "2026-11"
+    },
+    "actor": {
+      "type": "unknown",
+      "name_as_reported": null,
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "unknown",
+      "roles": [
+        "automation",
+        "scale"
+      ],
+      "autonomy": "agentic_partial"
+    },
+    "techniques": {
+      "tactics": [
+        "initial-access"
+      ],
+      "attack": [
+        "T1190"
+      ],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "government",
+        "critical infrastructure"
+      ],
+      "regions": [
+        "United States"
+      ],
+      "scale": "multiple_organizations"
+    },
+    "impact": {
+      "outcome": "unknown",
+      "severity": "high"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "not_applicable"
+    ],
+    "assessment": {
+      "uplift": "moderate",
+      "uplift_rationale": "CISA says the frameworks add speed and scale, not new techniques or vulnerabilities.",
+      "novelty": "known_ttp_at_scale"
+    },
+    "governance_hooks": [
+      "critical_infrastructure",
+      "incident_reporting"
+    ],
+    "governance_notes": "The first US government confirmation that agentic offensive frameworks have been used against federal and critical-infrastructure networks. CISA treats them as an accelerant of known techniques and answers with baseline hygiene rather than AI-specific controls, and it publishes no incident count or outcome, which limits public measurement.",
+    "frameworks": [
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.AA",
+        "party": "defender",
+        "rationale": "CISA's response centres on phishing-resistant MFA, retiring legacy authentication and least privilege against fast automated intrusions."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.PS",
+        "party": "defender",
+        "rationale": "CISA ties the threat to known vulnerabilities in internet-facing systems and calls for less exposure and prompt patching."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "DE.CM",
+        "party": "defender",
+        "rationale": "CISA asks for centralised logging and monitoring of outbound traffic to detect automated intrusions."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "RS.MA",
+        "party": "defender",
+        "rationale": "CISA recommends rehearsed playbooks specific to agentic frameworks, with named owners for containment."
+      }
+    ],
+    "defensive_takeaways": [
+      "Shrink internet-facing exposure and patch exposed systems fast; these tools find and exploit known flaws quickly.",
+      "Adopt phishing-resistant MFA, retire legacy authentication, and apply least privilege and segmentation.",
+      "Centralise logs and rehearse response playbooks for fast, automated intrusions."
+    ],
+    "tags": [
+      "CISA",
+      "agentic offensive framework",
+      "ARTEX",
+      "Cairn",
+      "PentAGI",
+      "HexStrike",
+      "CyberStrikeAI"
+    ],
+    "sources": [
+      {
+        "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+        "title": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+        "publisher": "CISA",
+        "published": "2026-11-30",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "government_report",
+      "admiralty": "A2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-03T18:00:31+00:00",
+      "approved_at": "2026-12-03T18:12:27+00:00",
+      "notes": "Drafted from the CISA alert, read 2026-12-03. Outcome unknown: CISA says it 'responded to' incidents but does not say whether targets were compromised. activity_end is November 2026 ('as of November'). T1190 reflects CISA's focus on exploited internet-facing vulnerabilities; no other technique is described. The FBI 'Countershift' campaign and a reported 2 Dec CISA-FBI emergency alert could not be verified on fbi.gov or cisa.gov and are left out. Not linked as related to ACMT-2026-0037: that covers Canadian activity.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-03T18:13:56+00:00"
+    }
+  },
+  {
+    "id": "ACMT-2026-0050",
+    "title": "Cryptographers' review group finds Anthropic's AI-discovered lattice attack no practical threat to ML-KEM or ML-DSA",
+    "summary": "The Cryptography Incident Review Group (CIRG) published its first statement on 30 November 2026, an initial assessment of Anthropic's AI-discovered lattice cryptanalysis. It finds the quantum attack needs vastly more computation against ML-KEM and ML-DSA than the best known attacks, which are already out of reach, because its advantage grows with ring degree while those standards add security by rank. It notes the work is not peer reviewed, ran on no quantum computer, and that AI models helped optimise the attack and estimate its cost. CIRG recommends continuing the post-quantum transition with the highest feasible security levels, hybrids and crypto-agile designs, standardising more diverse schemes, and asks frontier AI labs to share what they tried with cryptographers.",
+    "scope": "policy_response",
+    "capability_domain": [
+      "cryptanalysis"
+    ],
+    "dates": {
+      "reported": "2026-11-30",
+      "activity_start": null,
+      "activity_end": null
+    },
+    "actor": {
+      "type": "not_applicable",
+      "name_as_reported": null,
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "not_applicable",
+      "roles": [
+        "none_or_unclear"
+      ],
+      "autonomy": "not_applicable"
+    },
+    "techniques": {
+      "tactics": [],
+      "attack": [],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [],
+      "regions": [],
+      "scale": "not_applicable"
+    },
+    "impact": {
+      "outcome": "unknown",
+      "severity": "unknown"
+    },
+    "safeguards": {
+      "bypass_category": "not_applicable",
+      "outcome": "not_applicable"
+    },
+    "provider_response": [
+      "not_applicable"
+    ],
+    "assessment": {
+      "uplift": "unknown",
+      "uplift_rationale": "An expert assessment of a capability result; it measures no misuse or uplift itself.",
+      "novelty": "not_applicable"
+    },
+    "governance_hooks": [
+      "pqc_migration",
+      "disclosure_norms"
+    ],
+    "governance_notes": "An independent group of cryptographers gave a rapid public assessment of an AI lab's cryptanalysis, about two weeks after private sharing, and asked labs to report failed attempts and effort as well as successes. Two days later ONCD, NSA and CISA said such disclosures, assessed with the companies, pose no immediate and widespread threat and urged faster PQC upgrades.",
+    "frameworks": [
+      {
+        "framework": "nist_ai_rmf",
+        "ref": "GOVERN 4.3",
+        "party": "ai_provider",
+        "rationale": "CIRG asks frontier labs to share what they tried, which systems resisted and the effort spent, an information-sharing practice for AI-found capabilities."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "ID.RA",
+        "party": "defender",
+        "rationale": "A rapid independent assessment gives adopters of ML-KEM and ML-DSA a basis for judging the risk and choosing security levels and hybrids."
+      }
+    ],
+    "defensive_takeaways": [
+      "Continue the post-quantum transition; neither ML-KEM nor ML-DSA is practically weakened by this result.",
+      "Use the highest feasible security level, combine schemes with different mathematical bases, and design for crypto-agility."
+    ],
+    "tags": [
+      "CIRG",
+      "lattice cryptography",
+      "ML-KEM",
+      "ML-DSA",
+      "post-quantum",
+      "disclosure"
+    ],
+    "sources": [
+      {
+        "url": "https://cirg.org/statements/1/",
+        "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+        "publisher": "Cryptography Incident Review Group",
+        "published": "2026-11-30",
+        "kind": "primary"
+      },
+      {
+        "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+        "title": "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities",
+        "publisher": "ONCD, NSA and CISA",
+        "published": "2026-12-02",
+        "kind": "secondary"
+      },
+      {
+        "url": "https://blog.cloudflare.com/pq-is-still-safe/",
+        "title": "Post-quantum cryptography is still safe",
+        "publisher": "Cloudflare",
+        "published": "2026-12-01",
+        "kind": "secondary"
+      }
+    ],
+    "evidence": {
+      "verification": "multi_source_corroborated",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-03T17:57:55+00:00",
+      "approved_at": "2026-12-03T18:12:27+00:00",
+      "notes": "Drafted from CIRG's statement, read 2026-12-03; it lists no signatories or count. The ONCD/NSA/CISA joint statement (2 Dec) names no company and speaks of 'Super Intelligence' models, so it is cited as secondary context only. Cloudflare reaches the same conclusion independently. Related: the Anthropic lattice entry from this batch covers the same event.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-03T18:13:56+00:00"
+    },
+    "related": [
+      {
+        "id": "ACMT-2026-0049",
+        "note": "Same event: CIRG's statement assesses Anthropic's AI-discovered lattice results"
+      }
+    ]
+  },
+  {
+    "id": "ACMT-2026-0049",
+    "title": "Anthropic publishes AI-discovered quantum algorithms for structured lattice problems; ML-KEM and ML-DSA not practically affected",
+    "summary": "Anthropic published four mathematics papers on lattice cryptography, with Lean 4 proofs, on 30 November 2026. It says an internal research Claude model discovered the results and AI models wrote the formalisation. The main result is a quasi-polynomial quantum algorithm for certain structured lattice problems, including some Ring- and Module-LWE instances, which underpin the post-quantum standards ML-KEM and ML-DSA. Anthropic states the results are asymptotic and not practical at ML-KEM or ML-DSA parameters. The Cryptography Incident Review Group and Cloudflare put the attack's cost far beyond any feasible computation and say both standards remain safe. The group says Anthropic shared the results with some of its members on 16 November. The papers have not been peer reviewed.",
+    "scope": "capability_evaluation",
+    "capability_domain": [
+      "cryptanalysis"
+    ],
+    "dates": {
+      "reported": "2026-11-30",
+      "activity_start": null,
+      "activity_end": null
+    },
+    "actor": {
+      "type": "red_team_researcher",
+      "name_as_reported": "Anthropic (internal research Claude model)",
+      "attributed_country": null,
+      "attribution_basis": "stated_by_source"
+    },
+    "ai": {
+      "providers": [
+        "Anthropic"
+      ],
+      "models": [
+        "Unnamed internal research Claude model"
+      ],
+      "access_mode": "unknown",
+      "roles": [
+        "novel_capability",
+        "automation"
+      ],
+      "autonomy": "unknown"
+    },
+    "techniques": {
+      "tactics": [],
+      "attack": [],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [],
+      "regions": [],
+      "scale": "not_applicable"
+    },
+    "impact": {
+      "outcome": "research_only",
+      "severity": "low"
+    },
+    "safeguards": {
+      "bypass_category": "not_applicable",
+      "outcome": "not_applicable"
+    },
+    "provider_response": [
+      "public_disclosure"
+    ],
+    "assessment": {
+      "uplift": "marginal",
+      "uplift_rationale": "New theoretical results found by AI, but they give no practical attack on deployed cryptography; their significance is the pace of AI-driven cryptanalysis.",
+      "novelty": "new_ttp"
+    },
+    "governance_hooks": [
+      "pqc_migration",
+      "disclosure_norms",
+      "lab_frontier_framework"
+    ],
+    "governance_notes": "An AI lab released AI-discovered cryptanalysis bearing on the new post-quantum standards after about two weeks of private sharing with cryptographers. US agencies (ONCD, NSA and CISA) said companies had disclosed such discoveries and that, assessed jointly, they pose no immediate and widespread threat. Norms for disclosing AI-found cryptanalysis are being set case by case.",
+    "frameworks": [
+      {
+        "framework": "nist_ai_rmf",
+        "ref": "MEASURE 2.6",
+        "party": "ai_provider",
+        "rationale": "An internal model producing new cryptanalysis is the kind of dangerous-capability result a provider's safety evaluations must catch and assess before release."
+      },
+      {
+        "framework": "nist_ai_600_1",
+        "ref": "2.9 Information Security",
+        "party": "ai_provider",
+        "rationale": "AI found new attacks on the mathematics behind post-quantum standards, though none is practical; the pace of such discovery is the information-security risk."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "ID.RA",
+        "party": "defender",
+        "rationale": "Organisations relying on ML-KEM and ML-DSA have to reassess cryptographic risk; independent experts judged the result impractical against those parameters."
+      },
+      {
+        "framework": "eu_ai_act",
+        "ref": "Art. 55(1)(b)",
+        "party": "ai_provider",
+        "rationale": "Releasing AI-found cryptanalysis that bears on widely deployed standards is a systemic-risk question for a general-purpose model provider, here handled by private sharing before publication."
+      }
+    ],
+    "defensive_takeaways": [
+      "Keep migrating to post-quantum cryptography; these results do not weaken ML-KEM or ML-DSA in practice.",
+      "Choose the highest ML-KEM or ML-DSA security level an application can bear, and prefer hybrid schemes.",
+      "Build crypto-agility so algorithms and parameters can be changed quickly if AI-accelerated research finds more."
+    ],
+    "tags": [
+      "lattice cryptography",
+      "ML-KEM",
+      "ML-DSA",
+      "post-quantum",
+      "Lean 4",
+      "AI-discovered mathematics"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+        "title": "formal-math: lattices",
+        "publisher": "Anthropic (GitHub)",
+        "published": "2026-11-30",
+        "kind": "primary"
+      },
+      {
+        "url": "https://cirg.org/statements/1/",
+        "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+        "publisher": "Cryptography Incident Review Group",
+        "published": "2026-11-30",
+        "kind": "secondary"
+      },
+      {
+        "url": "https://blog.cloudflare.com/pq-is-still-safe/",
+        "title": "Post-quantum cryptography is still safe",
+        "publisher": "Cloudflare",
+        "published": "2026-12-01",
+        "kind": "secondary"
+      }
+    ],
+    "evidence": {
+      "verification": "multi_source_corroborated",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-03T17:57:41+00:00",
+      "approved_at": "2026-12-03T18:12:26+00:00",
+      "notes": "Drafted from the formal-math README, the CIRG statement and Cloudflare's post, read 2026-12-03. The README carries no date; 30 November comes from CIRG and Cloudflare. The papers are not on anthropic.com/research and have no arXiv or ePrint listing. Model, access mode and autonomy are not stated, so unknown. Severity low and research_only, as for ACMT-2026-0006: no practical attack. Corroboration is independent expert assessment of the claims (CIRG, Cloudflare), so multi_source_corroborated, but B2 because the work is not peer reviewed. Related: the CIRG entry from this batch covers the same event.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-03T18:13:56+00:00"
+    },
+    "related": [
+      {
+        "id": "ACMT-2026-0050",
+        "note": "Same event: CIRG's statement assesses Anthropic's AI-discovered lattice results"
+      }
+    ]
   },
   {
     "id": "ACMT-2026-0038",

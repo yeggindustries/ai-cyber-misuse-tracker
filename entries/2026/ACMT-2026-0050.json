@@ -1,0 +1,127 @@
+{
+  "id": "ACMT-2026-0050",
+  "title": "Cryptographers' review group finds Anthropic's AI-discovered lattice attack no practical threat to ML-KEM or ML-DSA",
+  "summary": "The Cryptography Incident Review Group (CIRG) published its first statement on 30 November 2026, an initial assessment of Anthropic's AI-discovered lattice cryptanalysis. It finds the quantum attack needs vastly more computation against ML-KEM and ML-DSA than the best known attacks, which are already out of reach, because its advantage grows with ring degree while those standards add security by rank. It notes the work is not peer reviewed, ran on no quantum computer, and that AI models helped optimise the attack and estimate its cost. CIRG recommends continuing the post-quantum transition with the highest feasible security levels, hybrids and crypto-agile designs, standardising more diverse schemes, and asks frontier AI labs to share what they tried with cryptographers.",
+  "scope": "policy_response",
+  "capability_domain": [
+    "cryptanalysis"
+  ],
+  "dates": {
+    "reported": "2026-11-30",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "not_applicable",
+    "name_as_reported": null,
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "not_applicable",
+    "roles": [
+      "none_or_unclear"
+    ],
+    "autonomy": "not_applicable"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [],
+    "regions": [],
+    "scale": "not_applicable"
+  },
+  "impact": {
+    "outcome": "unknown",
+    "severity": "unknown"
+  },
+  "safeguards": {
+    "bypass_category": "not_applicable",
+    "outcome": "not_applicable"
+  },
+  "provider_response": [
+    "not_applicable"
+  ],
+  "assessment": {
+    "uplift": "unknown",
+    "uplift_rationale": "An expert assessment of a capability result; it measures no misuse or uplift itself.",
+    "novelty": "not_applicable"
+  },
+  "governance_hooks": [
+    "pqc_migration",
+    "disclosure_norms"
+  ],
+  "governance_notes": "An independent group of cryptographers gave a rapid public assessment of an AI lab's cryptanalysis, about two weeks after private sharing, and asked labs to report failed attempts and effort as well as successes. Two days later ONCD, NSA and CISA said such disclosures, assessed with the companies, pose no immediate and widespread threat and urged faster PQC upgrades.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "GOVERN 4.3",
+      "party": "ai_provider",
+      "rationale": "CIRG asks frontier labs to share what they tried, which systems resisted and the effort spent, an information-sharing practice for AI-found capabilities."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "ID.RA",
+      "party": "defender",
+      "rationale": "A rapid independent assessment gives adopters of ML-KEM and ML-DSA a basis for judging the risk and choosing security levels and hybrids."
+    }
+  ],
+  "defensive_takeaways": [
+    "Continue the post-quantum transition; neither ML-KEM nor ML-DSA is practically weakened by this result.",
+    "Use the highest feasible security level, combine schemes with different mathematical bases, and design for crypto-agility."
+  ],
+  "tags": [
+    "CIRG",
+    "lattice cryptography",
+    "ML-KEM",
+    "ML-DSA",
+    "post-quantum",
+    "disclosure"
+  ],
+  "sources": [
+    {
+      "url": "https://cirg.org/statements/1/",
+      "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+      "publisher": "Cryptography Incident Review Group",
+      "published": "2026-11-30",
+      "kind": "primary"
+    },
+    {
+      "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+      "title": "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities",
+      "publisher": "ONCD, NSA and CISA",
+      "published": "2026-12-02",
+      "kind": "secondary"
+    },
+    {
+      "url": "https://blog.cloudflare.com/pq-is-still-safe/",
+      "title": "Post-quantum cryptography is still safe",
+      "publisher": "Cloudflare",
+      "published": "2026-12-01",
+      "kind": "secondary"
+    }
+  ],
+  "evidence": {
+    "verification": "multi_source_corroborated",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-03T17:57:55+00:00",
+    "approved_at": "2026-12-03T18:12:27+00:00",
+    "notes": "Drafted from CIRG's statement, read 2026-12-03; it lists no signatories or count. The ONCD/NSA/CISA joint statement (2 Dec) names no company and speaks of 'Super Intelligence' models, so it is cited as secondary context only. Cloudflare reaches the same conclusion independently. Related: the Anthropic lattice entry from this batch covers the same event.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-03T18:13:56+00:00"
+  },
+  "related": [
+    {
+      "id": "ACMT-2026-0049",
+      "note": "Same event: CIRG's statement assesses Anthropic's AI-discovered lattice results"
+    }
+  ]
+}

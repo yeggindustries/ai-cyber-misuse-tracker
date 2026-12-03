@@ -1,0 +1,129 @@
+{
+  "id": "ACMT-2026-0053",
+  "title": "Unit 42: Neural Override RAT lets an LLM choose its next actions on infected Windows hosts",
+  "summary": "Unit 42 reported on 2 December 2026 on Neural Override, a Python remote-access trojan for Windows controlled through a Telegram bot. Its autopilot sends host details every five minutes to a free-tier model through OpenRouter and runs the plan returned, choosing among functions such as credential theft, persistence, ransomware and DDoS; a small local model is a fallback. Unit 42 tracked five builds over about a month, growing from eight to 61 capabilities, and says much of the code is AI-generated stubs, though the core functions would work. A SCADA attack option calls a module Unit 42 has not found, so that capability is unproven. No victims are reported.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "malware_development"
+  ],
+  "dates": {
+    "reported": "2026-12-02",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": null,
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [
+      "OpenRouter"
+    ],
+    "models": [
+      "openrouter/free (free-tier routing)",
+      "DialoGPT-medium (local fallback)"
+    ],
+    "access_mode": "malware_embedded",
+    "roles": [
+      "payload_runtime",
+      "automation"
+    ],
+    "autonomy": "agentic_autonomous"
+  },
+  "techniques": {
+    "tactics": [
+      "command-and-control",
+      "persistence",
+      "credential-access",
+      "impact"
+    ],
+    "attack": [
+      "T1102",
+      "T1547",
+      "T1486",
+      "T1498"
+    ],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [],
+    "regions": [],
+    "scale": "unknown"
+  },
+  "impact": {
+    "outcome": "unknown",
+    "severity": "medium"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "none_reported"
+  ],
+  "assessment": {
+    "uplift": "marginal",
+    "uplift_rationale": "The model only picks among conventional functions, and much of the code is non-functional; the AI adds automation, not new capability.",
+    "novelty": "known_ttp_faster"
+  },
+  "governance_hooks": [
+    "platform_policy",
+    "critical_infrastructure"
+  ],
+  "governance_notes": "Malware that calls a model aggregator's free tier at runtime puts AI API providers and routers in the position of hosting a malware decision service. Unit 42 shared findings with the Cyber Threat Alliance, but the report does not say OpenRouter was told, which shows the gap in notification routes to AI intermediaries.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MANAGE 4.1",
+      "party": "ai_provider",
+      "rationale": "Model routers and API providers need post-deployment monitoring able to spot malware using them as a decision service; the report does not say OpenRouter was told."
+    },
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.9 Information Security",
+      "party": "ai_provider",
+      "rationale": "Malware hands its next-step decisions to a hosted model, turning a free AI API tier into part of its control loop."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "DE.CM",
+      "party": "defender",
+      "rationale": "Unexpected calls to AI model APIs and Telegram bots from endpoints are detectable signs of this malware."
+    }
+  ],
+  "defensive_takeaways": [
+    "Watch for unexpected outbound calls to AI model APIs from endpoints that have no business reason to make them.",
+    "Treat Telegram bot traffic from servers and workstations as suspicious where it is not sanctioned."
+  ],
+  "tags": [
+    "Neural Override",
+    "RAT",
+    "OpenRouter",
+    "Telegram",
+    "LLM-driven malware",
+    "SCADA"
+  ],
+  "sources": [
+    {
+      "url": "https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/",
+      "title": "Neural Override: The Evolution of a Python RAT That Uses AI to Plan Its Own Attacks and Target SCADA Systems",
+      "publisher": "Unit 42 (Palo Alto Networks)",
+      "published": "2026-12-02",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-03T17:59:47+00:00",
+    "approved_at": "2026-12-03T18:12:28+00:00",
+    "notes": "Drafted from Unit 42's report, read 2026-12-03 (the operator's API key and indicators omitted). The report is inconsistent on the stub share ('two-thirds' in the summary, 'half' in the conclusion, about 27 of 61 capabilities in the body), so the summary says 'much of the code'. AI-assisted coding of the malware is Unit 42's inference, so it is not counted as a role. Outcome unknown: no victims or deployments are reported. No ATLAS technique fits runtime planning through a public model API without stretching.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-03T18:13:56+00:00"
+  }
+}
