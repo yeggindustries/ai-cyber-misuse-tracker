@@ -6,7 +6,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
-| ACMT-2026-0056 | 2026-12-02 | [NSA tells national security system operators to speed up post-quantum migration after frontier AI companies disclose cryptographic discoveries](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation) | policy response | cryptanalysis | not applicable | none or unclear | not applicable | unknown | A1 government report |
+| ACMT-2026-0056 | 2026-12-02 | [NSA tells national security system operators to speed up post-quantum migration after frontier 'SI' companies disclose cryptographic discoveries](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation) | policy response | cryptanalysis | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0053 | 2026-12-02 | [Unit 42: Neural Override RAT lets an LLM choose its next actions on infected Windows hosts](https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/) | ai enabled offense | malware development | unknown | payload runtime, automation | agentic autonomous | medium | B2 vendor report |
 | ACMT-2026-0048 | 2026-12-02 | [Perplexity contained an autonomous Cairn-driven agent hunting for Amazon Bedrock credentials](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) | ai enabled offense | vulnerability discovery, exploitation and intrusion | unknown | automation, scale, research and reconnaissance | agentic autonomous | medium | B2 vendor report |
 | ACMT-2026-0052 | 2026-12-01 | [Microsoft: CyberStrikeAI-linked intrusion reached an ISP's subscriber records in minutes; seven more suspected AI-tool intrusions](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/) | ai enabled offense | exploitation and intrusion | unknown | automation | agentic partial | high | B2 vendor report |
@@ -71,13 +71,13 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 
 ## Entry details
 
-### ACMT-2026-0056: NSA tells national security system operators to speed up post-quantum migration after frontier AI companies disclose cryptographic discoveries
+### ACMT-2026-0056: NSA tells national security system operators to speed up post-quantum migration after frontier 'SI' companies disclose cryptographic discoveries
 
 On 2 December 2026 the NSA told owners, operators and vendors of US National Security Systems to immediately accelerate the move to post-quantum cryptography. It says frontier 'SI' companies responsibly disclosed recent discoveries affecting some cryptography currently in use, which, with quantum computing, it calls a significant threat. It names no company, algorithm or finding. It prioritises CNSA 2.0, cryptographic inventories, quantum-resistant firmware signatures and roots of trust, acquisition requirements and crypto-agility. A same-day ONCD, NSA and CISA statement says the advances pose no immediate and widespread threat. On 3 December the UK NCSC's CTO told journalists the finding is new, valid, concerns other algorithms in use and is unrelated to Anthropic's lattice papers.
 
 Defensive takeaways: Inventory where public-key encryption, signatures and firmware validation are relied on, including devices that are hard to update.; Write post-quantum and crypto-agility requirements into acquisitions now, especially for firmware and hardware roots of trust.
 
-Governance: A government moved migration policy on the strength of AI-found cryptographic results disclosed privately by AI companies and not published. Allies were told through classified channels; the public, NIST's process and most defenders cannot see what was found, which tests how disclosure of AI-found cryptanalysis should work when results are not released.
+Governance: A government moved migration policy on the strength of cryptographic results that companies disclosed to it privately and did not publish. Allies were told through classified channels; the public, NIST's process and most defenders cannot see what was found, which tests how disclosure of such findings should work when results are not released.
 
 Frameworks: GOVERN 4.3 (ai provider); GV.SC (defender); ID.AM (defender); ID.RA (defender) · [crosswalk](FRAMEWORKS.md)
 
@@ -171,7 +171,7 @@ The Cryptography Incident Review Group \(CIRG\) published its first statement on
 
 Defensive takeaways: Continue the post-quantum transition; neither ML-KEM nor ML-DSA is practically weakened by this result.; Use the highest feasible security level, combine schemes with different mathematical bases, and design for crypto-agility.
 
-Governance: An independent group of cryptographers gave a rapid public assessment of an AI lab's cryptanalysis, about two weeks after private sharing, and asked labs to report failed attempts and effort as well as successes. Two days later ONCD, NSA and CISA reported other, undisclosed AI-found cryptographic discoveries, which the UK NCSC says are separate from Anthropic's papers.
+Governance: An independent group of cryptographers gave a rapid public assessment of an AI lab's cryptanalysis, about two weeks after private sharing, and asked labs to report failed attempts and effort as well as successes. Two days later ONCD, NSA and CISA said companies had privately disclosed other cryptographic discoveries, which the UK NCSC says are separate from Anthropic's papers.
 
 Frameworks: GOVERN 4.3 (ai provider); ID.RA (defender) · [crosswalk](FRAMEWORKS.md)
 
@@ -185,7 +185,7 @@ Anthropic published four mathematics papers on lattice cryptography, with Lean 4
 
 Defensive takeaways: Keep migrating to post-quantum cryptography; these results do not weaken ML-KEM or ML-DSA in practice.; Choose the highest ML-KEM or ML-DSA security level an application can bear, and prefer hybrid schemes.; Build crypto-agility so algorithms and parameters can be changed quickly if AI-accelerated research finds more.
 
-Governance: An AI lab released AI-discovered cryptanalysis bearing on the new post-quantum standards after about two weeks of private sharing with cryptographers. Two days later US agencies \(ONCD, NSA and CISA\) said AI companies had privately disclosed discoveries affecting cryptography in use; the UK NCSC says that finding is separate from these papers. Norms for disclosing AI-found cryptanalysis are being set case by case.
+Governance: An AI lab released AI-discovered cryptanalysis bearing on the new post-quantum standards after about two weeks of private sharing with cryptographers. Two days later US agencies \(ONCD, NSA and CISA\) said companies had privately disclosed discoveries affecting cryptography in use; the UK NCSC says that finding is separate from these papers. Norms for disclosing AI-found cryptanalysis are being set case by case.
 
 Frameworks: MEASURE 2.6 (ai provider); 2\.9 Information Security (ai provider); ID.RA (defender) · [crosswalk](FRAMEWORKS.md)
 
