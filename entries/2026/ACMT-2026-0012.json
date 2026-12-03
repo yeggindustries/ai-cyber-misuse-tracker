@@ -1,7 +1,7 @@
 {
   "id": "ACMT-2026-0012",
   "title": "The AI Threat Horizon: Why Speed, Edge AI and Baselines Are Our Best Defense (Unit 42)",
-  "summary": "Palo Alto Networks' Unit 42 wrote on 25 November 2026 that it has observed attackers using AI agents that issue context-aware commands with real-time decision-making. In one campaign, a persistent threat actor using AI generated 117 unique scripts in several languages and ran more than 8,000 unique commands in 12 days, where human attackers typically run dozens of commands with a few scripts over a similar period. In another intrusion that began with human operators and switched to an AI agent, the gap between commands fell from about 24 seconds, with typos and repeated checks, to a median of 1.4 seconds with no syntax errors. Unit 42 says every attack it observed triggered alerts, and argues that detection and response times must fall to minutes. The post is short, gives no attribution or victim detail, and promotes the vendor's products.",
+  "summary": "Palo Alto Networks' Unit 42 wrote on 25 November 2026 that it has seen attackers' AI agents issue context-aware commands with real-time decision-making. In one campaign, an AI-assisted persistent actor generated 117 unique scripts in several languages and ran over 8,000 unique commands in 12 days, where humans typically run dozens of commands with a few scripts. In another intrusion that switched from human operators to an AI agent, the gap between commands fell from about 24 seconds, with typos and repeated checks, to a median 1.4 seconds with no syntax errors. Unit 42 says every observed attack triggered alerts and argues response times must fall to minutes. The short post gives no attribution or victim detail and is promotional.",
   "scope": "ai_enabled_offense",
   "capability_domain": [
     "exploitation_and_intrusion"
@@ -105,7 +105,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T05:24:24+00:00",
     "approved_at": "2026-11-30T17:23:22+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass.",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed).",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }

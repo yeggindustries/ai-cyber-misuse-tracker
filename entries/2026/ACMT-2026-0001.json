@@ -1,7 +1,7 @@
 {
   "id": "ACMT-2026-0001",
   "title": "FBI Threat Overview of ARTEX Autonomous Penetration Testing Framework",
-  "summary": "In November 2026, the FBI issued a threat overview regarding 'ARTEX,' an open-source, LLM-driven agentic platform weaponized by various malicious actors to automate multi-phase cyber intrusions at machine speed. The framework translates natural language goals into machine commands executed by specialized AI agents, allowing for rapid reconnaissance, exploitation, and data exfiltration with minimal human intervention. Since August 2026, ARTEX has been used in campaigns against global industries including financial services, government, defense, and healthcare. Notable incidents include a financially motivated attack on South Korean financial institutions and an AI-driven nation-state campaign targeting ConnectWise Cloud Backup customers to compromise downstream tenants. The FBI noted that the framework significantly reduces the time required to chain attack techniques, sometimes progressing from initial targeting to privileged access in under three hours. Following reports of abuse, the original developer removed the repository from GitHub in October 2026, but the tool remains widely available through community forks and a commercial version (ARTEX PRO).",
+  "summary": "In November 2026 the FBI issued a threat overview of ARTEX, an open-source, LLM-driven agentic platform that malicious actors use to automate multi-phase intrusions at machine speed. Its specialised AI agents turn natural-language goals into commands, enabling rapid reconnaissance, exploitation and exfiltration with little human input. Since August 2026 it has been used against industries including financial services, government, defence and healthcare, notably a financially motivated attack on South Korean financial institutions and a nation-state campaign against ConnectWise Cloud Backup customers to compromise downstream tenants. The FBI says it can go from targeting to privileged access in under three hours. The developer removed the GitHub repository in October 2026, but community forks and a commercial version (ARTEX PRO) remain available.",
   "scope": "ai_enabled_offense",
   "capability_domain": [
     "vulnerability_discovery",
@@ -219,7 +219,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T04:56:55+00:00",
     "approved_at": "2026-11-30T05:09:14+00:00",
-    "notes": "Primary source: FBI FLASH-20261113-001 (TLP:CLEAR). ATT&CK IDs from the FLASH's technique table. Hooks open_weights_policy and export_controls added 2026-11-30. Actor type changed from unknown to cybercriminal 2026-11-30. Missing source dates and titles filled in 2026-12-02 from the source pages. Related entries linked 2026-12-02.",
+    "notes": "Primary source: FBI FLASH-20261113-001 (TLP:CLEAR). ATT&CK IDs from the FLASH's technique table. Hooks open_weights_policy and export_controls added 2026-11-30. Actor type changed from unknown to cybercriminal 2026-11-30. Missing source dates and titles filled in 2026-12-02 from the source pages. Related entries linked 2026-12-02. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed).",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }

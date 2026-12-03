@@ -1,7 +1,7 @@
 {
   "id": "ACMT-2025-0004",
   "title": "GTIG AI Threat Tracker: Advances in Threat Actor Usage of AI Tools",
-  "summary": "Google Threat Intelligence Group (GTIG) identified a shift where adversaries are deploying novel AI-enabled malware that dynamically alters behavior during execution. Key findings include the discovery of malware families like PROMPTFLUX, which uses the Gemini API to rewrite its own source code for obfuscation, and PROMPTSTEAL, used by the Russian government-backed actor APT28 (FROZENLAKE) against Ukraine, which queries an LLM to generate commands for data mining. Additionally, the report details how state-sponsored actors from North Korea, Iran, and China have used Gemini to conduct reconnaissance, create phishing lures in multiple languages, and develop custom malware. Actors also employed social engineering pretexts, such as posing as students or CTF participants, to bypass AI safety guardrails. Google responded by disabling associated accounts and improving model safeguards.",
+  "summary": "Google Threat Intelligence Group (GTIG) reported a shift to novel AI-enabled malware that alters its behaviour during execution. PROMPTFLUX uses the Gemini API to rewrite its own source code for obfuscation; PROMPTSTEAL, used by the Russian government-backed actor APT28 (FROZENLAKE) against Ukraine, queries an LLM to generate commands for data mining. State-sponsored actors from North Korea, Iran and China used Gemini for reconnaissance, phishing lures in multiple languages and custom malware development. Actors also used social-engineering pretexts, such as posing as students or CTF participants, to bypass AI safety guardrails. Google disabled the associated accounts and improved model safeguards.",
   "scope": "ai_enabled_offense",
   "dates": {
     "reported": "2025-11-05",
@@ -149,7 +149,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-28T06:09:10+00:00",
     "approved_at": "2026-11-30T05:21:24+00:00",
-    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged.",
+    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed).",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
   }

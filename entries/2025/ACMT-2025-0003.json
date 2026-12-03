@@ -1,7 +1,7 @@
 {
   "id": "ACMT-2025-0003",
   "title": "Adversarial Misuse of Generative AI by Government-Backed Actors",
-  "summary": "Google Threat Intelligence Group (GTIG) analyzed the use of Google's Gemini AI by government-backed threat actors from various countries, including Iran, China, North Korea, and Russia. The analysis revealed that these actors used the AI to perform common tasks such as research, troubleshooting code, and content generation for phishing campaigns. Specifically, Iranian actors were the most active, using the AI for reconnaissance on defense organizations, vulnerability research, and creating localized content. Chinese actors used it for scripting and development to potentially enable lateral movement and privilege escalation. North Korean actors used it for reconnaissance and even to draft cover letters for clandestine IT work. While the actors attempted to use publicly available jailbreak prompts to bypass safety controls, these attempts were largely unsuccessful as Gemini's safety measures restricted the generation of explicitly malicious content.",
+  "summary": "Google Threat Intelligence Group (GTIG) analysed how government-backed actors from Iran, China, North Korea and Russia used Gemini. They mostly used it for common tasks: research, troubleshooting code and writing phishing content. Iranian actors were the most active, using it for reconnaissance on defence organisations, vulnerability research and localised content. Chinese actors used it for scripting and development that could support lateral movement and privilege escalation. North Korean actors used it for reconnaissance and to draft cover letters for clandestine IT work. Attempts to bypass safety controls with publicly available jailbreak prompts were largely unsuccessful, as Gemini's safety measures restricted explicitly malicious content.",
   "scope": "ai_enabled_offense",
   "dates": {
     "reported": "2025-01-29",
@@ -152,7 +152,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-28T06:08:57+00:00",
     "approved_at": "2026-11-30T05:21:24+00:00",
-    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged.",
+    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed).",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
   }

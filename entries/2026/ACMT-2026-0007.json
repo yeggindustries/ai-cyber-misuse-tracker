@@ -1,7 +1,7 @@
 {
   "id": "ACMT-2026-0007",
   "title": "Chinese-nexus actor's Cairn AI agents found and exploited a zero-day on their own (Amazon Threat Intelligence)",
-  "summary": "Amazon Threat Intelligence reported on 20 November 2026 that a Chinese-nexus actor (moderate confidence) used Cairn, an open-source autonomous AI penetration-testing framework, against universities in East Asia over about 48 hours from 8 September 2026. Given only a goal such as \"obtain shell access\", the agents planned and adapted on their own. Against one target they discovered a previously unknown flaw in MONAI Label, an open-source medical imaging AI application, and within about 11 minutes could write files to the server, later gaining root access. Other operations ran for up to 16 hours without success. The actor appears to have used the flaw to reach a second university network. Amazon found the activity through the operator's unsecured Cairn server, notified the maintainers, who released a fix and advisory, and alerted victims through a government partner.",
+  "summary": "Amazon Threat Intelligence reported on 20 November 2026 that a Chinese-nexus actor (moderate confidence) used Cairn, an open-source autonomous AI penetration-testing framework, against East Asian universities over about 48 hours from 8 September 2026. Given only a goal, the agents planned and adapted on their own. Against one target they discovered a new flaw in MONAI Label, an open-source medical imaging AI application, could write files to the server within about 11 minutes, and later gained root. Other operations ran up to 16 hours without success. The actor appears to have used the flaw to reach a second university. Amazon found the operator's unsecured Cairn server, notified the maintainers, who released a fix, and alerted victims through a government partner.",
   "scope": "ai_enabled_offense",
   "capability_domain": [
     "vulnerability_discovery",
@@ -135,7 +135,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T05:44:07+00:00",
     "approved_at": "2026-11-30T17:23:22+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass. Source title cleaned 2026-12-01: removed icon labels picked up from the page's <svg> elements. Missing source dates and titles filled in 2026-12-02 from the source pages.",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass. Source title cleaned 2026-12-01: removed icon labels picked up from the page's <svg> elements. Missing source dates and titles filled in 2026-12-02 from the source pages. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed).",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }

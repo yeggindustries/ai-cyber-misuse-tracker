@@ -118,7 +118,7 @@ python -m tracker classify -n 10                      # draft at most 10 items
 ### Checks
 `python tests/run_all.py` runs every check in `tests/`, and the [Checks workflow](.github/workflows/checks.yml)
 runs the same thing on each push and pull request:
-- every published entry passes schema validation and the uplift lint (including the 120-word summary limit; entries approved before 2026-12-03 that are still over it are listed in `tracker/lint.py` until trimmed), IDs are unique, related links point to real entries and go both ways, and `docs/entries.json` matches `entries/`;
+- every published entry passes schema validation and the uplift lint (including the 120-word summary limit), IDs are unique, related links point to real entries and go both ways, and `docs/entries.json` matches `entries/`;
 - framework mappings: vocabularies, party rules, the finding-style lint, and EU AI Act application dates;
 - technique IDs: every ATT&CK and ATLAS ID in every entry is a current technique in the committed MITRE catalogs (ATT&CK Enterprise 20.1, ATLAS 2026.11), and the catalog builders parse MITRE's release formats;
 - source dates: every `sources[].published` is a YYYY, YYYY-MM or YYYY-MM-DD date, every primary source has one, and the lint flags an entry whose earliest primary source is dated after `dates.reported` or more than 30 days before it, unless `review.notes` explains it with "date gap: ...";

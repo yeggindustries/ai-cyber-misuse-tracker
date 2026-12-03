@@ -1,7 +1,7 @@
 {
   "id": "ACMT-2025-0005",
   "title": "OpenAI: Disrupting malicious uses of AI (June 2025 report)",
-  "summary": "In a June 2025 report, OpenAI detailed several instances where threat actors used its models to facilitate offensive cyber activities and covert influence operations. Key cases include a deceptive employment scheme likely linked to North Korea, where actors used AI to automate the creation of fabricated resumes at scale and generate content for recruiting contractors to gain remote access to corporate systems. Another operation, 'Sneer Review,' likely originating from China, involved using AI to bulk-generate social media comments in multiple languages (English, Chinese, Urdu) to create a false impression of organic engagement on topics like Taiwan and USAID. A third operation, 'High Five,' linked to a commercial marketing firm in the Philippines, used AI to generate thousands of partisan comments on TikTok and Facebook to influence domestic politics. Finally, 'VAGue Focus' (likely China-origin) involved using AI to create fake personas as journalists/analysts to conduct social engineering and intelligence collection against targets in the US and Europe.",
+  "summary": "OpenAI's June 2025 report described threat actors using its models for offensive cyber activity and covert influence operations. A deceptive employment scheme likely linked to North Korea used AI to create fabricated resumes at scale and recruit contractors to gain remote access to corporate systems. 'Sneer Review', likely from China, bulk-generated social media comments in English, Chinese and Urdu to fake organic engagement on topics such as Taiwan and USAID. 'High Five', linked to a commercial marketing firm in the Philippines, generated thousands of partisan comments on TikTok and Facebook to influence domestic politics. 'VAGue Focus', likely China-origin, used fake journalist and analyst personas for social engineering and intelligence collection against targets in the US and Europe.",
   "scope": "ai_enabled_offense",
   "capability_domain": [
     "social_engineering",
@@ -145,7 +145,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T05:18:50+00:00",
     "approved_at": "2026-11-30T05:21:24+00:00",
-    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass. Source date 2026-12-02: the full PDF report is dated by month only (June 2025).",
+    "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass. Source date 2026-12-02: the full PDF report is dated by month only (June 2025). Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed).",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
   }

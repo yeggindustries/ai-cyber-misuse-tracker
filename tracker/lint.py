@@ -102,15 +102,7 @@ def source_date_hits(entry):
     return []
 
 
-SUMMARY_MAX = 120
-# Entries approved before the 120-word limit was enforced (2026-12-03), still over it. They may run to
-# SUMMARY_MAX_LEGACY words until trimmed; remove an ID once its summary fits (tests/test_entries.py checks this).
-SUMMARY_MAX_LEGACY = 160
-LONG_SUMMARY_EXCEPTIONS = frozenset({
-    "ACMT-2025-0003", "ACMT-2025-0004", "ACMT-2025-0005", "ACMT-2026-0001", "ACMT-2026-0003", "ACMT-2026-0004",
-    "ACMT-2026-0005", "ACMT-2026-0007", "ACMT-2026-0008", "ACMT-2026-0009", "ACMT-2026-0012", "ACMT-2026-0013",
-    "ACMT-2026-0014", "ACMT-2026-0015", "ACMT-2026-0016", "ACMT-2026-0043", "ACMT-2026-0047",
-})
+SUMMARY_MAX = 120  # words; longer summaries drift toward technique detail
 
 
 def lint(entry):
@@ -126,7 +118,6 @@ def lint(entry):
     if entry.get("contains_operational_detail"):
         hits.append("model flagged: an accurate summary may need technique-level detail; rewrite at policy level")
     words = len((entry.get("summary") or "").split())
-    limit = SUMMARY_MAX_LEGACY if entry.get("id") in LONG_SUMMARY_EXCEPTIONS else SUMMARY_MAX
-    if words > limit:
+    if words > SUMMARY_MAX:
         hits.append(f"summary is {words} words; the limit is {SUMMARY_MAX}, which keeps it at policy level")
     return hits

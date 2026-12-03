@@ -1,7 +1,7 @@
 {
   "id": "ACMT-2026-0009",
   "title": "NCSC warns of rise in AI-enabled agentic cyber attacks",
-  "summary": "The UK National Cyber Security Centre reported on 24 November 2026 a marked rise since September in AI-assisted attacks, with organisations across multiple sectors reporting incidents in which threat actors used 'agentic offensive frameworks': red-teaming software, such as ARTEX, that lets AI models plan and run attack steps with ordinary security tools. Some incidents caused service downtime or compromised systems. The NCSC stresses that none of the weaknesses exploited are new (exposed credentials, misconfigurations, default or missing authentication, weak APIs) and that the tools give no new capability; what has changed is the speed, persistence and low cost of attacks, using cheap capable open models or illegal API resellers. It notes that today's frameworks are noisy and detectable, and advises asset management, taking services off the public internet behind authentication, patching, logging, bot challenges and API rate limits.",
+  "summary": "The UK National Cyber Security Centre reported on 24 November 2026 a marked rise since September in AI-assisted attacks, with organisations across multiple sectors reporting attackers using 'agentic offensive frameworks': red-teaming software, such as ARTEX, that lets AI models plan and run attack steps with ordinary security tools. Some incidents caused downtime or compromised systems. The NCSC stresses the weaknesses exploited are not new (exposed credentials, misconfigurations, default or missing authentication, weak APIs) and the tools give no new capability; what has changed is speed, persistence and low cost, using cheap open models or illegal API resellers. Today's frameworks are noisy and detectable. It advises asset management, putting exposed services behind authentication, patching, logging, bot challenges and API rate limits.",
   "scope": "ai_enabled_offense",
   "capability_domain": [
     "vulnerability_discovery",
@@ -126,7 +126,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T05:26:55+00:00",
     "approved_at": "2026-11-30T17:23:22+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass.",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed).",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }

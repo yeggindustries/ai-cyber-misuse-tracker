@@ -1,7 +1,7 @@
 {
   "id": "ACMT-2026-0008",
   "title": "OpenAI introduces GPT-6 Cyber for advanced vulnerability research and exploit development",
-  "summary": "OpenAI announced GPT-6 Cyber on 5 November 2026, a model trained to find and validate exploitable vulnerabilities while staying within the scope researchers set. OpenAI classifies it as Critical in cybersecurity under its Preparedness Framework, up from High for GPT-5.6 Cyber. OpenAI reports that its researchers used the model to develop working exploits for 948 Linux kernel vulnerabilities (304 critical findings were disclosed to maintainers) and to find 81 previously unknown vulnerabilities in Firefox that Mozilla classed as high severity; Mozilla has released fixes for many of them. In a separate evaluation, Dragos tested cyber-permissive OpenAI models on a mock power-plant range, where a model with little direction separated operational-technology assets from IT and found two zero-days in protection-relay engineering software. Access is limited to approved customers of OpenAI's Daybreak Red programme through the API and Codex, with IP allowlisting, cyber-specific misalignment monitoring and refined safeguards against attacks on industrial control and safety-critical systems.",
+  "summary": "OpenAI announced GPT-6 Cyber on 5 November 2026, a model trained to find and validate exploitable vulnerabilities within researcher-set scope, rated Critical in cybersecurity under its Preparedness Framework (GPT-5.6 Cyber was High). OpenAI says researchers used it to develop working exploits for 948 Linux kernel vulnerabilities (304 critical findings disclosed to maintainers) and to find 81 previously unknown Firefox vulnerabilities that Mozilla classed as high severity, many now fixed. Separately, a cyber-permissive OpenAI model, given little direction on Dragos's mock power-plant range, separated OT from IT assets and found two zero-days in protection-relay engineering software. Access is limited to approved Daybreak Red customers via the API and Codex, with IP allowlisting, misalignment monitoring and safeguards for safety-critical systems.",
   "scope": "capability_evaluation",
   "capability_domain": [
     "vulnerability_discovery",
@@ -149,7 +149,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T05:27:27+00:00",
     "approved_at": "2026-11-30T17:23:22+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass. Source added 2026-11-30: OpenAI, \"A thousand fewer paths to root\". ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11.",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass. Source added 2026-11-30: OpenAI, \"A thousand fewer paths to root\". ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed).",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
   }
