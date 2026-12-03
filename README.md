@@ -56,6 +56,19 @@ toward the outcome, as in ACMT-2026-0007, ACMT-2026-0047 and ACMT-2026-0048. Whe
 verified that evidence, the summary says so and `review.notes` explains the choice. If no source reports any target
 being breached, the outcome is `attempted` or `disrupted_before_impact`.
 
+### Ratings
+`evidence.admiralty` follows two conventions that can look odd without context:
+
+- **Self-published statements get credibility 1.** When the event is an organization's own statement or policy,
+  the rating covers the fact that the statement was made, and its own page confirms that directly. So a statement
+  with no independent corroboration can be `single_source_claim` and still rate `1`, as in ACMT-2026-0017 and
+  ACMT-2026-0050. Agreement from others with what a statement says confirms its substance, not the statement itself.
+- **Governments stating AI involvement rate `A2`; governments suspecting it rate `A3`.** When a government agency
+  says an attack involved AI, the entry is `A2` even if it describes no evidence (ACMT-2026-0002, ACMT-2026-0028,
+  ACMT-2026-0054). When it only suspects AI, the entry is `A3` (ACMT-2026-0038, ACMT-2026-0041). The rating covers
+  the attack, which the government confirms first-hand. Where the AI claim rests on the government's word alone,
+  `review.notes` says so.
+
 ### Publication policy
 This tracker records *that* something happened and *why it matters*, never *how to do it*. If the reviewer
 finds a previously unknown misuse vector, it is reported privately to the affected provider first, following
