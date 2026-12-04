@@ -190,7 +190,7 @@
       "disclosure_norms",
       "critical_infrastructure"
     ],
-    "governance_notes": "A government moved migration policy on the strength of cryptographic results that companies disclosed to it privately and did not publish. Allies were told through classified channels; the public, NIST's process and most defenders cannot see what was found, which tests how disclosure of such findings should work when results are not released.",
+    "governance_notes": "The US government moved migration policy on the strength of cryptographic results that companies disclosed to it and that have not been made public. Allies were told through classified channels; the public, NIST's process and most defenders cannot see what was found, which tests how disclosure of such findings should work when results are not released. Industry moved with it: on 3 December Cloudflare brought its own deadline for being fully post-quantum forward from 2029 to 2027, citing the joint statement alongside its own analysis of AI-accelerated research.",
     "frameworks": [
       {
         "framework": "nist_ai_rmf",
@@ -227,7 +227,8 @@
       "post-quantum",
       "national security systems",
       "NCSC",
-      "undisclosed finding"
+      "undisclosed finding",
+      "cloudflare"
     ],
     "sources": [
       {
@@ -250,6 +251,13 @@
         "publisher": "The Record",
         "published": "2026-12-03",
         "kind": "secondary"
+      },
+      {
+        "url": "https://blog.cloudflare.com/project-quantum-leap/",
+        "title": "Cloudflare will be fully post-quantum in 2027",
+        "publisher": "Cloudflare",
+        "published": "2026-12-03",
+        "kind": "secondary"
       }
     ],
     "evidence": {
@@ -260,7 +268,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-12-03T20:54:09+00:00",
       "approved_at": "2026-12-03T20:57:12+00:00",
-      "notes": "Drafted from the NSA press release (read in Chrome 2026-12-03), the ONCD/NSA/CISA joint statement (read 2026-12-03 for ACMT-2026-0050) and The Record's report of the NCSC CTO's on-record remarks of 3 December. The linked advisory 'Immediate Actions to Push Toward Post-Quantum' (media.defense.gov PDF) could not be read: 403 to the fetch tool and no text in Chrome's PDF viewer. A1 as a self-published government statement (README Ratings): the rating covers the advisory being issued; the discoveries themselves are undisclosed. NCSC's remarks are not on ncsc.gov.uk; its 1 December statement covers only Anthropic's papers. Reports that OpenAI made the discovery (FT, anonymous sources) are not used. 'SI' is the NSA's term, kept as quoted. Related to ACMT-2026-0049 and ACMT-2026-0050 as context only: per NCSC the finding is separate. Found via a ZeroHedge piece, which is not cited. Revised 2026-12-03 after review: the title and governance notes use the NSA's term, 'SI', rather than reading it as AI, since who made the finding and with what is undisclosed.",
+      "notes": "Drafted from the NSA press release (read in Chrome 2026-12-03), the ONCD/NSA/CISA joint statement (read 2026-12-03 for ACMT-2026-0050) and The Record's report of the NCSC CTO's on-record remarks of 3 December. The linked advisory 'Immediate Actions to Push Toward Post-Quantum' (media.defense.gov PDF) could not be read: 403 to the fetch tool and no text in Chrome's PDF viewer. A1 as a self-published government statement (README Ratings): the rating covers the advisory being issued; the discoveries themselves are undisclosed. NCSC's remarks are not on ncsc.gov.uk; its 1 December statement covers only Anthropic's papers. Reports that OpenAI made the discovery (FT, anonymous sources) are not used. 'SI' is the NSA's term, kept as quoted. Related to ACMT-2026-0049 and ACMT-2026-0050 as context only: per NCSC the finding is separate. Found via a ZeroHedge piece, which is not cited. Revised 2026-12-03 after review: the title and governance notes use the NSA's term, 'SI', rather than reading it as AI, since who made the finding and with what is undisclosed. Revised 2026-12-03: added Cloudflare's 3 December post, which cites the joint statement as one reason for moving its post-quantum deadline to 2027 (it names neither Anthropic nor 'SI' companies, and treats AI-accelerated research as a separate reason). Governance notes now follow the NSA's wording that companies disclosed to the US government, rather than 'privately'.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-03T20:57:46+00:00"
     }

@@ -92,11 +92,11 @@ On 2 December 2026 the NSA told owners, operators and vendors of US National Sec
 
 Defensive takeaways: Inventory where public-key encryption, signatures and firmware validation are relied on, including devices that are hard to update.; Write post-quantum and crypto-agility requirements into acquisitions now, especially for firmware and hardware roots of trust.
 
-Governance: A government moved migration policy on the strength of cryptographic results that companies disclosed to it privately and did not publish. Allies were told through classified channels; the public, NIST's process and most defenders cannot see what was found, which tests how disclosure of such findings should work when results are not released.
+Governance: The US government moved migration policy on the strength of cryptographic results that companies disclosed to it and that have not been made public. Allies were told through classified channels; the public, NIST's process and most defenders cannot see what was found, which tests how disclosure of such findings should work when results are not released. Industry moved with it: on 3 December Cloudflare brought its own deadline for being fully post-quantum forward from 2029 to 2027, citing the joint statement alongside its own analysis of AI-accelerated research.
 
 Frameworks: GOVERN 4.3 (ai provider); GV.SC (defender); ID.AM (defender); ID.RA (defender) · [crosswalk](FRAMEWORKS.md)
 
-Sources: [National Security Agency](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation), [ONCD, NSA and CISA](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities), [The Record](https://therecord.media/uk-cryptography-cyber-encryption)
+Sources: [National Security Agency](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation), [ONCD, NSA and CISA](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities), [The Record](https://therecord.media/uk-cryptography-cyber-encryption), [Cloudflare](https://blog.cloudflare.com/project-quantum-leap/)
 
 ### ACMT-2026-0053: Unit 42: Neural Override RAT lets an LLM choose its next actions on infected Windows hosts
 
