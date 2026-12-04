@@ -57,7 +57,7 @@ verified that evidence, the summary says so and `review.notes` explains the choi
 being breached, the outcome is `attempted` or `disrupted_before_impact`.
 
 ### Ratings
-`evidence.admiralty` follows two conventions that can look odd without context:
+`evidence.admiralty` follows three conventions that can look odd without context:
 
 - **Self-published statements get credibility 1.** When the event is an organization's own statement or policy,
   the rating covers the fact that the statement was made, and its own page confirms that directly. So a statement
@@ -68,6 +68,11 @@ being breached, the outcome is `attempted` or `disrupted_before_impact`.
   ACMT-2026-0054). When it only suspects AI, the entry is `A3` (ACMT-2026-0038, ACMT-2026-0041). The rating covers
   the attack, which the government confirms first-hand. Where the AI claim rests on the government's word alone,
   `review.notes` says so.
+- **Companies describing their own incidents follow the same split: stated `2`, suspected `3`.** A company that
+  says its own breach involved AI rates `B2` (ACMT-2026-0048, ACMT-2026-0055, ACMT-2026-0057); one that only suspects
+  it, or calls it a preliminary assessment, rates `B3` (ACMT-2026-0035). As with governments, the rating covers the
+  attack, which the victim confirms first-hand, and `review.notes` says when the AI claim rests on its word alone.
+  Reports by outside researchers about other organizations' incidents are rated on their own evidence.
 
 ### Publication policy
 This tracker records *that* something happened and *why it matters*, never *how to do it*. If the reviewer

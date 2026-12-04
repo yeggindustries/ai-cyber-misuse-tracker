@@ -119,13 +119,13 @@
   ],
   "evidence": {
     "verification": "single_source_claim",
-    "admiralty": "B3"
+    "admiralty": "B2"
   },
   "review": {
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-12-04T01:40:42+00:00",
     "approved_at": "2026-12-04T01:41:57+00:00",
-    "notes": "Approved 2026-12-03 after a source check against DoorDash's own notice. AI involvement is the victim's stated investigation finding with no tool, method or evidence given (B3, single_source_claim, as for ACMT-2026-0035). Global News's two access windows conflict; only the October start is recorded. Lead came from a ZeroHedge piece, which is not cited.",
+    "notes": "Approved 2026-12-03 after a source check against DoorDash's own notice. AI involvement is the victim's stated investigation finding with no tool, method or evidence given (single_source_claim). Global News's two access windows conflict; only the October start is recorded. Lead came from a ZeroHedge piece, which is not cited. Revised 2026-12-03 after review: rated B2, not B3. DoorDash states AI involvement as a finding about its own breach, which under the README's stated-versus-suspected rule rates 2, like ACMT-2026-0048 and 0055; the College Board's 'preliminary assessment' (ACMT-2026-0035) stays B3. The AI claim rests on DoorDash's word alone.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-04T01:42:17+00:00"
   }
