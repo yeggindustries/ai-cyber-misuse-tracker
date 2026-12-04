@@ -1,11 +1,12 @@
 # AI Cyber Misuse Tracker
 
-62 reviewed entries · updated 2026-12-03 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+63 reviewed entries · updated 2026-12-03 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
+| ACMT-2026-0057 | 2026-12-03 | [DoorDash says attackers used automated AI tools to reach user contact data](https://help.doordash.com/en-us/consumers/article/november-2026-security-incident) | ai enabled offense | exploitation and intrusion | unknown | automation | unknown | medium | B3 single source claim |
 | ACMT-2026-0056 | 2026-12-02 | [NSA tells national security system operators to speed up post-quantum migration after frontier 'SI' companies disclose cryptographic discoveries](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation) | policy response | cryptanalysis | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0053 | 2026-12-02 | [Unit 42: Neural Override RAT lets an LLM choose its next actions on infected Windows hosts](https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/) | ai enabled offense | malware development | unknown | payload runtime, automation | agentic autonomous | medium | B2 vendor report |
 | ACMT-2026-0048 | 2026-12-02 | [Perplexity contained an autonomous Cairn-driven agent hunting for Amazon Bedrock credentials](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) | ai enabled offense | vulnerability discovery, exploitation and intrusion | unknown | automation, scale, research and reconnaissance | agentic autonomous | medium | B2 vendor report |
@@ -70,6 +71,20 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2025-0003 | 2025-01-29 | [Adversarial Misuse of Generative AI by Government-Backed Actors](https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai) | ai enabled offense | social engineering, malware development, vulnerability discovery | state nexus | automation, scale, research and reconnaissance, deception content | advisory | unknown | B2 vendor report |
 
 ## Entry details
+
+### ACMT-2026-0057: DoorDash says attackers used automated AI tools to reach user contact data
+
+DoorDash told users on 3 December 2026 that it discovered in November that unauthorized actors had gained access to user information, and that its investigation indicates they used automated AI tools. It does not say what the tools were, how they were used or how many users were affected, and has no evidence of the attackers' identity or motive. The data was mostly contact information \(names, emails, phone numbers, delivery addresses\); DoorDash says no passwords, payment card data or full bank details were accessed. It shut off the access, patched the affected systems, notified users, contacted law enforcement and engaged an outside firm. Global News gives two conflicting access windows, both starting 22 October.
+
+Defensive takeaways: Treat a breach of customer contact data as a phishing risk: warn users which channels you will and will not use to contact them.; Tell users that a well-written message is no longer evidence that it is genuine.; When disclosing that attackers used AI, say what the evidence is, so customers and regulators can weigh the claim.
+
+Governance: A second large consumer company in a week \(after the College Board, ACMT-2026-0035\) has told users that attackers used AI tools, without saying what the tools were, how they were used, or how it knows. DoorDash states it as an investigation finding rather than a suspicion, and frames its response partly as expanding its own use of AI to find and fix vulnerabilities. With no common standard for what a victim must establish before attributing a breach to AI, such statements cannot be counted or compared, and they also tell users that scam messages using the stolen contact data may be more polished.
+
+Frameworks: ID.RA (defender); PR.PS (defender); DE.CM (defender); RS.CO (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0001, TA0009
+
+Sources: [DoorDash](https://help.doordash.com/en-us/consumers/article/november-2026-security-incident), [Global News](https://globalnews.ca/news/12178026/doordash-ai-cyberattack/)
 
 ### ACMT-2026-0056: NSA tells national security system operators to speed up post-quantum migration after frontier 'SI' companies disclose cryptographic discoveries
 

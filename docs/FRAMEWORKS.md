@@ -1,6 +1,6 @@
 # Framework crosswalk
 
-62 of 62 entries mapped · updated 2026-12-03 · [tracker](TRACKER.md) · [statistics](STATS.md)
+63 of 63 entries mapped · updated 2026-12-03 · [tracker](TRACKER.md) · [statistics](STATS.md)
 
 Each mapping is the maintainer's reading of which AI governance practice or obligation an event bears on, and for whom. It shows what the event tests or illustrates. It is not a finding that any organization breached a framework or law. Framework titles are paraphrased; ISO/IEC 42001 is mapped at control-objective level only, because its text is copyrighted. EU AI Act references are to Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
 
@@ -37,13 +37,13 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | GV.PO | Organizational cybersecurity policy is established, communicated and enforced | 1 | public authority | ACMT-2026-0036 |
 | GV.SC | Cybersecurity supply chain risk management | 2 | defender | ACMT-2026-0047, ACMT-2026-0056 |
 | ID.AM | Asset management: assets are identified and managed consistent with their importance | 1 | defender | ACMT-2026-0056 |
-| ID.RA | Risk assessment, including identifying and validating vulnerabilities and threats | 14 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0025, ACMT-2026-0029, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0046, ACMT-2026-0049, ACMT-2026-0050, ACMT-2026-0056 |
+| ID.RA | Risk assessment, including identifying and validating vulnerabilities and threats | 15 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0025, ACMT-2026-0029, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0046, ACMT-2026-0049, ACMT-2026-0050, ACMT-2026-0056, ACMT-2026-0057 |
 | PR.AA | Identity management, authentication and access control | 8 | defender | ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0055 |
 | PR.AT | Awareness and training | 2 | defender | ACMT-2026-0036, ACMT-2026-0055 |
-| PR.PS | Platform security: hardware, software and services, including patching and configuration | 12 | defender | ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0009, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0051 |
-| DE.CM | Continuous monitoring for anomalies, indicators of compromise and adverse events | 30 | defender | ACMT-2026-0001, ACMT-2026-0002, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0012, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0034, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0041, ACMT-2026-0042, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0048, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0054 |
+| PR.PS | Platform security: hardware, software and services, including patching and configuration | 13 | defender | ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0009, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0051, ACMT-2026-0057 |
+| DE.CM | Continuous monitoring for anomalies, indicators of compromise and adverse events | 31 | defender | ACMT-2026-0001, ACMT-2026-0002, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0012, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0034, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0041, ACMT-2026-0042, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0048, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0054, ACMT-2026-0057 |
 | RS.MA | Incident management | 4 | defender | ACMT-2026-0001, ACMT-2026-0012, ACMT-2026-0042, ACMT-2026-0051 |
-| RS.CO | Incident response reporting and communication with internal and external stakeholders | 7 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0031, ACMT-2026-0035, ACMT-2026-0038, ACMT-2026-0041, ACMT-2026-0048 |
+| RS.CO | Incident response reporting and communication with internal and external stakeholders | 8 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0031, ACMT-2026-0035, ACMT-2026-0038, ACMT-2026-0041, ACMT-2026-0048, ACMT-2026-0057 |
 | RS.MI | Incident mitigation: containment and eradication | 4 | defender | ACMT-2026-0019, ACMT-2026-0052, ACMT-2026-0054, ACMT-2026-0055 |
 | RC.CO | Incident recovery communication | 1 | defender | ACMT-2026-0054 |
 
@@ -72,7 +72,7 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 
 | Tactic id | Tactic | Entries |
 |---|---|---|
-| TA0001 | initial access | 22 |
+| TA0001 | initial access | 23 |
 | TA0006 | credential access | 17 |
 | TA0043 | reconnaissance | 15 |
 | TA0003 | persistence | 12 |
@@ -81,9 +81,9 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 | TA0007 | discovery | 9 |
 | TA0008 | lateral movement | 7 |
 | TA0040 | impact | 6 |
+| TA0009 | collection | 4 |
 | TA0005 | defense evasion | 4 |
 | TA0011 | command and control | 3 |
-| TA0009 | collection | 3 |
 | TA0002 | execution | 3 |
 | TA0042 | resource development | 2 |
 
@@ -93,6 +93,10 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 
 | ID | Entry | Ref | Party | Rationale |
 |---|---|---|---|---|
+| ACMT-2026-0057 | DoorDash says attackers used automated AI tools to reach user contact data | ID.RA | defender | DoorDash says attackers used automated AI tools to get in; risk assessment for internet-facing systems has to assume attackers can probe them faster and more often. |
+| ACMT-2026-0057 | DoorDash says attackers used automated AI tools to reach user contact data | PR.PS | defender | DoorDash patched the affected systems after the access; keeping exposed platforms patched is the control tested. |
+| ACMT-2026-0057 | DoorDash says attackers used automated AI tools to reach user contact data | DE.CM | defender | The access was found in November, and Global News reports it began in October; how quickly monitoring spots unauthorized access to customer data is in question. |
+| ACMT-2026-0057 | DoorDash says attackers used automated AI tools to reach user contact data | RS.CO | defender | DoorDash notified affected users, warned them about more polished scam messages, and contacted law enforcement. |
 | ACMT-2026-0056 | NSA tells national security system operators to speed up post-quantum migration after frontier 'SI' companies disclose cryptographic discoveries | GOVERN 4.3 | ai provider | Companies the NSA calls frontier 'SI' companies disclosed cryptographic discoveries privately to government; how, and with whom, such results are shared is the practice in question. |
 | ACMT-2026-0056 | NSA tells national security system operators to speed up post-quantum migration after frontier 'SI' companies disclose cryptographic discoveries | GV.SC | defender | The NSA asks for CNSA 2.0 requirements in acquisitions and for vendors' post-quantum readiness to be verified. |
 | ACMT-2026-0056 | NSA tells national security system operators to speed up post-quantum migration after frontier 'SI' companies disclose cryptographic discoveries | ID.AM | defender | The NSA's first action is an inventory of cryptographic dependencies, including public-key algorithms, signatures and firmware validation. |
