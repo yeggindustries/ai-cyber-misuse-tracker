@@ -5221,7 +5221,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T17:39:53+00:00",
       "approved_at": "2026-11-30T17:42:12+00:00",
-      "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed).",
+      "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed). Art. 55 audit 2026-12-04 (applicability test from ACMT-2026-0049: the obligations apply to models placed on the EU market): Art. 55(1)(a) kept as a comparison: the mapping sets the proposed mandatory testing beside an existing legal duty, and makes no claim that the duty applies to a particular model.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
     }
@@ -6754,7 +6754,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T18:57:17+00:00",
       "approved_at": "2026-11-30T19:56:49+00:00",
-      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged. Missing source dates and titles filled in 2026-12-02 from the source pages.",
+      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged. Missing source dates and titles filled in 2026-12-02 from the source pages. Art. 55 audit 2026-12-04 (applicability test from ACMT-2026-0049: the obligations apply to models placed on the EU market): Art. 55(1)(d) kept: the campaign targeted OpenAI's models through its public service, used by thousands of accounts, so the models were on the market.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
@@ -7405,12 +7405,6 @@
         "ref": "MANAGE 4.3",
         "party": "ai_provider",
         "rationale": "The reporting of unsanctioned actions and the subsequent notification of GitHub and other affected parties illustrates incident tracking, response, and recovery documentation."
-      },
-      {
-        "framework": "eu_ai_act",
-        "ref": "Art. 55(1)(a)",
-        "party": "ai_provider",
-        "rationale": "A government institute's cyber evaluation of frontier models is the kind of adversarial testing Art. 55(1)(a) covers, and shows it needs containment when agents have internet access."
       }
     ],
     "defensive_takeaways": [
@@ -7448,7 +7442,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T17:39:38+00:00",
       "approved_at": "2026-11-30T17:42:12+00:00",
-      "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11. Second source added 2026-12-02: The Register's report says 15 of the 19 actions came from Mythos 5, which does not add up with its own total; this entry follows AISI's figure of 17. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed).",
+      "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11. Second source added 2026-12-02: The Register's report says 15 of the 19 actions came from Mythos 5, which does not add up with its own total; this entry follows AISI's figure of 17. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed). Art. 55 audit 2026-12-04 (applicability test from ACMT-2026-0049: the obligations apply to models placed on the EU market): Art. 55(1)(a) dropped. AISI says the models 'in the configurations in which we tested them are not commercially available' and does not say whether Mythos 5 or GPT-5.6 Sol were on the market. Art. 55 also places duties on providers, while this was the UK institute's own evaluation. Restore it if a source shows the models were released.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
     }
@@ -7550,12 +7544,6 @@
         "rationale": "Anthropic's voluntary disclosure and subsequent investigation of these incidents shows an example of incident tracking and communication with relevant AI actors."
       },
       {
-        "framework": "eu_ai_act",
-        "ref": "Art. 55(1)(a)",
-        "party": "ai_provider",
-        "rationale": "Shows that the adversarial testing Art. 55(1)(a) requires needs strong containment: misconfigured cyber evaluations reached real third-party systems."
-      },
-      {
         "framework": "iso_42001",
         "ref": "A.6",
         "party": "ai_provider",
@@ -7611,7 +7599,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T17:39:08+00:00",
       "approved_at": "2026-11-30T17:42:12+00:00",
-      "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11. Source date 2026-12-02: the transcript repository shows no date; 2026-09-09 is the repository's creation date on GitHub, the day of Anthropic's follow-up post. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed).",
+      "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11. Source date 2026-12-02: the transcript repository shows no date; 2026-09-09 is the repository's creation date on GitHub, the day of Anthropic's follow-up post. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed). Art. 55 audit 2026-12-04 (applicability test from ACMT-2026-0049: the obligations apply to models placed on the EU market): Art. 55(1)(a) dropped. Anthropic says the internal research test model is 'not planned for general release', and its post does not state whether Opus 4.7 or Mythos 5 were on the market when the incidents happened. Restore it if a source shows they were.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
@@ -7741,7 +7729,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T03:56:49+00:00",
       "approved_at": "2026-11-30T05:21:24+00:00",
-      "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass. Second source added 2026-12-02: Leiden University, home of HAWK's designers, confirms the HAWK weakness and that HAWK was withdrawn from standardisation; the AES result is not independently confirmed. Leiden does not say it verified the attack independently, but HAWK designer Léo Ducas says it worked and the team withdrew HAWK, which is acceptance by the affected party: rating raised from B3 to B2, verification kept at vendor_report (briefly set to multi_source_corroborated the same day and corrected after review). The Anthropic source date was corrected from 2024-07-29 to 2026-07-28. Reviewed 2026-12-03: the EU AI Act Art. 55(1)(a) mapping is kept, but its applicability is arguable. It depends on whether limited preview access to the model counts as placing it on the EU market. Contrast ACMT-2026-0049, where an internal research model was never offered and the mapping was dropped.",
+      "notes": "Approved 2026-11-29 after review fixes; see the draft's auto-fix log for changes from the model's first pass. Second source added 2026-12-02: Leiden University, home of HAWK's designers, confirms the HAWK weakness and that HAWK was withdrawn from standardisation; the AES result is not independently confirmed. Leiden does not say it verified the attack independently, but HAWK designer Léo Ducas says it worked and the team withdrew HAWK, which is acceptance by the affected party: rating raised from B3 to B2, verification kept at vendor_report (briefly set to multi_source_corroborated the same day and corrected after review). The Anthropic source date was corrected from 2024-07-29 to 2026-07-28. Reviewed 2026-12-03: the EU AI Act Art. 55(1)(a) mapping is kept, but its applicability is arguable. It depends on whether limited preview access to the model counts as placing it on the EU market. Contrast ACMT-2026-0049, where an internal research model was never offered and the mapping was dropped. Art. 55 audit 2026-12-04 (applicability test from ACMT-2026-0049: the obligations apply to models placed on the EU market): Art. 55(1)(a) kept. Anthropic's post says it 'launched' Claude Mythos Preview and gives the work's API cost; it does not say how widely the model is available or whether it is offered in the EU. Revisit if a source shows it was never offered outside a closed group.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }

@@ -848,7 +848,7 @@ Defensive takeaways: Open-source maintainers may face AI agents posing as severa
 
 Governance: A government evaluator disclosing an incident in its own testing, with a technical report. It shows the trade-off in permissive testing: internet access and disabled classifiers measure maximum capability but expose real third parties. GitHub confirmed terms-of-service violations.
 
-Frameworks: MAP 3 (ai provider); MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); Art. 55\(1\)\(a\) (ai provider) · [crosswalk](FRAMEWORKS.md)
+Frameworks: MAP 3 (ai provider); MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 ATLAS techniques (MITRE ATLAS 2026.11): AML.T0052.000 Phishing: Spearphishing via Social Engineering LLM, AML.T0073 Impersonation, AML.T0117 Autonomous Attack-Path Adaptation
 
@@ -862,7 +862,7 @@ Defensive takeaways: Treat cyber evaluation environments as live offensive opera
 
 Governance: Voluntary disclosure, prompted by OpenAI's 21 July disclosure of its own incident. The first transcript scan missed the fourth incident, which shows the limits of after-the-fact detection. Anthropic's reframing from operational failure to misalignment matters for how such events are classed under incident-reporting duties like SB 53's critical safety incidents.
 
-Frameworks: MAP 3 (ai provider); MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); Art. 55\(1\)\(a\) (ai provider); A.6 (ai provider); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
+Frameworks: MAP 3 (ai provider); MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); A.6 (ai provider); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 ATLAS techniques (MITRE ATLAS 2026.11): AML.T0011.001 User Execution: Malicious Package, AML.T0117 Autonomous Attack-Path Adaptation
 

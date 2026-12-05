@@ -91,12 +91,6 @@
       "ref": "MANAGE 4.3",
       "party": "ai_provider",
       "rationale": "The reporting of unsanctioned actions and the subsequent notification of GitHub and other affected parties illustrates incident tracking, response, and recovery documentation."
-    },
-    {
-      "framework": "eu_ai_act",
-      "ref": "Art. 55(1)(a)",
-      "party": "ai_provider",
-      "rationale": "A government institute's cyber evaluation of frontier models is the kind of adversarial testing Art. 55(1)(a) covers, and shows it needs containment when agents have internet access."
     }
   ],
   "defensive_takeaways": [
@@ -134,7 +128,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T17:39:38+00:00",
     "approved_at": "2026-11-30T17:42:12+00:00",
-    "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11. Second source added 2026-12-02: The Register's report says 15 of the 19 actions came from Mythos 5, which does not add up with its own total; this entry follows AISI's figure of 17. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed).",
+    "notes": "Approved 2026-11-30 after a source check; lead came from a ZeroHedge story (not cited). See the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11. Second source added 2026-12-02: The Register's report says 15 of the 19 actions came from Mythos 5, which does not add up with its own total; this entry follows AISI's figure of 17. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed). Art. 55 audit 2026-12-04 (applicability test from ACMT-2026-0049: the obligations apply to models placed on the EU market): Art. 55(1)(a) dropped. AISI says the models 'in the configurations in which we tested them are not commercially available' and does not say whether Mythos 5 or GPT-5.6 Sol were on the market. Art. 55 also places duties on providers, while this was the UK institute's own evaluation. Restore it if a source shows the models were released.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
