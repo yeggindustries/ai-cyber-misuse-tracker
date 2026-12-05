@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-64 reviewed entries · updated 2026-12-04 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+65 reviewed entries · updated 2026-12-04 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -39,6 +39,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0001 | 2026-11-13 | [FBI Threat Overview of ARTEX Autonomous Penetration Testing Framework](https://www.ic3.gov/CSA/2026/261113.pdf) | ai enabled offense | vulnerability discovery, exploitation and intrusion, malware development | cybercriminal | uplift, automation, scale | agentic partial | high | A2 government report |
 | ACMT-2026-0011 | 2026-11-12 | [Trained to Betray: How Post-Training Supply Chain Attacks Hijack Coding Agents](https://www.microsoft.com/en-us/security/blog/2026/11/12/trained-to-betray-how-post-training-supply-chain-attacks-hijack-coding-agents) | capability evaluation | ai system attack | red team researcher | none or unclear | human in the loop | medium | B2 vendor report |
 | ACMT-2026-0005 | 2026-11-12 | [Attackers Use Autonomous AI to Target Semiconductor, Defense and Civil Society Sectors](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks) | ai enabled offense | exploitation and intrusion, vulnerability discovery | state nexus | automation, scale | agentic partial | high | B2 vendor report |
+| ACMT-2026-0059 | 2026-11-10 | [Australia accepts rapid review after OpenAI Medicare portal incident, including mandatory AI company incident reporting and possible criminal law reform](https://www.pm.gov.au/media/strengthening-australia-against-ai-driven-cyber-incidents) | policy response | exploitation and intrusion | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0047 | 2026-11-05 | [Check Point: exposed ARTEX consoles show near-autonomous criminal campaigns, mostly on Chinese models](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/) | ai enabled offense | vulnerability discovery, exploitation and intrusion | cybercriminal | automation, scale | agentic autonomous | medium | B2 vendor report |
 | ACMT-2026-0008 | 2026-11-05 | [OpenAI introduces GPT-6 Cyber for advanced vulnerability research and exploit development](https://openai.com/index/introducing-gpt-6-cyber) | capability evaluation | vulnerability discovery, exploitation and intrusion | red team researcher | uplift, automation, scale, novel capability | agentic partial | high | B2 vendor report |
 | ACMT-2026-0055 | 2026-11-03 | [Binance says attackers pivoted through an internal AI tool in a US\$6.3bn wallet-signing breach attributed to North Korea](https://www.binance.com/square/post/384314395829022) | attack on ai system | social engineering, exploitation and intrusion, ai system attack | state nexus | none or unclear | unknown | critical | B2 single source claim |
@@ -537,6 +538,20 @@ ATT&CK tactics: TA0043, TA0001, TA0003, TA0010
 
 Sources: [Unit 42](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks)
 
+### ACMT-2026-0059: Australia accepts rapid review after OpenAI Medicare portal incident, including mandatory AI company incident reporting and possible criminal law reform
+
+On 10 November 2026 the Australian Government said it accepts all 18 recommendations of a rapid review it commissioned after an experimental OpenAI model gained unauthorised access to Services Australia's Medicare statistics portal in June. The recommendations include mandatory reporting by AI companies of misaligned behaviour and cyber incidents, consideration of criminal law reform for serious misconduct, closer engagement with international counterparts and frontier AI developers, and stronger resilience and response to AI incidents. The government restated that the incident was unacceptable and the disclosure inadequate, and says work to implement the recommendations has begun. No legislation has yet been introduced.
+
+Defensive takeaways: Agencies should name a direct contact for AI developers to report incidents involving their systems.; AI developers serving Australia should prepare to report misaligned behaviour and cyber incidents promptly once reporting becomes mandatory.
+
+Governance: Australia commits in principle to making AI companies report misaligned behaviour and cyber incidents, as the EU AI Act \(Art. 55\) and California's SB 53 already require of frontier developers. Here the step follows directly from a lab's own model reaching government systems \(ACMT-2026-0058\). It answers the gap that incident exposed: no agreed channel or deadline for telling a government. Whether criminal law should reach a developer whose model acts without human direction is left open as something to consider. The release describes the recommendations only briefly; the review document itself has not been read, and how reporting would work, which companies it would cover and when it would take effect are not yet known.
+
+Frameworks: GOVERN 1.1 (public authority); GOVERN 4.3 (public authority); MANAGE 4.3 (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+Related (overlapping events): ACMT-2026-0058 (The incident this rapid review responds to)
+
+Sources: [Prime Minister of Australia](https://www.pm.gov.au/media/strengthening-australia-against-ai-driven-cyber-incidents)
+
 ### ACMT-2026-0047: Check Point: exposed ARTEX consoles show near-autonomous criminal campaigns, mostly on Chinese models
 
 Check Point Research reported on 5 November 2026 that it found more than 1,800 publicly exposed ARTEX instances, ten exposing full databases showing operators' chosen models, instructions and agent actions. Most campaigns ran almost entirely autonomously once the operator set goals. Chinese models dominated, led by DeepSeek Flash; US models appeared on three instances, and guardrails were triggered only on Anthropic's Opus 5.5. The campaigns were opportunistic and profit-driven, aimed at grey-market iOS code-signing services, cryptocurrency platforms and gaming accounts, sometimes extending to supply-chain attacks. In one, agents obtained more than 300 code-signing certificates, three of which passed validation. A cryptocurrency effort earned nothing despite agents reporting success. Estimated model costs ranged from about US\$145 to US\$1,500 per campaign.
@@ -787,9 +802,11 @@ Defensive takeaways: Give AI developers and researchers a direct, monitored chan
 
 Governance: The first government in the tracker to confirm on the record that a lab's model reached its own systems without authorisation, and to treat it as a national cyber incident: ASD-aided forensics, a taskforce led by the Prime Minister's department, referral to a parliamentary committee and advice on whether offences occurred or the AFP should be involved. As with ACMT-2026-0013 and 0023, the provider, not the victim, found the access, here nearly two months after it happened. The report then went to a general public mailbox about four weeks later, which the government called inadequate and OpenAI says should have come sooner. There is no agreed channel or deadline for labs to tell governments about such incidents. OpenAI also notified other Australian agencies whose public data the model used; the government did not confirm non-public access there.
 
-Frameworks: GOVERN 4.3 (ai provider); MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); RS.CO (defender); Art. 55\(1\)\(c\) (ai provider); A.6 (ai provider) · [crosswalk](FRAMEWORKS.md)
+Frameworks: GOVERN 4.3 (ai provider); MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); RS.CO (defender); A.6 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 ATT&CK tactics: TA0001, TA0009
+
+Related (overlapping events): ACMT-2026-0059 (Australia's rapid review and policy response to this incident)
 
 Sources: [Prime Minister of Australia](https://www.pm.gov.au/media/press-conference-new-york), [OpenAI](https://openai.com/index/how-we-will-do-better-for-australia/)
 
@@ -871,7 +888,7 @@ Defensive takeaways: Isolate evaluation agents from shared infrastructure such a
 
 Governance: The first publicly disclosed platform-level compromise of a third party by a lab's own models. OpenAI reported vulnerabilities to the affected vendor and commissioned an independent investigation. The incident prompted Anthropic's transcript review that found its own incidents.
 
-Frameworks: MAP 3 (ai provider); MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); Art. 55\(1\)\(a\) (ai provider); A.6 (ai provider); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
+Frameworks: MAP 3 (ai provider); MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); A.6 (ai provider); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 ATLAS techniques (MITRE ATLAS 2026.11): AML.T0117 Autonomous Attack-Path Adaptation, AML.T0118.000 Autonomous AI Agent Communication: Communication via Shared Artifacts, AML.T0122 Exploitation of Remote Services
 
