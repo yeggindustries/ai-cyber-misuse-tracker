@@ -124,5 +124,28 @@ md2 = frameworks_md([early])
 check("crosswalk marks early", f"{withf['id']} †" in md2 and "Art. 111(3)" in md2)
 check("tracker notes early", "illustrative, applies from 2025-08-02" in tracker_md([early]))
 
+# Art. 55 needs a model on the market (ai.release_status)
+from tracker.schema import art55_problems  # noqa: E402
+a55 = {"framework": "eu_ai_act", "ref": "Art. 55(1)(a)", "party": "ai_provider",
+       "rationale": "Illustrates the model evaluation duty for a systemic-risk model."}
+base = {"scope": "capability_evaluation", "frameworks": [a55], "review": {"notes": ""}}
+check("Art. 55 refused with no release_status", art55_problems({**base, "ai": {}}) != [])
+for s in ("internal", "unknown", "not_applicable"):
+    check(f"Art. 55 refused when {s}", art55_problems({**base, "ai": {"release_status": s}}) != [])
+check("Art. 55 allowed when released", art55_problems({**base, "ai": {"release_status": "released"}}) == [])
+check("limited_preview needs a note",
+      art55_problems({**base, "ai": {"release_status": "limited_preview"}}) != [])
+check("limited_preview with an Art. 55 note passes",
+      art55_problems({**base, "ai": {"release_status": "limited_preview"},
+                      "review": {"notes": "Art. 55 kept: offered to approved customers."}}) == [])
+check("policy responses exempt", art55_problems({**base, "scope": "policy_response", "ai": {}}) == [])
+check("other EU articles unaffected",
+      art55_problems({**base, "ai": {}, "frameworks": [{**a55, "ref": "Art. 50"}]}) == [])
+check("unknown release_status value refused",
+      any("release_status" in p for p in validate({"title": "x", "summary": "y", "scope": "capability_evaluation",
+                                                   "capability_domain": ["other"],
+                                                   "ai": {"release_status": "beta"}})))
+check("schema documents release_status", "release_status" in entry_schema()["properties"]["ai"]["properties"])
+
 print(f"{ok} passed, {fail} failed")
 sys.exit(1 if fail else 0)

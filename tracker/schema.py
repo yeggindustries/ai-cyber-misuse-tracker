@@ -3,6 +3,7 @@
 The same schema constrains the local model's output (Ollama structured
 outputs) and is written to schema/entry.schema.json for documentation.
 """
+import copy
 import re
 
 from . import catalogs
@@ -116,6 +117,10 @@ def entry_schema():
     t = taxonomy()
     props = {k: v for k, v in s["properties"].items()
              if k not in ("relevance", "relevance_reason", "contains_operational_detail")}
+    props["ai"] = copy.deepcopy(props["ai"])
+    props["ai"]["properties"]["release_status"] = {**_enum(t, "release_status"), "description": (
+        "Whether the model was on the market when the event happened. Set by the maintainer, not the drafting "
+        "model; an EU AI Act Art. 55 mapping needs released, or limited_preview with a note in review.notes.")}
     props["frameworks"] = {"type": "array", "items": framework_item_schema(t), "maxItems": FRAMEWORK_MAX,
                            "description": "Maintainer's mapping to AI governance frameworks: what the event tests, "
                                           "not a finding that anyone breached them"}
@@ -236,6 +241,34 @@ def related_problems(entries):
     return probs
 
 
+ART55_OK = {"released", "limited_preview"}
+
+
+def art55_problems(entry):
+    """EU AI Act Art. 55 binds providers of general-purpose models with systemic risk that are on the market, so an
+    Art. 55 mapping needs ai.release_status 'released', or 'limited_preview' with a note on it in review.notes.
+    Policy responses are exempt: there the mapping compares the policy with the Act, not a model with it."""
+    if entry.get("scope") == "policy_response":
+        return []
+    status = (entry.get("ai") or {}).get("release_status")
+    notes = (entry.get("review") or {}).get("notes") or ""
+    probs = []
+    for i, m in enumerate(entry.get("frameworks") or []):
+        if not (isinstance(m, dict) and m.get("framework") == "eu_ai_act"
+                and str(m.get("ref", "")).startswith("Art. 55")):
+            continue
+        where = f"frameworks[{i}] ({m.get('ref')})"
+        if status not in ART55_OK:
+            shown = "not set" if status is None else f"'{status}'"
+            probs.append(f"{where}: Art. 55 applies only to models on the market; ai.release_status is "
+                         f"{shown} (set it to released or limited_preview if a source shows that, "
+                         f"otherwise drop the mapping)")
+        elif status == "limited_preview" and "Art. 55" not in notes:
+            probs.append(f"{where}: ai.release_status is limited_preview; explain in review.notes why Art. 55 "
+                         f"still applies (mention 'Art. 55')")
+    return probs
+
+
 def validate(entry, full=False):
     """Return a list of problems (empty = valid). Checks enums, ids and dates."""
     t = taxonomy()
@@ -266,6 +299,8 @@ def validate(entry, full=False):
         chk(ai.get("access_mode"), "access_mode", "ai.access_mode")
         chk(ai.get("autonomy"), "autonomy", "ai.autonomy")
         chk_list(ai.get("roles"), "ai_role", "ai.roles")
+        if "release_status" in ai:
+            chk(ai.get("release_status"), "release_status", "ai.release_status")
     te = g("techniques") or {}
     chk_list(te.get("tactics"), "tactics", "techniques.tactics")
     for field, rx, what in (("attack", ATTACK_ID, "ATT&CK"), ("atlas", ATLAS_ID, "ATLAS")):
@@ -288,6 +323,7 @@ def validate(entry, full=False):
         chk(g("assessment").get("novelty"), "novelty", "assessment.novelty")
     chk_list(g("governance_hooks"), "governance_hooks", "governance_hooks")
     probs += validate_frameworks(g("frameworks"), t)
+    probs += art55_problems(entry)
     for k, v in (g("dates") or {}).items():
         if v and not (isinstance(v, str) and DATE.fullmatch(v)):
             probs.append(f"dates.{k}: '{v}' should be YYYY, YYYY-MM or YYYY-MM-DD")

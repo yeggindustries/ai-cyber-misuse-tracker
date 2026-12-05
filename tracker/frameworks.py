@@ -13,7 +13,8 @@ import re
 
 from .common import DATA, ENTRIES, MODEL, load_json, now, save_json, taxonomy
 from .lint import lint
-from .schema import FRAMEWORK_MAX, RATIONALE_MAX, framework_item_schema, party_fits, validate, validate_frameworks
+from .schema import (FRAMEWORK_MAX, RATIONALE_MAX, art55_problems, framework_item_schema, party_fits, validate,
+                     validate_frameworks)
 
 MAPPINGS = DATA / "mappings"
 TA_ID = re.compile(r"\bTA\d{4}\b", re.ASCII)
@@ -100,6 +101,9 @@ WHICH FRAMEWORKS FIT WHICH ENTRY
   defenders, or AI framework references when it directs AI providers or deployers).
 - ISO/IEC 42001 applies only to organizations running an AI management system (providers or deployers).
 - EU AI Act Art. 15 and Art. 73 apply only to high-risk AI systems; use them rarely.
+- EU AI Act Art. 55 applies only to models on the market: use it only when ai.release_status is "released" or
+  "limited_preview" (or for a policy response that it can be compared with). Never use it when release_status
+  is "internal", "unknown" or missing.
 
 RULES
 - Give 2 to 6 mappings; fewer is better than weak ones. Use only facts in the entry.
@@ -132,7 +136,8 @@ def _model_schema(t):
 def _entry_brief(e):
     keep = {k: e.get(k) for k in ("id", "title", "summary", "scope", "capability_domain", "governance_hooks",
                                    "governance_notes", "provider_response")}
-    keep["ai"] = {k: (e.get("ai") or {}).get(k) for k in ("providers", "models", "access_mode", "roles", "autonomy")}
+    keep["ai"] = {k: (e.get("ai") or {}).get(k)
+                  for k in ("providers", "models", "access_mode", "roles", "autonomy", "release_status")}
     keep["safeguards"] = e.get("safeguards")
     keep["actor_type"] = (e.get("actor") or {}).get("type")
     keep["impact"] = e.get("impact")
@@ -186,7 +191,7 @@ def draft(ids=None, redo=False, verbose=True):
             except (json.JSONDecodeError, AttributeError):
                 items = []
             maps = clean(items, t)
-            probs = validate_frameworks(maps, t) + lint({"frameworks": maps})
+            probs = validate_frameworks(maps, t) + lint({"frameworks": maps}) + art55_problems({**e, "frameworks": maps})
             save_json(out_path, {"id": i, "title": e["title"], "drafted_by": f"ollama:{MODEL}", "drafted_at": now(),
                                  "frameworks": maps, "_checks": probs, "_dropped": max(0, len(items) - len(maps))})
             done += 1

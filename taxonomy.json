@@ -56,6 +56,13 @@
     "not_applicable": "No model access involved",
     "unknown": "Not stated in the source"
   },
+  "release_status": {
+    "released": "Generally available to customers (consumer app, API or open weights) when the event happened",
+    "limited_preview": "Offered commercially to a restricted group (approved customers, partners or a preview) when the event happened",
+    "internal": "Internal-only or never released: a research prototype, training checkpoint or unreleased model",
+    "not_applicable": "No specific model involved, e.g. a policy response",
+    "unknown": "The sources do not say whether the model was released"
+  },
   "tactics": {
     "reconnaissance": "ATT&CK TA0043",
     "resource-development": "ATT&CK TA0042",

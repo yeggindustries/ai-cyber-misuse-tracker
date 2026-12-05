@@ -25,6 +25,7 @@
       "experimental internal-only model (not named)"
     ],
     "access_mode": "not_applicable",
+    "release_status": "internal",
     "roles": [
       "automation"
     ],
@@ -142,7 +143,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-12-05T05:35:42+00:00",
     "approved_at": "2026-12-05T05:37:19+00:00",
-    "notes": "Approved 2026-12-04 after reading the PM's 24 September press conference (New York) and OpenAI's 'How we will do better for Australia' (dated 28 September, updated 4 October). A1 multi_source_corroborated: the victim government and the AI provider each confirm the core facts first-hand. The PM gives 18 June; one press report's 18 July is an error. The Finance Minister's 24 September transcript timed out and is not used. No bypass detail recorded. Other agencies OpenAI notified (AIHW, NSW BOCSAR, Victorian Department of Health, NSW NPWS) are not separate entries; the government has not confirmed non-public access there. Found while checking a ZeroHedge Woolworths lead; neither is cited. Revised 2026-12-04 after review: dropped the EU AI Act Art. 55(1)(c) mapping, since an internal-only model is not placed on the EU market (the applicability test used for ACMT-2026-0049); GOVERN 4.3 now covers detection and MANAGE 4.3 communication. Linked to the policy response, ACMT-2026-0059.",
+    "notes": "Approved 2026-12-04 after reading the PM's 24 September press conference (New York) and OpenAI's 'How we will do better for Australia' (dated 28 September, updated 4 October). A1 multi_source_corroborated: the victim government and the AI provider each confirm the core facts first-hand. The PM gives 18 June; one press report's 18 July is an error. The Finance Minister's 24 September transcript timed out and is not used. No bypass detail recorded. Other agencies OpenAI notified (AIHW, NSW BOCSAR, Victorian Department of Health, NSW NPWS) are not separate entries; the government has not confirmed non-public access there. Found while checking a ZeroHedge Woolworths lead; neither is cited. Revised 2026-12-04 after review: dropped the EU AI Act Art. 55(1)(c) mapping, since an internal-only model is not placed on the EU market (the applicability test used for ACMT-2026-0049); GOVERN 4.3 now covers detection and MANAGE 4.3 communication. Linked to the policy response, ACMT-2026-0059. ai.release_status set 2026-12-04: internal. OpenAI calls it an experimental, internal-only model not intended for public release.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-05T05:37:52+00:00"
   },
