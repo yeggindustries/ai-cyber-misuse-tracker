@@ -119,8 +119,9 @@ def entry_schema():
              if k not in ("relevance", "relevance_reason", "contains_operational_detail")}
     props["ai"] = copy.deepcopy(props["ai"])
     props["ai"]["properties"]["release_status"] = {**_enum(t, "release_status"), "description": (
-        "Whether the model was on the market when the event happened. Set by the maintainer, not the drafting "
-        "model; an EU AI Act Art. 55 mapping needs released, or limited_preview with a note in review.notes.")}
+        "Whether the model was on the market when the event happened, not today: do not update it when a model "
+        "later ships. Set by the maintainer, not the drafting model; an EU AI Act Art. 55 mapping needs released, "
+        "or limited_preview with a note in review.notes.")}
     props["frameworks"] = {"type": "array", "items": framework_item_schema(t), "maxItems": FRAMEWORK_MAX,
                            "description": "Maintainer's mapping to AI governance frameworks: what the event tests, "
                                           "not a finding that anyone breached them"}

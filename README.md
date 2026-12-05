@@ -21,7 +21,7 @@ with or endorsed by any employer, and the views and assessments in it are the ma
 | `ai.roles` | Uplift, automation, scale, novel capability, deception content, malware calling a model at runtime, research and reconnaissance |
 | `ai.autonomy` | Advisory → human-in-the-loop → partly agentic → largely autonomous |
 | `ai.access_mode` | Consumer app, API, coding agent, local open weights, fine-tuned to remove safeguards, criminal LLM service, embedded in malware |
-| `ai.release_status` | Optional, set by the maintainer: whether the model was released, in limited preview, internal, or unknown when the event happened. Required before an EU AI Act Art. 55 mapping |
+| `ai.release_status` | Optional, set by the maintainer: whether the model was released, in limited preview, internal, or unknown **at the time of the event, not today**. It is not updated when a model later ships, so a later launch cannot open the door to an Art. 55 mapping the facts at the time did not support. Required before an EU AI Act Art. 55 mapping |
 | `ai.providers`, `ai.models` | As named in the source |
 | `techniques` | ATT&CK tactics (published with their TA IDs), plus ATT&CK and MITRE ATLAS technique IDs where the source supports them. IDs must exist in the MITRE releases recorded in [catalogs/](catalogs/README.md), and TRACKER.md shows each with its name |
 | `targets` | Sectors, regions and scale |

@@ -212,7 +212,7 @@
             "not_applicable",
             "unknown"
           ],
-          "description": "Whether the model was on the market when the event happened. Set by the maintainer, not the drafting model; an EU AI Act Art. 55 mapping needs released, or limited_preview with a note in review.notes."
+          "description": "Whether the model was on the market when the event happened, not today: do not update it when a model later ships. Set by the maintainer, not the drafting model; an EU AI Act Art. 55 mapping needs released, or limited_preview with a note in review.notes."
         }
       }
     },

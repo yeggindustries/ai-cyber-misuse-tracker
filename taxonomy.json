@@ -59,7 +59,7 @@
   "release_status": {
     "released": "Generally available to customers (consumer app, API or open weights) when the event happened",
     "limited_preview": "Offered commercially to a restricted group (approved customers, partners or a preview) when the event happened",
-    "internal": "Internal-only or never released: a research prototype, training checkpoint or unreleased model",
+    "internal": "Internal-only or not yet released when the event happened: a research prototype, training checkpoint or unreleased model. Stays internal even if the model ships later",
     "not_applicable": "No specific model involved, e.g. a policy response",
     "unknown": "The sources do not say whether the model was released"
   },
