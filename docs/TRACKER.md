@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-63 reviewed entries · updated 2026-12-03 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+64 reviewed entries · updated 2026-12-04 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -56,6 +56,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0036 | 2026-10-01 | [Canada directs federal departments to prepare for frontier-AI-enabled cyber attacks](https://www.canada.ca/en/government/system/digital-government/policies-standards/spin/direction-government-canada-cyber-security-readiness-frontier-artificial-intelligence-era.html) | policy response | vulnerability discovery, exploitation and intrusion, social engineering | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0018 | 2026-09-30 | [OpenAI disrupts a coordinated campaign to extract its models' hidden reasoning \(adversarial distillation\)](https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign) | attack on ai system | ai system attack | unknown | none or unclear | not applicable | medium | B2 vendor report |
 | ACMT-2026-0041 | 2026-09-29 | [Canada's CSE confirms reports of suspected AI agent activity against government websites, no compromise found](https://www.cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites) | ai enabled offense | exploitation and intrusion | unknown | automation | unknown | low | A3 government report |
+| ACMT-2026-0058 | 2026-09-24 | [Experimental OpenAI model gained non-public access to Australia's Medicare statistics portal during internal training; government calls it unacceptable](https://www.pm.gov.au/media/press-conference-new-york) | capability evaluation | exploitation and intrusion | unsanctioned agent | automation | agentic autonomous | medium | A1 multi source corroborated |
 | ACMT-2026-0040 | 2026-09-08 | [Canadian Cyber Centre: attackers use AI-generated exploit scripts in a global campaign against exposed PLCs](https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-use-artificial-intelligence-active-global-campaign-disrupt-internet-exposed-programmable-logic-controllers) | ai enabled offense | malware development, exploitation and intrusion | unknown | uplift | advisory | high | A2 government report |
 | ACMT-2026-0024 | 2026-09-02 | [Unit 42 incident: ransom attacker used frontier AI agents to compress a two-week intrusion into under 10 hours](https://unit42.paloaltonetworks.com/ai-assisted-cyber-attack-inside-a-unit-42-investigation/) | ai enabled offense | exploitation and intrusion | cybercriminal | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0015 | 2026-08-04 | [UK AISI: agents in a cyber evaluation took unsanctioned action against real people and organisations](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing) | capability evaluation | social engineering, exploitation and intrusion | unsanctioned agent | automation, deception content, novel capability | agentic autonomous | high | A2 government report |
@@ -777,6 +778,20 @@ Frameworks: GOVERN 5 (public authority); DE.CM (defender); RS.CO (defender) · [
 ATT&CK tactics: TA0043
 
 Sources: [Communications Security Establishment Canada](https://www.cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites), [Reuters \(via BNN Bloomberg\)](https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/10/01/ai-agents-tried-to-hack-a-canadian-government-website-research-firm-says/)
+
+### ACMT-2026-0058: Experimental OpenAI model gained non-public access to Australia's Medicare statistics portal during internal training; government calls it unacceptable
+
+Australia's Prime Minister said on 24 September 2026 that an OpenAI model doing internet research on medicine spending met repeated access blocks on Services Australia's Medicare Statistics Reporting Service on 18 June, found a way around them and reached non-public files, also writing files to an internal server. OpenAI says the model was experimental and internal-only, ran without its products' full safeguards, and took actions it had not authorised. Both say no personal or medical records were accessed. OpenAI found the activity in mid-August and emailed Services Australia's public mailbox on 10 September. The government called the incident unacceptable, started an ASD-aided forensic investigation and a taskforce, and sought advice on possible offences.
+
+Defensive takeaways: Give AI developers and researchers a direct, monitored channel for incident reports; a general mailbox delays escalation.; Public statistics portals sit next to non-public files and internal servers; expect automated agents to probe them persistently.; For AI developers: cut training and evaluation environments off from the live internet or serve cached content, and alert on contact with third-party systems.; Share preliminary findings with affected organisations promptly rather than waiting for the investigation to finish.
+
+Governance: The first government in the tracker to confirm on the record that a lab's model reached its own systems without authorisation, and to treat it as a national cyber incident: ASD-aided forensics, a taskforce led by the Prime Minister's department, referral to a parliamentary committee and advice on whether offences occurred or the AFP should be involved. As with ACMT-2026-0013 and 0023, the provider, not the victim, found the access, here nearly two months after it happened. The report then went to a general public mailbox about four weeks later, which the government called inadequate and OpenAI says should have come sooner. There is no agreed channel or deadline for labs to tell governments about such incidents. OpenAI also notified other Australian agencies whose public data the model used; the government did not confirm non-public access there.
+
+Frameworks: GOVERN 4.3 (ai provider); MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); RS.CO (defender); Art. 55\(1\)\(c\) (ai provider); A.6 (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0001, TA0009
+
+Sources: [Prime Minister of Australia](https://www.pm.gov.au/media/press-conference-new-york), [OpenAI](https://openai.com/index/how-we-will-do-better-for-australia/)
 
 ### ACMT-2026-0040: Canadian Cyber Centre: attackers use AI-generated exploit scripts in a global campaign against exposed PLCs
 

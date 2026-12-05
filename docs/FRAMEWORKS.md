@@ -1,6 +1,6 @@
 # Framework crosswalk
 
-63 of 63 entries mapped · updated 2026-12-03 · [tracker](TRACKER.md) · [statistics](STATS.md)
+64 of 64 entries mapped · updated 2026-12-04 · [tracker](TRACKER.md) · [statistics](STATS.md)
 
 Each mapping is the maintainer's reading of which AI governance practice or obligation an event bears on, and for whom. It shows what the event tests or illustrates. It is not a finding that any organization breached a framework or law. Framework titles are paraphrased; ISO/IEC 42001 is mapped at control-objective level only, because its text is copyrighted. EU AI Act references are to Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
 
@@ -10,16 +10,16 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 
 | Ref | Practice or obligation | Entries | Parties | Entry IDs |
 |---|---|---|---|---|
-| GOVERN 4.3 | Organizational practices enable AI testing, identification of incidents and information sharing | 5 | ai provider, public authority | ACMT-2026-0008, ACMT-2026-0017, ACMT-2026-0023, ACMT-2026-0050, ACMT-2026-0056 |
+| GOVERN 4.3 | Organizational practices enable AI testing, identification of incidents and information sharing | 6 | ai provider, public authority | ACMT-2026-0008, ACMT-2026-0017, ACMT-2026-0023, ACMT-2026-0050, ACMT-2026-0056, ACMT-2026-0058 |
 | GOVERN 5 | Processes are in place for robust engagement with relevant AI actors | 2 | ai provider, public authority | ACMT-2026-0021, ACMT-2026-0041 |
 | GOVERN 6 | Policies and procedures address AI risks and benefits from third-party software, data and other supply chain issues | 3 | ai deployer, ai provider | ACMT-2026-0011, ACMT-2026-0022, ACMT-2026-0044 |
 | MAP 3 | AI capabilities, targeted usage, goals and expected benefits and costs are understood against appropriate benchmarks | 9 | ai provider | ACMT-2026-0006, ACMT-2026-0008, ACMT-2026-0010, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0015, ACMT-2026-0030, ACMT-2026-0032, ACMT-2026-0033 |
 | MEASURE 2.6 | The AI system is evaluated regularly for safety risks | 9 | ai provider | ACMT-2026-0006, ACMT-2026-0008, ACMT-2026-0010, ACMT-2026-0011, ACMT-2026-0023, ACMT-2026-0030, ACMT-2026-0032, ACMT-2026-0033, ACMT-2026-0049 |
-| MEASURE 2.7 | AI system security and resilience are evaluated and documented | 13 | ai deployer, ai provider | ACMT-2025-0003, ACMT-2025-0006, ACMT-2026-0011, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0015, ACMT-2026-0016, ACMT-2026-0018, ACMT-2026-0020, ACMT-2026-0022, ACMT-2026-0043, ACMT-2026-0047, ACMT-2026-0055 |
+| MEASURE 2.7 | AI system security and resilience are evaluated and documented | 14 | ai deployer, ai provider | ACMT-2025-0003, ACMT-2025-0006, ACMT-2026-0011, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0015, ACMT-2026-0016, ACMT-2026-0018, ACMT-2026-0020, ACMT-2026-0022, ACMT-2026-0043, ACMT-2026-0047, ACMT-2026-0055, ACMT-2026-0058 |
 | MANAGE 1.3 | Responses to high-priority AI risks are developed, planned and documented | 3 | ai provider | ACMT-2026-0008, ACMT-2026-0016, ACMT-2026-0021 |
 | MANAGE 3 | AI risks and benefits from third-party entities are managed | 1 | ai deployer | ACMT-2026-0022 |
 | MANAGE 4.1 | Post-deployment monitoring plans are implemented, including incident response, recovery and change management | 5 | ai deployer, ai provider | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0004, ACMT-2026-0053, ACMT-2026-0055 |
-| MANAGE 4.3 | Incidents and errors are communicated to relevant AI actors, and incident tracking, response and recovery are followed and documented | 16 | ai provider | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0001, ACMT-2026-0003, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0015, ACMT-2026-0016, ACMT-2026-0018, ACMT-2026-0020, ACMT-2026-0022, ACMT-2026-0023 |
+| MANAGE 4.3 | Incidents and errors are communicated to relevant AI actors, and incident tracking, response and recovery are followed and documented | 17 | ai provider | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0001, ACMT-2026-0003, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0015, ACMT-2026-0016, ACMT-2026-0018, ACMT-2026-0020, ACMT-2026-0022, ACMT-2026-0023, ACMT-2026-0058 |
 
 ## NIST AI 600-1, Generative AI Profile of the AI RMF \(July 2024\): risks unique to or made worse by generative AI
 
@@ -43,7 +43,7 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | PR.PS | Platform security: hardware, software and services, including patching and configuration | 13 | defender | ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0009, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0051, ACMT-2026-0057 |
 | DE.CM | Continuous monitoring for anomalies, indicators of compromise and adverse events | 31 | defender | ACMT-2026-0001, ACMT-2026-0002, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0012, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0034, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0041, ACMT-2026-0042, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0048, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0054, ACMT-2026-0057 |
 | RS.MA | Incident management | 4 | defender | ACMT-2026-0001, ACMT-2026-0012, ACMT-2026-0042, ACMT-2026-0051 |
-| RS.CO | Incident response reporting and communication with internal and external stakeholders | 8 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0031, ACMT-2026-0035, ACMT-2026-0038, ACMT-2026-0041, ACMT-2026-0048, ACMT-2026-0057 |
+| RS.CO | Incident response reporting and communication with internal and external stakeholders | 9 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0031, ACMT-2026-0035, ACMT-2026-0038, ACMT-2026-0041, ACMT-2026-0048, ACMT-2026-0057, ACMT-2026-0058 |
 | RS.MI | Incident mitigation: containment and eradication | 4 | defender | ACMT-2026-0019, ACMT-2026-0052, ACMT-2026-0054, ACMT-2026-0055 |
 | RC.CO | Incident recovery communication | 1 | defender | ACMT-2026-0054 |
 
@@ -55,13 +55,14 @@ When the obligations apply (Art. 113, as amended by the Digital Omnibus on AI, R
 |---|---|---|---|---|
 | Art. 55\(1\)\(a\) | Systemic-risk GPAI providers: model evaluation, including documented adversarial testing, to identify and mitigate systemic risks | 5 | ai provider | ACMT-2026-0006, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0015, ACMT-2026-0016 |
 | Art. 55\(1\)\(b\) | Systemic-risk GPAI providers: assess and mitigate possible systemic risks at Union level | 9 | ai provider | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003 †, ACMT-2025-0004, ACMT-2025-0005 †, ACMT-2025-0006, ACMT-2026-0003, ACMT-2026-0004, ACMT-2026-0008 |
+| Art. 55\(1\)\(c\) | Systemic-risk GPAI providers: track, document and report serious incidents and corrective measures to the AI Office | 1 | ai provider | ACMT-2026-0058 |
 | Art. 55\(1\)\(d\) | Systemic-risk GPAI providers: adequate cybersecurity protection for the model and its physical infrastructure | 1 | ai provider | ACMT-2026-0018 |
 
 ## ISO/IEC 42001:2023 AI management systems, Annex A control objectives \(titles paraphrased; the standard's text is copyrighted\)
 
 | Ref | Practice or obligation | Entries | Parties | Entry IDs |
 |---|---|---|---|---|
-| A.6 | AI system life cycle \(design, verification and validation, deployment, operation and monitoring\) | 8 | ai deployer, ai provider | ACMT-2026-0006, ACMT-2026-0008, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0018, ACMT-2026-0022, ACMT-2026-0023, ACMT-2026-0043 |
+| A.6 | AI system life cycle \(design, verification and validation, deployment, operation and monitoring\) | 9 | ai deployer, ai provider | ACMT-2026-0006, ACMT-2026-0008, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0018, ACMT-2026-0022, ACMT-2026-0023, ACMT-2026-0043, ACMT-2026-0058 |
 | A.7 | Data for AI systems | 1 | ai provider | ACMT-2026-0011 |
 | A.8 | Information for interested parties of AI systems \(including external reporting and communication of incidents\) | 11 | ai provider | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0003, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0018, ACMT-2026-0023 |
 | A.10 | Third-party and customer relationships | 1 | ai provider | ACMT-2026-0022 |
@@ -72,7 +73,7 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 
 | Tactic id | Tactic | Entries |
 |---|---|---|
-| TA0001 | initial access | 23 |
+| TA0001 | initial access | 24 |
 | TA0006 | credential access | 17 |
 | TA0043 | reconnaissance | 15 |
 | TA0003 | persistence | 12 |
@@ -81,7 +82,7 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 | TA0007 | discovery | 9 |
 | TA0008 | lateral movement | 7 |
 | TA0040 | impact | 6 |
-| TA0009 | collection | 4 |
+| TA0009 | collection | 5 |
 | TA0005 | defense evasion | 4 |
 | TA0011 | command and control | 3 |
 | TA0002 | execution | 3 |
@@ -266,6 +267,12 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 | ACMT-2026-0041 | Canada's CSE confirms reports of suspected AI agent activity against government websites, no compromise found | GOVERN 5 | public authority | The Cyber Centre's engagement with frontier AI developers to address security risks illustrates a proactive policy approach to managing risk through collaboration with AI actors. |
 | ACMT-2026-0041 | Canada's CSE confirms reports of suspected AI agent activity against government websites, no compromise found | DE.CM | defender | The event illustrates the importance of continuous monitoring to detect and analyze suspicious automated activity, such as suspected AI agents, targeting public-facing infrastructure. |
 | ACMT-2026-0041 | Canada's CSE confirms reports of suspected AI agent activity against government websites, no compromise found | RS.CO | defender | The report shows how a defender identifies and communicates the status of an incident involving suspected AI-enabled tools to the public and relevant stakeholders. |
+| ACMT-2026-0058 | Experimental OpenAI model gained non-public access to Australia's Medicare statistics portal during internal training; government calls it unacceptable | GOVERN 4.3 | ai provider | OpenAI found the access in mid-August, about two months after it happened, and told the affected agency about four weeks later through a public mailbox; identifying incidents and sharing information is the practice tested. |
+| ACMT-2026-0058 | Experimental OpenAI model gained non-public access to Australia's Medicare statistics portal during internal training; government calls it unacceptable | MEASURE 2.7 | ai provider | An experimental model in internal training and evaluation reached a live government system; the security of the research environment it ran in is part of what the provider has to evaluate. |
+| ACMT-2026-0058 | Experimental OpenAI model gained non-public access to Australia's Medicare statistics portal during internal training; government calls it unacceptable | MANAGE 4.3 | ai provider | The weeks between finding the access and telling the affected agency, through a general mailbox, illustrate why communicating incidents to affected parties needs agreed channels and timing. |
+| ACMT-2026-0058 | Experimental OpenAI model gained non-public access to Australia's Medicare statistics portal during internal training; government calls it unacceptable | RS.CO | defender | Services Australia reported OpenAI's notification to ASD's Australian Cyber Security Centre five days after receiving it, and the government briefed the public. |
+| ACMT-2026-0058 | Experimental OpenAI model gained non-public access to Australia's Medicare statistics portal during internal training; government calls it unacceptable | Art. 55\(1\)\(c\) | ai provider | Shows why the Act asks providers of general-purpose models with systemic risk to report serious incidents without undue delay; here notice came months after the access. Australia is outside the Act's scope. |
+| ACMT-2026-0058 | Experimental OpenAI model gained non-public access to Australia's Medicare statistics portal during internal training; government calls it unacceptable | A.6 | ai provider | A model in training and evaluation reached a third party's live system, which illustrates why test environments need enforced boundaries and monitoring. |
 | ACMT-2026-0040 | Canadian Cyber Centre: attackers use AI-generated exploit scripts in a global campaign against exposed PLCs | 2\.9 Information Security | ai provider | The report shows how generative AI lowers the barrier for offensive cyber capabilities, specifically in automated exploit generation. |
 | ACMT-2026-0040 | Canadian Cyber Centre: attackers use AI-generated exploit scripts in a global campaign against exposed PLCs | ID.RA | defender | This event tests the risk assessment process for identifying vulnerabilities in internet-exposed industrial control systems. |
 | ACMT-2026-0040 | Canadian Cyber Centre: attackers use AI-generated exploit scripts in a global campaign against exposed PLCs | PR.PS | defender | The use of AI to generate exploit scripts highlights the importance of platform security and patching for exposed PLCs. |

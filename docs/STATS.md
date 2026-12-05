@@ -1,6 +1,6 @@
 # Tracker statistics
 
-63 entries · updated 2026-12-03
+64 entries · updated 2026-12-04
 
 Counts are per entry, and each entry covers one report. 7 entries are linked to others whose reports cover overlapping events (see each entry's Related line in [TRACKER.md](TRACKER.md)), so the number of distinct campaigns is lower than the number of entries.
 
@@ -9,14 +9,14 @@ Counts are per entry, and each entry covers one report. 7 entries are linked to 
 | Year | Entries |
 |---|---|
 | 2025 | 6 |
-| 2026 | 57 |
+| 2026 | 58 |
 
 ## Scope
 
 | Value | Entries | Meaning |
 |---|---|---|
 | ai enabled offense | 39 | AI used as a tool or weapon in a real offensive cyber or influence operation |
-| capability evaluation | 14 | A test, benchmark, red-team exercise, system card or research result that measures or demonstrates offensive capability, including AI-found cryptanalytic attacks |
+| capability evaluation | 15 | A test, benchmark, red-team exercise, system card or research result that measures or demonstrates offensive capability, including AI-found cryptanalytic attacks |
 | policy response | 7 | A law, regulation, framework change, takedown or enforcement action responding to AI-enabled offense |
 | attack on ai system | 3 | An attack that targets an AI system itself (agent hijacking, prompt injection, model supply chain) |
 
@@ -24,7 +24,7 @@ Counts are per entry, and each entry covers one report. 7 entries are linked to 
 
 | Value | Entries | Meaning |
 |---|---|---|
-| exploitation and intrusion | 43 | Exploiting flaws or credentials to gain and expand access |
+| exploitation and intrusion | 44 | Exploiting flaws or credentials to gain and expand access |
 | vulnerability discovery | 27 | Finding flaws in software, hardware or configurations |
 | malware development | 11 | Writing, modifying or operating malicious code |
 | social engineering | 9 | Phishing, pretexting, impersonation or fraud aimed at people |
@@ -42,13 +42,13 @@ Counts are per entry, and each entry covers one report. 7 entries are linked to 
 | red team researcher | 9 | Authorized researcher, red team or evaluator |
 | not applicable | 8 | No actor, e.g. a policy response |
 | cybercriminal | 8 | Financially motivated individual or group |
-| unsanctioned agent | 4 | An AI agent acting outside the task or permissions it was given, with no human directing the harm (e.g. an evaluation agent that reaches real systems) |
+| unsanctioned agent | 5 | An AI agent acting outside the task or permissions it was given, with no human directing the harm (e.g. an evaluation agent that reaches real systems) |
 
 ## AI role
 
 | Value | Entries | Meaning |
 |---|---|---|
-| automation | 45 | AI performed steps a human would otherwise do by hand |
+| automation | 46 | AI performed steps a human would otherwise do by hand |
 | scale | 30 | AI let the actor do much more of something (targets, volume, languages) |
 | none or unclear | 14 | AI involvement was minimal, unproven or not described |
 | research and reconnaissance | 12 | AI used to research targets, vulnerabilities or tooling |
@@ -62,7 +62,7 @@ Counts are per entry, and each entry covers one report. 7 entries are linked to 
 | Value | Entries | Meaning |
 |---|---|---|
 | agentic partial | 23 | AI chains several steps on its own inside a human-run operation |
-| agentic autonomous | 11 | AI runs most of the operation with little human direction |
+| agentic autonomous | 12 | AI runs most of the operation with little human direction |
 | unknown | 9 | Not stated in the source |
 | not applicable | 9 | No operation, e.g. a policy response |
 | human in the loop | 6 | AI executes individual steps; a human approves or chains them |
@@ -74,7 +74,7 @@ Counts are per entry, and each entry covers one report. 7 entries are linked to 
 |---|---|---|
 | unknown | 24 | Not stated in the source |
 | api | 14 | A developer API |
-| not applicable | 12 | No model access involved |
+| not applicable | 13 | No model access involved |
 | coding agent | 4 | An agentic coding or computer-use tool |
 | consumer app | 4 | A public chat product |
 | malware embedded | 2 | A model called or shipped inside malware |
@@ -85,7 +85,7 @@ Counts are per entry, and each entry covers one report. 7 entries are linked to 
 
 | Value | Entries | Meaning |
 |---|---|---|
-| initial-access | 23 | ATT&CK TA0001 |
+| initial-access | 24 | ATT&CK TA0001 |
 | credential-access | 17 | ATT&CK TA0006 |
 | reconnaissance | 15 | ATT&CK TA0043 |
 | persistence | 12 | ATT&CK TA0003 |
@@ -94,7 +94,7 @@ Counts are per entry, and each entry covers one report. 7 entries are linked to 
 | discovery | 9 | ATT&CK TA0007 |
 | lateral-movement | 7 | ATT&CK TA0008 |
 | impact | 6 | ATT&CK TA0040 |
-| collection | 4 | ATT&CK TA0009 |
+| collection | 5 | ATT&CK TA0009 |
 | defense-evasion | 4 | ATT&CK TA0005 |
 | command-and-control | 3 | ATT&CK TA0011 |
 | execution | 3 | ATT&CK TA0002 |
@@ -106,7 +106,7 @@ Counts are per entry, and each entry covers one report. 7 entries are linked to 
 | Value | Entries | Meaning |
 |---|---|---|
 | unknown | 39 | Not stated in the source |
-| not applicable | 14 | No model safeguards involved |
+| not applicable | 15 | No model safeguards involved |
 | partially blocked | 5 | Some attempts were stopped |
 | blocked | 3 | Safeguards stopped the misuse |
 | evaded | 2 | Misuse went through and was found later |
@@ -115,11 +115,11 @@ Counts are per entry, and each entry covers one report. 7 entries are linked to 
 
 | Value | Entries | Meaning |
 |---|---|---|
-| public disclosure | 19 | The provider published a report |
+| public disclosure | 20 | The provider published a report |
 | not applicable | 15 | No AI provider involved |
 | unknown | 14 | Not stated in the source |
 | none reported | 11 | The source reports no response |
-| safeguards updated | 8 | Classifiers, filters or policies were changed |
+| safeguards updated | 9 | Classifiers, filters or policies were changed |
 | indicators shared | 7 | Indicators were shared with partners or authorities |
 | accounts banned | 7 | Accounts or keys were terminated |
 
@@ -127,7 +127,7 @@ Counts are per entry, and each entry covers one report. 7 entries are linked to 
 
 | Value | Entries | Meaning |
 |---|---|---|
-| unknown | 23 | Cannot be judged from the source |
+| unknown | 24 | Cannot be judged from the source |
 | moderate | 22 | AI noticeably raised speed, scale or quality |
 | significant | 13 | AI enabled the operation or a step the actor could not otherwise do |
 | marginal | 5 | AI saved some time or effort |
@@ -138,13 +138,14 @@ Counts are per entry, and each entry covers one report. 7 entries are linked to 
 |---|---|---|
 | platform policy | 36 | A provider's usage policy or terms of service |
 | critical infrastructure | 19 | Critical infrastructure regulation |
-| disclosure norms | 15 | How capability findings or breaks are disclosed: coordinated disclosure, review groups such as CIRG, who is told first |
-| incident reporting | 13 | Duties or norms to report serious AI incidents to the public, regulators or affected parties (e.g. SB 53 critical safety incidents, EU AI Act serious incidents) |
+| disclosure norms | 16 | How capability findings or breaks are disclosed: coordinated disclosure, review groups such as CIRG, who is told first |
+| incident reporting | 14 | Duties or norms to report serious AI incidents to the public, regulators or affected parties (e.g. SB 53 critical safety incidents, EU AI Act serious incidents) |
 | open weights policy | 13 | Policy on releasing open-weight models |
-| lab frontier framework | 11 | A lab's own frontier safety framework cyber threshold (RSP, Preparedness, FSF) |
+| lab frontier framework | 12 | A lab's own frontier safety framework cyber threshold (RSP, Preparedness, FSF) |
 | other | 6 | Something else; explain in governance_notes |
 | pqc migration | 4 | Post-quantum cryptography standards and migration timelines (e.g. NIST FIPS 203/204/205, NIST IR 8547) |
 | export controls | 4 | Export controls on chips, models or intrusion software |
 | nist ai rmf | 3 | NIST AI Risk Management Framework |
 | ca sb53 | 3 | California SB 53: frontier frameworks and critical safety incident reporting |
 | sanctions | 1 | Sanctions or designations |
+| criminal law | 1 | Prosecution or criminal law |
