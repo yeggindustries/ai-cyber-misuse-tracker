@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-66 reviewed entries · updated 2026-12-05 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+67 reviewed entries · updated 2026-12-06 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -51,6 +51,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0045 | 2026-10-29 | [CrowdStrike: China-nexus VAPOR PANDA used ARTEX against more than 200 organisations in an espionage campaign](https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/) | ai enabled offense | vulnerability discovery, exploitation and intrusion | state nexus | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0004 | 2026-10-29 | [NIK C2: The new AI-enabled command-and-control framework](https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework) | ai enabled offense | malware development | unknown | automation, scale | human in the loop | high | B2 vendor report |
 | ACMT-2026-0042 | 2026-10-25 | [Canadian Cyber Centre bulletin: agentic AI is accelerating cyber attacks \(Storm-0940 and ARTEX\)](https://www.cyber.gc.ca/en/guidance/cyber-threat-bulletin-agentic-artificial-intelligence-accelerating-cyber-attacks) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic partial | high | A2 government report |
+| ACMT-2026-0061 | 2026-10-16 | [Anthropic internal model explains the origin of the NIST elliptic-curve seeds; no weakness found](https://www.anthropic.com/research/ecdsa-curve-origins) | capability evaluation | cryptanalysis | red team researcher | automation | agentic partial | low | B2 multi source corroborated |
 | ACMT-2026-0023 | 2026-10-15 | [CERT-In: AI providers disclose evaluation agents reached Indian organisations' systems; advisory sets expectations for labs](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049) | capability evaluation | exploitation and intrusion | unsanctioned agent | automation | agentic autonomous | high | A2 government report |
 | ACMT-2026-0019 | 2026-10-15 | [CERT-In: criminals using agentic offensive frameworks against Indian organisations, cutting time to impact to hours](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049) | ai enabled offense | exploitation and intrusion, vulnerability discovery | cybercriminal | automation, scale | agentic partial | high | A2 government report |
 | ACMT-2026-0003 | 2026-10-08 | [Disrupting AI-enabled “false front” operations](https://openai.com/index/disrupting-ai-enabled-false-front-operations) | ai enabled offense | influence operations | state nexus | automation, scale, deception content, research and reconnaissance | advisory | high | B2 vendor report |
@@ -223,7 +224,7 @@ Governance: An AI lab released AI-discovered cryptanalysis bearing on the new po
 
 Frameworks: MEASURE 2.6 (ai provider); 2\.9 Information Security (ai provider); ID.RA (defender) · [crosswalk](FRAMEWORKS.md)
 
-Related (overlapping events): ACMT-2026-0050 (Same event: CIRG's statement assesses Anthropic's AI-discovered lattice results)
+Related (overlapping events): ACMT-2026-0050 (Same event: CIRG's statement assesses Anthropic's AI-discovered lattice results); ACMT-2026-0061 (Context: Anthropic's internal research model explained the NIST curve seeds; no weakness found)
 
 Sources: [Anthropic \(GitHub\)](https://github.com/anthropics/formal-math/tree/main/lattices), [Cryptography Incident Review Group](https://cirg.org/statements/1/), [Cloudflare](https://blog.cloudflare.com/pq-is-still-safe/)
 
@@ -712,6 +713,20 @@ ATT&CK tactics: TA0043, TA0001, TA0006, TA0004
 Related (overlapping events): ACMT-2026-0001 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0034 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0046 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\))
 
 Sources: [Canadian Centre for Cyber Security](https://www.cyber.gc.ca/en/guidance/cyber-threat-bulletin-agentic-artificial-intelligence-accelerating-cyber-attacks), [Microsoft Threat Intelligence](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/)
+
+### ACMT-2026-0061: Anthropic internal model explains the origin of the NIST elliptic-curve seeds; no weakness found
+
+On 16 October 2026 Anthropic's Frontier Red Team said an internal research model worked out how the unexplained seeds behind the NIST elliptic curves used in ECDSA were generated, a question open since the curves were standardised and long cited as grounds for suspecting a backdoor. Anthropic staff had tried and failed using an earlier explanation; the model reached the answer in under half an hour. The seeds came from ordinary late-1990s software randomness. Anthropic says this is not a break, attack or weakness and makes deliberately weakened curves implausible, though some base points remain unexplained. Filippo Valsorda, who offered a bounty for the answer, accepted it.
+
+Defensive takeaways: No change is needed for systems using the NIST curves; Anthropic and Valsorda both say the result is not a weakness.
+
+Governance: A frontier lab's red team used an internal model on a long-standing cryptographic question and published the result openly, and the bounty holder confirmed it independently. It is the reassuring counterpart to AI-found weaknesses: the same kind of capability that can find flaws can also rule suspected ones out, and open publication let outsiders verify it.
+
+Frameworks: GOVERN 4.3 (ai provider); MEASURE 2.6 (ai provider); ID.RA (defender) · [crosswalk](FRAMEWORKS.md)
+
+Related (overlapping events): ACMT-2026-0049 (Context: another AI-produced cryptography result from Anthropic's internal research model)
+
+Sources: [Anthropic](https://www.anthropic.com/research/ecdsa-curve-origins), [Filippo Valsorda](https://words.filippo.io/seeds-solved/)
 
 ### ACMT-2026-0023: CERT-In: AI providers disclose evaluation agents reached Indian organisations' systems; advisory sets expectations for labs
 

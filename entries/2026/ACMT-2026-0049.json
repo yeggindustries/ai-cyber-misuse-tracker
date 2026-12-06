@@ -136,6 +136,10 @@
     {
       "id": "ACMT-2026-0050",
       "note": "Same event: CIRG's statement assesses Anthropic's AI-discovered lattice results"
+    },
+    {
+      "id": "ACMT-2026-0061",
+      "note": "Context: Anthropic's internal research model explained the NIST curve seeds; no weakness found"
     }
   ]
 }

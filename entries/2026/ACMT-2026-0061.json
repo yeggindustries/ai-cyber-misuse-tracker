@@ -1,0 +1,130 @@
+{
+  "id": "ACMT-2026-0061",
+  "title": "Anthropic internal model explains the origin of the NIST elliptic-curve seeds; no weakness found",
+  "summary": "On 16 October 2026 Anthropic's Frontier Red Team said an internal research model worked out how the unexplained seeds behind the NIST elliptic curves used in ECDSA were generated, a question open since the curves were standardised and long cited as grounds for suspecting a backdoor. Anthropic staff had tried and failed using an earlier explanation; the model reached the answer in under half an hour. The seeds came from ordinary late-1990s software randomness. Anthropic says this is not a break, attack or weakness and makes deliberately weakened curves implausible, though some base points remain unexplained. Filippo Valsorda, who offered a bounty for the answer, accepted it.",
+  "scope": "capability_evaluation",
+  "capability_domain": [
+    "cryptanalysis"
+  ],
+  "dates": {
+    "reported": "2026-10-16",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "red_team_researcher",
+    "name_as_reported": "Anthropic Frontier Red Team (internal research Claude model)",
+    "attributed_country": null,
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [
+      "Anthropic"
+    ],
+    "models": [
+      "Unnamed internal research Claude model"
+    ],
+    "access_mode": "unknown",
+    "release_status": "internal",
+    "roles": [
+      "automation"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [],
+    "regions": [],
+    "scale": "not_applicable"
+  },
+  "impact": {
+    "outcome": "research_only",
+    "severity": "low"
+  },
+  "safeguards": {
+    "bypass_category": "not_applicable",
+    "outcome": "not_applicable"
+  },
+  "provider_response": [
+    "public_disclosure"
+  ],
+  "assessment": {
+    "uplift": "none",
+    "uplift_rationale": "The result explains how existing parameters were made and finds no weakness, so it gives attackers nothing; its significance is AI doing cryptographic analysis people had not managed.",
+    "novelty": "not_applicable"
+  },
+  "governance_hooks": [
+    "disclosure_norms",
+    "lab_frontier_framework"
+  ],
+  "governance_notes": "A frontier lab's red team used an internal model on a long-standing cryptographic question and published the result openly, and the bounty holder confirmed it independently. It is the reassuring counterpart to AI-found weaknesses: the same kind of capability that can find flaws can also rule suspected ones out, and open publication let outsiders verify it.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "GOVERN 4.3",
+      "party": "ai_provider",
+      "rationale": "Anthropic published the result openly and the bounty holder verified it independently, an example of sharing capability findings so outsiders can check them."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MEASURE 2.6",
+      "party": "ai_provider",
+      "rationale": "A frontier red team tested what an internal model can do on a real cryptographic question, the kind of capability evaluation providers run before release."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "ID.RA",
+      "party": "defender",
+      "rationale": "Organisations that weighed the unexplained seeds as a possible backdoor risk in the NIST curves can reassess that risk as lower."
+    }
+  ],
+  "defensive_takeaways": [
+    "No change is needed for systems using the NIST curves; Anthropic and Valsorda both say the result is not a weakness."
+  ],
+  "tags": [
+    "ECDSA",
+    "NIST curves",
+    "elliptic curves",
+    "Frontier Red Team",
+    "AI-discovered mathematics",
+    "backdoor question"
+  ],
+  "sources": [
+    {
+      "url": "https://www.anthropic.com/research/ecdsa-curve-origins",
+      "title": "Claude reveals ECDSA curve origins",
+      "publisher": "Anthropic",
+      "published": "2026-10-16",
+      "kind": "primary"
+    },
+    {
+      "url": "https://words.filippo.io/seeds-solved/",
+      "title": "The NIST Elliptic Curves Seeds Bounty Has Been Claimed",
+      "publisher": "Filippo Valsorda",
+      "published": "2026-10-16",
+      "kind": "secondary"
+    }
+  ],
+  "evidence": {
+    "verification": "multi_source_corroborated",
+    "admiralty": "B2"
+  },
+  "related": [
+    {
+      "id": "ACMT-2026-0049",
+      "note": "Context: another AI-produced cryptography result from Anthropic's internal research model"
+    }
+  ],
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-06T22:09:35+00:00",
+    "approved_at": "2026-12-06T22:10:42+00:00",
+    "notes": "Drafted from Anthropic's Frontier Red Team post and Filippo Valsorda's bounty post, both dated 16 October 2026 and read 2026-12-06. Found via a ZeroHedge piece on Rep. Massie, which is not cited. The post names the model only as an internal research model (Claude), so access mode is unknown and release_status internal. Autonomy agentic_partial because the post describes the model forming the hypothesis, writing and running its own tools and checking the result after one question from an employee; no further human steering is described. Method details are left out at policy level. Uplift none and novelty not_applicable: Anthropic says the result is not a break, attack or weakness, and Valsorda agrees it rules out the best-known way of hiding a weakness in these curves. B2 multi_source_corroborated: Valsorda independently checked and reimplemented the result, but the claim that the model did the work rests on Anthropic's account. Related to ACMT-2026-0049 as context.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-06T22:10:59+00:00"
+  }
+}
