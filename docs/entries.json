@@ -1378,10 +1378,6 @@
       {
         "id": "ACMT-2026-0050",
         "note": "Same event: CIRG's statement assesses Anthropic's AI-discovered lattice results"
-      },
-      {
-        "id": "ACMT-2026-0061",
-        "note": "Context: Anthropic's internal research model explained the NIST curve seeds; no weakness found"
       }
     ]
   },
@@ -6167,7 +6163,7 @@
       "disclosure_norms",
       "lab_frontier_framework"
     ],
-    "governance_notes": "A frontier lab's red team used an internal model on a long-standing cryptographic question and published the result openly, and the bounty holder confirmed it independently. It is the reassuring counterpart to AI-found weaknesses: the same kind of capability that can find flaws can also rule suspected ones out, and open publication let outsiders verify it.",
+    "governance_notes": "A frontier lab's red team used an internal model on a long-standing cryptographic question and published the result openly, and the bounty holder confirmed it independently. It is the reassuring counterpart to AI work that probes for weaknesses, such as Anthropic's lattice results (ACMT-2026-0049): the same kind of capability that can find flaws can also rule suspected ones out, and open publication let outsiders verify it.",
     "frameworks": [
       {
         "framework": "nist_ai_rmf",
@@ -6219,17 +6215,11 @@
       "verification": "multi_source_corroborated",
       "admiralty": "B2"
     },
-    "related": [
-      {
-        "id": "ACMT-2026-0049",
-        "note": "Context: another AI-produced cryptography result from Anthropic's internal research model"
-      }
-    ],
     "review": {
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-12-06T22:09:35+00:00",
       "approved_at": "2026-12-06T22:10:42+00:00",
-      "notes": "Drafted from Anthropic's Frontier Red Team post and Filippo Valsorda's bounty post, both dated 16 October 2026 and read 2026-12-06. Found via a ZeroHedge piece on Rep. Massie, which is not cited. The post names the model only as an internal research model (Claude), so access mode is unknown and release_status internal. Autonomy agentic_partial because the post describes the model forming the hypothesis, writing and running its own tools and checking the result after one question from an employee; no further human steering is described. Method details are left out at policy level. Uplift none and novelty not_applicable: Anthropic says the result is not a break, attack or weakness, and Valsorda agrees it rules out the best-known way of hiding a weakness in these curves. B2 multi_source_corroborated: Valsorda independently checked and reimplemented the result, but the claim that the model did the work rests on Anthropic's account. Related to ACMT-2026-0049 as context.",
+      "notes": "Drafted from Anthropic's Frontier Red Team post and Filippo Valsorda's bounty post, both dated 16 October 2026 and read 2026-12-06. Found via a ZeroHedge piece on Rep. Massie, which is not cited. The post names the model only as an internal research model (Claude), so access mode is unknown and release_status internal. Autonomy agentic_partial because the post describes the model forming the hypothesis, writing and running its own tools and checking the result after one question from an employee; no further human steering is described. Method details are left out at policy level. Uplift none and novelty not_applicable: Anthropic says the result is not a break, attack or weakness, and Valsorda agrees it rules out the best-known way of hiding a weakness in these curves. B2 multi_source_corroborated: Valsorda independently checked and reimplemented the result, but the claim that the model did the work rests on Anthropic's account. Revised 2026-12-06 after review: removed the related link to ACMT-2026-0049, since related marks overlapping events and these are separate results two months apart; 0049 is mentioned in the governance notes instead.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-06T22:10:59+00:00"
     }

@@ -224,7 +224,7 @@ Governance: An AI lab released AI-discovered cryptanalysis bearing on the new po
 
 Frameworks: MEASURE 2.6 (ai provider); 2\.9 Information Security (ai provider); ID.RA (defender) · [crosswalk](FRAMEWORKS.md)
 
-Related (overlapping events): ACMT-2026-0050 (Same event: CIRG's statement assesses Anthropic's AI-discovered lattice results); ACMT-2026-0061 (Context: Anthropic's internal research model explained the NIST curve seeds; no weakness found)
+Related (overlapping events): ACMT-2026-0050 (Same event: CIRG's statement assesses Anthropic's AI-discovered lattice results)
 
 Sources: [Anthropic \(GitHub\)](https://github.com/anthropics/formal-math/tree/main/lattices), [Cryptography Incident Review Group](https://cirg.org/statements/1/), [Cloudflare](https://blog.cloudflare.com/pq-is-still-safe/)
 
@@ -720,11 +720,9 @@ On 16 October 2026 Anthropic's Frontier Red Team said an internal research model
 
 Defensive takeaways: No change is needed for systems using the NIST curves; Anthropic and Valsorda both say the result is not a weakness.
 
-Governance: A frontier lab's red team used an internal model on a long-standing cryptographic question and published the result openly, and the bounty holder confirmed it independently. It is the reassuring counterpart to AI-found weaknesses: the same kind of capability that can find flaws can also rule suspected ones out, and open publication let outsiders verify it.
+Governance: A frontier lab's red team used an internal model on a long-standing cryptographic question and published the result openly, and the bounty holder confirmed it independently. It is the reassuring counterpart to AI work that probes for weaknesses, such as Anthropic's lattice results \(ACMT-2026-0049\): the same kind of capability that can find flaws can also rule suspected ones out, and open publication let outsiders verify it.
 
 Frameworks: GOVERN 4.3 (ai provider); MEASURE 2.6 (ai provider); ID.RA (defender) · [crosswalk](FRAMEWORKS.md)
-
-Related (overlapping events): ACMT-2026-0049 (Context: another AI-produced cryptography result from Anthropic's internal research model)
 
 Sources: [Anthropic](https://www.anthropic.com/research/ecdsa-curve-origins), [Filippo Valsorda](https://words.filippo.io/seeds-solved/)
 
