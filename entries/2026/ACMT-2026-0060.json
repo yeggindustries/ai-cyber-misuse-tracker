@@ -1,0 +1,147 @@
+{
+  "id": "ACMT-2026-0060",
+  "title": "Anthropic and OpenAI say they found weaknesses in cryptography in current use while testing unreleased models",
+  "summary": "On 5 December 2026 Anthropic and OpenAI said researchers at each company, while testing unreleased models, separately found weaknesses in some cryptography that protects the internet. They name no algorithm and say the weaknesses lie in the underlying mathematics, do not affect NIST's post-quantum standards, are no immediate threat to the public and are unrelated to Anthropic's lattice papers. They reported them to the US government, whose 2 December NSA advisory refers to them. Access to the findings is restricted, methods and discovery timelines will not be published, model safeguards are being increased, and both are moving their own post-quantum migration to the first half of 2027.",
+  "scope": "capability_evaluation",
+  "capability_domain": [
+    "cryptanalysis"
+  ],
+  "dates": {
+    "reported": "2026-12-05",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "red_team_researcher",
+    "name_as_reported": "Researchers at Anthropic and OpenAI",
+    "attributed_country": null,
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [
+      "Anthropic",
+      "OpenAI"
+    ],
+    "models": [
+      "Unreleased models (unnamed)"
+    ],
+    "access_mode": "unknown",
+    "release_status": "internal",
+    "roles": [
+      "none_or_unclear"
+    ],
+    "autonomy": "unknown"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [],
+    "regions": [],
+    "scale": "not_applicable"
+  },
+  "impact": {
+    "outcome": "research_only",
+    "severity": "unknown"
+  },
+  "safeguards": {
+    "bypass_category": "not_applicable",
+    "outcome": "not_applicable"
+  },
+  "provider_response": [
+    "public_disclosure",
+    "safeguards_updated"
+  ],
+  "assessment": {
+    "uplift": "unknown",
+    "uplift_rationale": "The findings, the methods and the models' part in them are undisclosed, so any effect on attackers cannot be assessed.",
+    "novelty": "unknown"
+  },
+  "governance_hooks": [
+    "pqc_migration",
+    "disclosure_norms",
+    "lab_frontier_framework"
+  ],
+  "governance_notes": "Two frontier labs found cryptographic weaknesses during pre-release testing, told the US government first and agreed with it what to disclose and when; the public learned of them through the NSA's advisory before the labs named themselves. Withholding methods limits misuse but leaves defenders and NIST unable to assess the findings independently. The labs also note that American labs are not the only ones able to make such discoveries.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "GOVERN 4.3",
+      "party": "ai_provider",
+      "rationale": "Both labs test their models' cryptographic capabilities before release, reported what they found to the US government and consulted it on what to disclose and when."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MEASURE 2.6",
+      "party": "ai_provider",
+      "rationale": "The weaknesses came to light during pre-release testing of unreleased models, the kind of safety evaluation meant to surface dangerous capabilities before deployment."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "ID.RA",
+      "party": "defender",
+      "rationale": "Organisations relying on public-key cryptography have to reassess risk on the strength of findings whose details have not been disclosed to them."
+    }
+  ],
+  "defensive_takeaways": [
+    "Treat post-quantum migration timelines as shorter than planned: both labs moved their own to the first half of 2027.",
+    "Prioritise systems that protect long-lived secrets or are hard to update, following the NSA's 2 December actions."
+  ],
+  "tags": [
+    "post-quantum",
+    "pre-release testing",
+    "undisclosed finding",
+    "NSA",
+    "joint statement"
+  ],
+  "sources": [
+    {
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "publisher": "Anthropic",
+      "published": "2026-12-05",
+      "kind": "primary"
+    },
+    {
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "publisher": "OpenAI",
+      "published": "2026-12-05",
+      "kind": "primary"
+    },
+    {
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation",
+      "title": "NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems",
+      "publisher": "National Security Agency",
+      "published": "2026-12-02",
+      "kind": "primary"
+    },
+    {
+      "url": "https://therecord.media/uk-cryptography-cyber-encryption",
+      "title": "UK cyber agency confirms new encryption threat, separate from Anthropic research",
+      "publisher": "The Record",
+      "published": "2026-12-03",
+      "kind": "secondary"
+    }
+  ],
+  "evidence": {
+    "verification": "multi_source_corroborated",
+    "admiralty": "B2"
+  },
+  "related": [
+    {
+      "id": "ACMT-2026-0056",
+      "note": "The NSA advisory that refers to these disclosures"
+    }
+  ],
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-06T00:22:19+00:00",
+    "approved_at": "2026-12-06T00:24:04+00:00",
+    "notes": "Drafted from the joint statement on anthropic.com and openai.com (same text, both read 2026-12-05), the NSA press release of 2 December (read 2026-12-03 for ACMT-2026-0056) and The Record's report of the NCSC CTO's on-record remarks of 3 December. The statement says the weaknesses were found 'while testing unreleased models'; it does not say whether the models themselves found them, so the AI role is none_or_unclear and autonomy unknown. No algorithm is named, and none is inferred. release_status internal: the models were unreleased at the time. B2 multi_source_corroborated as for ACMT-2026-0049: the labs describe their own unpublished findings; the NSA advisory confirms the disclosures were made and acted on, and the NCSC called the finding new and valid, but the findings and methods are not public. The 2 December nine-company statement backing the government guidance is not used: it does not mention AI. Found via a ZeroHedge piece, which is not cited; its market claims and Axios's report of coordination with the administration are not used. Related: ACMT-2026-0056.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-06T00:24:28+00:00"
+  }
+}

@@ -1,11 +1,12 @@
 # AI Cyber Misuse Tracker
 
-65 reviewed entries · updated 2026-12-04 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+66 reviewed entries · updated 2026-12-05 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
+| ACMT-2026-0060 | 2026-12-05 | [Anthropic and OpenAI say they found weaknesses in cryptography in current use while testing unreleased models](https://www.anthropic.com/news/joint-statement-cryptography) | capability evaluation | cryptanalysis | red team researcher | none or unclear | unknown | unknown | B2 multi source corroborated |
 | ACMT-2026-0057 | 2026-12-03 | [DoorDash says attackers used automated AI tools to reach user contact data](https://help.doordash.com/en-us/consumers/article/november-2026-security-incident) | ai enabled offense | exploitation and intrusion | unknown | automation | unknown | medium | B2 single source claim |
 | ACMT-2026-0056 | 2026-12-02 | [NSA tells national security system operators to speed up post-quantum migration after frontier 'SI' companies disclose cryptographic discoveries](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation) | policy response | cryptanalysis | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0053 | 2026-12-02 | [Unit 42: Neural Override RAT lets an LLM choose its next actions on infected Windows hosts](https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/) | ai enabled offense | malware development | unknown | payload runtime, automation | agentic autonomous | medium | B2 vendor report |
@@ -74,6 +75,20 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 
 ## Entry details
 
+### ACMT-2026-0060: Anthropic and OpenAI say they found weaknesses in cryptography in current use while testing unreleased models
+
+On 5 December 2026 Anthropic and OpenAI said researchers at each company, while testing unreleased models, separately found weaknesses in some cryptography that protects the internet. They name no algorithm and say the weaknesses lie in the underlying mathematics, do not affect NIST's post-quantum standards, are no immediate threat to the public and are unrelated to Anthropic's lattice papers. They reported them to the US government, whose 2 December NSA advisory refers to them. Access to the findings is restricted, methods and discovery timelines will not be published, model safeguards are being increased, and both are moving their own post-quantum migration to the first half of 2027.
+
+Defensive takeaways: Treat post-quantum migration timelines as shorter than planned: both labs moved their own to the first half of 2027.; Prioritise systems that protect long-lived secrets or are hard to update, following the NSA's 2 December actions.
+
+Governance: Two frontier labs found cryptographic weaknesses during pre-release testing, told the US government first and agreed with it what to disclose and when; the public learned of them through the NSA's advisory before the labs named themselves. Withholding methods limits misuse but leaves defenders and NIST unable to assess the findings independently. The labs also note that American labs are not the only ones able to make such discoveries.
+
+Frameworks: GOVERN 4.3 (ai provider); MEASURE 2.6 (ai provider); ID.RA (defender) · [crosswalk](FRAMEWORKS.md)
+
+Related (overlapping events): ACMT-2026-0056 (The NSA advisory that refers to these disclosures)
+
+Sources: [Anthropic](https://www.anthropic.com/news/joint-statement-cryptography), [OpenAI](https://openai.com/index/joint-statement-recent-advances-cryptography/), [National Security Agency](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation), [The Record](https://therecord.media/uk-cryptography-cyber-encryption)
+
 ### ACMT-2026-0057: DoorDash says attackers used automated AI tools to reach user contact data
 
 DoorDash told users on 3 December 2026 that it discovered in November that unauthorized actors had gained access to user information, and that its investigation indicates they used automated AI tools. It does not say what the tools were, how they were used or how many users were affected, and has no evidence of the attackers' identity or motive. The data was mostly contact information \(names, emails, phone numbers, delivery addresses\); DoorDash says no passwords, payment card data or full bank details were accessed. It shut off the access, patched the affected systems, notified users, contacted law enforcement and engaged an outside firm. Global News gives two conflicting access windows, both starting 22 October.
@@ -94,11 +109,13 @@ On 2 December 2026 the NSA told owners, operators and vendors of US National Sec
 
 Defensive takeaways: Inventory where public-key encryption, signatures and firmware validation are relied on, including devices that are hard to update.; Write post-quantum and crypto-agility requirements into acquisitions now, especially for firmware and hardware roots of trust.
 
-Governance: The US government moved migration policy on the strength of cryptographic results that companies disclosed to it and that have not been made public. Allies were told through classified channels; the public, NIST's process and most defenders cannot see what was found, which tests how disclosure of such findings should work when results are not released. Industry moved with it: on 3 December Cloudflare brought its own deadline for being fully post-quantum forward from 2029 to 2027, citing the joint statement alongside its own analysis of AI-accelerated research.
+Governance: The US government moved migration policy on the strength of cryptographic results that companies disclosed to it and that have not been made public. Allies were told through classified channels; the public, NIST's process and most defenders cannot see what was found, which tests how disclosure of such findings should work when results are not released. Industry moved with it: on 3 December Cloudflare brought its own deadline for being fully post-quantum forward from 2029 to 2027, citing the joint statement alongside its own analysis of AI-accelerated research. On 5 December Anthropic and OpenAI said they were the companies concerned, having found the weaknesses while testing unreleased models, and moved their own migrations to the first half of 2027.
 
 Frameworks: GOVERN 4.3 (ai provider); GV.SC (defender); ID.AM (defender); ID.RA (defender) · [crosswalk](FRAMEWORKS.md)
 
-Sources: [National Security Agency](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation), [ONCD, NSA and CISA](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities), [The Record](https://therecord.media/uk-cryptography-cyber-encryption), [Cloudflare](https://blog.cloudflare.com/project-quantum-leap/)
+Related (overlapping events): ACMT-2026-0060 (The disclosures this advisory refers to, as described by Anthropic and OpenAI)
+
+Sources: [National Security Agency](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation), [ONCD, NSA and CISA](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities), [The Record](https://therecord.media/uk-cryptography-cyber-encryption), [Cloudflare](https://blog.cloudflare.com/project-quantum-leap/), [Anthropic and OpenAI](https://www.anthropic.com/news/joint-statement-cryptography)
 
 ### ACMT-2026-0053: Unit 42: Neural Override RAT lets an LLM choose its next actions on infected Windows hosts
 

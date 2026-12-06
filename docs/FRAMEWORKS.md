@@ -1,6 +1,6 @@
 # Framework crosswalk
 
-65 of 65 entries mapped · updated 2026-12-04 · [tracker](TRACKER.md) · [statistics](STATS.md)
+66 of 66 entries mapped · updated 2026-12-05 · [tracker](TRACKER.md) · [statistics](STATS.md)
 
 Each mapping is the maintainer's reading of which AI governance practice or obligation an event bears on, and for whom. It shows what the event tests or illustrates. It is not a finding that any organization breached a framework or law. Framework titles are paraphrased; ISO/IEC 42001 is mapped at control-objective level only, because its text is copyrighted. EU AI Act references are to Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
 
@@ -11,11 +11,11 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | Ref | Practice or obligation | Entries | Parties | Entry IDs |
 |---|---|---|---|---|
 | GOVERN 1.1 | Legal and regulatory requirements involving AI are understood, managed and documented | 1 | public authority | ACMT-2026-0059 |
-| GOVERN 4.3 | Organizational practices enable AI testing, identification of incidents and information sharing | 7 | ai provider, public authority | ACMT-2026-0008, ACMT-2026-0017, ACMT-2026-0023, ACMT-2026-0050, ACMT-2026-0056, ACMT-2026-0058, ACMT-2026-0059 |
+| GOVERN 4.3 | Organizational practices enable AI testing, identification of incidents and information sharing | 8 | ai provider, public authority | ACMT-2026-0008, ACMT-2026-0017, ACMT-2026-0023, ACMT-2026-0050, ACMT-2026-0056, ACMT-2026-0058, ACMT-2026-0059, ACMT-2026-0060 |
 | GOVERN 5 | Processes are in place for robust engagement with relevant AI actors | 2 | ai provider, public authority | ACMT-2026-0021, ACMT-2026-0041 |
 | GOVERN 6 | Policies and procedures address AI risks and benefits from third-party software, data and other supply chain issues | 3 | ai deployer, ai provider | ACMT-2026-0011, ACMT-2026-0022, ACMT-2026-0044 |
 | MAP 3 | AI capabilities, targeted usage, goals and expected benefits and costs are understood against appropriate benchmarks | 9 | ai provider | ACMT-2026-0006, ACMT-2026-0008, ACMT-2026-0010, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0015, ACMT-2026-0030, ACMT-2026-0032, ACMT-2026-0033 |
-| MEASURE 2.6 | The AI system is evaluated regularly for safety risks | 9 | ai provider | ACMT-2026-0006, ACMT-2026-0008, ACMT-2026-0010, ACMT-2026-0011, ACMT-2026-0023, ACMT-2026-0030, ACMT-2026-0032, ACMT-2026-0033, ACMT-2026-0049 |
+| MEASURE 2.6 | The AI system is evaluated regularly for safety risks | 10 | ai provider | ACMT-2026-0006, ACMT-2026-0008, ACMT-2026-0010, ACMT-2026-0011, ACMT-2026-0023, ACMT-2026-0030, ACMT-2026-0032, ACMT-2026-0033, ACMT-2026-0049, ACMT-2026-0060 |
 | MEASURE 2.7 | AI system security and resilience are evaluated and documented | 14 | ai deployer, ai provider | ACMT-2025-0003, ACMT-2025-0006, ACMT-2026-0011, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0015, ACMT-2026-0016, ACMT-2026-0018, ACMT-2026-0020, ACMT-2026-0022, ACMT-2026-0043, ACMT-2026-0047, ACMT-2026-0055, ACMT-2026-0058 |
 | MANAGE 1.3 | Responses to high-priority AI risks are developed, planned and documented | 3 | ai provider | ACMT-2026-0008, ACMT-2026-0016, ACMT-2026-0021 |
 | MANAGE 3 | AI risks and benefits from third-party entities are managed | 1 | ai deployer | ACMT-2026-0022 |
@@ -38,7 +38,7 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | GV.PO | Organizational cybersecurity policy is established, communicated and enforced | 1 | public authority | ACMT-2026-0036 |
 | GV.SC | Cybersecurity supply chain risk management | 2 | defender | ACMT-2026-0047, ACMT-2026-0056 |
 | ID.AM | Asset management: assets are identified and managed consistent with their importance | 1 | defender | ACMT-2026-0056 |
-| ID.RA | Risk assessment, including identifying and validating vulnerabilities and threats | 15 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0025, ACMT-2026-0029, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0046, ACMT-2026-0049, ACMT-2026-0050, ACMT-2026-0056, ACMT-2026-0057 |
+| ID.RA | Risk assessment, including identifying and validating vulnerabilities and threats | 16 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0025, ACMT-2026-0029, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0046, ACMT-2026-0049, ACMT-2026-0050, ACMT-2026-0056, ACMT-2026-0057, ACMT-2026-0060 |
 | PR.AA | Identity management, authentication and access control | 8 | defender | ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0055 |
 | PR.AT | Awareness and training | 2 | defender | ACMT-2026-0036, ACMT-2026-0055 |
 | PR.PS | Platform security: hardware, software and services, including patching and configuration | 13 | defender | ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0009, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0051, ACMT-2026-0057 |
@@ -94,6 +94,9 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 
 | ID | Entry | Ref | Party | Rationale |
 |---|---|---|---|---|
+| ACMT-2026-0060 | Anthropic and OpenAI say they found weaknesses in cryptography in current use while testing unreleased models | GOVERN 4.3 | ai provider | Both labs test their models' cryptographic capabilities before release, reported what they found to the US government and consulted it on what to disclose and when. |
+| ACMT-2026-0060 | Anthropic and OpenAI say they found weaknesses in cryptography in current use while testing unreleased models | MEASURE 2.6 | ai provider | The weaknesses came to light during pre-release testing of unreleased models, the kind of safety evaluation meant to surface dangerous capabilities before deployment. |
+| ACMT-2026-0060 | Anthropic and OpenAI say they found weaknesses in cryptography in current use while testing unreleased models | ID.RA | defender | Organisations relying on public-key cryptography have to reassess risk on the strength of findings whose details have not been disclosed to them. |
 | ACMT-2026-0057 | DoorDash says attackers used automated AI tools to reach user contact data | ID.RA | defender | DoorDash says attackers used automated AI tools to get in; risk assessment for internet-facing systems has to assume attackers can probe them faster and more often. |
 | ACMT-2026-0057 | DoorDash says attackers used automated AI tools to reach user contact data | PR.PS | defender | DoorDash patched the affected systems after the access; keeping exposed platforms patched is the control tested. |
 | ACMT-2026-0057 | DoorDash says attackers used automated AI tools to reach user contact data | DE.CM | defender | The access was found in November, and Global News reports it began in October; how quickly monitoring spots unauthorized access to customer data is in question. |
