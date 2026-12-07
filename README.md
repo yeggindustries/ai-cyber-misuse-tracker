@@ -136,7 +136,8 @@ python -m tracker classify -n 10                      # draft at most 10 items
 
 ### Checks
 `python tests/run_all.py` runs every check in `tests/`, and the [Checks workflow](.github/workflows/checks.yml)
-runs the same thing on each push and pull request:
+runs the same thing on each push and pull request (both workflows can also be started by hand with "Run workflow" on the
+Actions page):
 - every published entry passes schema validation and the uplift lint (including the 120-word summary limit), IDs are unique, related links point to real entries and go both ways, and `docs/entries.json` matches `entries/`;
 - framework mappings: vocabularies, party rules, the finding-style lint, and EU AI Act application dates;
 - technique IDs: every ATT&CK and ATLAS ID in every entry is a current technique in the committed MITRE catalogs (ATT&CK Enterprise 20.1, ATLAS 2026.11), and the catalog builders parse MITRE's release formats;

@@ -10,6 +10,7 @@ on:
     branches: [main]
   schedule:
     - cron: "27 6 * * 1"  # weekly, Monday 06:27 UTC, to pick up new CodeQL queries
+  workflow_dispatch:  # "Run workflow" button, for when a push's run never started
 
 permissions:
   contents: read
