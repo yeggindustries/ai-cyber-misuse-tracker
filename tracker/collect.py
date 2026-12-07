@@ -5,8 +5,8 @@ import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta
 from email.utils import parsedate_to_datetime
 
-from .common import (DRAFTS, INBOX, LOW, clean_title, http_get, is_web_url, normalize_url, save_json, seen_keys, sources,
-                     strip_tags, today, url_key)
+from .common import (DRAFTS, ENTRIES, INBOX, LOW, clean_title, http_get, is_web_url, load_json, normalize_url, save_json,
+                     seen_keys, sources, strip_tags, today, url_key)
 
 NS = {"atom": "http://www.w3.org/2005/Atom", "content": "http://purl.org/rss/1.0/modules/content/"}
 
@@ -70,8 +70,22 @@ def make_matcher(filters):
     return match
 
 
+def entry_source_keys(entries_dir=None):
+    """Keys of every source URL cited by an approved entry, including sources added to an entry by hand."""
+    keys = set()
+    for path in (entries_dir or ENTRIES).glob("*/*.json"):
+        try:
+            entry = load_json(path)
+        except ValueError:
+            continue
+        keys.update(url_key(s["url"]) for s in entry.get("sources", []) if isinstance(s, dict) and s.get("url"))
+    return keys
+
+
 def known_keys():
-    keys = seen_keys()
+    """Everything the collector must skip: seen or rejected items, items waiting in any folder, and every URL an
+    entry already cites. Weekly runs overlap by a few days, so this is what stops one story being drafted twice."""
+    keys = seen_keys() | entry_source_keys()
     for folder in (INBOX, DRAFTS, LOW):
         keys.update(p.stem for p in folder.glob("*.json"))
     return keys
