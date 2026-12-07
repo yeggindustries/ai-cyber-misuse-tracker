@@ -4,6 +4,8 @@
 
 Counts are per entry, and each entry covers one report. 11 entries are linked to others whose reports cover overlapping events (see each entry's Related line in [TRACKER.md](TRACKER.md)), so the number of distinct campaigns is lower than the number of entries.
 
+Counts reflect what was reported and reviewed, not how often AI misuse happens. Reports and policy responses cluster around major disclosures, so a large count can come from a single busy week; where most of a value's entries were reported within one week, a note under the table says so.
+
 ## Entries by year reported
 
 | Year | Entries |
@@ -32,6 +34,8 @@ Counts are per entry, and each entry covers one report. 11 entries are linked to
 | ai system attack | 5 | Attacks on AI systems: prompt injection, agent hijacking, model or data supply chain |
 | influence operations | 2 | Propaganda, fake personas or covert persuasion |
 | other | 1 | Something else; explain in tags or governance_notes |
+
+Cluster: 5 of the 7 cryptanalysis entries were reported between 30 Nov 2026 and 5 Dec 2026.
 
 ## Actor type
 
@@ -101,6 +105,8 @@ Counts are per entry, and each entry covers one report. 11 entries are linked to
 | resource-development | 2 | ATT&CK TA0042 |
 | influence-operations | 2 | Not an ATT&CK tactic: information operations and propaganda |
 
+Cluster: 5 of the 9 privilege-escalation entries were reported between 23 Nov 2026 and 25 Nov 2026.
+
 ## Safeguard outcome
 
 | Value | Entries | Meaning |
@@ -150,3 +156,5 @@ Counts are per entry, and each entry covers one report. 11 entries are linked to
 | ca sb53 | 3 | California SB 53: frontier frameworks and critical safety incident reporting |
 | criminal law | 2 | Prosecution or criminal law |
 | sanctions | 1 | Sanctions or designations |
+
+Cluster: 5 of the 6 pqc migration entries were reported between 30 Nov 2026 and 5 Dec 2026.

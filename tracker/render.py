@@ -2,6 +2,7 @@
 import csv
 import re
 from collections import Counter
+from datetime import date, timedelta
 from urllib.parse import quote
 
 from . import catalogs
@@ -120,6 +121,43 @@ def tracker_md(entries):
     return "\n".join(lines) + "\n"
 
 
+CLUSTER_DAYS, CLUSTER_MIN = 7, 4
+NO_CLUSTER = {"unknown", "not_applicable", "none_or_unclear", "other"}  # placeholders, not findings
+
+
+def _fmt_day(d):
+    return f"{d.day} {d.strftime('%b')} {d.year}"
+
+
+def clusters(entries, get):
+    """Values for which most entries were reported within one CLUSTER_DAYS window.
+
+    Returns (value, in_window, total, first_day, last_day) for each value whose busiest window holds at least
+    CLUSTER_MIN entries and at least half of the value's entries, so a reader can tell one run of related reports
+    from a trend."""
+    days = {}
+    for e in entries:
+        try:
+            d = date.fromisoformat(((e.get("dates") or {}).get("reported") or "")[:10])
+        except ValueError:
+            continue
+        for v in get(e):
+            if v and v not in NO_CLUSTER:
+                days.setdefault(v, []).append(d)
+    found = []
+    for v, ds in days.items():
+        ds.sort()
+        best = (0, None, None)
+        for i, start in enumerate(ds):
+            window = [d for d in ds[i:] if d - start < timedelta(days=CLUSTER_DAYS)]
+            if len(window) > best[0]:
+                best = (len(window), window[0], window[-1])
+        n, first, last = best
+        if n >= CLUSTER_MIN and 2 * n >= len(ds):
+            found.append((v, n, len(ds), first, last))
+    return sorted(found, key=lambda x: (-x[1], x[0]))
+
+
 def stats_md(entries):
     t = taxonomy()
     sections = [
@@ -139,7 +177,10 @@ def stats_md(entries):
     lines = ["# Tracker statistics", "", f"{len(entries)} entries · updated {today()}", "",
              f"Counts are per entry, and each entry covers one report. {linked} entries are linked to others whose "
              "reports cover overlapping events (see each entry's Related line in [TRACKER.md](TRACKER.md)), so the "
-             "number of distinct campaigns is lower than the number of entries.", ""]
+             "number of distinct campaigns is lower than the number of entries.", "",
+             "Counts reflect what was reported and reviewed, not how often AI misuse happens. Reports and policy "
+             "responses cluster around major disclosures, so a large count can come from a single busy week; where "
+             "most of a value's entries were reported within one week, a note under the table says so.", ""]
     years = Counter(((e.get("dates") or {}).get("reported") or "unknown")[:4] for e in entries)
     lines += ["## Entries by year reported", "", "| Year | Entries |", "|---|---|"]
     lines += [f"| {y} | {n} |" for y, n in sorted(years.items())] + [""]
@@ -149,6 +190,9 @@ def stats_md(entries):
         for k, n in c.most_common():
             lines.append(f"| {k.replace('_', ' ')} | {n} | {t[vocab].get(k, '')} |")
         lines.append("")
+        for v, n, total, first, last in clusters(entries, get):
+            lines += [f"Cluster: {n} of the {total} {v.replace('_', ' ')} entries were reported between "
+                      f"{_fmt_day(first)} and {_fmt_day(last)}.", ""]
     return "\n".join(lines)
 
 
