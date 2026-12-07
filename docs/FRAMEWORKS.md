@@ -1,6 +1,6 @@
 # Framework crosswalk
 
-67 of 67 entries mapped · updated 2026-12-06 · [tracker](TRACKER.md) · [statistics](STATS.md)
+68 of 68 entries mapped · updated 2026-12-07 · [tracker](TRACKER.md) · [statistics](STATS.md)
 
 Each mapping is the maintainer's reading of which AI governance practice or obligation an event bears on, and for whom. It shows what the event tests or illustrates. It is not a finding that any organization breached a framework or law. Framework titles are paraphrased; ISO/IEC 42001 is mapped at control-objective level only, because its text is copyrighted. EU AI Act references are to Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
 
@@ -35,10 +35,10 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | Ref | Practice or obligation | Entries | Parties | Entry IDs |
 |---|---|---|---|---|
 | GV.RM | Risk management strategy: priorities, risk appetite and assumptions are established and used | 2 | defender | ACMT-2026-0025, ACMT-2026-0039 |
-| GV.PO | Organizational cybersecurity policy is established, communicated and enforced | 1 | public authority | ACMT-2026-0036 |
-| GV.SC | Cybersecurity supply chain risk management | 2 | defender | ACMT-2026-0047, ACMT-2026-0056 |
+| GV.PO | Organizational cybersecurity policy is established, communicated and enforced | 2 | public authority | ACMT-2026-0036, ACMT-2026-0062 |
+| GV.SC | Cybersecurity supply chain risk management | 3 | defender | ACMT-2026-0047, ACMT-2026-0056, ACMT-2026-0062 |
 | ID.AM | Asset management: assets are identified and managed consistent with their importance | 1 | defender | ACMT-2026-0056 |
-| ID.RA | Risk assessment, including identifying and validating vulnerabilities and threats | 17 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0025, ACMT-2026-0029, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0046, ACMT-2026-0049, ACMT-2026-0050, ACMT-2026-0056, ACMT-2026-0057, ACMT-2026-0060, ACMT-2026-0061 |
+| ID.RA | Risk assessment, including identifying and validating vulnerabilities and threats | 18 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0025, ACMT-2026-0029, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0046, ACMT-2026-0049, ACMT-2026-0050, ACMT-2026-0056, ACMT-2026-0057, ACMT-2026-0060, ACMT-2026-0061, ACMT-2026-0062 |
 | PR.AA | Identity management, authentication and access control | 8 | defender | ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0055 |
 | PR.AT | Awareness and training | 2 | defender | ACMT-2026-0036, ACMT-2026-0055 |
 | PR.PS | Platform security: hardware, software and services, including patching and configuration | 13 | defender | ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0009, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0051, ACMT-2026-0057 |
@@ -94,6 +94,9 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 
 | ID | Entry | Ref | Party | Rationale |
 |---|---|---|---|---|
+| ACMT-2026-0062 | Canadian Cyber Centre says AI advances reinforce the need to prepare for future cryptographic threats | GV.PO | public authority | The Cyber Centre restates Canada's post-quantum migration policy, keeping the 2031 and 2035 targets and naming AI advances as a reason to move faster where risk warrants. |
+| ACMT-2026-0062 | Canadian Cyber Centre says AI advances reinforce the need to prepare for future cryptographic threats | GV.SC | defender | The guidance asks vendors to make post-quantum updates available for products already deployed, which buyers can set as a supplier expectation. |
+| ACMT-2026-0062 | Canadian Cyber Centre says AI advances reinforce the need to prepare for future cryptographic threats | ID.RA | defender | Organisations are asked to weigh AI-accelerated cryptographic research when deciding which systems to migrate first. |
 | ACMT-2026-0060 | Anthropic and OpenAI say they found weaknesses in cryptography in current use while testing unreleased models | GOVERN 4.3 | ai provider | Both labs test their models' cryptographic capabilities before release, reported what they found to the US government and consulted it on what to disclose and when. |
 | ACMT-2026-0060 | Anthropic and OpenAI say they found weaknesses in cryptography in current use while testing unreleased models | MEASURE 2.6 | ai provider | The weaknesses came to light during pre-release testing of unreleased models, the kind of safety evaluation meant to surface dangerous capabilities before deployment. |
 | ACMT-2026-0060 | Anthropic and OpenAI say they found weaknesses in cryptography in current use while testing unreleased models | ID.RA | defender | Organisations relying on public-key cryptography have to reassess risk on the strength of findings whose details have not been disclosed to them. |

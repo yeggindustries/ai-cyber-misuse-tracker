@@ -1,0 +1,123 @@
+{
+  "id": "ACMT-2026-0062",
+  "title": "Canadian Cyber Centre says AI advances reinforce the need to prepare for future cryptographic threats",
+  "summary": "Guidance from the Canadian Centre for Cyber Security, dated 5 December 2026, says advances in frontier AI have sped up research into mathematical and cryptographic problems that could affect some types of cryptography, raising questions about how quickly weaknesses could be found. It says there is no evidence these advances have broadly compromised modern encryption and that Canadians can keep trusting it. It calls on the Government of Canada and organisations to finish post-quantum migration of high-priority systems by 2031 and the rest by 2035, the targets in its 2025 roadmap, accelerating where risk warrants, and asks vendors to make post-quantum updates available. It names no lab or other government.",
+  "scope": "policy_response",
+  "capability_domain": [
+    "cryptanalysis"
+  ],
+  "dates": {
+    "reported": "2026-12-05",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "not_applicable",
+    "name_as_reported": null,
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "not_applicable",
+    "roles": [
+      "none_or_unclear"
+    ],
+    "autonomy": "not_applicable"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "government"
+    ],
+    "regions": [
+      "Canada"
+    ],
+    "scale": "not_applicable"
+  },
+  "impact": {
+    "outcome": "unknown",
+    "severity": "unknown"
+  },
+  "safeguards": {
+    "bypass_category": "not_applicable",
+    "outcome": "not_applicable"
+  },
+  "provider_response": [
+    "not_applicable"
+  ],
+  "assessment": {
+    "uplift": "unknown",
+    "uplift_rationale": "The guidance describes AI-accelerated cryptographic research in general and cites no specific finding, so no effect on attackers can be assessed.",
+    "novelty": "not_applicable"
+  },
+  "governance_hooks": [
+    "pqc_migration",
+    "critical_infrastructure"
+  ],
+  "governance_notes": "Canada's cyber agency gives AI, alongside quantum computing, as a reason to migrate, which makes migration timelines an AI governance question as well as a quantum one. Unlike the NSA (ACMT-2026-0056) it sets no new deadline and cites no disclosed finding: it keeps the 2031 and 2035 targets and tells organisations to move faster where risk warrants. It also asks vendors to ship post-quantum updates for products already deployed.",
+  "frameworks": [
+    {
+      "framework": "nist_csf_2",
+      "ref": "GV.PO",
+      "party": "public_authority",
+      "rationale": "The Cyber Centre restates Canada's post-quantum migration policy, keeping the 2031 and 2035 targets and naming AI advances as a reason to move faster where risk warrants."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "GV.SC",
+      "party": "defender",
+      "rationale": "The guidance asks vendors to make post-quantum updates available for products already deployed, which buyers can set as a supplier expectation."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "ID.RA",
+      "party": "defender",
+      "rationale": "Organisations are asked to weigh AI-accelerated cryptographic research when deciding which systems to migrate first."
+    }
+  ],
+  "defensive_takeaways": [
+    "Inventory where public-key cryptography is used and engage suppliers on post-quantum support and update timing.",
+    "Prioritise externally exposed systems, data that must stay confidential for years, and hardware or firmware that is hard to update."
+  ],
+  "tags": [
+    "Canadian Centre for Cyber Security",
+    "post-quantum",
+    "ITSM.40.001",
+    "harvest now, decrypt later",
+    "crypto-agility"
+  ],
+  "sources": [
+    {
+      "url": "https://www.cyber.gc.ca/en/guidance/advances-artificial-intelligence-reinforce-need-prepare-future-cryptographic-threats",
+      "title": "Advances in artificial intelligence reinforce the need to prepare for future cryptographic threats",
+      "publisher": "Canadian Centre for Cyber Security",
+      "published": "2026-12-05",
+      "kind": "primary"
+    },
+    {
+      "url": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
+      "title": "Roadmap for the migration to post-quantum cryptography for the Government of Canada (ITSM.40.001)",
+      "publisher": "Canadian Centre for Cyber Security",
+      "published": "2025-06-23",
+      "kind": "secondary"
+    }
+  ],
+  "evidence": {
+    "verification": "government_report",
+    "admiralty": "A1"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-07T16:13:16+00:00",
+    "approved_at": "2026-12-07T18:30:24+00:00",
+    "notes": "Reviewed against the Cyber Centre guidance page (5 Dec 2026) and roadmap ITSM.40.001 (June 2025). Self-published government guidance rated A1 government_report, following the policy-response convention and ACMT-2026-0036. Corrected from the local-model draft: uplift and novelty, AI role, hooks, and attributed country; the 2031 and 2035 dates are the existing 2025 roadmap targets, not new deadlines. Not linked to ACMT-2026-0056 or ACMT-2026-0060 as related: the guidance names neither, so the contrast is in the governance notes.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-07T18:30:45+00:00"
+  }
+}

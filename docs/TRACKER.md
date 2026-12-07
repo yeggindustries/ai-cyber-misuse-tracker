@@ -1,11 +1,12 @@
 # AI Cyber Misuse Tracker
 
-67 reviewed entries · updated 2026-12-06 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+68 reviewed entries · updated 2026-12-07 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
+| ACMT-2026-0062 | 2026-12-05 | [Canadian Cyber Centre says AI advances reinforce the need to prepare for future cryptographic threats](https://www.cyber.gc.ca/en/guidance/advances-artificial-intelligence-reinforce-need-prepare-future-cryptographic-threats) | policy response | cryptanalysis | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0060 | 2026-12-05 | [Anthropic and OpenAI say they found weaknesses in cryptography in current use while testing unreleased models](https://www.anthropic.com/news/joint-statement-cryptography) | capability evaluation | cryptanalysis | red team researcher | none or unclear | unknown | unknown | B2 multi source corroborated |
 | ACMT-2026-0057 | 2026-12-03 | [DoorDash says attackers used automated AI tools to reach user contact data](https://help.doordash.com/en-us/consumers/article/november-2026-security-incident) | ai enabled offense | exploitation and intrusion | unknown | automation | unknown | medium | B2 single source claim |
 | ACMT-2026-0056 | 2026-12-02 | [NSA tells national security system operators to speed up post-quantum migration after frontier 'SI' companies disclose cryptographic discoveries](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation) | policy response | cryptanalysis | not applicable | none or unclear | not applicable | unknown | A1 government report |
@@ -75,6 +76,18 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2025-0003 | 2025-01-29 | [Adversarial Misuse of Generative AI by Government-Backed Actors](https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai) | ai enabled offense | social engineering, malware development, vulnerability discovery | state nexus | automation, scale, research and reconnaissance, deception content | advisory | unknown | B2 vendor report |
 
 ## Entry details
+
+### ACMT-2026-0062: Canadian Cyber Centre says AI advances reinforce the need to prepare for future cryptographic threats
+
+Guidance from the Canadian Centre for Cyber Security, dated 5 December 2026, says advances in frontier AI have sped up research into mathematical and cryptographic problems that could affect some types of cryptography, raising questions about how quickly weaknesses could be found. It says there is no evidence these advances have broadly compromised modern encryption and that Canadians can keep trusting it. It calls on the Government of Canada and organisations to finish post-quantum migration of high-priority systems by 2031 and the rest by 2035, the targets in its 2025 roadmap, accelerating where risk warrants, and asks vendors to make post-quantum updates available. It names no lab or other government.
+
+Defensive takeaways: Inventory where public-key cryptography is used and engage suppliers on post-quantum support and update timing.; Prioritise externally exposed systems, data that must stay confidential for years, and hardware or firmware that is hard to update.
+
+Governance: Canada's cyber agency gives AI, alongside quantum computing, as a reason to migrate, which makes migration timelines an AI governance question as well as a quantum one. Unlike the NSA \(ACMT-2026-0056\) it sets no new deadline and cites no disclosed finding: it keeps the 2031 and 2035 targets and tells organisations to move faster where risk warrants. It also asks vendors to ship post-quantum updates for products already deployed.
+
+Frameworks: GV.PO (public authority); GV.SC (defender); ID.RA (defender) · [crosswalk](FRAMEWORKS.md)
+
+Sources: [Canadian Centre for Cyber Security](https://www.cyber.gc.ca/en/guidance/advances-artificial-intelligence-reinforce-need-prepare-future-cryptographic-threats), [Canadian Centre for Cyber Security](https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001)
 
 ### ACMT-2026-0060: Anthropic and OpenAI say they found weaknesses in cryptography in current use while testing unreleased models
 
