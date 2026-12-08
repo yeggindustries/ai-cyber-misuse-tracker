@@ -122,13 +122,13 @@ Cluster: 5 of the 9 privilege-escalation entries were reported between 23 Nov 20
 
 | Value | Entries | Meaning |
 |---|---|---|
-| public disclosure | 23 | The provider published a report |
+| public disclosure | 21 | The provider published a report |
 | not applicable | 18 | No AI provider involved |
-| unknown | 15 | Not stated in the source |
+| unknown | 17 | Not stated in the source |
 | none reported | 13 | The source reports no response |
 | safeguards updated | 11 | Classifiers, filters or policies were changed |
-| indicators shared | 8 | Indicators were shared with partners or authorities |
 | accounts banned | 7 | Accounts or keys were terminated |
+| indicators shared | 6 | Indicators were shared with partners or authorities |
 
 ## Uplift
 

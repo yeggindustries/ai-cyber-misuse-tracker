@@ -651,7 +651,7 @@ ATT&CK tactics: TA0043, TA0001, TA0006, TA0007, TA0009, TA0010
 
 ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1588.007 Obtain Capabilities: Artificial Intelligence, T1593.003 Search Open Websites/Domains: Code Repositories, T1078.004 Valid Accounts: Cloud Accounts, T1555.006 Credentials from Password Stores: Cloud Secrets Management Stores, T1580 Cloud Infrastructure Discovery, T1530 Data from Cloud Storage
 
-Sources: [Microsoft Threat Intelligence](https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/)
+Sources: [Microsoft Threat Intelligence](https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/), [Todyl](https://www.todyl.com/blog/stolen-app-credentials-real-access-an-actor-is-signing-into-entra-id-and-azure-devops-as-your-workloads)
 
 ### ACMT-2026-0047: Check Point: exposed ARTEX consoles show near-autonomous criminal campaigns, mostly on Chinese models
 

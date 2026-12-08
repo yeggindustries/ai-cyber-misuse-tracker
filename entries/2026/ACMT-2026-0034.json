@@ -65,8 +65,7 @@
     "outcome": "unknown"
   },
   "provider_response": [
-    "public_disclosure",
-    "indicators_shared"
+    "unknown"
   ],
   "assessment": {
     "uplift": "moderate",
@@ -134,7 +133,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T21:11:32+00:00",
     "approved_at": "2026-11-30T21:25:42+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. Related entries linked 2026-12-02.",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. Related entries linked 2026-12-02. provider_response changed 2026-12-08 from public_disclosure and indicators_shared to unknown after an outside review of ACMT-2026-0068: the field records the AI provider's response, and no AI provider is named; Microsoft reports here as a security vendor. Matches ACMT-2026-0052. Changed together with ACMT-2026-0068.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
