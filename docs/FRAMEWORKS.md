@@ -1,6 +1,6 @@
 # Framework crosswalk
 
-73 of 73 entries mapped · updated 2026-12-08 · [tracker](TRACKER.md) · [statistics](STATS.md)
+74 of 74 entries mapped · updated 2026-12-08 · [tracker](TRACKER.md) · [statistics](STATS.md)
 
 Each mapping is the maintainer's reading of which AI governance practice or obligation an event bears on, and for whom. It shows what the event tests or illustrates. It is not a finding that any organization breached a framework or law. Framework titles are paraphrased; ISO/IEC 42001 is mapped at control-objective level only, because its text is copyrighted. EU AI Act references are to Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
 
@@ -27,7 +27,7 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | Ref | Practice or obligation | Entries | Parties | Entry IDs |
 |---|---|---|---|---|
 | 2\.8 Information Integrity | Generative AI lowers the barrier to producing and spreading false, misleading or deceptive content at scale | 2 | ai provider | ACMT-2025-0005, ACMT-2026-0003 |
-| 2\.9 Information Security | Lowered barriers for offensive cyber capabilities, including automated vulnerability discovery and exploitation, and a larger attack surface for generative AI systems themselves | 40 | ai deployer, ai provider, public authority | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0001, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0025, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0032, ACMT-2026-0034, ACMT-2026-0037, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0043, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0048, ACMT-2026-0049, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0055, ACMT-2026-0063, ACMT-2026-0064, ACMT-2026-0065, ACMT-2026-0066 |
+| 2\.9 Information Security | Lowered barriers for offensive cyber capabilities, including automated vulnerability discovery and exploitation, and a larger attack surface for generative AI systems themselves | 41 | ai deployer, ai provider, public authority | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0001, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0025, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0032, ACMT-2026-0034, ACMT-2026-0037, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0043, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0048, ACMT-2026-0049, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0055, ACMT-2026-0063, ACMT-2026-0064, ACMT-2026-0065, ACMT-2026-0066, ACMT-2026-0068 |
 | 2\.12 Value Chain and Component Integration | Risks from third-party components, data and models integrated into generative AI systems | 2 | ai deployer | ACMT-2026-0011, ACMT-2026-0043 |
 
 ## NIST Cybersecurity Framework 2.0 \(NIST CSWP 29, February 2024\): categories, for organizations defending against AI-enabled attacks
@@ -39,11 +39,11 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | GV.SC | Cybersecurity supply chain risk management | 3 | defender | ACMT-2026-0047, ACMT-2026-0056, ACMT-2026-0062 |
 | ID.AM | Asset management: assets are identified and managed consistent with their importance | 1 | defender | ACMT-2026-0056 |
 | ID.RA | Risk assessment, including identifying and validating vulnerabilities and threats | 18 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0025, ACMT-2026-0029, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0046, ACMT-2026-0049, ACMT-2026-0050, ACMT-2026-0056, ACMT-2026-0057, ACMT-2026-0060, ACMT-2026-0061, ACMT-2026-0062 |
-| PR.AA | Identity management, authentication and access control | 9 | defender | ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0055, ACMT-2026-0064 |
+| PR.AA | Identity management, authentication and access control | 10 | defender | ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0055, ACMT-2026-0064, ACMT-2026-0068 |
 | PR.AT | Awareness and training | 2 | defender | ACMT-2026-0036, ACMT-2026-0055 |
 | PR.DS | Data security | 1 | defender | ACMT-2026-0064 |
 | PR.PS | Platform security: hardware, software and services, including patching and configuration | 14 | defender | ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0009, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0051, ACMT-2026-0057, ACMT-2026-0063 |
-| DE.CM | Continuous monitoring for anomalies, indicators of compromise and adverse events | 32 | defender | ACMT-2026-0001, ACMT-2026-0002, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0012, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0034, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0041, ACMT-2026-0042, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0048, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0054, ACMT-2026-0057, ACMT-2026-0067 |
+| DE.CM | Continuous monitoring for anomalies, indicators of compromise and adverse events | 33 | defender | ACMT-2026-0001, ACMT-2026-0002, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0012, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0034, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0041, ACMT-2026-0042, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0048, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0054, ACMT-2026-0057, ACMT-2026-0067, ACMT-2026-0068 |
 | RS.MA | Incident management | 4 | defender | ACMT-2026-0001, ACMT-2026-0012, ACMT-2026-0042, ACMT-2026-0051 |
 | RS.CO | Incident response reporting and communication with internal and external stakeholders | 10 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0031, ACMT-2026-0035, ACMT-2026-0038, ACMT-2026-0041, ACMT-2026-0048, ACMT-2026-0057, ACMT-2026-0058, ACMT-2026-0067 |
 | RS.MI | Incident mitigation: containment and eradication | 5 | defender | ACMT-2026-0019, ACMT-2026-0052, ACMT-2026-0054, ACMT-2026-0055, ACMT-2026-0067 |
@@ -74,16 +74,16 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 
 | Tactic id | Tactic | Entries |
 |---|---|---|
-| TA0001 | initial access | 25 |
-| TA0006 | credential access | 18 |
-| TA0043 | reconnaissance | 15 |
+| TA0001 | initial access | 26 |
+| TA0006 | credential access | 19 |
+| TA0043 | reconnaissance | 16 |
+| TA0010 | exfiltration | 13 |
 | TA0003 | persistence | 12 |
-| TA0010 | exfiltration | 12 |
+| TA0007 | discovery | 10 |
 | TA0004 | privilege escalation | 9 |
-| TA0007 | discovery | 9 |
 | TA0040 | impact | 7 |
 | TA0008 | lateral movement | 7 |
-| TA0009 | collection | 5 |
+| TA0009 | collection | 6 |
 | TA0005 | defense evasion | 4 |
 | TA0011 | command and control | 3 |
 | TA0042 | resource development | 3 |
@@ -220,6 +220,9 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 | ACMT-2026-0059 | Australia accepts rapid review after OpenAI Medicare portal incident, including mandatory AI company incident reporting and possible criminal law reform | GOVERN 1.1 | public authority | A government moving to make incident reporting by AI companies a legal duty, and to consider criminal law for serious misconduct, adds legal requirements AI providers would have to track. |
 | ACMT-2026-0059 | Australia accepts rapid review after OpenAI Medicare portal incident, including mandatory AI company incident reporting and possible criminal law reform | GOVERN 4.3 | public authority | The review follows a report that reached a general mailbox weeks after the provider found the incident; setting a reporting channel is the information-sharing practice in question. |
 | ACMT-2026-0059 | Australia accepts rapid review after OpenAI Medicare portal incident, including mandatory AI company incident reporting and possible criminal law reform | MANAGE 4.3 | ai provider | Mandatory reporting of misaligned behaviour and cyber incidents would turn incident communication to governments from a voluntary practice into an obligation. |
+| ACMT-2026-0068 | Microsoft: AI agents searched GitHub for leaked secrets and used them to break into cloud tenants within minutes | 2\.9 Information Security | ai provider | An agentic framework chained secret discovery, credential abuse and exfiltration with little hands-on work, the lowered barrier to offensive cyber capability that 2.9 describes. |
+| ACMT-2026-0068 | Microsoft: AI agents searched GitHub for leaked secrets and used them to break into cloud tenants within minutes | PR.AA | defender | The intrusions ran on application credentials leaked in public code; managing and rotating workload credentials, or replacing secrets with managed identities, is the control tested. |
+| ACMT-2026-0068 | Microsoft: AI agents searched GitHub for leaked secrets and used them to break into cloud tenants within minutes | DE.CM | defender | Microsoft points to machine-speed sign-ins across many applications and services as the signal for spotting agent-driven credential abuse. |
 | ACMT-2026-0047 | Check Point: exposed ARTEX consoles show near-autonomous criminal campaigns, mostly on Chinese models | MEASURE 2.7 | ai provider | Guardrails triggered on only one of the models operators used under a penetration-testing framing, which shows why resilience to such pretexts belongs in security evaluation. |
 | ACMT-2026-0047 | Check Point: exposed ARTEX consoles show near-autonomous criminal campaigns, mostly on Chinese models | 2\.9 Information Security | ai provider | Operators set goals and left agents to run whole campaigns for a few hundred to low thousands of dollars, an example of lowered barriers to offensive cyber operations. |
 | ACMT-2026-0047 | Check Point: exposed ARTEX consoles show near-autonomous criminal campaigns, mostly on Chinese models | GV.SC | defender | Agents attempted supply-chain attacks through a mobile app's distribution storage, a risk for every organisation that depends on that delivery pipeline. |

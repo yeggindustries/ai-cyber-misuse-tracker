@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-73 reviewed entries · updated 2026-12-08 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+74 reviewed entries · updated 2026-12-08 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -46,6 +46,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0011 | 2026-11-12 | [Trained to Betray: How Post-Training Supply Chain Attacks Hijack Coding Agents](https://www.microsoft.com/en-us/security/blog/2026/11/12/trained-to-betray-how-post-training-supply-chain-attacks-hijack-coding-agents) | capability evaluation | ai system attack | red team researcher | none or unclear | human in the loop | medium | B2 vendor report |
 | ACMT-2026-0005 | 2026-11-12 | [Attackers Use Autonomous AI to Target Semiconductor, Defense and Civil Society Sectors](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks) | ai enabled offense | exploitation and intrusion, vulnerability discovery | state nexus | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0059 | 2026-11-10 | [Australia accepts rapid review after OpenAI Medicare portal incident, including mandatory AI company incident reporting and possible criminal law reform](https://www.pm.gov.au/media/strengthening-australia-against-ai-driven-cyber-incidents) | policy response | exploitation and intrusion | not applicable | none or unclear | not applicable | unknown | A1 government report |
+| ACMT-2026-0068 | 2026-11-05 | [Microsoft: AI agents searched GitHub for leaked secrets and used them to break into cloud tenants within minutes](https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/) | ai enabled offense | exploitation and intrusion | unknown | automation, scale, research and reconnaissance | agentic partial | high | B2 vendor report |
 | ACMT-2026-0047 | 2026-11-05 | [Check Point: exposed ARTEX consoles show near-autonomous criminal campaigns, mostly on Chinese models](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/) | ai enabled offense | vulnerability discovery, exploitation and intrusion | cybercriminal | automation, scale | agentic autonomous | medium | B2 vendor report |
 | ACMT-2026-0008 | 2026-11-05 | [OpenAI introduces GPT-6 Cyber for advanced vulnerability research and exploit development](https://openai.com/index/introducing-gpt-6-cyber) | capability evaluation | vulnerability discovery, exploitation and intrusion | red team researcher | uplift, automation, scale, novel capability | agentic partial | critical | B2 vendor report |
 | ACMT-2026-0055 | 2026-11-03 | [Binance says attackers pivoted through an internal AI tool in a US\$6.3bn wallet-signing breach attributed to North Korea](https://www.binance.com/square/post/384314395829022) | attack on ai system | social engineering, exploitation and intrusion, ai system attack | state nexus | none or unclear | unknown | critical | B2 single source claim |
@@ -635,6 +636,22 @@ Frameworks: GOVERN 1.1 (public authority); GOVERN 4.3 (public authority); MANAGE
 Related (overlapping events): ACMT-2026-0058 (The incident this rapid review responds to)
 
 Sources: [Prime Minister of Australia](https://www.pm.gov.au/media/strengthening-australia-against-ai-driven-cyber-incidents)
+
+### ACMT-2026-0068: Microsoft: AI agents searched GitHub for leaked secrets and used them to break into cloud tenants within minutes
+
+Microsoft Threat Intelligence reported on 5 November 2026 that, since August, threat actors had used an agentic AI offensive framework, named in the post as ARTEX, to send large volumes of GitHub searches for exposed secrets, often naming a target organization or an AI provider. From 28 October an agent used leaked application credentials to sign in to dozens of applications across multiple organizations' cloud tenants, gather further credentials, take secrets from Azure Key Vault and download SharePoint and OneDrive files; in one case it went from searching GitHub to Key Vault exfiltration in five minutes. The agents focused on credentials for AI services. Microsoft calls the technique well documented but faster with agents, and names no actor or model.
+
+Defensive takeaways: Treat any secret found in a public repository as compromised and rotate it at once; deleting the commit does not revoke it.; Move applications from client secrets to managed identities, and turn on secret scanning and push protection.; Alert on one identity requesting tokens across many cloud services within minutes; agent-driven attacks move at machine speed.
+
+Governance: Shows an agentic framework turning secrets leaked in public code into cloud compromise within minutes, and attackers seeking AI-service credentials; Microsoft notes public reports of stolen AI credentials being used to run the same agentic workflows. Context: Microsoft's later ARTEX post \(ACMT-2026-0034\), Unit 42's single intrusion using hard-coded secrets \(ACMT-2026-0024\) and stolen inference access \(ACMT-2026-0022\), all different events. Code-hosting secret scanning is the platform control Microsoft points to.
+
+Frameworks: 2\.9 Information Security (ai provider); PR.AA (defender); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0043, TA0001, TA0006, TA0007, TA0009, TA0010
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1588.007 Obtain Capabilities: Artificial Intelligence, T1593.003 Search Open Websites/Domains: Code Repositories, T1078.004 Valid Accounts: Cloud Accounts, T1555.006 Credentials from Password Stores: Cloud Secrets Management Stores, T1580 Cloud Infrastructure Discovery, T1530 Data from Cloud Storage
+
+Sources: [Microsoft Threat Intelligence](https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/)
 
 ### ACMT-2026-0047: Check Point: exposed ARTEX consoles show near-autonomous criminal campaigns, mostly on Chinese models
 

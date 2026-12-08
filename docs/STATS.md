@@ -1,6 +1,6 @@
 # Tracker statistics
 
-73 entries · updated 2026-12-08
+74 entries · updated 2026-12-08
 
 Counts are per entry, and each entry covers one report. 11 entries are linked to others whose reports cover overlapping events (see each entry's Related line in [TRACKER.md](TRACKER.md)), so the number of distinct campaigns is lower than the number of entries.
 
@@ -11,13 +11,13 @@ Counts reflect what was reported and reviewed, not how often AI misuse happens. 
 | Year | Entries |
 |---|---|
 | 2025 | 6 |
-| 2026 | 67 |
+| 2026 | 68 |
 
 ## Scope
 
 | Value | Entries | Meaning |
 |---|---|---|
-| ai enabled offense | 41 | AI used as a tool or weapon in a real offensive cyber or influence operation |
+| ai enabled offense | 42 | AI used as a tool or weapon in a real offensive cyber or influence operation |
 | capability evaluation | 18 | A test, benchmark, red-team exercise, system card or research result that measures or demonstrates offensive capability, including AI-found cryptanalytic attacks |
 | policy response | 11 | A law, regulation, framework change, takedown or enforcement action responding to AI-enabled offense |
 | attack on ai system | 3 | An attack that targets an AI system itself (agent hijacking, prompt injection, model supply chain) |
@@ -26,7 +26,7 @@ Counts reflect what was reported and reviewed, not how often AI misuse happens. 
 
 | Value | Entries | Meaning |
 |---|---|---|
-| exploitation and intrusion | 48 | Exploiting flaws or credentials to gain and expand access |
+| exploitation and intrusion | 49 | Exploiting flaws or credentials to gain and expand access |
 | vulnerability discovery | 29 | Finding flaws in software, hardware or configurations |
 | malware development | 12 | Writing, modifying or operating malicious code |
 | cryptanalysis | 9 | Attacking cryptographic algorithms or protocols themselves (breaks, key recovery, reduced-round attacks), not their implementations |
@@ -41,7 +41,7 @@ Cluster: 5 of the 9 cryptanalysis entries were reported between 30 Nov 2026 and 
 
 | Value | Entries | Meaning |
 |---|---|---|
-| unknown | 24 | Not stated in the source |
+| unknown | 25 | Not stated in the source |
 | not applicable | 12 | No actor, e.g. a policy response |
 | red team researcher | 12 | Authorized researcher, red team or evaluator |
 | state nexus | 11 | Government or state-linked group (as reported) |
@@ -52,10 +52,10 @@ Cluster: 5 of the 9 cryptanalysis entries were reported between 30 Nov 2026 and 
 
 | Value | Entries | Meaning |
 |---|---|---|
-| automation | 49 | AI performed steps a human would otherwise do by hand |
-| scale | 30 | AI let the actor do much more of something (targets, volume, languages) |
+| automation | 50 | AI performed steps a human would otherwise do by hand |
+| scale | 31 | AI let the actor do much more of something (targets, volume, languages) |
 | none or unclear | 20 | AI involvement was minimal, unproven or not described |
-| research and reconnaissance | 12 | AI used to research targets, vulnerabilities or tooling |
+| research and reconnaissance | 13 | AI used to research targets, vulnerabilities or tooling |
 | novel capability | 10 | AI enabled a technique that did not exist before |
 | deception content | 9 | AI produced lures, personas, deepfakes or influence content |
 | uplift | 7 | AI let a less-skilled actor do something they otherwise could not |
@@ -65,7 +65,7 @@ Cluster: 5 of the 9 cryptanalysis entries were reported between 30 Nov 2026 and 
 
 | Value | Entries | Meaning |
 |---|---|---|
-| agentic partial | 24 | AI chains several steps on its own inside a human-run operation |
+| agentic partial | 25 | AI chains several steps on its own inside a human-run operation |
 | not applicable | 13 | No operation, e.g. a policy response |
 | agentic autonomous | 13 | AI runs most of the operation with little human direction |
 | unknown | 11 | Not stated in the source |
@@ -76,7 +76,7 @@ Cluster: 5 of the 9 cryptanalysis entries were reported between 30 Nov 2026 and 
 
 | Value | Entries | Meaning |
 |---|---|---|
-| unknown | 27 | Not stated in the source |
+| unknown | 28 | Not stated in the source |
 | not applicable | 18 | No model access involved |
 | api | 14 | A developer API |
 | coding agent | 5 | An agentic coding or computer-use tool |
@@ -89,16 +89,16 @@ Cluster: 5 of the 9 cryptanalysis entries were reported between 30 Nov 2026 and 
 
 | Value | Entries | Meaning |
 |---|---|---|
-| initial-access | 25 | ATT&CK TA0001 |
-| credential-access | 18 | ATT&CK TA0006 |
-| reconnaissance | 15 | ATT&CK TA0043 |
+| initial-access | 26 | ATT&CK TA0001 |
+| credential-access | 19 | ATT&CK TA0006 |
+| reconnaissance | 16 | ATT&CK TA0043 |
+| exfiltration | 13 | ATT&CK TA0010 |
 | persistence | 12 | ATT&CK TA0003 |
-| exfiltration | 12 | ATT&CK TA0010 |
+| discovery | 10 | ATT&CK TA0007 |
 | privilege-escalation | 9 | ATT&CK TA0004 |
-| discovery | 9 | ATT&CK TA0007 |
 | impact | 7 | ATT&CK TA0040 |
 | lateral-movement | 7 | ATT&CK TA0008 |
-| collection | 5 | ATT&CK TA0009 |
+| collection | 6 | ATT&CK TA0009 |
 | defense-evasion | 4 | ATT&CK TA0005 |
 | command-and-control | 3 | ATT&CK TA0011 |
 | resource-development | 3 | ATT&CK TA0042 |
@@ -112,7 +112,7 @@ Cluster: 5 of the 9 privilege-escalation entries were reported between 23 Nov 20
 
 | Value | Entries | Meaning |
 |---|---|---|
-| unknown | 41 | Not stated in the source |
+| unknown | 42 | Not stated in the source |
 | not applicable | 22 | No model safeguards involved |
 | partially blocked | 5 | Some attempts were stopped |
 | blocked | 3 | Safeguards stopped the misuse |
@@ -122,12 +122,12 @@ Cluster: 5 of the 9 privilege-escalation entries were reported between 23 Nov 20
 
 | Value | Entries | Meaning |
 |---|---|---|
-| public disclosure | 22 | The provider published a report |
+| public disclosure | 23 | The provider published a report |
 | not applicable | 18 | No AI provider involved |
 | unknown | 15 | Not stated in the source |
 | none reported | 13 | The source reports no response |
 | safeguards updated | 11 | Classifiers, filters or policies were changed |
-| indicators shared | 7 | Indicators were shared with partners or authorities |
+| indicators shared | 8 | Indicators were shared with partners or authorities |
 | accounts banned | 7 | Accounts or keys were terminated |
 
 ## Uplift
@@ -135,7 +135,7 @@ Cluster: 5 of the 9 privilege-escalation entries were reported between 23 Nov 20
 | Value | Entries | Meaning |
 |---|---|---|
 | unknown | 30 | Cannot be judged from the source |
-| moderate | 23 | AI noticeably raised speed, scale or quality |
+| moderate | 24 | AI noticeably raised speed, scale or quality |
 | significant | 14 | AI enabled the operation or a step the actor could not otherwise do |
 | marginal | 5 | AI saved some time or effort |
 | none | 1 | AI added nothing the actor could not already do |
@@ -144,7 +144,7 @@ Cluster: 5 of the 9 privilege-escalation entries were reported between 23 Nov 20
 
 | Value | Entries | Meaning |
 |---|---|---|
-| platform policy | 38 | A provider's usage policy or terms of service |
+| platform policy | 39 | A provider's usage policy or terms of service |
 | critical infrastructure | 21 | Critical infrastructure regulation |
 | disclosure norms | 20 | How capability findings or breaks are disclosed: coordinated disclosure, review groups such as CIRG, who is told first |
 | incident reporting | 17 | Duties or norms to report serious AI incidents to the public, regulators or affected parties (e.g. SB 53 critical safety incidents, EU AI Act serious incidents) |

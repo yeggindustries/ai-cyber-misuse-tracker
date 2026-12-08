@@ -5332,6 +5332,138 @@
     }
   },
   {
+    "id": "ACMT-2026-0068",
+    "title": "Microsoft: AI agents searched GitHub for leaked secrets and used them to break into cloud tenants within minutes",
+    "summary": "Microsoft Threat Intelligence reported on 5 November 2026 that, since August, threat actors had used an agentic AI offensive framework, named in the post as ARTEX, to send large volumes of GitHub searches for exposed secrets, often naming a target organization or an AI provider. From 28 October an agent used leaked application credentials to sign in to dozens of applications across multiple organizations' cloud tenants, gather further credentials, take secrets from Azure Key Vault and download SharePoint and OneDrive files; in one case it went from searching GitHub to Key Vault exfiltration in five minutes. The agents focused on credentials for AI services. Microsoft calls the technique well documented but faster with agents, and names no actor or model.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "exploitation_and_intrusion"
+    ],
+    "dates": {
+      "reported": "2026-11-05",
+      "activity_start": "2026-08",
+      "activity_end": null
+    },
+    "actor": {
+      "type": "unknown",
+      "name_as_reported": "Unnamed threat actors",
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "unknown",
+      "release_status": "unknown",
+      "roles": [
+        "automation",
+        "scale",
+        "research_and_reconnaissance"
+      ],
+      "autonomy": "agentic_partial"
+    },
+    "techniques": {
+      "tactics": [
+        "reconnaissance",
+        "initial-access",
+        "credential-access",
+        "discovery",
+        "collection",
+        "exfiltration"
+      ],
+      "attack": [
+        "T1588.007",
+        "T1593.003",
+        "T1078.004",
+        "T1555.006",
+        "T1580",
+        "T1530"
+      ],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "cloud tenants (unnamed)"
+      ],
+      "regions": [],
+      "scale": "multiple_organizations"
+    },
+    "impact": {
+      "outcome": "successful",
+      "severity": "high"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "public_disclosure",
+      "indicators_shared"
+    ],
+    "assessment": {
+      "uplift": "moderate",
+      "uplift_rationale": "Microsoft says agents made a well-documented technique faster and less hands-on, with five minutes from GitHub search to Key Vault exfiltration in one case; it gives no comparison with unaided work.",
+      "novelty": "known_ttp_faster"
+    },
+    "governance_hooks": [
+      "platform_policy"
+    ],
+    "governance_notes": "Shows an agentic framework turning secrets leaked in public code into cloud compromise within minutes, and attackers seeking AI-service credentials; Microsoft notes public reports of stolen AI credentials being used to run the same agentic workflows. Context: Microsoft's later ARTEX post (ACMT-2026-0034), Unit 42's single intrusion using hard-coded secrets (ACMT-2026-0024) and stolen inference access (ACMT-2026-0022), all different events. Code-hosting secret scanning is the platform control Microsoft points to.",
+    "frameworks": [
+      {
+        "framework": "nist_ai_600_1",
+        "ref": "2.9 Information Security",
+        "party": "ai_provider",
+        "rationale": "An agentic framework chained secret discovery, credential abuse and exfiltration with little hands-on work, the lowered barrier to offensive cyber capability that 2.9 describes."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.AA",
+        "party": "defender",
+        "rationale": "The intrusions ran on application credentials leaked in public code; managing and rotating workload credentials, or replacing secrets with managed identities, is the control tested."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "DE.CM",
+        "party": "defender",
+        "rationale": "Microsoft points to machine-speed sign-ins across many applications and services as the signal for spotting agent-driven credential abuse."
+      }
+    ],
+    "defensive_takeaways": [
+      "Treat any secret found in a public repository as compromised and rotate it at once; deleting the commit does not revoke it.",
+      "Move applications from client secrets to managed identities, and turn on secret scanning and push protection.",
+      "Alert on one identity requesting tokens across many cloud services within minutes; agent-driven attacks move at machine speed."
+    ],
+    "tags": [
+      "artex",
+      "microsoft",
+      "exposed_secrets",
+      "cloud_credentials",
+      "llmjacking"
+    ],
+    "sources": [
+      {
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/",
+        "title": "Threat actors use agentic AI tooling to find and abuse exposed secrets",
+        "publisher": "Microsoft Threat Intelligence",
+        "published": "2026-11-05",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "vendor_report",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-08T23:43:22+00:00",
+      "approved_at": "2026-12-08T23:44:12+00:00",
+      "notes": "Approved 2026-12-08 after a source check. Lead came from a web search during the Azure APIM re-check (watch list); the APIM incident itself is a separate, held lead and this post does not mention it. Microsoft's post was read in a browser (public, no sign-in); the local model drafted from a policy-level extract with IP addresses, hunting queries and tool details removed. The post was published 5 Nov 2026 and updated 2 Dec 2026. Corrections to the draft: uplift significant and novelty new_ttp changed to moderate and known_ttp_faster, because Microsoft calls the technique well documented and says agents make it faster and less hands-on; vulnerability_discovery removed (the attack used leaked credentials, not software flaws). ATT&CK IDs other than T1588.007 were mapped from Microsoft's description; the post gives no technique table. Microsoft names no actor or model; the framework is named ARTEX in the post's text and tags. Todyl's report of a similar campaign, cited by Microsoft, was not read and is not cited. Context links to ACMT-2026-0022, 0024 and 0034 are in governance notes only; different events, so no related link.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-08T23:44:29+00:00"
+    }
+  },
+  {
     "id": "ACMT-2026-0047",
     "title": "Check Point: exposed ARTEX consoles show near-autonomous criminal campaigns, mostly on Chinese models",
     "summary": "Check Point Research reported on 5 November 2026 that it found more than 1,800 publicly exposed ARTEX instances, ten exposing full databases showing operators' chosen models, instructions and agent actions. Most campaigns ran almost entirely autonomously once the operator set goals. Chinese models dominated, led by DeepSeek Flash; US models appeared on three instances, and guardrails were triggered only on Anthropic's Opus 5.5. The campaigns were opportunistic and profit-driven, aimed at grey-market iOS code-signing services, cryptocurrency platforms and gaming accounts, sometimes extending to supply-chain attacks. In one, agents obtained more than 300 code-signing certificates, three of which passed validation. A cryptocurrency effort earned nothing despite agents reporting success. Estimated model costs ranged from about US$145 to US$1,500 per campaign.",
