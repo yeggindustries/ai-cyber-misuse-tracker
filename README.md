@@ -137,7 +137,7 @@ python -m tracker classify -n 10                      # draft at most 10 items
 - Open the source (`o`) and check every field. The model is a first pass, not an analyst.
 - Set `evidence.verification` and `evidence.admiralty` (for example `B2`). The feed's trust letter is pre-filled with a `?` for you to confirm.
 - Add ATT&CK or ATLAS IDs by hand if they apply. IDs from the model that are malformed, unknown, or deprecated in the [catalogs](catalogs/README.md) are dropped automatically and listed as auto-fixes.
-- Make sure the summary is policy-level and no longer than 120 words. The lint blocks approval if it finds operational patterns or a longer summary; `--force` exists for false positives you have checked.
+- Make sure the summary is policy-level and no longer than 120 words. The lint blocks approval if it finds operational patterns or a longer summary; `--force` exists for false positives you have checked. Approval lints the draft with its `--notes`, so a date gap explained there with "date gap: ..." needs no `--force`.
 
 `edit` opens the draft JSON in Notepad (or `$env:EDITOR`, e.g. `code --wait`).
 

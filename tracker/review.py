@@ -71,7 +71,7 @@ def approve(key, force=False, notes=None):
     path = find(key)
     d = load_json(path)
     probs = validate(d, full=True)
-    hits = lint(d)
+    hits = lint({**d, "review": {"notes": notes or ""}})  # lint as published, so a "date gap: ..." note counts
     if probs:
         print("Not approved. Fix these first (edit the draft):")
         for p in probs:
