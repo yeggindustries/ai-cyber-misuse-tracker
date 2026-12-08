@@ -1,6 +1,6 @@
 # Framework crosswalk
 
-70 of 70 entries mapped · updated 2026-12-08 · [tracker](TRACKER.md) · [statistics](STATS.md)
+71 of 71 entries mapped · updated 2026-12-08 · [tracker](TRACKER.md) · [statistics](STATS.md)
 
 Each mapping is the maintainer's reading of which AI governance practice or obligation an event bears on, and for whom. It shows what the event tests or illustrates. It is not a finding that any organization breached a framework or law. Framework titles are paraphrased; ISO/IEC 42001 is mapped at control-objective level only, because its text is copyrighted. EU AI Act references are to Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
 
@@ -19,7 +19,7 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | MEASURE 2.7 | AI system security and resilience are evaluated and documented | 14 | ai deployer, ai provider | ACMT-2025-0003, ACMT-2025-0006, ACMT-2026-0011, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0015, ACMT-2026-0016, ACMT-2026-0018, ACMT-2026-0020, ACMT-2026-0022, ACMT-2026-0043, ACMT-2026-0047, ACMT-2026-0055, ACMT-2026-0058 |
 | MANAGE 1.3 | Responses to high-priority AI risks are developed, planned and documented | 3 | ai provider | ACMT-2026-0008, ACMT-2026-0016, ACMT-2026-0021 |
 | MANAGE 3 | AI risks and benefits from third-party entities are managed | 1 | ai deployer | ACMT-2026-0022 |
-| MANAGE 4.1 | Post-deployment monitoring plans are implemented, including incident response, recovery and change management | 5 | ai deployer, ai provider | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0004, ACMT-2026-0053, ACMT-2026-0055 |
+| MANAGE 4.1 | Post-deployment monitoring plans are implemented, including incident response, recovery and change management | 6 | ai deployer, ai provider | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0004, ACMT-2026-0053, ACMT-2026-0055, ACMT-2026-0065 |
 | MANAGE 4.3 | Incidents and errors are communicated to relevant AI actors, and incident tracking, response and recovery are followed and documented | 19 | ai provider | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0001, ACMT-2026-0003, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0015, ACMT-2026-0016, ACMT-2026-0018, ACMT-2026-0020, ACMT-2026-0022, ACMT-2026-0023, ACMT-2026-0058, ACMT-2026-0059, ACMT-2026-0063 |
 
 ## NIST AI 600-1, Generative AI Profile of the AI RMF \(July 2024\): risks unique to or made worse by generative AI
@@ -27,7 +27,7 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | Ref | Practice or obligation | Entries | Parties | Entry IDs |
 |---|---|---|---|---|
 | 2\.8 Information Integrity | Generative AI lowers the barrier to producing and spreading false, misleading or deceptive content at scale | 2 | ai provider | ACMT-2025-0005, ACMT-2026-0003 |
-| 2\.9 Information Security | Lowered barriers for offensive cyber capabilities, including automated vulnerability discovery and exploitation, and a larger attack surface for generative AI systems themselves | 38 | ai deployer, ai provider, public authority | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0001, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0025, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0032, ACMT-2026-0034, ACMT-2026-0037, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0043, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0048, ACMT-2026-0049, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0055, ACMT-2026-0063, ACMT-2026-0064 |
+| 2\.9 Information Security | Lowered barriers for offensive cyber capabilities, including automated vulnerability discovery and exploitation, and a larger attack surface for generative AI systems themselves | 39 | ai deployer, ai provider, public authority | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0001, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0025, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0032, ACMT-2026-0034, ACMT-2026-0037, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0043, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0048, ACMT-2026-0049, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0055, ACMT-2026-0063, ACMT-2026-0064, ACMT-2026-0065 |
 | 2\.12 Value Chain and Component Integration | Risks from third-party components, data and models integrated into generative AI systems | 2 | ai deployer | ACMT-2026-0011, ACMT-2026-0043 |
 
 ## NIST Cybersecurity Framework 2.0 \(NIST CSWP 29, February 2024\): categories, for organizations defending against AI-enabled attacks
@@ -95,6 +95,8 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 
 | ID | Entry | Ref | Party | Rationale |
 |---|---|---|---|---|
+| ACMT-2026-0065 | Anthropic bans using Claude to develop new attacks on widely used cryptography and widens cryptanalysis safeguards | MANAGE 4.1 | ai provider | Classifier safeguards on deployed models, with a feedback route for false positives and a commitment to keep refining them, are post-deployment monitoring with a mechanism for user input. |
+| ACMT-2026-0065 | Anthropic bans using Claude to develop new attacks on widely used cryptography and widens cryptanalysis safeguards | 2\.9 Information Security | ai provider | A provider restricts use of its models to develop new attacks on widely used cryptography, treating AI-accelerated cryptanalysis as an offensive capability to limit at the point of use. |
 | ACMT-2026-0063 | Microsoft asks Congress for frontier AI safety law in 2027, including limits on AI designed to break encryption | MEASURE 2.6 | public authority | Government evaluation of frontier models for dangerous capabilities before release, with authority to halt or delay, would add a public check on safety-risk testing. |
 | ACMT-2026-0063 | Microsoft asks Congress for frontier AI safety law in 2027, including limits on AI designed to break encryption | MANAGE 4.3 | ai provider | Mandatory reporting of defined critical incidents, such as weight theft or failures of containment, would make incident communication a legal duty for frontier developers. |
 | ACMT-2026-0063 | Microsoft asks Congress for frontier AI safety law in 2027, including limits on AI designed to break encryption | 2\.9 Information Security | ai provider | The proposal singles out the lowered barrier to offensive cyber capability, including AI designed to break encryption, as a risk that law should limit. |

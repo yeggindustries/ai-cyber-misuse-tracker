@@ -1,11 +1,12 @@
 # AI Cyber Misuse Tracker
 
-70 reviewed entries · updated 2026-12-08 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+71 reviewed entries · updated 2026-12-08 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
+| ACMT-2026-0065 | 2026-12-08 | [Anthropic bans using Claude to develop new attacks on widely used cryptography and widens cryptanalysis safeguards](https://claude.com/changelog/cyber-safeguards-cryptanalysis) | policy response | cryptanalysis | not applicable | none or unclear | not applicable | unknown | B1 vendor report |
 | ACMT-2026-0063 | 2026-12-08 | [Microsoft asks Congress for frontier AI safety law in 2027, including limits on AI designed to break encryption](https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/) | policy response | cryptanalysis, vulnerability discovery | not applicable | none or unclear | not applicable | unknown | B1 vendor report |
 | ACMT-2026-0062 | 2026-12-05 | [Canadian Cyber Centre says AI advances reinforce the need to prepare for future cryptographic threats](https://www.cyber.gc.ca/en/guidance/advances-artificial-intelligence-reinforce-need-prepare-future-cryptographic-threats) | policy response | cryptanalysis | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0060 | 2026-12-05 | [Anthropic and OpenAI say they found weaknesses in cryptography in current use while testing unreleased models](https://www.anthropic.com/news/joint-statement-cryptography) | capability evaluation | cryptanalysis | red team researcher | none or unclear | unknown | unknown | B2 multi source corroborated |
@@ -78,6 +79,18 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2025-0003 | 2025-01-29 | [Adversarial Misuse of Generative AI by Government-Backed Actors](https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai) | ai enabled offense | social engineering, malware development, vulnerability discovery | state nexus | automation, scale, research and reconnaissance, deception content | advisory | unknown | B2 vendor report |
 
 ## Entry details
+
+### ACMT-2026-0065: Anthropic bans using Claude to develop new attacks on widely used cryptography and widens cryptanalysis safeguards
+
+Anthropic added a clause to its Usage Policy, effective 8 December 2026, barring use of its products to develop novel or improved methods to break widely used cryptography, or new techniques for the mathematical problems that cryptography relies on. Learning, teaching, implementing cryptography and designing new schemes remain allowed. A changelog the same day says wider classifier safeguards, covering standard algorithms, post-quantum replacements and protocol design, are live on Claude Opus 5.5, Fable 5.2 and Mythos 5.2 for all customers, including its Cyber Verification Program, and are expected to affect under 0.006% of Opus sessions. Anthropic cites accelerating mathematical capabilities, links its joint statement with OpenAI, and says it will keep refining the safeguards to reduce false positives.
+
+Defensive takeaways: Cryptography and post-quantum researchers using Claude should expect some legitimate work to be blocked, and can report false positives through Anthropic's feedback channel.; A single provider's restriction does not cover other providers' or open-weight models, so it is no substitute for a cryptographic inventory and crypto-agility.
+
+Governance: Anthropic links the change to its 5 December joint statement with OpenAI \(ACMT-2026-0060\), which said the labs would add safeguards; it is the first usage-policy ban on cryptanalysis in the tracker. Anthropic's Cyber Verification Program page \(updated 6 October\) already said cryptanalysis safeguards apply at every tier, so what is new is the explicit ban and the wider classifiers. The restriction covers only Anthropic's models and offers no exemption for verified security customers. Neither page mentions the NSA, so it does not confirm reports that the agency asked labs to pause such work.
+
+Frameworks: MANAGE 4.1 (ai provider); 2\.9 Information Security (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+Sources: [Anthropic](https://claude.com/changelog/cyber-safeguards-cryptanalysis), [Anthropic](https://www.anthropic.com/legal/aup), [Anthropic](https://support.claude.com/en/articles/14604842)
 
 ### ACMT-2026-0063: Microsoft asks Congress for frontier AI safety law in 2027, including limits on AI designed to break encryption
 
