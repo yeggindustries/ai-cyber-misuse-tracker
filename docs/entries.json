@@ -2969,7 +2969,7 @@
       "outcome": "unknown"
     },
     "provider_response": [
-      "public_disclosure"
+      "unknown"
     ],
     "assessment": {
       "uplift": "moderate",
@@ -3027,7 +3027,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T21:10:03+00:00",
       "approved_at": "2026-11-30T21:25:41+00:00",
-      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
+      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. 2026-12-08 provider_response audit (after an outside review of ACMT-2026-0068): the field records the AI provider's response. Changed from public_disclosure to unknown: Unit 42 reports as a security vendor and names no AI provider or model (source re-read in a browser). Matches ACMT-2026-0052, 0034 and 0068.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
     }
@@ -3341,7 +3341,7 @@
       "outcome": "unknown"
     },
     "provider_response": [
-      "indicators_shared"
+      "unknown"
     ],
     "assessment": {
       "uplift": "unknown",
@@ -3412,7 +3412,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T21:12:35+00:00",
       "approved_at": "2026-11-30T21:25:41+00:00",
-      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
+      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. 2026-12-08 provider_response audit (after an outside review of ACMT-2026-0068): the field records the AI provider's response. Changed from indicators_shared to unknown: GreyNoise reports as a security vendor and names no AI provider or model (source re-read in a browser). Matches ACMT-2026-0052, 0034 and 0068.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
     }
@@ -3837,8 +3837,7 @@
       "outcome": "unknown"
     },
     "provider_response": [
-      "public_disclosure",
-      "indicators_shared"
+      "unknown"
     ],
     "assessment": {
       "uplift": "significant",
@@ -3918,7 +3917,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T05:44:07+00:00",
       "approved_at": "2026-11-30T17:23:22+00:00",
-      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass. Source title cleaned 2026-12-01: removed icon labels picked up from the page's <svg> elements. Missing source dates and titles filled in 2026-12-02 from the source pages. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed).",
+      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass. Source title cleaned 2026-12-01: removed icon labels picked up from the page's <svg> elements. Missing source dates and titles filled in 2026-12-02 from the source pages. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed). 2026-12-08 provider_response audit (after an outside review of ACMT-2026-0068): the field records the AI provider's response. Changed from public_disclosure and indicators_shared to unknown: Amazon Threat Intelligence reports as a security vendor; its post names no AI provider or model behind Cairn, and its actions (notifying the maintainers and victims) are not an AI provider's response (source re-read in a browser). Matches ACMT-2026-0052, 0034 and 0068.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
     }
@@ -3943,7 +3942,11 @@
       "attribution_basis": "none"
     },
     "ai": {
-      "providers": [],
+      "providers": [
+        "OpenRouter",
+        "Together AI",
+        "Phala"
+      ],
       "models": [],
       "access_mode": "not_applicable",
       "roles": [
@@ -4081,7 +4084,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T18:57:58+00:00",
       "approved_at": "2026-11-30T19:56:50+00:00",
-      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11. Source date 2026-12-02: Phala's preliminary report is dated 10 November 2026, nine days before Dragos's 19 November report, which is what this entry's reported date records.",
+      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. ATLAS technique IDs added 2026-12-02 from MITRE ATLAS release 2026.11. Source date 2026-12-02: Phala's preliminary report is dated 10 November 2026, nine days before Dragos's 19 November report, which is what this entry's reported date records. 2026-12-08 provider_response audit (after an outside review of ACMT-2026-0068): the field records the AI provider's response. ai.providers set to OpenRouter, Together AI and Phala, the AI inference providers whose own pages report their responses (OpenRouter off-boarded three providers and removed 125 endpoints from zero data retention; Together AI and Phala published incident reports). provider_response unchanged. OpenRouter's and Phala's pages were re-read in a browser; Together AI's incident report was already a source of this entry and was not re-read.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T06:45:39+00:00"
     }
@@ -4630,7 +4633,7 @@
       "outcome": "unknown"
     },
     "provider_response": [
-      "public_disclosure"
+      "unknown"
     ],
     "assessment": {
       "uplift": "moderate",
@@ -4696,7 +4699,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T21:15:53+00:00",
       "approved_at": "2026-11-30T21:25:41+00:00",
-      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. Second source added 2026-12-02: Cloudflare's report of the same day says ARTEX and its forks make up over 60% of currently known AI penetration-testing orchestrators, and that their traffic has grown more than tenfold since the creator took ARTEX down on 8 October. It describes the same trend from separate telemetry but does not confirm Talos's specific findings, so the rating is unchanged.",
+      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. Second source added 2026-12-02: Cloudflare's report of the same day says ARTEX and its forks make up over 60% of currently known AI penetration-testing orchestrators, and that their traffic has grown more than tenfold since the creator took ARTEX down on 8 October. It describes the same trend from separate telemetry but does not confirm Talos's specific findings, so the rating is unchanged. 2026-12-08 provider_response audit (after an outside review of ACMT-2026-0068): the field records the AI provider's response. Changed from public_disclosure to unknown: Cisco Talos reports as a security vendor and names no AI provider whose models the frameworks used (Claude Code appears only as one possible client of one framework) (source re-read in a browser). Matches ACMT-2026-0052, 0034 and 0068.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
     }

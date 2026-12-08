@@ -60,7 +60,7 @@
     "outcome": "unknown"
   },
   "provider_response": [
-    "indicators_shared"
+    "unknown"
   ],
   "assessment": {
     "uplift": "unknown",
@@ -131,7 +131,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T21:12:35+00:00",
     "approved_at": "2026-11-30T21:25:41+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections.",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. 2026-12-08 provider_response audit (after an outside review of ACMT-2026-0068): the field records the AI provider's response. Changed from indicators_shared to unknown: GreyNoise reports as a security vendor and names no AI provider or model (source re-read in a browser). Matches ACMT-2026-0052, 0034 and 0068.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }

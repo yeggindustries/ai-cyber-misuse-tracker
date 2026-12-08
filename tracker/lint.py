@@ -104,9 +104,22 @@ def source_date_hits(entry):
 
 SUMMARY_MAX = 120  # words; longer summaries drift toward technique detail
 
+# provider_response records what the AI provider did. These values say nothing about a provider, so they need none named.
+NO_PROVIDER_ACTION = {"unknown", "none_reported", "not_applicable"}
+
+
+def provider_response_hits(entry):
+    """Flag a provider action in provider_response when ai.providers names no AI provider. A security vendor
+    reporting an attack is not the AI provider responding (ACMT-2026-0034, 0068)."""
+    actions = [v for v in entry.get("provider_response") or [] if v not in NO_PROVIDER_ACTION]
+    if actions and not ((entry.get("ai") or {}).get("providers")):
+        return [f"provider_response: {', '.join(actions)} records an AI provider's action, but ai.providers is "
+                "empty; name the provider, or use unknown if the source names none"]
+    return []
+
 
 def lint(entry):
-    hits = source_date_hits(entry)
+    hits = source_date_hits(entry) + provider_response_hits(entry)
     for name, text in _texts(entry):
         for rx, why in COMPILED:
             if rx.search(text):

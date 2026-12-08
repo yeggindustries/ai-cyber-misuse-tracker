@@ -27,7 +27,7 @@ with or endorsed by any employer, and the views and assessments in it are the ma
 | `targets` | Sectors, regions and scale |
 | `impact` | Outcome (attempted → successful, or disrupted before impact) and severity, across all targets the source describes (see [Outcomes](#outcomes)) |
 | `safeguards` | How model safeguards were bypassed, as a category only (jailbreak, task decomposition, pretext, safeguards removed…), and whether they held |
-| `provider_response` | Accounts banned, safeguards updated, public disclosure, indicators shared, law-enforcement referral |
+| `provider_response` | What the **AI provider** did: accounts banned, safeguards updated, public disclosure, indicators shared, law-enforcement referral. A security vendor reporting an attack is not the AI provider responding, so when no AI provider is named the value is `unknown` (ACMT-2026-0034, 0052, 0068). The lint refuses a provider action while `ai.providers` is empty |
 | `assessment` | Uplift (none → significant) with a one-sentence rationale, and novelty (faster, at scale, or new) |
 | `governance_hooks` | EU AI Act GPAI duties, California SB 53, lab frontier frameworks, NIST AI RMF, incident reporting, post-quantum migration, disclosure norms, export controls, sanctions, open-weights policy… |
 | `frameworks` | The maintainer's mapping to NIST AI RMF, NIST AI 600-1, NIST CSF 2.0, the EU AI Act and ISO/IEC 42001 control objectives: which practice or obligation the event tests, for whom (AI provider, AI deployer, defender or public authority), and why. A mapping is not a finding that anyone breached a framework, and the lint refuses rationales worded as one. EU AI Act mappings for events before the obligation applied are marked illustrative. Art. 55 (general-purpose models with systemic risk) is mapped only where the source shows the model was on the market: the validator refuses an Art. 55 mapping unless `ai.release_status` is `released`, or `limited_preview` with a note in `review.notes`, so internal or unreleased models are left out (ACMT-2026-0013, 0014, 0015, 0049, 0058). Policy responses are exempt, since there the mapping compares a policy with an existing duty (ACMT-2026-0016). See the [crosswalk](docs/FRAMEWORKS.md). |
@@ -149,6 +149,7 @@ Actions page):
 - framework mappings: vocabularies, party rules, the finding-style lint, and EU AI Act application dates;
 - technique IDs: every ATT&CK and ATLAS ID in every entry is a current technique in the committed MITRE catalogs (ATT&CK Enterprise 20.1, ATLAS 2026.11), and the catalog builders parse MITRE's release formats;
 - source dates: every `sources[].published` is a YYYY, YYYY-MM or YYYY-MM-DD date, every primary source has one, and the lint flags an entry whose earliest primary source is dated after `dates.reported` or more than 30 days before it, unless `review.notes` explains it with "date gap: ...";
+- provider response: the lint refuses a provider action in `provider_response` (anything but `unknown`, `none_reported` or `not_applicable`) while `ai.providers` is empty;
 - regression checks for the security fixes: URL allowlist, Markdown escaping, date and ID formats, PDF size limits and title cleaning.
 
 The tests use dummy data and make no network calls. Without the optional pypdf library, or with a version older than

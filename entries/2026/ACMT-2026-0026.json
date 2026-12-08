@@ -47,7 +47,7 @@
     "outcome": "unknown"
   },
   "provider_response": [
-    "public_disclosure"
+    "unknown"
   ],
   "assessment": {
     "uplift": "moderate",
@@ -113,7 +113,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T21:15:53+00:00",
     "approved_at": "2026-11-30T21:25:41+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. Second source added 2026-12-02: Cloudflare's report of the same day says ARTEX and its forks make up over 60% of currently known AI penetration-testing orchestrators, and that their traffic has grown more than tenfold since the creator took ARTEX down on 8 October. It describes the same trend from separate telemetry but does not confirm Talos's specific findings, so the rating is unchanged.",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. Second source added 2026-12-02: Cloudflare's report of the same day says ARTEX and its forks make up over 60% of currently known AI penetration-testing orchestrators, and that their traffic has grown more than tenfold since the creator took ARTEX down on 8 October. It describes the same trend from separate telemetry but does not confirm Talos's specific findings, so the rating is unchanged. 2026-12-08 provider_response audit (after an outside review of ACMT-2026-0068): the field records the AI provider's response. Changed from public_disclosure to unknown: Cisco Talos reports as a security vendor and names no AI provider whose models the frameworks used (Claude Code appears only as one possible client of one framework) (source re-read in a browser). Matches ACMT-2026-0052, 0034 and 0068.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
