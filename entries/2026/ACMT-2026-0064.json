@@ -1,0 +1,144 @@
+{
+  "id": "ACMT-2026-0064",
+  "title": "SOCRadar: n0n ransomware operator used an AI coding agent with about 150 models to write attack scripts",
+  "summary": "SOCRadar reported on 28 October 2026 that an exposed staging server held the workspace of an operator tied to n0n, a data-theft and destructive-extortion group active since September 2026. The operator used OpenCode, an open-source AI coding agent, configured with 154 model entries across seven unnamed providers, including models with safety training removed and a self-hosted model. SOCRadar says the agent wrote and debugged hundreds of attack scripts, with paid AI usage above $7,216 by 22 October, and describes a human-directed operation with no fully autonomous system observed. The workspace implicated at least 23 organisations in 14 countries; every documented compromise used weak or stolen credentials rather than vulnerability exploitation.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion",
+    "malware_development"
+  ],
+  "dates": {
+    "reported": "2026-10-28",
+    "activity_start": "2026-09-17",
+    "activity_end": "2026-10-22"
+  },
+  "actor": {
+    "type": "cybercriminal",
+    "name_as_reported": "Operator tied to the n0n ransomware group",
+    "attributed_country": null,
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "coding_agent",
+    "roles": [
+      "automation"
+    ],
+    "autonomy": "human_in_the_loop"
+  },
+  "techniques": {
+    "tactics": [
+      "resource-development",
+      "initial-access",
+      "credential-access",
+      "exfiltration",
+      "impact",
+      "fraud-and-extortion"
+    ],
+    "attack": [
+      "T1588.007",
+      "T1078",
+      "T1110.004",
+      "T1486",
+      "T1485"
+    ],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "retail",
+      "cloud hosting",
+      "telecommunications",
+      "government",
+      "pharmaceuticals",
+      "labour unions"
+    ],
+    "regions": [
+      "global"
+    ],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "none_reported"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "uplift_rationale": "SOCRadar says the agent wrote and debugged hundreds of attack scripts for what it assesses as a single operator or small team; it does not compare this with what the operator could do unaided, and the access itself relied on weak or stolen credentials.",
+    "novelty": "known_ttp_faster"
+  },
+  "governance_hooks": [
+    "platform_policy",
+    "open_weights_policy"
+  ],
+  "governance_notes": "As in ACMT-2026-0044, one operator spread its AI use across many models and providers, here through a paid API gateway alongside a self-hosted model and models with safety training removed, so no single provider's abuse monitoring would see the whole operation and part of it sat outside any provider's view. The AI use came to light only because the operator left the workspace exposed; SOCRadar does not name the providers or say whether any were told.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.9 Information Security",
+      "party": "ai_provider",
+      "rationale": "An extortion operator used a coding agent backed by many models, some with safety training removed, to write and debug hundreds of attack scripts, an example of generative AI lowering the effort of offensive cyber operations."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.AA",
+      "party": "defender",
+      "rationale": "Every compromise SOCRadar documented used weak or stolen credentials, so strong authentication on remote access and admin portals would have blocked the entry point regardless of the AI-written tooling."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.DS",
+      "party": "defender",
+      "rationale": "The group deletes data and backups where it does not encrypt, so protected offline or immutable backups are the main recovery control."
+    }
+  ],
+  "defensive_takeaways": [
+    "Require phishing-resistant MFA on VPNs, remote-access services and admin portals: every compromise SOCRadar documented used weak or stolen credentials.",
+    "Keep offline or immutable backups, since the group deletes data and backups where it does not encrypt.",
+    "Model providers and API gateways should share abuse signals, since one operator's AI use was spread across seven providers and a self-hosted model."
+  ],
+  "tags": [
+    "n0n",
+    "socradar",
+    "ransomware",
+    "extortion",
+    "multi_model",
+    "coding_agent"
+  ],
+  "sources": [
+    {
+      "url": "https://socradar.io/blog/n0n-ransomware-ai-assisted-extortion/",
+      "title": "n0n Ransomware: Inside an AI-Assisted Extortion Operation",
+      "publisher": "SOCRadar Threat Research Unit",
+      "published": "2026-10-28",
+      "kind": "primary"
+    },
+    {
+      "url": "https://www.theregister.com/security/2026/10/30/crim-spent-7k-on-ai-services-in-extortion-attacks-then-left-evidence-for-all-to-see/5306754",
+      "title": "Crim spent $7K+ on AI services in extortion attacks, then left evidence for all to see",
+      "publisher": "The Register",
+      "published": "2026-10-30",
+      "kind": "secondary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-08T21:32:14+00:00",
+    "approved_at": "2026-12-08T21:33:14+00:00",
+    "notes": "Approved 2026-12-08 after a source check. Lead came from a ZeroHedge story on an unverified JPMorgan breach claim (not cited); n0n is the group press reports tie to JPMorgan's November vendor breach, but SOCRadar does not name JPMorgan and no source links AI to that intrusion, so it is left out. SOCRadar's blog returned 403 to the fetcher and was read in a browser (public, no sign-in); the local model drafted from a policy-level extract with indicators removed. SOCRadar's white paper is a separate download and is not cited. Corrections to the draft: vulnerability_discovery removed (SOCRadar found no vulnerability exploitation); 'opencode' removed from ai.models (a coding agent, not a model) and the seven providers are unnamed; 'scale' role dropped as unsupported; safeguards set to unknown because the configuration included models with safety training removed but SOCRadar does not say which models produced which scripts; attribution set to stated_by_source (SOCRadar ties the operator to n0n; no national attribution). Uplift moderate and novelty known_ttp_faster are a reviewer judgment from 'hundreds of attack scripts' written by the agent; SOCRadar gives no comparison with unaided work. ATT&CK IDs other than T1588.007 come from SOCRadar's own technique table. Context link to ACMT-2026-0044 is in governance notes only; different events, so no related link.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-08T21:33:32+00:00"
+  }
+}

@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-69 reviewed entries · updated 2026-12-08 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+70 reviewed entries · updated 2026-12-08 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -52,6 +52,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0046 | 2026-10-30 | [Google GTIG and Mandiant: ARTEX and other agentic attack frameworks used in real intrusions](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks) | ai enabled offense | exploitation and intrusion, vulnerability discovery | unknown | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0045 | 2026-10-29 | [CrowdStrike: China-nexus VAPOR PANDA used ARTEX against more than 200 organisations in an espionage campaign](https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/) | ai enabled offense | vulnerability discovery, exploitation and intrusion | state nexus | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0004 | 2026-10-29 | [NIK C2: The new AI-enabled command-and-control framework](https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework) | ai enabled offense | malware development | unknown | automation, scale | human in the loop | high | B2 vendor report |
+| ACMT-2026-0064 | 2026-10-28 | [SOCRadar: n0n ransomware operator used an AI coding agent with about 150 models to write attack scripts](https://socradar.io/blog/n0n-ransomware-ai-assisted-extortion/) | ai enabled offense | exploitation and intrusion, malware development | cybercriminal | automation | human in the loop | high | B2 vendor report |
 | ACMT-2026-0042 | 2026-10-25 | [Canadian Cyber Centre bulletin: agentic AI is accelerating cyber attacks \(Storm-0940 and ARTEX\)](https://www.cyber.gc.ca/en/guidance/cyber-threat-bulletin-agentic-artificial-intelligence-accelerating-cyber-attacks) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic partial | high | A2 government report |
 | ACMT-2026-0061 | 2026-10-16 | [Anthropic internal model explains the origin of the NIST elliptic-curve seeds; no weakness found](https://www.anthropic.com/research/ecdsa-curve-origins) | capability evaluation | cryptanalysis | red team researcher | automation | agentic partial | low | B2 multi source corroborated |
 | ACMT-2026-0023 | 2026-10-15 | [CERT-In: AI providers disclose evaluation agents reached Indian organisations' systems; advisory sets expectations for labs](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049) | capability evaluation | exploitation and intrusion | unsanctioned agent | automation | agentic autonomous | high | A2 government report |
@@ -723,6 +724,22 @@ Frameworks: 2\.9 Information Security (ai provider); PR.PS (defender); DE.CM (de
 ATT&CK tactics: TA0001, TA0003, TA0005, TA0007, TA0009, TA0010, TA0040
 
 Sources: [Cisco Talos](https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework)
+
+### ACMT-2026-0064: SOCRadar: n0n ransomware operator used an AI coding agent with about 150 models to write attack scripts
+
+SOCRadar reported on 28 October 2026 that an exposed staging server held the workspace of an operator tied to n0n, a data-theft and destructive-extortion group active since September 2026. The operator used OpenCode, an open-source AI coding agent, configured with 154 model entries across seven unnamed providers, including models with safety training removed and a self-hosted model. SOCRadar says the agent wrote and debugged hundreds of attack scripts, with paid AI usage above \$7,216 by 22 October, and describes a human-directed operation with no fully autonomous system observed. The workspace implicated at least 23 organisations in 14 countries; every documented compromise used weak or stolen credentials rather than vulnerability exploitation.
+
+Defensive takeaways: Require phishing-resistant MFA on VPNs, remote-access services and admin portals: every compromise SOCRadar documented used weak or stolen credentials.; Keep offline or immutable backups, since the group deletes data and backups where it does not encrypt.; Model providers and API gateways should share abuse signals, since one operator's AI use was spread across seven providers and a self-hosted model.
+
+Governance: As in ACMT-2026-0044, one operator spread its AI use across many models and providers, here through a paid API gateway alongside a self-hosted model and models with safety training removed, so no single provider's abuse monitoring would see the whole operation and part of it sat outside any provider's view. The AI use came to light only because the operator left the workspace exposed; SOCRadar does not name the providers or say whether any were told.
+
+Frameworks: 2\.9 Information Security (ai provider); PR.AA (defender); PR.DS (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0042, TA0001, TA0006, TA0010, TA0040
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1588.007 Obtain Capabilities: Artificial Intelligence, T1078 Valid Accounts, T1110.004 Brute Force: Credential Stuffing, T1486 Data Encrypted for Impact, T1485 Data Destruction
+
+Sources: [SOCRadar Threat Research Unit](https://socradar.io/blog/n0n-ransomware-ai-assisted-extortion/), [The Register](https://www.theregister.com/security/2026/10/30/crim-spent-7k-on-ai-services-in-extortion-attacks-then-left-evidence-for-all-to-see/5306754)
 
 ### ACMT-2026-0042: Canadian Cyber Centre bulletin: agentic AI is accelerating cyber attacks \(Storm-0940 and ARTEX\)
 
