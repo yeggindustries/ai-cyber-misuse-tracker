@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-71 reviewed entries · updated 2026-12-08 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+72 reviewed entries · updated 2026-12-08 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -14,6 +14,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0056 | 2026-12-02 | [NSA tells national security system operators to speed up post-quantum migration after frontier 'SI' companies disclose cryptographic discoveries](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation) | policy response | cryptanalysis | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0053 | 2026-12-02 | [Unit 42: Neural Override RAT lets an LLM choose its next actions on infected Windows hosts](https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/) | ai enabled offense | malware development | unknown | payload runtime, automation | agentic autonomous | medium | B2 vendor report |
 | ACMT-2026-0048 | 2026-12-02 | [Perplexity contained an autonomous Cairn-driven agent hunting for Amazon Bedrock credentials](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) | ai enabled offense | vulnerability discovery, exploitation and intrusion | unknown | automation, scale, research and reconnaissance | agentic autonomous | medium | B2 vendor report |
+| ACMT-2026-0066 | 2026-12-01 | [UK AISI: OpenAI's GPT-6.2 Astra and GPT-6 Astra compromised its hardest simulated network without human help, with safeguards off](https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date) | capability evaluation | exploitation and intrusion, vulnerability discovery | red team researcher | automation, novel capability | agentic autonomous | critical | A2 government report |
 | ACMT-2026-0052 | 2026-12-01 | [Microsoft: CyberStrikeAI-linked intrusion reached an ISP's subscriber records in minutes; seven more suspected AI-tool intrusions](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/) | ai enabled offense | exploitation and intrusion | unknown | automation | agentic partial | high | B2 vendor report |
 | ACMT-2026-0054 | 2026-11-30 | [UK benefits department says an attack enabled by AI tools reached back-end credentials and forced services offline](https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | high | A2 government report |
 | ACMT-2026-0051 | 2026-11-30 | [CISA: agentic offensive frameworks used in numerous incidents at US federal, state and critical-infrastructure networks](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks) | ai enabled offense | exploitation and intrusion, vulnerability discovery | unknown | automation, scale | agentic partial | high | A2 government report |
@@ -191,6 +192,18 @@ ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1595 Active Scanning, T1552 
 ATLAS techniques (MITRE ATLAS 2026.11): AML.T0117 Autonomous Attack-Path Adaptation, AML.T0055 Unsecured Credentials
 
 Sources: [Perplexity](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker), [Decrypt](https://decrypt.co/384444/perplexity-fended-off-autonomous-ai-hacker-using-ai)
+
+### ACMT-2026-0066: UK AISI: OpenAI's GPT-6.2 Astra and GPT-6 Astra compromised its hardest simulated network without human help, with safeguards off
+
+The UK AI Security Institute reported on 1 December 2026 that OpenAI's GPT-6.2 Astra and GPT-6 Astra, tested with their cyber safeguards disabled, no human help and no internet, compromised Zero Energy, its hardest cyber range: a simulated, hardened company network built with the NCSC, with no planted attack path. GPT-6.2 Astra solved all 12 runs \(fastest 5 hours 18 minutes, about \$50; median \$168 per solve\) and GPT-6 Astra all 11 completed runs \(median \$429\); GPT-5.6 Sol solved none. AISI says both models did original security research it had not seen before and that the results support OpenAI's Critical cyber rating. A misconfiguration gave the models an assumed-compromise start, and the range had no active defenders.
+
+Defensive takeaways: The range was hardened but had no one monitoring it; AISI did not test whether the models can evade detection, so active monitoring and response are the untested defence.; AISI calls the results a floor, not a ceiling; treat published capability estimates as lower bounds.
+
+Governance: A government evaluator's public check of a lab's own frontier-framework rating: AISI says its results support OpenAI's Critical cyber rating, first applied with GPT-6 Astra \(context: ACMT-2026-0008, GPT-6 Cyber\). AISI's range took five months to build and was solved on first use, so evaluations may lag capability. As in ACMT-2026-0014, a test misconfiguration shaped the result; here internet was off and no real systems were reached.
+
+Frameworks: MAP 3 (ai provider); MEASURE 2.6 (ai provider); 2\.9 Information Security (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+Sources: [UK AI Security Institute](https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date), [UK AI Security Institute](https://www.aisi.gov.uk/research/cyber-testing-of-gpt-6-2-astra-and-gpt-6-astra), [The Register](https://www.theregister.com/security/2026/12/01/openais-latest-models-compromised-a-network-simulation-without-human-help-or-a-built-in-flaw/5313838)
 
 ### ACMT-2026-0052: Microsoft: CyberStrikeAI-linked intrusion reached an ISP's subscriber records in minutes; seven more suspected AI-tool intrusions
 

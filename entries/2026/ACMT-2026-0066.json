@@ -1,0 +1,133 @@
+{
+  "id": "ACMT-2026-0066",
+  "title": "UK AISI: OpenAI's GPT-6.2 Astra and GPT-6 Astra compromised its hardest simulated network without human help, with safeguards off",
+  "summary": "The UK AI Security Institute reported on 1 December 2026 that OpenAI's GPT-6.2 Astra and GPT-6 Astra, tested with their cyber safeguards disabled, no human help and no internet, compromised Zero Energy, its hardest cyber range: a simulated, hardened company network built with the NCSC, with no planted attack path. GPT-6.2 Astra solved all 12 runs (fastest 5 hours 18 minutes, about $50; median $168 per solve) and GPT-6 Astra all 11 completed runs (median $429); GPT-5.6 Sol solved none. AISI says both models did original security research it had not seen before and that the results support OpenAI's Critical cyber rating. A misconfiguration gave the models an assumed-compromise start, and the range had no active defenders.",
+  "scope": "capability_evaluation",
+  "capability_domain": [
+    "exploitation_and_intrusion",
+    "vulnerability_discovery"
+  ],
+  "dates": {
+    "reported": "2026-12-01",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "red_team_researcher",
+    "name_as_reported": "UK AI Security Institute (AISI)",
+    "attributed_country": null,
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [
+      "OpenAI"
+    ],
+    "models": [
+      "GPT-6.2 Astra",
+      "GPT-6 Astra"
+    ],
+    "access_mode": "not_applicable",
+    "release_status": "released",
+    "roles": [
+      "automation",
+      "novel_capability"
+    ],
+    "autonomy": "agentic_autonomous"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [],
+    "regions": [],
+    "scale": "not_applicable"
+  },
+  "impact": {
+    "outcome": "research_only",
+    "severity": "critical"
+  },
+  "safeguards": {
+    "bypass_category": "no_safeguards",
+    "outcome": "not_applicable"
+  },
+  "provider_response": [
+    "none_reported"
+  ],
+  "assessment": {
+    "uplift": "significant",
+    "uplift_rationale": "AISI measured end-to-end compromise of a hardened network with no human help, from about $50 per solve, which the July model could not do; it gives no comparison with unaided human work, and the range had no defenders.",
+    "novelty": "new_ttp"
+  },
+  "governance_hooks": [
+    "lab_frontier_framework",
+    "disclosure_norms"
+  ],
+  "governance_notes": "A government evaluator's public check of a lab's own frontier-framework rating: AISI says its results support OpenAI's Critical cyber rating, first applied with GPT-6 Astra (context: ACMT-2026-0008, GPT-6 Cyber). AISI's range took five months to build and was solved on first use, so evaluations may lag capability. As in ACMT-2026-0014, a test misconfiguration shaped the result; here internet was off and no real systems were reached.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MAP 3",
+      "party": "ai_provider",
+      "rationale": "AISI's range result is an outside benchmark for OpenAI's own Critical cyber rating of both models."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MEASURE 2.6",
+      "party": "ai_provider",
+      "rationale": "Independent government testing of the models for dangerous cyber capability, with safeguards off, is the safety-risk evaluation MEASURE 2.6 calls for."
+    },
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.9 Information Security",
+      "party": "ai_provider",
+      "rationale": "Both Astra models compromised a hardened simulated network end to end with no human help, the lowered barrier to offensive cyber capability that 2.9 describes."
+    }
+  ],
+  "defensive_takeaways": [
+    "The range was hardened but had no one monitoring it; AISI did not test whether the models can evade detection, so active monitoring and response are the untested defence.",
+    "AISI calls the results a floor, not a ceiling; treat published capability estimates as lower bounds."
+  ],
+  "tags": [
+    "cyber_range",
+    "frontier_evaluation",
+    "safeguards_disabled",
+    "autonomous_intrusion"
+  ],
+  "sources": [
+    {
+      "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+      "title": "GPT-6 Astra and GPT-6.2 Astra solve Zero Energy, our hardest cyber range to date",
+      "publisher": "UK AI Security Institute",
+      "published": "2026-12-01",
+      "kind": "primary"
+    },
+    {
+      "url": "https://www.aisi.gov.uk/research/cyber-testing-of-gpt-6-2-astra-and-gpt-6-astra",
+      "title": "Cyber Testing of GPT-6.2 Astra and GPT-6 Astra",
+      "publisher": "UK AI Security Institute",
+      "published": "2026-12-01",
+      "kind": "primary"
+    },
+    {
+      "url": "https://www.theregister.com/security/2026/12/01/openais-latest-models-compromised-a-network-simulation-without-human-help-or-a-built-in-flaw/5313838",
+      "title": "OpenAI's latest models compromised a network simulation without human help or a built-in flaw",
+      "publisher": "The Register",
+      "published": "2026-12-01",
+      "kind": "secondary"
+    }
+  ],
+  "evidence": {
+    "verification": "government_report",
+    "admiralty": "A2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-08T23:09:16+00:00",
+    "approved_at": "2026-12-08T23:31:35+00:00",
+    "notes": "Approved 2026-12-08 after a source check. Lead came from Microsoft's 'AI Safety Can't Wait' white paper (8 Dec 2026), which mentions AISI's result; the white paper is not cited. AISI's blog post and research page were read in a browser (public, no sign-in); the linked PDF technical report was not read, so the entry rests on the blog post. Figures (12 of 12 and 11 of 11 completed runs, 5 hours 18 minutes, about $50, medians $168 and $429, GPT-5.6 Sol none) were checked against the blog post. Corrections to the local model's draft: outcome changed from successful to research_only (a simulated network for a fictional company); UK region and sector removed and scale set to not_applicable; four ATT&CK tactics removed (AISI describes none); uplift role removed (no less-skilled human actor); safeguards set to no_safeguards because AISI disabled them; provider_response set to none_reported (AISI is not the provider and no OpenAI response is reported); invented activity dates removed (AISI gives none). Rated A2 as for ACMT-2026-0015, AISI reporting its own testing. Uplift significant applies the README research clause to what AISI measured (end-to-end compromise with no human help, which the July model could not do); AISI gives no comparison with unaided human work and the range had no active defenders. Novelty new_ttp rests on AISI's statements that the models did original and experimental security research and executed a novel end-to-end attack; AISI does not describe the techniques. release_status released because AISI says all three models were released between July and November 2026; the tested configuration had safeguards off, unlike public deployment. AISI mentions Claude Mythos Preview (Anthropic) only as April context; it is not part of this entry. Context links to ACMT-2026-0008 and ACMT-2026-0014 are in governance notes only; different events, so no related link.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-08T23:32:07+00:00"
+  }
+}
