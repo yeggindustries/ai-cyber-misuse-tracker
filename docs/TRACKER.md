@@ -1,11 +1,12 @@
 # AI Cyber Misuse Tracker
 
-68 reviewed entries · updated 2026-12-07 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+69 reviewed entries · updated 2026-12-08 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
+| ACMT-2026-0063 | 2026-12-08 | [Microsoft asks Congress for frontier AI safety law in 2027, including limits on AI designed to break encryption](https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/) | policy response | cryptanalysis, vulnerability discovery | not applicable | none or unclear | not applicable | unknown | B1 vendor report |
 | ACMT-2026-0062 | 2026-12-05 | [Canadian Cyber Centre says AI advances reinforce the need to prepare for future cryptographic threats](https://www.cyber.gc.ca/en/guidance/advances-artificial-intelligence-reinforce-need-prepare-future-cryptographic-threats) | policy response | cryptanalysis | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0060 | 2026-12-05 | [Anthropic and OpenAI say they found weaknesses in cryptography in current use while testing unreleased models](https://www.anthropic.com/news/joint-statement-cryptography) | capability evaluation | cryptanalysis | red team researcher | none or unclear | unknown | unknown | B2 multi source corroborated |
 | ACMT-2026-0057 | 2026-12-03 | [DoorDash says attackers used automated AI tools to reach user contact data](https://help.doordash.com/en-us/consumers/article/november-2026-security-incident) | ai enabled offense | exploitation and intrusion | unknown | automation | unknown | medium | B2 single source claim |
@@ -76,6 +77,18 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2025-0003 | 2025-01-29 | [Adversarial Misuse of Generative AI by Government-Backed Actors](https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai) | ai enabled offense | social engineering, malware development, vulnerability discovery | state nexus | automation, scale, research and reconnaissance, deception content | advisory | unknown | B2 vendor report |
 
 ## Entry details
+
+### ACMT-2026-0063: Microsoft asks Congress for frontier AI safety law in 2027, including limits on AI designed to break encryption
+
+In a blog post and white paper published on 8 December 2026, Microsoft President Brad Smith asked Congress to pass bipartisan AI safety legislation in the first half of 2027. The five proposals are: legal limits on the most dangerous capabilities, including private deployment of AI designed to break encryption; government evaluation of frontier models before release, with authority to halt or delay a release; know-your-customer checks by cloud providers for frontier-scale compute and high-risk capabilities; faster vulnerability remediation, hardened critical infrastructure and mandatory reporting of defined critical incidents; and an international regime modelled on the Chicago Convention. Whether frontier AI research should be confined to governments is raised as a question, not proposed.
+
+Defensive takeaways: Plan for encryption-breaking capability to arrive earlier than the quantum schedule assumed: keep a cryptographic inventory and design for crypto-agility.; Map which of your AI uses and cloud providers proposed know-your-customer and critical-incident reporting rules would reach.
+
+Governance: A second frontier developer, after Anthropic \(ACMT-2026-0016\), proposes binding frontier rules, and this one names AI designed to break encryption as a capability private parties should not deploy. The white paper cites the NSA's post-quantum advisory \(ACMT-2026-0056\) and is more cautious than the blog: it calls limits on encryption-breaking AI a question to prepare for, and says recent AI-assisted cryptography findings do not affect NIST's post-quantum standards. Its critical-incident threshold is narrow: theft of model weights, material failures of control or containment, and safeguard failures that substantially cause significant harm.
+
+Frameworks: MEASURE 2.7 (public authority); MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); PR.PS (defender) · [crosswalk](FRAMEWORKS.md)
+
+Sources: [Microsoft](https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/), [Microsoft](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/AI-Safety-Cant-Wait.pdf)
 
 ### ACMT-2026-0062: Canadian Cyber Centre says AI advances reinforce the need to prepare for future cryptographic threats
 
