@@ -75,6 +75,13 @@ being breached, the outcome is `attempted` or `disrupted_before_impact`.
   attack, which the victim confirms first-hand, and `review.notes` says when the AI claim rests on its word alone.
   Reports by outside researchers about other organizations' incidents are rated on their own evidence.
 
+### Uplift
+`assessment.uplift` is set above `unknown` only when the source describes what the AI let the actor do: more
+targets, less time, fewer people, or tasks they could not otherwise do. Otherwise it is `unknown`, however likely an
+effect seems. For research results and evaluations, the same test applies to what the source measured. The level
+follows the definitions in [taxonomy.json](taxonomy.json), and `uplift_rationale` names what the source described;
+where the source gives no comparison with unaided work, the rationale says so (ACMT-2026-0044, ACMT-2026-0064).
+
 ### Publication policy
 This tracker records *that* something happened and *why it matters*, never *how to do it*. If the reviewer
 finds a previously unknown misuse vector, it is reported privately to the affected provider first, following
