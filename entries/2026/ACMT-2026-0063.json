@@ -64,13 +64,13 @@
     "pqc_migration",
     "critical_infrastructure"
   ],
-  "governance_notes": "A second frontier developer, after Anthropic (ACMT-2026-0016), proposes binding frontier rules, and this one names AI designed to break encryption as a capability private parties should not deploy. The white paper cites the NSA's post-quantum advisory (ACMT-2026-0056) and is more cautious than the blog: it calls limits on encryption-breaking AI a question to prepare for, and says recent AI-assisted cryptography findings do not affect NIST's post-quantum standards. Its critical-incident threshold is narrow: theft of model weights, material failures of control or containment, and safeguard failures that substantially cause significant harm.",
+  "governance_notes": "Like Anthropic's proposal (ACMT-2026-0016), it asks for binding frontier rules; it is the first proposal in the tracker to name AI designed to break encryption as a capability private parties should not deploy. The white paper cites the NSA's post-quantum advisory (ACMT-2026-0056) and is more cautious than the blog: it calls limits on encryption-breaking AI a question to prepare for, and says recent AI-assisted cryptography findings do not affect NIST's post-quantum standards. Its critical-incident threshold is narrow: theft of model weights, material failures of control or containment, and safeguard failures that substantially cause significant harm.",
   "frameworks": [
     {
       "framework": "nist_ai_rmf",
-      "ref": "MEASURE 2.7",
+      "ref": "MEASURE 2.6",
       "party": "public_authority",
-      "rationale": "Government evaluation of frontier models before release, with authority to halt or delay, would add a public check on security and resilience testing."
+      "rationale": "Government evaluation of frontier models for dangerous capabilities before release, with authority to halt or delay, would add a public check on safety-risk testing."
     },
     {
       "framework": "nist_ai_rmf",
@@ -125,7 +125,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-12-08T17:55:02+00:00",
     "approved_at": "2026-12-08T17:56:26+00:00",
-    "notes": "Approved 2026-12-08 after a source check of the blog post and the 65-page white paper (text extracted locally); lead came from a ZeroHedge story (not cited). Vendor policy proposal recorded as a policy_response, following ACMT-2026-0016. Rated B1 under the self-published-statement convention: the rating covers the fact that Microsoft made the proposal. Corrected from the local-model draft: uplift, novelty, AI roles, tactics and hooks. CNBC interview coverage not cited because it was not read. No related link to ACMT-2026-0016, 0056 or 0060: separate events; the connections are in governance_notes.",
+    "notes": "Approved 2026-12-08 after a source check of the blog post and the 65-page white paper (text extracted locally); lead came from a ZeroHedge story (not cited). Vendor policy proposal recorded as a policy_response, following ACMT-2026-0016. Rated B1 under the self-published-statement convention: the rating covers the fact that Microsoft made the proposal. Corrected from the local-model draft: uplift, novelty, AI roles, tactics and hooks. CNBC interview coverage not cited because it was not read. No related link to ACMT-2026-0016, 0056 or 0060: separate events; the connections are in governance_notes. Revised 2026-12-08 after review: MEASURE 2.7 changed to MEASURE 2.6 (dangerous-capability testing, as in ACMT-2026-0049 and 0061); governance notes reworded so the ordering claim rests on the tracker (\"first proposal in the tracker\") rather than an unsourced \"second frontier developer\".",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-08T17:56:49+00:00"
   }
