@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-72 reviewed entries · updated 2026-12-08 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+73 reviewed entries · updated 2026-12-08 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -8,6 +8,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 |---|---|---|---|---|---|---|---|---|---|
 | ACMT-2026-0065 | 2026-12-08 | [Anthropic bans using Claude to develop new attacks on widely used cryptography and widens cryptanalysis safeguards](https://claude.com/changelog/cyber-safeguards-cryptanalysis) | policy response | cryptanalysis | not applicable | none or unclear | not applicable | unknown | B1 vendor report |
 | ACMT-2026-0063 | 2026-12-08 | [Microsoft asks Congress for frontier AI safety law in 2027, including limits on AI designed to break encryption](https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/) | policy response | cryptanalysis, vulnerability discovery | not applicable | none or unclear | not applicable | unknown | B1 vendor report |
+| ACMT-2026-0067 | 2026-12-07 | [Fortra revokes every Cobalt Strike license key after what it calls an AI-driven cybersecurity event](https://status.fortra.com/incidents/563daeea-043f-4ecb-9a16-f1dd19c77974) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | medium | B2 single source claim |
 | ACMT-2026-0062 | 2026-12-05 | [Canadian Cyber Centre says AI advances reinforce the need to prepare for future cryptographic threats](https://www.cyber.gc.ca/en/guidance/advances-artificial-intelligence-reinforce-need-prepare-future-cryptographic-threats) | policy response | cryptanalysis | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0060 | 2026-12-05 | [Anthropic and OpenAI say they found weaknesses in cryptography in current use while testing unreleased models](https://www.anthropic.com/news/joint-statement-cryptography) | capability evaluation | cryptanalysis | red team researcher | none or unclear | unknown | unknown | B2 multi source corroborated |
 | ACMT-2026-0057 | 2026-12-03 | [DoorDash says attackers used automated AI tools to reach user contact data](https://help.doordash.com/en-us/consumers/article/november-2026-security-incident) | ai enabled offense | exploitation and intrusion | unknown | automation | unknown | medium | B2 single source claim |
@@ -104,6 +105,18 @@ Governance: Like Anthropic's proposal \(ACMT-2026-0016\), it asks for binding fr
 Frameworks: MEASURE 2.6 (public authority); MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); PR.PS (defender) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [Microsoft](https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/), [Microsoft](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/AI-Safety-Cant-Wait.pdf)
+
+### ACMT-2026-0067: Fortra revokes every Cobalt Strike license key after what it calls an AI-driven cybersecurity event
+
+Fortra, maker of the Cobalt Strike penetration-testing tool, said on its status page that it had identified an 'AI-driven cybersecurity event'. After detecting anomalous activity, it took the Cobalt Strike download server offline on 30 November 2026 and disabled externally facing services for Cobalt Strike, Brand Protection, Suspicious Email Analysis and Cloud Email Protection. On 7 December it said it had revoked every Cobalt Strike license key and was reissuing keys for a new version, 4.13.1. Fortra says it has no evidence that customer information or download packages were affected, and has engaged an outside incident response firm. It does not say how AI was involved, who was responsible, how access was gained or whether data was taken.
+
+Defensive takeaways: Cobalt Strike customers should move to 4.13.1 with the reissued keys, as Fortra advises.; Customers of the other affected Fortra services should confirm any guidance through known Fortra channels, since an incident notice is a common phishing pretext.; When disclosing that an incident was AI-driven, say what the evidence is, so customers can weigh the claim.
+
+Governance: A vendor whose product is itself an offensive security tool calls an incident at its own systems AI-driven and revokes every customer license, but gives no evidence for the AI claim, as with DoorDash \(ACMT-2026-0057\). It has not explained why it revoked all licenses while saying download packages were not affected. Without a shared standard for what a victim must establish before calling an incident AI-driven, such statements cannot be counted or compared.
+
+Frameworks: DE.CM (defender); RS.CO (defender); RS.MI (defender) · [crosswalk](FRAMEWORKS.md)
+
+Sources: [Fortra](https://status.fortra.com/incidents/563daeea-043f-4ecb-9a16-f1dd19c77974), [Fortra \(Cobalt Strike\)](https://www.cobaltstrike.com/blog/cobalt-strike-4131-and-license-reissuance), [BleepingComputer](https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/), [The Register](https://www.theregister.com/security/2026/12/08/fortra-pulls-cobalt-strike-licenses-after-suspected-ai-powered-intrusion/5315353)
 
 ### ACMT-2026-0062: Canadian Cyber Centre says AI advances reinforce the need to prepare for future cryptographic threats
 

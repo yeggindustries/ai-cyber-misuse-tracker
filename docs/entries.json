@@ -255,6 +255,144 @@
     }
   },
   {
+    "id": "ACMT-2026-0067",
+    "title": "Fortra revokes every Cobalt Strike license key after what it calls an AI-driven cybersecurity event",
+    "summary": "Fortra, maker of the Cobalt Strike penetration-testing tool, said on its status page that it had identified an 'AI-driven cybersecurity event'. After detecting anomalous activity, it took the Cobalt Strike download server offline on 30 November 2026 and disabled externally facing services for Cobalt Strike, Brand Protection, Suspicious Email Analysis and Cloud Email Protection. On 7 December it said it had revoked every Cobalt Strike license key and was reissuing keys for a new version, 4.13.1. Fortra says it has no evidence that customer information or download packages were affected, and has engaged an outside incident response firm. It does not say how AI was involved, who was responsible, how access was gained or whether data was taken.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "exploitation_and_intrusion"
+    ],
+    "dates": {
+      "reported": "2026-12-07",
+      "activity_start": null,
+      "activity_end": null
+    },
+    "actor": {
+      "type": "unknown",
+      "name_as_reported": null,
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "unknown",
+      "release_status": "unknown",
+      "roles": [
+        "none_or_unclear"
+      ],
+      "autonomy": "unknown"
+    },
+    "techniques": {
+      "tactics": [],
+      "attack": [],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "cybersecurity"
+      ],
+      "regions": [
+        "United States"
+      ],
+      "scale": "single_organization"
+    },
+    "impact": {
+      "outcome": "attempted",
+      "severity": "medium"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "unknown"
+    ],
+    "assessment": {
+      "uplift": "unknown",
+      "uplift_rationale": "Fortra names no tool or model and does not say what the AI did, so whether it changed what the attackers could do cannot be judged.",
+      "novelty": "unknown"
+    },
+    "governance_hooks": [
+      "incident_reporting"
+    ],
+    "governance_notes": "A vendor whose product is itself an offensive security tool calls an incident at its own systems AI-driven and revokes every customer license, but gives no evidence for the AI claim, as with DoorDash (ACMT-2026-0057). It has not explained why it revoked all licenses while saying download packages were not affected. Without a shared standard for what a victim must establish before calling an incident AI-driven, such statements cannot be counted or compared.",
+    "frameworks": [
+      {
+        "framework": "nist_csf_2",
+        "ref": "DE.CM",
+        "party": "defender",
+        "rationale": "Fortra says it acted after detecting anomalous activity on its systems; monitoring that spots such activity is the control shown."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "RS.CO",
+        "party": "defender",
+        "rationale": "Fortra posted status updates, published guidance for Cobalt Strike users and said it would contact customers of the affected services."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "RS.MI",
+        "party": "defender",
+        "rationale": "Fortra took services offline and revoked every Cobalt Strike license key to contain the incident."
+      }
+    ],
+    "defensive_takeaways": [
+      "Cobalt Strike customers should move to 4.13.1 with the reissued keys, as Fortra advises.",
+      "Customers of the other affected Fortra services should confirm any guidance through known Fortra channels, since an incident notice is a common phishing pretext.",
+      "When disclosing that an incident was AI-driven, say what the evidence is, so customers can weigh the claim."
+    ],
+    "tags": [
+      "fortra",
+      "cobalt-strike",
+      "victim-attribution",
+      "security-vendor",
+      "license-revocation"
+    ],
+    "sources": [
+      {
+        "url": "https://status.fortra.com/incidents/563daeea-043f-4ecb-9a16-f1dd19c77974",
+        "title": "Important Update Regarding Fortra Cobalt Strike",
+        "publisher": "Fortra",
+        "published": "2026-12-07",
+        "kind": "primary"
+      },
+      {
+        "url": "https://www.cobaltstrike.com/blog/cobalt-strike-4131-and-license-reissuance",
+        "title": "Cobalt Strike 4.13.1 and License Reissuance",
+        "publisher": "Fortra (Cobalt Strike)",
+        "published": "2026-12-07",
+        "kind": "primary"
+      },
+      {
+        "url": "https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/",
+        "title": "Fortra revokes all Cobalt Strike license keys after cyberattack",
+        "publisher": "BleepingComputer",
+        "published": "2026-12-08",
+        "kind": "secondary"
+      },
+      {
+        "url": "https://www.theregister.com/security/2026/12/08/fortra-pulls-cobalt-strike-licenses-after-suspected-ai-powered-intrusion/5315353",
+        "title": "Fortra pulls Cobalt Strike licenses after suspected AI-powered intrusion",
+        "publisher": "The Register",
+        "published": "2026-12-08",
+        "kind": "secondary"
+      }
+    ],
+    "evidence": {
+      "verification": "single_source_claim",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-08T23:37:10+00:00",
+      "approved_at": "2026-12-08T23:38:20+00:00",
+      "notes": "Approved 2026-12-08 after a source check. Lead came from a headline on The Register seen while sourcing ACMT-2026-0066. Fortra's status page and the Cobalt Strike blog were read in a browser (public, no sign-in). AI involvement is Fortra's own statement ('AI-driven cybersecurity event') with no tool, method or evidence given (single_source_claim); The Register's 'suspected' is its own word. Rated B2, not B3, under the README's stated-versus-suspected rule, like ACMT-2026-0057. The AI claim rests on Fortra's word alone. Reported date 2026-12-07: the status page's first update carries a 30 Nov 2026 15:38 UTC label, the time the download server went offline, but it promises a further update 'by 15:00 UTC', the next update is dated 7 Dec 16:08 UTC and press coverage began on 8 Dec, so the first public notice is taken as 7 Dec; activity dates are left empty because Fortra does not say when the activity began. Outcome attempted: Fortra reports anomalous activity and precautionary shutdowns but no confirmed compromise. Corrections to the local model's draft: five ATT&CK tactics, the automation and scale roles, uplift moderate, novelty known_ttp_at_scale and vulnerability_discovery removed as unsupported; Fortra removed as an AI provider. Context link to ACMT-2026-0057 is in governance notes only; different events, so no related link.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-08T23:38:38+00:00"
+    }
+  },
+  {
     "id": "ACMT-2026-0062",
     "title": "Canadian Cyber Centre says AI advances reinforce the need to prepare for future cryptographic threats",
     "summary": "Guidance from the Canadian Centre for Cyber Security, dated 5 December 2026, says advances in frontier AI have sped up research into mathematical and cryptographic problems that could affect some types of cryptography, raising questions about how quickly weaknesses could be found. It says there is no evidence these advances have broadly compromised modern encryption and that Canadians can keep trusting it. It calls on the Government of Canada and organisations to finish post-quantum migration of high-priority systems by 2031 and the rest by 2035, the targets in its 2025 roadmap, accelerating where risk warrants, and asks vendors to make post-quantum updates available. It names no lab or other government.",
