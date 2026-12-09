@@ -2580,12 +2580,8 @@
       "attribution_basis": "none"
     },
     "ai": {
-      "providers": [
-        "unknown"
-      ],
-      "models": [
-        "unknown"
-      ],
+      "providers": [],
+      "models": [],
       "access_mode": "unknown",
       "roles": [
         "automation",
@@ -2667,7 +2663,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T05:24:24+00:00",
       "approved_at": "2026-11-30T17:23:22+00:00",
-      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed).",
+      "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections to the model's first pass. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed). Tidied 2026-12-08: ai.providers and ai.models changed from ['unknown'] to empty lists, the form every other entry uses when the source names none, so filters no longer show a provider called 'unknown'. An unfiltered name search of Unit 42's page (text and HTML) found no AI provider or model.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
     }
