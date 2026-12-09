@@ -1,0 +1,173 @@
+{
+  "id": "ACMT-2026-0070",
+  "title": "Cursor says a key exposed by Fireworks AI let an attacker copy coding-agent traces and plant a tampered Claude Code extension in its marketplace",
+  "summary": "Cursor, an AI coding-tool maker, reported that an attacker used an access key it had issued to the inference provider Fireworks AI, which Cursor says Fireworks exposed, to copy a shared bucket of mostly 2025 coding-agent traces kept for model training. A few traces held unredacted credentials; with them the attacker reached Cursor's SaaS tools and, on 29 October 2026, placed tampered copies of Anthropic's Claude Code extension on the cache serving Cursor's extension marketplace. At most 5,000 users may have received the build, which tries to install a persistent backdoor. Cursor says Anthropic did not publish it and its product had no flaw. No attacker use of AI is reported; AI systems and their data were the target.",
+  "scope": "attack_on_ai_system",
+  "capability_domain": [
+    "ai_system_attack",
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-10-29",
+    "activity_start": null,
+    "activity_end": "2026-11-01"
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": "An attacker (unnamed by Cursor)",
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [
+      "Cursor",
+      "Fireworks AI",
+      "Anthropic"
+    ],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "none_or_unclear"
+    ],
+    "autonomy": "unknown"
+  },
+  "techniques": {
+    "tactics": [
+      "initial-access",
+      "credential-access",
+      "collection",
+      "exfiltration",
+      "persistence"
+    ],
+    "attack": [
+      "T1552",
+      "T1530",
+      "T1078",
+      "T1195.002"
+    ],
+    "atlas": [
+      "AML.T0055",
+      "AML.T0025",
+      "AML.T0010.001"
+    ]
+  },
+  "targets": {
+    "sectors": [
+      "technology"
+    ],
+    "regions": [
+      "Global"
+    ],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "public_disclosure",
+    "indicators_shared",
+    "law_enforcement_referral"
+  ],
+  "assessment": {
+    "uplift": "unknown",
+    "uplift_rationale": "No attacker use of AI is reported; the AI systems were the target (coding-agent traces shared with an inference provider, and an AI coding extension), so uplift cannot be judged.",
+    "novelty": "unknown"
+  },
+  "governance_hooks": [
+    "incident_reporting",
+    "platform_policy",
+    "nist_ai_rmf"
+  ],
+  "governance_notes": "The chain ran through AI-specific data: coding-agent traces kept for model training carried live credentials, and a data share with an inference provider became the way in. Redacting secrets from agent traces before they are kept or shared, and treating keys issued to AI vendors as privileged, are the gaps; model safeguards play no part. The tampered build was a copy of Anthropic's Claude Code extension; Cursor says Anthropic did not publish it and its product had no flaw, and Cursor's marketplace cache was the distribution point. Fireworks' own bulletins describe two separate incidents (3 August to 7 October, and 23 to 30 October 2026) and do not name Cursor, so the link from Fireworks to Cursor's key rests on Cursor's account. Context: ACMT-2026-0022 also records attacks on inference providers; neither source mentions the other's incident.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "GOVERN 6.1",
+      "party": "ai_provider",
+      "rationale": "Cursor says the intrusion began with an access key it had issued to its inference provider, which that provider exposed; managing the risks of third parties that hold an AI provider's data and keys is the practice tested."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MEASURE 2.7",
+      "party": "ai_provider",
+      "rationale": "Coding-agent traces kept for model training held unredacted credentials, so the security of AI training data stores is part of what the provider has to evaluate."
+    },
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.12 Value Chain and Component Integration",
+      "party": "ai_provider",
+      "rationale": "An inference provider in Cursor's value chain was the way in, and a tampered copy of a third-party AI coding extension was served through Cursor's marketplace."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "GV.SC",
+      "party": "defender",
+      "rationale": "Developers received a tampered editor extension from a marketplace they trusted, and Cursor advised rotating credentials reachable from affected hosts."
+    },
+    {
+      "framework": "iso_42001",
+      "ref": "A.7",
+      "party": "ai_provider",
+      "rationale": "Data kept for AI training contained live credentials; controls on the quality and handling of data for AI systems would cover redacting them."
+    },
+    {
+      "framework": "iso_42001",
+      "ref": "A.10",
+      "party": "ai_provider",
+      "rationale": "The breach ran through a data-sharing relationship with a third-party AI supplier; allocating security responsibilities with suppliers is the control tested."
+    }
+  ],
+  "defensive_takeaways": [
+    "Redact secrets from coding-agent traces before they are retained, shared with vendors or used for training.",
+    "Scope, monitor and rotate access keys issued to AI vendors, and audit what shared storage they can read.",
+    "Pin or verify editor-extension versions, watch for unexpected extension updates, and rotate credentials reachable from any host that received a tampered build."
+  ],
+  "tags": [
+    "Cursor",
+    "Fireworks AI",
+    "Claude Code",
+    "editor extension",
+    "coding-agent traces",
+    "software supply chain"
+  ],
+  "sources": [
+    {
+      "url": "https://cursor.com/blog/security-incident-update",
+      "title": "An update on our recent security incident",
+      "publisher": "Cursor",
+      "published": "2026-11-13",
+      "kind": "primary"
+    },
+    {
+      "url": "https://cursor.com/blog/claude-code-extension-security-notice",
+      "title": "Security notice — malicious version of Anthropic.claude-code (2.1.312 and 2.1.313) identified in the Cursor VS Code Extension Marketplace",
+      "publisher": "Cursor",
+      "published": "2026-10-29",
+      "kind": "primary"
+    },
+    {
+      "url": "https://fireworks.ai/security-bulletins",
+      "title": "Security bulletins",
+      "publisher": "Fireworks AI",
+      "published": "2026-11-17",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "single_source_claim",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-09T00:37:21+00:00",
+    "approved_at": "2026-12-09T00:39:36+00:00",
+    "notes": "Drafted from Cursor's security notice (29 October 2026), Cursor's incident update (13 November 2026) and Fireworks AI's security bulletins (updates of 10 October, 9 November and 17 November 2026), all read in a browser on 2026-12-08; the lead came from Todyl's post cited in ACMT-2026-0068. Corrections to the local model's draft: scope changed from ai_enabled_offense to attack_on_ai_system, because no source reports attacker use of AI; uplift moderate, the reconnaissance role and known_ttp_at_scale changed to unknown / none_or_unclear / unknown, following ACMT-2026-0055; capability_domain, tactics, ATT&CK and ATLAS set from the sources; outcome set to successful; reported date set to the first Cursor notice (29 October), and activity_start left empty because Cursor does not say when the key was taken; actor kept unknown; evidence set to single_source_claim B2, because the chain from Fireworks to Cursor rests on Cursor's account (Fireworks' bulletins confirm two breaches but do not name Cursor); summary cut from 137 to 119 words. Provider response: Cursor published a notice with indicators, and Fireworks notified law enforcement and published indicators. Anthropic is listed in ai.providers because the tampered build was a copy of its Claude Code extension; Cursor says Anthropic did not publish the copy and its product had no vulnerability. No secondary report was cited; SecurityWeek, BleepingComputer, The Register and StepSecurity cover it but were not read. Conflict disclosure: this tracker's drafting and checking assistant is an Anthropic model (Claude), and the entry concerns an Anthropic product. The assistant checked the key facts against Cursor's two pages itself (dates, the 0.01% and 5,000 figures, traces mostly from 2025, last activity on 1 November, and Cursor's statement that Anthropic did not publish the copy). The maintainer approved the entry on the assistant's summary and has not yet said they read it.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-09T00:40:03+00:00"
+  }
+}

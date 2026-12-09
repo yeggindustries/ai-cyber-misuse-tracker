@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-75 reviewed entries · updated 2026-12-08 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+76 reviewed entries · updated 2026-12-08 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -54,6 +54,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0016 | 2026-11 | [Anthropic's CEO proposes frontier AI rules, including incident disclosure and mandatory cyber testing, and delays the next model](https://darioamodei.com/post/we-must-pace-the-frontier-part-2) | policy response | other | not applicable | none or unclear | not applicable | unknown | B1 vendor report |
 | ACMT-2026-0020 | 2026-10-31 | [VOLTA infostealer sends stolen data to AI models to rank victims by value \(Cisco Talos\)](https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer) | ai enabled offense | malware development | cybercriminal | payload runtime, research and reconnaissance | advisory | medium | B2 vendor report |
 | ACMT-2026-0046 | 2026-10-30 | [Google GTIG and Mandiant: ARTEX and other agentic attack frameworks used in real intrusions](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks) | ai enabled offense | exploitation and intrusion, vulnerability discovery | unknown | automation, scale | agentic partial | high | B2 vendor report |
+| ACMT-2026-0070 | 2026-10-29 | [Cursor says a key exposed by Fireworks AI let an attacker copy coding-agent traces and plant a tampered Claude Code extension in its marketplace](https://cursor.com/blog/security-incident-update) | attack on ai system | ai system attack, exploitation and intrusion | unknown | none or unclear | unknown | high | B2 single source claim |
 | ACMT-2026-0045 | 2026-10-29 | [CrowdStrike: China-nexus VAPOR PANDA used ARTEX against more than 200 organisations in an espionage campaign](https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/) | ai enabled offense | vulnerability discovery, exploitation and intrusion | state nexus | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0004 | 2026-10-29 | [NIK C2: The new AI-enabled command-and-control framework](https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework) | ai enabled offense | malware development | unknown | automation, scale | human in the loop | high | B2 vendor report |
 | ACMT-2026-0064 | 2026-10-28 | [SOCRadar: n0n ransomware operator used an AI coding agent with about 150 models to write attack scripts](https://socradar.io/blog/n0n-ransomware-ai-assisted-extortion/) | ai enabled offense | exploitation and intrusion, malware development | cybercriminal | automation | human in the loop | high | B2 vendor report |
@@ -751,6 +752,24 @@ ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1588.007 Obtain Capabilities
 Related (overlapping events): ACMT-2026-0001 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0034 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0042 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\))
 
 Sources: [Google Threat Intelligence Group and Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks)
+
+### ACMT-2026-0070: Cursor says a key exposed by Fireworks AI let an attacker copy coding-agent traces and plant a tampered Claude Code extension in its marketplace
+
+Cursor, an AI coding-tool maker, reported that an attacker used an access key it had issued to the inference provider Fireworks AI, which Cursor says Fireworks exposed, to copy a shared bucket of mostly 2025 coding-agent traces kept for model training. A few traces held unredacted credentials; with them the attacker reached Cursor's SaaS tools and, on 29 October 2026, placed tampered copies of Anthropic's Claude Code extension on the cache serving Cursor's extension marketplace. At most 5,000 users may have received the build, which tries to install a persistent backdoor. Cursor says Anthropic did not publish it and its product had no flaw. No attacker use of AI is reported; AI systems and their data were the target.
+
+Defensive takeaways: Redact secrets from coding-agent traces before they are retained, shared with vendors or used for training.; Scope, monitor and rotate access keys issued to AI vendors, and audit what shared storage they can read.; Pin or verify editor-extension versions, watch for unexpected extension updates, and rotate credentials reachable from any host that received a tampered build.
+
+Governance: The chain ran through AI-specific data: coding-agent traces kept for model training carried live credentials, and a data share with an inference provider became the way in. Redacting secrets from agent traces before they are kept or shared, and treating keys issued to AI vendors as privileged, are the gaps; model safeguards play no part. The tampered build was a copy of Anthropic's Claude Code extension; Cursor says Anthropic did not publish it and its product had no flaw, and Cursor's marketplace cache was the distribution point. Fireworks' own bulletins describe two separate incidents \(3 August to 7 October, and 23 to 30 October 2026\) and do not name Cursor, so the link from Fireworks to Cursor's key rests on Cursor's account. Context: ACMT-2026-0022 also records attacks on inference providers; neither source mentions the other's incident.
+
+Frameworks: GOVERN 6.1 (ai provider); MEASURE 2.7 (ai provider); 2\.12 Value Chain and Component Integration (ai provider); GV.SC (defender); A.7 (ai provider); A.10 (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0001, TA0006, TA0009, TA0010, TA0003
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1552 Unsecured Credentials, T1530 Data from Cloud Storage, T1078 Valid Accounts, T1195.002 Supply Chain Compromise: Compromise Software Supply Chain
+
+ATLAS techniques (MITRE ATLAS 2026.11): AML.T0055 Unsecured Credentials, AML.T0025 Exfiltration via Cyber Means, AML.T0010.001 Supply Chain Compromise: Software
+
+Sources: [Cursor](https://cursor.com/blog/security-incident-update), [Cursor](https://cursor.com/blog/claude-code-extension-security-notice), [Fireworks AI](https://fireworks.ai/security-bulletins)
 
 ### ACMT-2026-0045: CrowdStrike: China-nexus VAPOR PANDA used ARTEX against more than 200 organisations in an espionage campaign
 
