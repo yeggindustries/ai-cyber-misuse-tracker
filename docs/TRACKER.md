@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-74 reviewed entries · updated 2026-12-08 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+75 reviewed entries · updated 2026-12-08 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -58,6 +58,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0004 | 2026-10-29 | [NIK C2: The new AI-enabled command-and-control framework](https://blog.talosintelligence.com/nik-c2-new-ai-enabled-framework) | ai enabled offense | malware development | unknown | automation, scale | human in the loop | high | B2 vendor report |
 | ACMT-2026-0064 | 2026-10-28 | [SOCRadar: n0n ransomware operator used an AI coding agent with about 150 models to write attack scripts](https://socradar.io/blog/n0n-ransomware-ai-assisted-extortion/) | ai enabled offense | exploitation and intrusion, malware development | cybercriminal | automation | human in the loop | high | B2 vendor report |
 | ACMT-2026-0042 | 2026-10-25 | [Canadian Cyber Centre bulletin: agentic AI is accelerating cyber attacks \(Storm-0940 and ARTEX\)](https://www.cyber.gc.ca/en/guidance/cyber-threat-bulletin-agentic-artificial-intelligence-accelerating-cyber-attacks) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic partial | high | A2 government report |
+| ACMT-2026-0069 | 2026-10-20 | [SOCRadar: INC and The Gentlemen ransomware affiliates ran intrusions through an AI agent, approving each step](https://socradar.io/blog/inc-gentlemen-ransomware-ai-infrastructure/) | ai enabled offense | exploitation and intrusion | cybercriminal | automation, research and reconnaissance | human in the loop | high | B2 vendor report |
 | ACMT-2026-0061 | 2026-10-16 | [Anthropic internal model explains the origin of the NIST elliptic-curve seeds; no weakness found](https://www.anthropic.com/research/ecdsa-curve-origins) | capability evaluation | cryptanalysis | red team researcher | automation | agentic partial | low | B2 multi source corroborated |
 | ACMT-2026-0023 | 2026-10-15 | [CERT-In: AI providers disclose evaluation agents reached Indian organisations' systems; advisory sets expectations for labs](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049) | capability evaluation | exploitation and intrusion | unsanctioned agent | automation | agentic autonomous | high | A2 government report |
 | ACMT-2026-0019 | 2026-10-15 | [CERT-In: criminals using agentic offensive frameworks against Indian organisations, cutting time to impact to hours](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049) | ai enabled offense | exploitation and intrusion, vulnerability discovery | cybercriminal | automation, scale | agentic partial | high | A2 government report |
@@ -812,6 +813,22 @@ ATT&CK tactics: TA0043, TA0001, TA0006, TA0004
 Related (overlapping events): ACMT-2026-0001 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0034 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0046 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\))
 
 Sources: [Canadian Centre for Cyber Security](https://www.cyber.gc.ca/en/guidance/cyber-threat-bulletin-agentic-artificial-intelligence-accelerating-cyber-attacks), [Microsoft Threat Intelligence](https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/)
+
+### ACMT-2026-0069: SOCRadar: INC and The Gentlemen ransomware affiliates ran intrusions through an AI agent, approving each step
+
+SOCRadar reported on 20 October 2026 that exposed servers run by affiliates of the INC and The Gentlemen ransomware groups held 8,257 AI session messages, a knowledge base and the code of Phantom, an AI attack framework. It assesses with high confidence an 'AI-executed, human-approved' operation: the OpenCode coding agent, using commercial models reached through OpenRouter, planned, generated commands and triaged stolen data, with an operator approving each step. When models refused, the operator recast requests as authorized red-team work. The records name 62 organizations, 36 in the US; four were listed for extortion and 14 suffered domain-level compromise. AI spending exceeded \$23,900. SOCRadar names no models and has not verified the operators' own exploitation counts.
+
+Defensive takeaways: Patch and restrict internet-facing management and remote-support systems; the campaign relied on known flaws in them.; Managed service providers should protect technicians' remote-support credentials, since one stolen login reached every client.; Model providers and API gateways cannot rely on refusals alone: here an unverified 'authorized red team' framing got past them.
+
+Governance: As with n0n \(ACMT-2026-0064, also found by SOCRadar on an exposed server and also run through OpenCode\), the AI use came to light because the operators left servers exposed, not through provider monitoring. Commercial models reached through a reseller gateway refused some requests, and the operator got past them by recasting the work as authorized red teaming. SOCRadar does not say whether OpenRouter or any model provider was told. Different groups and servers from 0064, so no related link.
+
+Frameworks: 2\.9 Information Security (ai provider); PR.AA (defender); PR.PS (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0042, TA0001, TA0006, TA0007, TA0008, TA0040
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1588.007 Obtain Capabilities: Artificial Intelligence, T1190 Exploit Public-Facing Application, T1486 Data Encrypted for Impact
+
+Sources: [SOCRadar](https://socradar.io/blog/inc-gentlemen-ransomware-ai-infrastructure/), [TechTarget](https://www.techtarget.com/news/ai-labs-and-ransomware-whos-responsible-for-catching-misuse/874962/)
 
 ### ACMT-2026-0061: Anthropic internal model explains the origin of the NIST elliptic-curve seeds; no weakness found
 
