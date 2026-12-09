@@ -150,6 +150,7 @@ Actions page):
 - technique IDs: every ATT&CK and ATLAS ID in every entry is a current technique in the committed MITRE catalogs (ATT&CK Enterprise 20.1, ATLAS 2026.11), and the catalog builders parse MITRE's release formats;
 - source dates: every `sources[].published` is a YYYY, YYYY-MM or YYYY-MM-DD date, every primary source has one, and the lint flags an entry whose earliest primary source is dated after `dates.reported` or more than 30 days before it, unless `review.notes` explains it with "date gap: ...";
 - provider response: the lint refuses a provider action in `provider_response` (anything but `unknown`, `none_reported` or `not_applicable`) while `ai.providers` is empty;
+- placeholders: the lint refuses placeholder strings such as `unknown`, `none`, `n/a` or `unnamed` in `ai.providers` and `ai.models`; an empty list means the source names none;
 - regression checks for the security fixes: URL allowlist, Markdown escaping, date and ID formats, PDF size limits and title cleaning.
 
 The tests use dummy data and make no network calls. Without the optional pypdf library, or with a version older than

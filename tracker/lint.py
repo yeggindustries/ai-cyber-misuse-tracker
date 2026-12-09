@@ -118,8 +118,21 @@ def provider_response_hits(entry):
     return []
 
 
+# An empty list means the source names no provider or model; a placeholder string would show up as a provider
+# called "unknown" in filters (ACMT-2026-0012 did this until 2026-12-08).
+PLACEHOLDERS = {"", "unknown", "none", "n/a", "na", "unnamed", "not named", "unspecified", "null", "-"}
+
+
+def placeholder_hits(entry):
+    """Flag placeholder strings in ai.providers and ai.models; leave the list empty when the source names none."""
+    ai = entry.get("ai") or {}
+    return [f"ai.{field}[{i}]: '{v}' is a placeholder; leave the list empty when the source names none"
+            for field in ("providers", "models") for i, v in enumerate(ai.get(field) or [])
+            if str(v).strip().lower() in PLACEHOLDERS]
+
+
 def lint(entry):
-    hits = source_date_hits(entry) + provider_response_hits(entry)
+    hits = source_date_hits(entry) + provider_response_hits(entry) + placeholder_hits(entry)
     for name, text in _texts(entry):
         for rx, why in COMPILED:
             if rx.search(text):
