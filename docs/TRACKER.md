@@ -1,12 +1,13 @@
 # AI Cyber Misuse Tracker
 
-77 reviewed entries · updated 2026-12-12 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+78 reviewed entries · updated 2026-12-12 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
 | ACMT-2026-0071 | 2026-12-11 | [Australian Government: criminal gangs are using AI tools, most notably ARTEX, in a wave of attacks; no named incident tied to AI](https://www.pm.gov.au/media/press-conference-sydney-41) | ai enabled offense | exploitation and intrusion | cybercriminal | uplift | unknown | high | A2 government report |
+| ACMT-2026-0072 | 2026-12-10 | [Researcher says someone abused the AI assistant in Nigeria's border management system to extract e-visa data; Nigeria has not confirmed](https://eaton-works.com/2026/12/10/god-mode-at-the-border/) | attack on ai system | ai system attack, exploitation and intrusion | unknown | none or unclear | unknown | medium | B3 single source claim |
 | ACMT-2026-0065 | 2026-12-08 | [Anthropic bans using Claude to develop new attacks on widely used cryptography and widens cryptanalysis safeguards](https://claude.com/changelog/cyber-safeguards-cryptanalysis) | policy response | cryptanalysis | not applicable | none or unclear | not applicable | unknown | B1 vendor report |
 | ACMT-2026-0063 | 2026-12-08 | [Microsoft asks Congress for frontier AI safety law in 2027, including limits on AI designed to break encryption](https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/) | policy response | cryptanalysis, vulnerability discovery | not applicable | none or unclear | not applicable | unknown | B1 vendor report |
 | ACMT-2026-0067 | 2026-12-07 | [Fortra revokes every Cobalt Strike license key after what it calls an AI-driven cybersecurity event](https://status.fortra.com/incidents/563daeea-043f-4ecb-9a16-f1dd19c77974) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | medium | B2 single source claim |
@@ -97,6 +98,22 @@ Governance: A head of government and the national signals agency tie a national 
 Frameworks: 2\.9 Information Security (ai provider); PR.AA (defender); PR.PS (defender); RS.CO (defender) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [Prime Minister of Australia](https://www.pm.gov.au/media/press-conference-sydney-41)
+
+### ACMT-2026-0072: Researcher says someone abused the AI assistant in Nigeria's border management system to extract e-visa data; Nigeria has not confirmed
+
+Security researcher Eaton Zveare, disclosing at Black Hat Europe on 10 December 2026 flaws he found and reported in passport, visa and border systems of six countries, said Nigeria's Border Management Information System includes an AI assistant for immigration officers, and that its chat history showed someone trying to abuse it to extract sensitive information, in some cases successfully obtaining e-visa data. He says the system's multi-factor authentication, IP and country restrictions and geofencing did not stop this. He gives no date, actor, method or record count, and the Nigeria Immigration Service has published no statement on it. His own research did not use AI.
+
+Defensive takeaways: Treat AI assistants connected to sensitive records as privileged access paths: limit what they can retrieve and how much in one answer.; Log and review assistant conversations; here the chat history was the evidence of misuse.; Keep a working route for outside researchers to report vulnerabilities in government systems, and answer them.
+
+Governance: An AI assistant with query access to a national border system became a route for extracting traveller data, and its chat history is what revealed the abuse. Scoping what such an assistant can retrieve, limiting bulk answers and reviewing its logs are deployer-side controls; no model provider is named. The account rests on one researcher's reading of the logs, unconfirmed by Nigeria. The researcher also reports that four of the six national CERTs did not answer his disclosures and that his CISA contact left the agency mid-case, a gap in cross-border vulnerability intake. His view that AI now makes such hacking possible in a day is opinion, not a finding. Context: ACMT-2026-0055 \(an internal AI tool as an attack path\).
+
+Frameworks: MEASURE 2.7 (ai deployer); MANAGE 4.1 (ai deployer); 2\.9 Information Security (ai deployer); ID.RA (defender); PR.AA (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0009, TA0010
+
+ATLAS techniques (MITRE ATLAS 2026.11): AML.T0085 Data from AI Services, AML.T0136 Exfiltration via AI User Interface
+
+Sources: [Eaton Works \(Eaton Zveare\)](https://eaton-works.com/2026/12/10/god-mode-at-the-border/)
 
 ### ACMT-2026-0065: Anthropic bans using Claude to develop new attacks on widely used cryptography and widens cryptanalysis safeguards
 

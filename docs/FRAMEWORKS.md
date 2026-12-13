@@ -1,6 +1,6 @@
 # Framework crosswalk
 
-77 of 77 entries mapped · updated 2026-12-12 · [tracker](TRACKER.md) · [statistics](STATS.md)
+78 of 78 entries mapped · updated 2026-12-12 · [tracker](TRACKER.md) · [statistics](STATS.md)
 
 Each mapping is the maintainer's reading of which AI governance practice or obligation an event bears on, and for whom. It shows what the event tests or illustrates. It is not a finding that any organization breached a framework or law. Framework titles are paraphrased; ISO/IEC 42001 is mapped at control-objective level only, because its text is copyrighted. EU AI Act references are to Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
 
@@ -17,10 +17,10 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | GOVERN 6.1 | Policies and procedures address AI risks associated with third-party entities | 1 | ai provider | ACMT-2026-0070 |
 | MAP 3 | AI capabilities, targeted usage, goals and expected benefits and costs are understood against appropriate benchmarks | 10 | ai provider | ACMT-2026-0006, ACMT-2026-0008, ACMT-2026-0010, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0015, ACMT-2026-0030, ACMT-2026-0032, ACMT-2026-0033, ACMT-2026-0066 |
 | MEASURE 2.6 | The AI system is evaluated regularly for safety risks | 13 | ai provider, public authority | ACMT-2026-0006, ACMT-2026-0008, ACMT-2026-0010, ACMT-2026-0011, ACMT-2026-0023, ACMT-2026-0030, ACMT-2026-0032, ACMT-2026-0033, ACMT-2026-0049, ACMT-2026-0060, ACMT-2026-0061, ACMT-2026-0063, ACMT-2026-0066 |
-| MEASURE 2.7 | AI system security and resilience are evaluated and documented | 15 | ai deployer, ai provider | ACMT-2025-0003, ACMT-2025-0006, ACMT-2026-0011, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0015, ACMT-2026-0016, ACMT-2026-0018, ACMT-2026-0020, ACMT-2026-0022, ACMT-2026-0043, ACMT-2026-0047, ACMT-2026-0055, ACMT-2026-0058, ACMT-2026-0070 |
+| MEASURE 2.7 | AI system security and resilience are evaluated and documented | 16 | ai deployer, ai provider | ACMT-2025-0003, ACMT-2025-0006, ACMT-2026-0011, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0015, ACMT-2026-0016, ACMT-2026-0018, ACMT-2026-0020, ACMT-2026-0022, ACMT-2026-0043, ACMT-2026-0047, ACMT-2026-0055, ACMT-2026-0058, ACMT-2026-0070, ACMT-2026-0072 |
 | MANAGE 1.3 | Responses to high-priority AI risks are developed, planned and documented | 3 | ai provider | ACMT-2026-0008, ACMT-2026-0016, ACMT-2026-0021 |
 | MANAGE 3 | AI risks and benefits from third-party entities are managed | 1 | ai deployer | ACMT-2026-0022 |
-| MANAGE 4.1 | Post-deployment monitoring plans are implemented, including incident response, recovery and change management | 6 | ai deployer, ai provider | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0004, ACMT-2026-0053, ACMT-2026-0055, ACMT-2026-0065 |
+| MANAGE 4.1 | Post-deployment monitoring plans are implemented, including incident response, recovery and change management | 7 | ai deployer, ai provider | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0004, ACMT-2026-0053, ACMT-2026-0055, ACMT-2026-0065, ACMT-2026-0072 |
 | MANAGE 4.3 | Incidents and errors are communicated to relevant AI actors, and incident tracking, response and recovery are followed and documented | 19 | ai provider | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0001, ACMT-2026-0003, ACMT-2026-0013, ACMT-2026-0014, ACMT-2026-0015, ACMT-2026-0016, ACMT-2026-0018, ACMT-2026-0020, ACMT-2026-0022, ACMT-2026-0023, ACMT-2026-0058, ACMT-2026-0059, ACMT-2026-0063 |
 
 ## NIST AI 600-1, Generative AI Profile of the AI RMF \(July 2024\): risks unique to or made worse by generative AI
@@ -28,7 +28,7 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | Ref | Practice or obligation | Entries | Parties | Entry IDs |
 |---|---|---|---|---|
 | 2\.8 Information Integrity | Generative AI lowers the barrier to producing and spreading false, misleading or deceptive content at scale | 2 | ai provider | ACMT-2025-0005, ACMT-2026-0003 |
-| 2\.9 Information Security | Lowered barriers for offensive cyber capabilities, including automated vulnerability discovery and exploitation, and a larger attack surface for generative AI systems themselves | 43 | ai deployer, ai provider, public authority | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0001, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0025, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0032, ACMT-2026-0034, ACMT-2026-0037, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0043, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0048, ACMT-2026-0049, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0055, ACMT-2026-0063, ACMT-2026-0064, ACMT-2026-0065, ACMT-2026-0066, ACMT-2026-0068, ACMT-2026-0069, ACMT-2026-0071 |
+| 2\.9 Information Security | Lowered barriers for offensive cyber capabilities, including automated vulnerability discovery and exploitation, and a larger attack surface for generative AI systems themselves | 44 | ai deployer, ai provider, public authority | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0001, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0025, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0032, ACMT-2026-0034, ACMT-2026-0037, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0043, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0048, ACMT-2026-0049, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0055, ACMT-2026-0063, ACMT-2026-0064, ACMT-2026-0065, ACMT-2026-0066, ACMT-2026-0068, ACMT-2026-0069, ACMT-2026-0071, ACMT-2026-0072 |
 | 2\.12 Value Chain and Component Integration | Risks from third-party components, data and models integrated into generative AI systems | 3 | ai deployer, ai provider | ACMT-2026-0011, ACMT-2026-0043, ACMT-2026-0070 |
 
 ## NIST Cybersecurity Framework 2.0 \(NIST CSWP 29, February 2024\): categories, for organizations defending against AI-enabled attacks
@@ -39,8 +39,8 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | GV.PO | Organizational cybersecurity policy is established, communicated and enforced | 2 | public authority | ACMT-2026-0036, ACMT-2026-0062 |
 | GV.SC | Cybersecurity supply chain risk management | 4 | defender | ACMT-2026-0047, ACMT-2026-0056, ACMT-2026-0062, ACMT-2026-0070 |
 | ID.AM | Asset management: assets are identified and managed consistent with their importance | 1 | defender | ACMT-2026-0056 |
-| ID.RA | Risk assessment, including identifying and validating vulnerabilities and threats | 18 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0025, ACMT-2026-0029, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0046, ACMT-2026-0049, ACMT-2026-0050, ACMT-2026-0056, ACMT-2026-0057, ACMT-2026-0060, ACMT-2026-0061, ACMT-2026-0062 |
-| PR.AA | Identity management, authentication and access control | 12 | defender | ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0055, ACMT-2026-0064, ACMT-2026-0068, ACMT-2026-0069, ACMT-2026-0071 |
+| ID.RA | Risk assessment, including identifying and validating vulnerabilities and threats | 19 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0025, ACMT-2026-0029, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0046, ACMT-2026-0049, ACMT-2026-0050, ACMT-2026-0056, ACMT-2026-0057, ACMT-2026-0060, ACMT-2026-0061, ACMT-2026-0062, ACMT-2026-0072 |
+| PR.AA | Identity management, authentication and access control | 13 | defender | ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0055, ACMT-2026-0064, ACMT-2026-0068, ACMT-2026-0069, ACMT-2026-0071, ACMT-2026-0072 |
 | PR.AT | Awareness and training | 2 | defender | ACMT-2026-0036, ACMT-2026-0055 |
 | PR.DS | Data security | 1 | defender | ACMT-2026-0064 |
 | PR.PS | Platform security: hardware, software and services, including patching and configuration | 16 | defender | ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0009, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0051, ACMT-2026-0057, ACMT-2026-0063, ACMT-2026-0069, ACMT-2026-0071 |
@@ -78,13 +78,13 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 | TA0001 | initial access | 28 |
 | TA0006 | credential access | 21 |
 | TA0043 | reconnaissance | 16 |
-| TA0010 | exfiltration | 14 |
+| TA0010 | exfiltration | 15 |
 | TA0003 | persistence | 13 |
 | TA0007 | discovery | 11 |
 | TA0004 | privilege escalation | 9 |
+| TA0009 | collection | 8 |
 | TA0040 | impact | 8 |
 | TA0008 | lateral movement | 8 |
-| TA0009 | collection | 7 |
 | TA0042 | resource development | 4 |
 | TA0005 | defense evasion | 4 |
 | TA0011 | command and control | 3 |
@@ -100,6 +100,11 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 | ACMT-2026-0071 | Australian Government: criminal gangs are using AI tools, most notably ARTEX, in a wave of attacks; no named incident tied to AI | PR.AA | defender | The government's advice to individuals during the wave centred on passphrases and multi-factor authentication. |
 | ACMT-2026-0071 | Australian Government: criminal gangs are using AI tools, most notably ARTEX, in a wave of attacks; no named incident tied to AI | PR.PS | defender | The government asked people and organisations to apply updates straight away while attackers move faster. |
 | ACMT-2026-0071 | Australian Government: criminal gangs are using AI tools, most notably ARTEX, in a wave of attacks; no named incident tied to AI | RS.CO | defender | Businesses were urged to report incidents and unusual activity to the Australian Cyber Security Centre immediately, which brings in ASD technical help and national coordination. |
+| ACMT-2026-0072 | Researcher says someone abused the AI assistant in Nigeria's border management system to extract e-visa data; Nigeria has not confirmed | MEASURE 2.7 | ai deployer | An AI assistant with query access to border records was reportedly used to extract e-visa data, so what such an assistant can retrieve is part of the security the deployer has to evaluate. |
+| ACMT-2026-0072 | Researcher says someone abused the AI assistant in Nigeria's border management system to extract e-visa data; Nigeria has not confirmed | MANAGE 4.1 | ai deployer | The assistant's chat history is what showed the abuse; monitoring an AI system's use after deployment is the practice this illustrates. |
+| ACMT-2026-0072 | Researcher says someone abused the AI assistant in Nigeria's border management system to extract e-visa data; Nigeria has not confirmed | 2\.9 Information Security | ai deployer | A generative AI assistant inside a government system became a reported route to sensitive personal data, an information-security risk of connecting such assistants to records. |
+| ACMT-2026-0072 | Researcher says someone abused the AI assistant in Nigeria's border management system to extract e-visa data; Nigeria has not confirmed | ID.RA | defender | The researcher reports that four of six national CERTs never answered his vulnerability reports; receiving and acting on outside disclosures is part of risk assessment. |
+| ACMT-2026-0072 | Researcher says someone abused the AI assistant in Nigeria's border management system to extract e-visa data; Nigeria has not confirmed | PR.AA | defender | The researcher says multi-factor authentication, IP and country restrictions and geofencing were in place and the abuse still happened, which points to who and what can reach the assistant. |
 | ACMT-2026-0065 | Anthropic bans using Claude to develop new attacks on widely used cryptography and widens cryptanalysis safeguards | MANAGE 4.1 | ai provider | Classifier safeguards on deployed models, with a feedback route for false positives and a commitment to keep refining them, are post-deployment monitoring with a mechanism for user input. |
 | ACMT-2026-0065 | Anthropic bans using Claude to develop new attacks on widely used cryptography and widens cryptanalysis safeguards | 2\.9 Information Security | ai provider | A provider restricts use of its models to develop new attacks on widely used cryptography, treating AI-accelerated cryptanalysis as an offensive capability to limit at the point of use. |
 | ACMT-2026-0063 | Microsoft asks Congress for frontier AI safety law in 2027, including limits on AI designed to break encryption | MEASURE 2.6 | public authority | Government evaluation of frontier models for dangerous capabilities before release, with authority to halt or delay, would add a public check on safety-risk testing. |

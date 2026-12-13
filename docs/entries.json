@@ -124,6 +124,144 @@
     }
   },
   {
+    "id": "ACMT-2026-0072",
+    "title": "Researcher says someone abused the AI assistant in Nigeria's border management system to extract e-visa data; Nigeria has not confirmed",
+    "summary": "Security researcher Eaton Zveare, disclosing at Black Hat Europe on 10 December 2026 flaws he found and reported in passport, visa and border systems of six countries, said Nigeria's Border Management Information System includes an AI assistant for immigration officers, and that its chat history showed someone trying to abuse it to extract sensitive information, in some cases successfully obtaining e-visa data. He says the system's multi-factor authentication, IP and country restrictions and geofencing did not stop this. He gives no date, actor, method or record count, and the Nigeria Immigration Service has published no statement on it. His own research did not use AI.",
+    "scope": "attack_on_ai_system",
+    "capability_domain": [
+      "ai_system_attack",
+      "exploitation_and_intrusion"
+    ],
+    "dates": {
+      "reported": "2026-12-10",
+      "activity_start": null,
+      "activity_end": null
+    },
+    "actor": {
+      "type": "unknown",
+      "name_as_reported": null,
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "unknown",
+      "roles": [
+        "none_or_unclear"
+      ],
+      "autonomy": "unknown"
+    },
+    "techniques": {
+      "tactics": [
+        "collection",
+        "exfiltration"
+      ],
+      "attack": [],
+      "atlas": [
+        "AML.T0085",
+        "AML.T0136"
+      ]
+    },
+    "targets": {
+      "sectors": [
+        "government"
+      ],
+      "regions": [
+        "Nigeria"
+      ],
+      "scale": "single_organization"
+    },
+    "impact": {
+      "outcome": "partially_successful",
+      "severity": "medium"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "unknown"
+    ],
+    "assessment": {
+      "uplift": "unknown",
+      "uplift_rationale": "The AI assistant was the victim's own tool, used as a route to data; the source gives no comparison with what the intruder could reach without it.",
+      "novelty": "unknown"
+    },
+    "governance_hooks": [
+      "incident_reporting",
+      "disclosure_norms",
+      "nist_ai_rmf"
+    ],
+    "governance_notes": "An AI assistant with query access to a national border system became a route for extracting traveller data, and its chat history is what revealed the abuse. Scoping what such an assistant can retrieve, limiting bulk answers and reviewing its logs are deployer-side controls; no model provider is named. The account rests on one researcher's reading of the logs, unconfirmed by Nigeria. The researcher also reports that four of the six national CERTs did not answer his disclosures and that his CISA contact left the agency mid-case, a gap in cross-border vulnerability intake. His view that AI now makes such hacking possible in a day is opinion, not a finding. Context: ACMT-2026-0055 (an internal AI tool as an attack path).",
+    "frameworks": [
+      {
+        "framework": "nist_ai_rmf",
+        "ref": "MEASURE 2.7",
+        "party": "ai_deployer",
+        "rationale": "An AI assistant with query access to border records was reportedly used to extract e-visa data, so what such an assistant can retrieve is part of the security the deployer has to evaluate."
+      },
+      {
+        "framework": "nist_ai_rmf",
+        "ref": "MANAGE 4.1",
+        "party": "ai_deployer",
+        "rationale": "The assistant's chat history is what showed the abuse; monitoring an AI system's use after deployment is the practice this illustrates."
+      },
+      {
+        "framework": "nist_ai_600_1",
+        "ref": "2.9 Information Security",
+        "party": "ai_deployer",
+        "rationale": "A generative AI assistant inside a government system became a reported route to sensitive personal data, an information-security risk of connecting such assistants to records."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "ID.RA",
+        "party": "defender",
+        "rationale": "The researcher reports that four of six national CERTs never answered his vulnerability reports; receiving and acting on outside disclosures is part of risk assessment."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.AA",
+        "party": "defender",
+        "rationale": "The researcher says multi-factor authentication, IP and country restrictions and geofencing were in place and the abuse still happened, which points to who and what can reach the assistant."
+      }
+    ],
+    "defensive_takeaways": [
+      "Treat AI assistants connected to sensitive records as privileged access paths: limit what they can retrieve and how much in one answer.",
+      "Log and review assistant conversations; here the chat history was the evidence of misuse.",
+      "Keep a working route for outside researchers to report vulnerabilities in government systems, and answer them."
+    ],
+    "tags": [
+      "Nigeria",
+      "border management",
+      "AI assistant",
+      "e-visa",
+      "Black Hat Europe",
+      "vulnerability disclosure"
+    ],
+    "sources": [
+      {
+        "url": "https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
+        "title": "God Mode at the Border: Compromising Global Passport, Visa, and Immigration Systems",
+        "publisher": "Eaton Works (Eaton Zveare)",
+        "published": "2026-12-10",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "single_source_claim",
+      "admiralty": "B3"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-13T01:28:19+00:00",
+      "approved_at": "2026-12-13T01:55:54+00:00",
+      "notes": "Drafted from the researcher's own disclosure post (Eaton Works, 10 December 2026, published with his Black Hat Europe briefing), read in full in a browser on 2026-12-12, including every mention of AI; the lead was a ZeroHedge story (not cited). The entry covers only the reported abuse of Nigeria's BMIS AI assistant; the researcher's own findings in six countries did not involve AI. Nigeria Immigration Service website checked 2026-12-12: no statement on the findings; press reports of an NIS acknowledgment of a cyberattack 'last year' were not seen first-hand and are not relied on. The add command queued the source but classification did not run; it was run separately. Corrections to the local model's draft: scope changed from ai_enabled_offense to attack_on_ai_system, following ACMT-2026-0055; uplift moderate (based on the researcher's opinion about AI and hacking, not on this event) changed to unknown; roles and autonomy set to none_or_unclear / unknown; placeholder 'unknown' values removed from ai.providers and ai.models (caught by the placeholder lint); provider_response changed from public_disclosure to unknown; regions cut to Nigeria; severity lowered from high to medium because no date, actor, method or volume is given and the researcher's inference of wider access is unconfirmed; outcome set to partially_successful ('in some cases' successful); ATLAS AML.T0085 and AML.T0136 added; evidence set to single_source_claim B3. Names of people whose records were exposed and all technique detail were left out. The maintainer approved the entry on the assistant's summary and has not said they read it.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-13T01:56:16+00:00"
+    }
+  },
+  {
     "id": "ACMT-2026-0065",
     "title": "Anthropic bans using Claude to develop new attacks on widely used cryptography and widens cryptanalysis safeguards",
     "summary": "Anthropic added a clause to its Usage Policy, effective 8 December 2026, barring use of its products to develop novel or improved methods to break widely used cryptography, or new techniques for the mathematical problems that cryptography relies on. Learning, teaching, implementing cryptography and designing new schemes remain allowed under the policy. A changelog the same day says wider classifier safeguards, covering standard algorithms, post-quantum replacements and protocol design, are live on Claude Opus 5.5, Fable 5.2 and Mythos 5.2 for all customers, including its Cyber Verification Program, and are expected to affect under 0.006% of Opus sessions. Anthropic cites accelerating mathematical capabilities and says the safeguards may also block permitted work, such as designing new cryptography.",
