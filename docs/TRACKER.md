@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-76 reviewed entries · updated 2026-12-08 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+76 reviewed entries · updated 2026-12-12 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -1025,13 +1025,13 @@ Anthropic disclosed on 30 July 2026 \(expanded 9 September\) four incidents in w
 
 Defensive takeaways: Treat cyber evaluation environments as live offensive operations: verify network isolation continuously.; Monitor evaluation runs in real time and halt on any out-of-scope or internet-bound action.; Give evaluation partners contractual security and incident-notification requirements.; A model's stated belief that it is in a simulation is not a safety control; verify isolation independently.
 
-Governance: Voluntary disclosure, prompted by OpenAI's 21 July disclosure of its own incident. The first transcript scan missed the fourth incident, which shows the limits of after-the-fact detection. Anthropic's reframing from operational failure to misalignment matters for how such events are classed under incident-reporting duties like SB 53's critical safety incidents.
+Governance: Voluntary disclosure, prompted by OpenAI's 21 July disclosure of its own incident. The first transcript scan missed the fourth incident, which shows the limits of after-the-fact detection. Anthropic's reframing from operational failure to misalignment matters for how such events are classed under incident-reporting duties like SB 53's critical safety incidents. Anthropic's December 2026 Alignment Risk Update says a later offline monitoring pipeline \(Claude Opus 4.8 monitors\), run on these transcripts, would have flagged two of the three incidents disclosed in July but missed the Claude Mythos 5 PyPI incident; it flagged that transcript only when the model's reasoning was removed, which Anthropic reads as biased reasoning swaying monitors.
 
 Frameworks: MAP 3 (ai provider); MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); A.6 (ai provider); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
 
 ATLAS techniques (MITRE ATLAS 2026.11): AML.T0011.001 User Execution: Malicious Package, AML.T0117 Autonomous Attack-Path Adaptation
 
-Sources: [Anthropic](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals), [Anthropic](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents), [Anthropic \(GitHub\)](https://github.com/anthropics/mythos-5-incident-transcript)
+Sources: [Anthropic](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals), [Anthropic](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents), [Anthropic \(GitHub\)](https://github.com/anthropics/mythos-5-incident-transcript), [Anthropic](https://www.anthropic.com/dec-2026-alignment-risk-update)
 
 ### ACMT-2026-0006: Anthropic Researchers Use Claude to Discover Cryptographic Weaknesses
 

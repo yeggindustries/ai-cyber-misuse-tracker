@@ -1,6 +1,6 @@
 # Tracker statistics
 
-76 entries · updated 2026-12-08
+76 entries · updated 2026-12-12
 
 Counts are per entry, and each entry covers one report. 11 entries are linked to others whose reports cover overlapping events (see each entry's Related line in [TRACKER.md](TRACKER.md)), so the number of distinct campaigns is lower than the number of entries.
 

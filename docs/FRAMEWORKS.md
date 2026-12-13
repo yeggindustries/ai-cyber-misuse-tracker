@@ -1,6 +1,6 @@
 # Framework crosswalk
 
-76 of 76 entries mapped · updated 2026-12-08 · [tracker](TRACKER.md) · [statistics](STATS.md)
+76 of 76 entries mapped · updated 2026-12-12 · [tracker](TRACKER.md) · [statistics](STATS.md)
 
 Each mapping is the maintainer's reading of which AI governance practice or obligation an event bears on, and for whom. It shows what the event tests or illustrates. It is not a finding that any organization breached a framework or law. Framework titles are paraphrased; ISO/IEC 42001 is mapped at control-objective level only, because its text is copyrighted. EU AI Act references are to Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
 
