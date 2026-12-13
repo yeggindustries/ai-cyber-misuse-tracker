@@ -1,11 +1,12 @@
 # AI Cyber Misuse Tracker
 
-76 reviewed entries · updated 2026-12-12 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+77 reviewed entries · updated 2026-12-12 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
+| ACMT-2026-0071 | 2026-12-11 | [Australian Government: criminal gangs are using AI tools, most notably ARTEX, in a wave of attacks; no named incident tied to AI](https://www.pm.gov.au/media/press-conference-sydney-41) | ai enabled offense | exploitation and intrusion | cybercriminal | uplift | unknown | high | A2 government report |
 | ACMT-2026-0065 | 2026-12-08 | [Anthropic bans using Claude to develop new attacks on widely used cryptography and widens cryptanalysis safeguards](https://claude.com/changelog/cyber-safeguards-cryptanalysis) | policy response | cryptanalysis | not applicable | none or unclear | not applicable | unknown | B1 vendor report |
 | ACMT-2026-0063 | 2026-12-08 | [Microsoft asks Congress for frontier AI safety law in 2027, including limits on AI designed to break encryption](https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/) | policy response | cryptanalysis, vulnerability discovery | not applicable | none or unclear | not applicable | unknown | B1 vendor report |
 | ACMT-2026-0067 | 2026-12-07 | [Fortra revokes every Cobalt Strike license key after what it calls an AI-driven cybersecurity event](https://status.fortra.com/incidents/563daeea-043f-4ecb-9a16-f1dd19c77974) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | medium | B2 single source claim |
@@ -84,6 +85,18 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2025-0003 | 2025-01-29 | [Adversarial Misuse of Generative AI by Government-Backed Actors](https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai) | ai enabled offense | social engineering, malware development, vulnerability discovery | state nexus | automation, scale, research and reconnaissance, deception content | advisory | unknown | B2 vendor report |
 
 ## Entry details
+
+### ACMT-2026-0071: Australian Government: criminal gangs are using AI tools, most notably ARTEX, in a wave of attacks; no named incident tied to AI
+
+At a Sydney press conference on 11 December 2026, after a week of cyber incidents at Australian organisations including Woolworths, Australia Post and National Australia Bank, Prime Minister Anthony Albanese said rapid AI development is 'a major factor' in the global rise in attacks, though 'not the cause of every incident'. The Australian Signals Directorate's Director-General said many threats have been accelerated by increasingly capable and available AI models. Home Affairs Minister Tony Burke said criminal gangs have new capability, AI in their hands rather than acting on its own, most notably ARTEX. No speaker tied a named incident to AI or ARTEX, named an actor or gave a count.
+
+Defensive takeaways: Report incidents and unusual activity to the national cyber agency at once \(in Australia, the ACSC at cyber.gov.au\).; Use passphrases, apply updates promptly and turn on multi-factor authentication wherever it is offered.
+
+Governance: A head of government and the national signals agency tie a national attack wave to criminal use of AI and name ARTEX, but on the record attribute no named incident to it, so the AI link is a general assessment rather than incident findings. The Prime Minister answered with AI standards to be legislated next year and an expectation, to be put to the heads of Anthropic, Google and OpenAI, that AI companies not contribute to the problem, although ARTEX is an open framework that can run on many models. Context: Australia's earlier response to the OpenAI Medicare portal incident \(ACMT-2026-0058, 0059\) and other government reports on ARTEX \(0009, 0042, 0051\).
+
+Frameworks: 2\.9 Information Security (ai provider); PR.AA (defender); PR.PS (defender); RS.CO (defender) · [crosswalk](FRAMEWORKS.md)
+
+Sources: [Prime Minister of Australia](https://www.pm.gov.au/media/press-conference-sydney-41)
 
 ### ACMT-2026-0065: Anthropic bans using Claude to develop new attacks on widely used cryptography and widens cryptanalysis safeguards
 
