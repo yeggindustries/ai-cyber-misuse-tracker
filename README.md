@@ -58,7 +58,7 @@ verified that evidence, the summary says so and `review.notes` explains the choi
 being breached, the outcome is `attempted` or `disrupted_before_impact`.
 
 ### Ratings
-`evidence.admiralty` follows three conventions that can look odd without context:
+`evidence.admiralty` follows four conventions that can look odd without context:
 
 - **Self-published statements get credibility 1.** When the event is an organization's own statement or policy,
   the rating covers the fact that the statement was made, and its own page confirms that directly. So a statement
@@ -69,6 +69,11 @@ being breached, the outcome is `attempted` or `disrupted_before_impact`.
   ACMT-2026-0054). When it only suspects AI, the entry is `A3` (ACMT-2026-0038, ACMT-2026-0041). The rating covers
   the attack, which the government confirms first-hand. Where the AI claim rests on the government's word alone,
   `review.notes` says so.
+- **A government statement is an attack entry only if it describes attacks the government observed.** When an
+  agency reports attack activity it saw or was told of by victims, the entry is `ai_enabled_offense` at `A2`
+  (ACMT-2026-0009, ACMT-2026-0037). When the statement is a general assessment that AI is driving attacks, with
+  policy steps and no observed attack (no named incident, target or activity), it is a `policy_response` rated `A1`
+  for the statement itself, with uplift `unknown` (ACMT-2026-0039, ACMT-2026-0071).
 - **Companies describing their own incidents follow the same split: stated `2`, suspected `3`.** A company that
   says its own breach involved AI rates `B2` (ACMT-2026-0048, ACMT-2026-0055, ACMT-2026-0057); one that only suspects
   it, or calls it a preliminary assessment, rates `B3` (ACMT-2026-0035). As with governments, the rating covers the
