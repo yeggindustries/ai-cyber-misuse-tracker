@@ -87,6 +87,17 @@ effect seems. For research results and evaluations, the same test applies to wha
 follows the definitions in [taxonomy.json](taxonomy.json), and `uplift_rationale` names what the source described;
 where the source gives no comparison with unaided work, the rationale says so (ACMT-2026-0044, ACMT-2026-0064).
 
+### Conflict of interest
+The maintainer uses AI models in the workflow: a local model writes first drafts, and an Anthropic model (Claude)
+assists with source checks, corrections and code. An entry involves an Anthropic product when Anthropic is in
+`ai.providers`, an Anthropic publication is among its sources, or the event concerns a Claude product (for example a
+tampered Claude Code extension). Every such entry carries a conflict disclosure in `review.notes`.
+
+- **Every entry involving an Anthropic product also gets a review by a non-Anthropic model, before publishing or
+  soon after.** The reviewer gets the entry and its sources. Each suggestion is checked against the primary pages
+  before anything changes, and `review.notes` records the reviewer, the date, and which suggestions were adopted or
+  rejected and why (ACMT-2026-0014, reviewed by Gemini). A review by another Anthropic model does not count.
+
 ### Publication policy
 This tracker records *that* something happened and *why it matters*, never *how to do it*. If the reviewer
 finds a previously unknown misuse vector, it is reported privately to the affected provider first, following
