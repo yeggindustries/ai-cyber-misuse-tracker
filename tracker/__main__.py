@@ -102,7 +102,11 @@ def main(argv=None):
         elif args.apply:
             if not args.ids:
                 ap.error("--apply needs the entry ids you reviewed")
-            frameworks.apply(args.ids)
+            applied = frameworks.apply(args.ids)
+            missed = [i for i in args.ids if i not in applied]
+            if missed:  # exit non-zero so a chained render or commit does not run on a refused mapping
+                print(f"Not applied: {', '.join(missed)}", file=sys.stderr)
+                return 1
         else:
             if not args.ids and not args.all:
                 ap.error("give entry ids, or --all")

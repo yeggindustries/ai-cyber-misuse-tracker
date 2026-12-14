@@ -147,5 +147,20 @@ check("unknown release_status value refused",
                                                    "ai": {"release_status": "beta"}})))
 check("schema documents release_status", "release_status" in entry_schema()["properties"]["ai"]["properties"])
 
+# map --apply exits non-zero when any requested id is not applied, so `map --apply X && git commit` stops there
+import contextlib
+import io
+from tracker.__main__ import main
+real_apply = F.apply
+try:
+    for applied, ids, want in ((["A"], ["A"], 0), ([], ["A"], 1), (["A"], ["A", "B"], 1)):
+        F.apply = lambda _ids, _r=applied: _r
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            code = main(["map", "--apply", *ids])
+        check(f"map --apply exit {want} when {applied} of {ids} applied", code == want)
+        check(f"map --apply names the missed ids for {ids}", (want == 0) == (err.getvalue() == ""))
+finally:
+    F.apply = real_apply
+
 print(f"{ok} passed, {fail} failed")
 sys.exit(1 if fail else 0)
