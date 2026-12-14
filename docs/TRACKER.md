@@ -1,11 +1,12 @@
 # AI Cyber Misuse Tracker
 
-79 reviewed entries · updated 2026-12-14 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+80 reviewed entries · updated 2026-12-14 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
+| ACMT-2026-0074 | 2026-12-11 | [Maryland declares a State of Emergency over AI-driven cyber incidents, including one that took its unemployment insurance system offline](https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | high | A2 government report |
 | ACMT-2026-0073 | 2026-12-11 | [AI agent framework used to exploit Microsoft IIS flaw NemesIIS within hours of a public exploit; attackers' data lists about 80 US government bodies](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic partial | high | B2 multi source corroborated |
 | ACMT-2026-0071 | 2026-12-11 | [Australian Government ties an attack wave to criminal use of AI, naming ARTEX, and plans AI standards legislation; no named incident tied to AI](https://www.pm.gov.au/media/press-conference-sydney-41) | policy response | exploitation and intrusion | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0072 | 2026-12-10 | [Researcher says someone abused the AI assistant in Nigeria's border management system to extract e-visa data; Nigeria has not confirmed](https://eaton-works.com/2026/12/10/god-mode-at-the-border/) | attack on ai system | ai system attack, exploitation and intrusion | unknown | none or unclear | unknown | medium | B3 single source claim |
@@ -87,6 +88,18 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2025-0003 | 2025-01-29 | [Adversarial Misuse of Generative AI by Government-Backed Actors](https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai) | ai enabled offense | social engineering, malware development, vulnerability discovery | state nexus | automation, scale, research and reconnaissance, deception content | advisory | unknown | B2 vendor report |
 
 ## Entry details
+
+### ACMT-2026-0074: Maryland declares a State of Emergency over AI-driven cyber incidents, including one that took its unemployment insurance system offline
+
+Maryland Governor Wes Moore declared a State of Emergency on 11 December 2026 over 'a wave of recent artificial intelligence \(AI\)-driven cybersecurity incidents', including one affecting BEACON, the state's unemployment insurance system, which the Labor and IT departments took offline to protect user data. New claims and weekly certifications were paused. The governor said states across the country face coordinated AI-driven incidents, and the release says attackers use AI tools to find and exploit weaknesses faster than defenders can respond, and that vendor backlogs limit outside help. The National Guard's cyber units joined the response. The state gives no date, actor, method, account of how AI was used, or word on whether data was taken.
+
+Defensive takeaways: Plan alternative ways to take benefit claims and certifications if the main portal must go offline during an incident.; Arrange incident-response support before an emergency; vendor capacity may be scarce when many organisations are hit at once.; Warn the public early that scammers may exploit an outage, and name the official channels to trust.
+
+Governance: A state government says its own benefits system was hit in an AI-driven incident and uses emergency powers in response, but publishes no evidence for the AI link, so it rests on the state's word. Its point that vendor backlogs limit outside help is a capacity problem that emergency declarations are meant to bridge. Taking a benefits system offline pauses new claims and certifications for people who depend on them, and the scam warning reflects a common follow-on risk. SOCRadar's NemesIIS post \(ACMT-2026-0073\) mentions this declaration, but the release does not mention Microsoft or IIS and no source ties BEACON to NemesIIS.
+
+Frameworks: RS.MA (defender); RS.CO (defender); RC.RP (defender) · [crosswalk](FRAMEWORKS.md)
+
+Sources: [Office of Governor Wes Moore](https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc), [Maryland Department of Labor](https://labor.maryland.gov/unemployment-insurance/beacon-cybersecurity-faqs.shtml)
 
 ### ACMT-2026-0073: AI agent framework used to exploit Microsoft IIS flaw NemesIIS within hours of a public exploit; attackers' data lists about 80 US government bodies
 

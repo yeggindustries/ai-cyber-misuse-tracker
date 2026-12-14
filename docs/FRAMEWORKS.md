@@ -1,6 +1,6 @@
 # Framework crosswalk
 
-79 of 79 entries mapped · updated 2026-12-14 · [tracker](TRACKER.md) · [statistics](STATS.md)
+80 of 80 entries mapped · updated 2026-12-14 · [tracker](TRACKER.md) · [statistics](STATS.md)
 
 Each mapping is the maintainer's reading of which AI governance practice or obligation an event bears on, and for whom. It shows what the event tests or illustrates. It is not a finding that any organization breached a framework or law. Framework titles are paraphrased; ISO/IEC 42001 is mapped at control-objective level only, because its text is copyrighted. EU AI Act references are to Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
 
@@ -45,9 +45,10 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | PR.DS | Data security | 1 | defender | ACMT-2026-0064 |
 | PR.PS | Platform security: hardware, software and services, including patching and configuration | 17 | defender | ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0009, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0051, ACMT-2026-0057, ACMT-2026-0063, ACMT-2026-0069, ACMT-2026-0071, ACMT-2026-0073 |
 | DE.CM | Continuous monitoring for anomalies, indicators of compromise and adverse events | 34 | defender | ACMT-2026-0001, ACMT-2026-0002, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0012, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0034, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0041, ACMT-2026-0042, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0048, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0054, ACMT-2026-0057, ACMT-2026-0067, ACMT-2026-0068, ACMT-2026-0073 |
-| RS.MA | Incident management | 4 | defender | ACMT-2026-0001, ACMT-2026-0012, ACMT-2026-0042, ACMT-2026-0051 |
-| RS.CO | Incident response reporting and communication with internal and external stakeholders | 11 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0031, ACMT-2026-0035, ACMT-2026-0038, ACMT-2026-0041, ACMT-2026-0048, ACMT-2026-0057, ACMT-2026-0058, ACMT-2026-0067, ACMT-2026-0071 |
+| RS.MA | Incident management | 5 | defender | ACMT-2026-0001, ACMT-2026-0012, ACMT-2026-0042, ACMT-2026-0051, ACMT-2026-0074 |
+| RS.CO | Incident response reporting and communication with internal and external stakeholders | 12 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0031, ACMT-2026-0035, ACMT-2026-0038, ACMT-2026-0041, ACMT-2026-0048, ACMT-2026-0057, ACMT-2026-0058, ACMT-2026-0067, ACMT-2026-0071, ACMT-2026-0074 |
 | RS.MI | Incident mitigation: containment and eradication | 5 | defender | ACMT-2026-0019, ACMT-2026-0052, ACMT-2026-0054, ACMT-2026-0055, ACMT-2026-0067 |
+| RC.RP | Incident recovery plan execution | 1 | defender | ACMT-2026-0074 |
 | RC.CO | Incident recovery communication | 1 | defender | ACMT-2026-0054 |
 
 ## EU AI Act, Regulation \(EU\) 2024/1689 \(OJ L, 12 July 2024\), as amended by Regulation \(EU\) 2026/1744, the Digital Omnibus on AI \(OJ L, 24 July 2026\)
@@ -96,6 +97,9 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 
 | ID | Entry | Ref | Party | Rationale |
 |---|---|---|---|---|
+| ACMT-2026-0074 | Maryland declares a State of Emergency over AI-driven cyber incidents, including one that took its unemployment insurance system offline | RS.MA | defender | The state took the benefits system offline and activated its emergency operations plan, which illustrates containment decided under uncertainty about what the attackers reached. |
+| ACMT-2026-0074 | Maryland declares a State of Emergency over AI-driven cyber incidents, including one that took its unemployment insurance system offline | RS.CO | defender | Public messages during the outage warned residents about scams and named official channels, illustrating incident communication when an outage itself creates a fraud opportunity. |
+| ACMT-2026-0074 | Maryland declares a State of Emergency over AI-driven cyber incidents, including one that took its unemployment insurance system offline | RC.RP | defender | With the portal offline, the state had to build other ways to take claims and certifications, which shows why recovery plans for public services need fallback channels prepared in advance. |
 | ACMT-2026-0073 | AI agent framework used to exploit Microsoft IIS flaw NemesIIS within hours of a public exploit; attackers' data lists about 80 US government bodies | 2\.9 Information Security | ai provider | An agentic framework built on language models lowered the effort of turning a public exploit into mass compromise; that is the offensive-capability side of the information-security risk, even though no model or provider is named here. |
 | ACMT-2026-0073 | AI agent framework used to exploit Microsoft IIS flaw NemesIIS within hours of a public exploit; attackers' data lists about 80 US government bodies | ID.RA | defender | Exploitation began within hours of a public exploit and before many servers were patched, so vulnerability prioritisation has to assume hours, not a routine patch cycle, for internet-facing pre-authentication flaws. |
 | ACMT-2026-0073 | AI agent framework used to exploit Microsoft IIS flaw NemesIIS within hours of a public exploit; attackers' data lists about 80 US government bodies | PR.PS | defender | Access gained before the fix survived patching through stolen ASP.NET keys, which illustrates why platform security after an exposure includes rotating secrets, not only installing the update. |

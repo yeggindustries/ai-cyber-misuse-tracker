@@ -1,0 +1,125 @@
+{
+  "id": "ACMT-2026-0074",
+  "title": "Maryland declares a State of Emergency over AI-driven cyber incidents, including one that took its unemployment insurance system offline",
+  "summary": "Maryland Governor Wes Moore declared a State of Emergency on 11 December 2026 over 'a wave of recent artificial intelligence (AI)-driven cybersecurity incidents', including one affecting BEACON, the state's unemployment insurance system, which the Labor and IT departments took offline to protect user data. New claims and weekly certifications were paused. The governor said states across the country face coordinated AI-driven incidents, and the release says attackers use AI tools to find and exploit weaknesses faster than defenders can respond, and that vendor backlogs limit outside help. The National Guard's cyber units joined the response. The state gives no date, actor, method, account of how AI was used, or word on whether data was taken.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-12-11",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": null,
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "none_or_unclear"
+    ],
+    "autonomy": "unknown"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "government",
+      "public benefits"
+    ],
+    "regions": [
+      "United States (Maryland)"
+    ],
+    "scale": "single_organization"
+  },
+  "impact": {
+    "outcome": "unknown",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "unknown"
+  ],
+  "assessment": {
+    "uplift": "unknown",
+    "uplift_rationale": "The state says attackers use AI to find and exploit weaknesses faster than defenders can respond, but describes nothing the AI did in the BEACON incident and gives no comparison with unaided attacks.",
+    "novelty": "unknown"
+  },
+  "governance_hooks": [
+    "critical_infrastructure",
+    "incident_reporting"
+  ],
+  "governance_notes": "A state government says its own benefits system was hit in an AI-driven incident and uses emergency powers in response, but publishes no evidence for the AI link, so it rests on the state's word. Its point that vendor backlogs limit outside help is a capacity problem that emergency declarations are meant to bridge. Taking a benefits system offline pauses new claims and certifications for people who depend on them, and the scam warning reflects a common follow-on risk. SOCRadar's NemesIIS post (ACMT-2026-0073) mentions this declaration, but the release does not mention Microsoft or IIS and no source ties BEACON to NemesIIS.",
+  "frameworks": [
+    {
+      "framework": "nist_csf_2",
+      "ref": "RS.MA",
+      "party": "defender",
+      "rationale": "The state took the benefits system offline and activated its emergency operations plan, which illustrates containment decided under uncertainty about what the attackers reached."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "RS.CO",
+      "party": "defender",
+      "rationale": "Public messages during the outage warned residents about scams and named official channels, illustrating incident communication when an outage itself creates a fraud opportunity."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "RC.RP",
+      "party": "defender",
+      "rationale": "With the portal offline, the state had to build other ways to take claims and certifications, which shows why recovery plans for public services need fallback channels prepared in advance."
+    }
+  ],
+  "defensive_takeaways": [
+    "Plan alternative ways to take benefit claims and certifications if the main portal must go offline during an incident.",
+    "Arrange incident-response support before an emergency; vendor capacity may be scarce when many organisations are hit at once.",
+    "Warn the public early that scammers may exploit an outage, and name the official channels to trust."
+  ],
+  "tags": [
+    "Maryland",
+    "unemployment insurance",
+    "BEACON",
+    "state of emergency",
+    "state government"
+  ],
+  "sources": [
+    {
+      "url": "https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc",
+      "title": "Governor Moore Declares State of Emergency to Protect Marylanders Against Recent AI-Driven Cyber Incidents",
+      "publisher": "Office of Governor Wes Moore",
+      "published": "2026-12-11",
+      "kind": "primary"
+    },
+    {
+      "url": "https://labor.maryland.gov/unemployment-insurance/beacon-cybersecurity-faqs.shtml",
+      "title": "BEACON Cybersecurity Incident: Frequently Asked Questions",
+      "publisher": "Maryland Department of Labor",
+      "published": "2026-12-12",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "government_report",
+    "admiralty": "A2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-14T23:37:31+00:00",
+    "approved_at": "2026-12-14T23:39:28+00:00",
+    "notes": "Lead: ZeroHedge story on state unemployment-system attacks (watch item 21; not cited); the AI link came on the record with this release. Both sources are Maryland's own pages, read in full in a browser on 2026-12-14 (FAQ answers read from the page text, since they are collapsed on screen). First entry classified under the README rule that a government statement is an attack entry only when it describes attacks the government observed: Maryland names its own BEACON incident among 'a wave of recent artificial intelligence (AI)-driven cybersecurity incidents', so ai_enabled_offense A2 government_report, not policy_response as in ACMT-2026-0071. The AI link rests on the state's word: neither page describes how AI was used, and no date, actor, method or data loss is given. AP reporting on attacks in at least 17 states (AI label from an unnamed official) is not cited. Corrections to the local model's draft: scope policy_response changed to ai_enabled_offense under that rule; uplift moderate (based on the release's general claim) changed to unknown; novelty known_ttp_faster changed to unknown; roles changed to none_or_unclear; provider_response public_disclosure (with no provider named, flagged by lint) changed to unknown; scale set to single_organization; evidence set to government_report A2; governance notes and takeaways rewritten. The maintainer approved the entry on the assistant's summary and has not said they read it.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-14T23:39:48+00:00"
+  }
+}
