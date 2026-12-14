@@ -96,6 +96,8 @@ Defensive takeaways: Treat a public exploit for an internet-facing, pre-authenti
 
 Governance: Agentic frameworks collapsed the gap between a public exploit and mass compromise of government servers to hours, inside a normal patch cycle; stolen ASP.NET keys let access survive patching. The AI link rests on vendor readings of logs: Microsoft's direct observation of ARTEX across NemesIIS attacks, and Infrawatch's and SOCRadar's assessments for this operator, which likely describe the same exposed server; Hudson Rock's caution is recorded. Reuters' victim list comes from the attackers' own data; most victims did not respond, and CISA and the FBI gave no comment. No model or provider is named, so there is no provider action to assess. Context: ARTEX entries ACMT-2026-0001, 0034, 0051 and 0071; Maryland's 11 December AI-driven emergency declaration is a separate incident \(watch item 21\).
 
+Frameworks: 2\.9 Information Security (ai provider); ID.RA (defender); PR.PS (defender); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
+
 ATT&CK tactics: TA0001, TA0002, TA0003, TA0004, TA0006, TA0007
 
 ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1190 Exploit Public-Facing Application, T1505.003 Server Software Component: Web Shell
