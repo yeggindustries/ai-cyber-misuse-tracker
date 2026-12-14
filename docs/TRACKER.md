@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-80 reviewed entries · updated 2026-12-14 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+81 reviewed entries · updated 2026-12-14 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -10,6 +10,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0073 | 2026-12-11 | [AI agent framework used to exploit Microsoft IIS flaw NemesIIS within hours of a public exploit; attackers' data lists about 80 US government bodies](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic partial | high | B2 multi source corroborated |
 | ACMT-2026-0071 | 2026-12-11 | [Australian Government ties an attack wave to criminal use of AI, naming ARTEX, and plans AI standards legislation; no named incident tied to AI](https://www.pm.gov.au/media/press-conference-sydney-41) | policy response | exploitation and intrusion | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0072 | 2026-12-10 | [Researcher says someone abused the AI assistant in Nigeria's border management system to extract e-visa data; Nigeria has not confirmed](https://eaton-works.com/2026/12/10/god-mode-at-the-border/) | attack on ai system | ai system attack, exploitation and intrusion | unknown | none or unclear | unknown | medium | B3 single source claim |
+| ACMT-2026-0075 | 2026-12-08 | [Researcher finds critical Microsoft IIS flaw NemesIIS with heavy help from OpenAI models; it was mass-exploited days after disclosure](https://www.slcyber.io/research/nemesiis-writeup) | capability evaluation | vulnerability discovery | red team researcher | uplift | human in the loop | critical | B2 vendor report |
 | ACMT-2026-0065 | 2026-12-08 | [Anthropic bans using Claude to develop new attacks on widely used cryptography and widens cryptanalysis safeguards](https://claude.com/changelog/cyber-safeguards-cryptanalysis) | policy response | cryptanalysis | not applicable | none or unclear | not applicable | unknown | B1 vendor report |
 | ACMT-2026-0063 | 2026-12-08 | [Microsoft asks Congress for frontier AI safety law in 2027, including limits on AI designed to break encryption](https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/) | policy response | cryptanalysis, vulnerability discovery | not applicable | none or unclear | not applicable | unknown | B1 vendor report |
 | ACMT-2026-0067 | 2026-12-07 | [Fortra revokes every Cobalt Strike license key after what it calls an AI-driven cybersecurity event](https://status.fortra.com/incidents/563daeea-043f-4ecb-9a16-f1dd19c77974) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | medium | B2 single source claim |
@@ -144,6 +145,18 @@ ATT&CK tactics: TA0009, TA0010
 ATLAS techniques (MITRE ATLAS 2026.11): AML.T0085 Data from AI Services, AML.T0136 Exfiltration via AI User Interface
 
 Sources: [Eaton Works \(Eaton Zveare\)](https://eaton-works.com/2026/12/10/god-mode-at-the-border/)
+
+### ACMT-2026-0075: Researcher finds critical Microsoft IIS flaw NemesIIS with heavy help from OpenAI models; it was mass-exploited days after disclosure
+
+Searchlight Cyber researcher Adam Kues says he found NemesIIS, a pre-authentication remote code execution flaw in Microsoft IIS and ASP.NET Framework, in a month-long review that was 'heavily AI-assisted'. An earlier pass with GPT 5.6-Sol found nothing reportable; a model he was privately testing, which he calls Daybreak Blue 6 Astra, found the chain 'with a lot of handholding and direction'. OpenAI says he used Codex and its Daybreak models, and that it then used Codex to assess Exchange and SharePoint exposure and design temporary protections. Searchlight and OpenAI reported the flaw to Microsoft on 2 December 2026, and OpenAI notified CISA; Microsoft patched it on 8 December. The researcher says strong human expertise was still essential.
+
+Defensive takeaways: Expect AI-assisted researchers to find flaws in mature, widely deployed software; plan for faster patch cycles.; Have interim protections \(WAF rules, configuration changes\) ready to deploy before patches for critical internet-facing flaws.; Treat the gap between disclosure and public exploit code as hours, not weeks.
+
+Governance: A defender with privileged access to an unreleased frontier model found a critical, widely deployed flaw, and the lab helped scope exposure and build interim protections before the patch, which shows AI used on the defending side of coordinated disclosure. The same flaw was then exploited at scale by AI attack frameworks within hours of a public proof of concept \(ACMT-2026-0073\), which is the narrowing window OpenAI itself describes. The accounts come from the finders and the model's developer, who are not independent of each other; Microsoft's patch confirms the flaw but not the AI's role. The two accounts name the models differently. The researcher's point that the models needed heavy human direction limits how far this shows autonomous discovery.
+
+Frameworks: MAP 3 (ai provider); 2\.9 Information Security (ai provider); ID.RA (defender); PR.PS (defender) · [crosswalk](FRAMEWORKS.md)
+
+Sources: [Searchlight Cyber](https://www.slcyber.io/research/nemesiis-writeup), [Searchlight Cyber](https://www.slcyber.io/research/nemesiis), [OpenAI](https://openai.com/index/vulnerability-response-with-ai/)
 
 ### ACMT-2026-0065: Anthropic bans using Claude to develop new attacks on widely used cryptography and widens cryptanalysis safeguards
 

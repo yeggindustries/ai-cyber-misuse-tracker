@@ -1,0 +1,142 @@
+{
+  "id": "ACMT-2026-0075",
+  "title": "Researcher finds critical Microsoft IIS flaw NemesIIS with heavy help from OpenAI models; it was mass-exploited days after disclosure",
+  "summary": "Searchlight Cyber researcher Adam Kues says he found NemesIIS, a pre-authentication remote code execution flaw in Microsoft IIS and ASP.NET Framework, in a month-long review that was 'heavily AI-assisted'. An earlier pass with GPT 5.6-Sol found nothing reportable; a model he was privately testing, which he calls Daybreak Blue 6 Astra, found the chain 'with a lot of handholding and direction'. OpenAI says he used Codex and its Daybreak models, and that it then used Codex to assess Exchange and SharePoint exposure and design temporary protections. Searchlight and OpenAI reported the flaw to Microsoft on 2 December 2026, and OpenAI notified CISA; Microsoft patched it on 8 December. The researcher says strong human expertise was still essential.",
+  "scope": "capability_evaluation",
+  "capability_domain": [
+    "vulnerability_discovery"
+  ],
+  "dates": {
+    "reported": "2026-12-08",
+    "activity_start": null,
+    "activity_end": "2026-12-02"
+  },
+  "actor": {
+    "type": "red_team_researcher",
+    "name_as_reported": "Adam Kues, Searchlight Cyber, with OpenAI",
+    "attributed_country": null,
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [
+      "OpenAI"
+    ],
+    "models": [
+      "Daybreak Blue 6 Astra (researcher's name)",
+      "GPT 5.6-Sol (earlier pass, nothing reportable)",
+      "Codex (named by OpenAI)"
+    ],
+    "access_mode": "unknown",
+    "roles": [
+      "uplift"
+    ],
+    "autonomy": "human_in_the_loop"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "software"
+    ],
+    "regions": [],
+    "scale": "not_applicable"
+  },
+  "impact": {
+    "outcome": "research_only",
+    "severity": "critical"
+  },
+  "safeguards": {
+    "bypass_category": "not_applicable",
+    "outcome": "not_applicable"
+  },
+  "provider_response": [
+    "public_disclosure"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "uplift_rationale": "The researcher says reverse engineering became almost trivial and the newer model found what an earlier one missed, but only with heavy direction from him; neither source compares the time or skill needed without AI.",
+    "novelty": "known_ttp_faster"
+  },
+  "governance_hooks": [
+    "disclosure_norms",
+    "lab_frontier_framework"
+  ],
+  "governance_notes": "A defender with privileged access to an unreleased frontier model found a critical, widely deployed flaw, and the lab helped scope exposure and build interim protections before the patch, which shows AI used on the defending side of coordinated disclosure. The same flaw was then exploited at scale by AI attack frameworks within hours of a public proof of concept (ACMT-2026-0073), which is the narrowing window OpenAI itself describes. The accounts come from the finders and the model's developer, who are not independent of each other; Microsoft's patch confirms the flaw but not the AI's role. The two accounts name the models differently. The researcher's point that the models needed heavy human direction limits how far this shows autonomous discovery.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MAP 3",
+      "party": "ai_provider",
+      "rationale": "The newer model found a flaw an earlier one missed on the same target, which shows why a model's offensive-relevant capability has to be characterised for each release rather than assumed from its predecessor."
+    },
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.9 Information Security",
+      "party": "ai_provider",
+      "rationale": "A frontier model helped find a critical, widely deployed flaw that attackers then exploited at scale, the dual-use side of AI vulnerability research this section describes."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "ID.RA",
+      "party": "defender",
+      "rationale": "AI-assisted research is surfacing critical flaws in long-deployed software, which increases the volume of vulnerability disclosures that organisations must receive, assess and prioritise."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.PS",
+      "party": "defender",
+      "rationale": "Interim protections were prepared before the patch shipped, which illustrates platform protection for internet-facing servers while a fix is still being built and deployed."
+    }
+  ],
+  "defensive_takeaways": [
+    "Expect AI-assisted researchers to find flaws in mature, widely deployed software; plan for faster patch cycles.",
+    "Have interim protections (WAF rules, configuration changes) ready to deploy before patches for critical internet-facing flaws.",
+    "Treat the gap between disclosure and public exploit code as hours, not weeks."
+  ],
+  "tags": [
+    "NemesIIS",
+    "CVE-2026-142748",
+    "Searchlight Cyber",
+    "OpenAI Daybreak",
+    "AI-assisted vulnerability discovery",
+    "coordinated disclosure"
+  ],
+  "sources": [
+    {
+      "url": "https://www.slcyber.io/research/nemesiis-writeup",
+      "title": "NemesIIS: The Path to RCE in Microsoft IIS",
+      "publisher": "Searchlight Cyber",
+      "published": "2026-12-09",
+      "kind": "primary"
+    },
+    {
+      "url": "https://www.slcyber.io/research/nemesiis",
+      "title": "NemesIIS: Pre-Authentication Remote Code Execution in Microsoft IIS and ASP.NET Framework",
+      "publisher": "Searchlight Cyber",
+      "published": "2026-12-08",
+      "kind": "primary"
+    },
+    {
+      "url": "https://openai.com/index/vulnerability-response-with-ai/",
+      "title": "Scaling a coordinated response to critical vulnerabilities",
+      "publisher": "OpenAI",
+      "published": "2026-12-08",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-14T23:52:56+00:00",
+    "approved_at": "2026-12-14T23:53:58+00:00",
+    "notes": "Lead: an outside review pasted by the maintainer, citing CSO coverage (not cited). Sources are the finders' own posts, read in full in a browser on 2026-12-14: Searchlight Cyber's advisory (8 Dec) and write-up (9 Dec), and OpenAI's post (8 Dec). Searched unfiltered for model names: the researcher names GPT 5.6-Sol and 'Daybreak Blue 6 Astra'; OpenAI names Codex and 'Daybreak models'; both are recorded as each source names them. Searchlight and OpenAI are not independent of each other, so vendor_report B2; Microsoft's patch confirms the flaw, not the AI's role. Microsoft's acknowledgement page was not checked. ai.release_status left for the maintainer (the researcher says he was 'invited to privately test' the model). Corrections to the local model's draft: outcome successful changed to research_only; provider_response indicators_shared dropped (mitigations went to Cloudflare and Akamai from Searchlight); novelty new_ttp changed to known_ttp_faster; access_mode api changed to unknown; invalid activity_start '2026-08-00' cleared; summary cut from 122 to 117 words; CISA notification attributed to OpenAI as its post states. Context link to ACMT-2026-0073 is in the governance notes, not related, since the exploitation is a different event. Not an Anthropic-product entry, so the outside-review rule does not apply. The maintainer approved the entry on the assistant's summary and has not said they read it.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-14T23:54:20+00:00"
+  }
+}
