@@ -1,11 +1,12 @@
 # AI Cyber Misuse Tracker
 
-78 reviewed entries · updated 2026-12-12 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+79 reviewed entries · updated 2026-12-14 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
+| ACMT-2026-0073 | 2026-12-11 | [AI agent framework used to exploit Microsoft IIS flaw NemesIIS within hours of a public exploit; about 80 US government bodies hit, including NASA and the Energy Department](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0071 | 2026-12-11 | [Australian Government: criminal gangs are using AI tools, most notably ARTEX, in a wave of attacks; no named incident tied to AI](https://www.pm.gov.au/media/press-conference-sydney-41) | ai enabled offense | exploitation and intrusion | cybercriminal | uplift | unknown | high | A2 government report |
 | ACMT-2026-0072 | 2026-12-10 | [Researcher says someone abused the AI assistant in Nigeria's border management system to extract e-visa data; Nigeria has not confirmed](https://eaton-works.com/2026/12/10/god-mode-at-the-border/) | attack on ai system | ai system attack, exploitation and intrusion | unknown | none or unclear | unknown | medium | B3 single source claim |
 | ACMT-2026-0065 | 2026-12-08 | [Anthropic bans using Claude to develop new attacks on widely used cryptography and widens cryptanalysis safeguards](https://claude.com/changelog/cyber-safeguards-cryptanalysis) | policy response | cryptanalysis | not applicable | none or unclear | not applicable | unknown | B1 vendor report |
@@ -86,6 +87,20 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2025-0003 | 2025-01-29 | [Adversarial Misuse of Generative AI by Government-Backed Actors](https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai) | ai enabled offense | social engineering, malware development, vulnerability discovery | state nexus | automation, scale, research and reconnaissance, deception content | advisory | unknown | B2 vendor report |
 
 ## Entry details
+
+### ACMT-2026-0073: AI agent framework used to exploit Microsoft IIS flaw NemesIIS within hours of a public exploit; about 80 US government bodies hit, including NASA and the Energy Department
+
+Microsoft says its analysts directly observed the ARTEX agentic offensive framework in many attacks exploiting NemesIIS \(CVE-2026-142748\), an IIS/ASP.NET flaw it patched on 8 December 2026. Infrawatch and SOCRadar, reading an actor's exposed staging server, found web shells on more than 80 US government servers within about a day of a public exploit, with LLM-written exploit tooling. They rate ARTEX use almost certain and likely respectively; Hudson Rock says its own material does not establish ARTEX. Reuters names victims including NASA, the Energy Department and the Patent Office, which confirmed a limited intrusion. No AI model is named and the actor is unattributed.
+
+Defensive takeaways: Treat a public exploit for an internet-facing, pre-authentication flaw as hours to compromise, not days; patch or isolate immediately.; After patching a server that was reachable before the fix, rotate ASP.NET machine keys and other application secrets, and check for web shells.; Search IIS logs and process trees for exploitation and post-exploitation activity from 8 December onward, using vendor guidance.
+
+Governance: Agentic frameworks collapsed the gap between a public exploit and mass compromise of government servers to hours, inside a normal patch cycle; stolen ASP.NET keys let access survive patching. The AI link rests on vendor readings of logs: Microsoft's direct observation of ARTEX across NemesIIS attacks, and Infrawatch's and SOCRadar's assessments for this operator, which likely describe the same exposed server; Hudson Rock's caution is recorded. Reuters' victim list comes from the attackers' own data; most victims did not respond, and CISA and the FBI gave no comment. No model or provider is named, so there is no provider action to assess. Context: ARTEX entries ACMT-2026-0001, 0034, 0051 and 0071; Maryland's 11 December AI-driven emergency declaration is a separate incident \(watch item 21\).
+
+ATT&CK tactics: TA0001, TA0002, TA0003, TA0004, TA0006, TA0007
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1190 Exploit Public-Facing Application, T1505.003 Server Software Component: Web Shell
+
+Sources: [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/), [Infrawatch](https://infrawatch.com/blog/artex-us-government-servers-nemesiis), [SOCRadar](https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/), [Hudson Rock \(Infostealers\)](https://www.hudsonrock.com/blog/inside-an-exposed-nemesiis-workspace-targeting-government-systems), [Reuters](https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14/)
 
 ### ACMT-2026-0071: Australian Government: criminal gangs are using AI tools, most notably ARTEX, in a wave of attacks; no named incident tied to AI
 

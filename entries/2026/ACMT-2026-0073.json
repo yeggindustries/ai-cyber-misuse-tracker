@@ -1,0 +1,139 @@
+{
+  "id": "ACMT-2026-0073",
+  "title": "AI agent framework used to exploit Microsoft IIS flaw NemesIIS within hours of a public exploit; about 80 US government bodies hit, including NASA and the Energy Department",
+  "summary": "Microsoft says its analysts directly observed the ARTEX agentic offensive framework in many attacks exploiting NemesIIS (CVE-2026-142748), an IIS/ASP.NET flaw it patched on 8 December 2026. Infrawatch and SOCRadar, reading an actor's exposed staging server, found web shells on more than 80 US government servers within about a day of a public exploit, with LLM-written exploit tooling. They rate ARTEX use almost certain and likely respectively; Hudson Rock says its own material does not establish ARTEX. Reuters names victims including NASA, the Energy Department and the Patent Office, which confirmed a limited intrusion. No AI model is named and the actor is unattributed.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-12-11",
+    "activity_start": "2026-12-09",
+    "activity_end": null
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": "Unnamed Chinese-speaking NemesIIS operator (Infrawatch); other ARTEX operators (SOCRadar, Microsoft)",
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "automation",
+      "scale"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [
+      "initial-access",
+      "execution",
+      "persistence",
+      "privilege-escalation",
+      "credential-access",
+      "discovery"
+    ],
+    "attack": [
+      "T1190",
+      "T1505.003"
+    ],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "government",
+      "judiciary",
+      "research"
+    ],
+    "regions": [
+      "United States"
+    ],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "unknown"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "uplift_rationale": "The flaw was trivial to exploit and public code existed; the gain the sources describe is speed and volume (hundreds of tasks in hours, tooling adapted around firewalls), not a capability the actor lacked.",
+    "novelty": "known_ttp_at_scale"
+  },
+  "governance_hooks": [
+    "critical_infrastructure",
+    "incident_reporting",
+    "disclosure_norms",
+    "platform_policy"
+  ],
+  "governance_notes": "Agentic frameworks collapsed the gap between a public exploit and mass compromise of government servers to hours, inside a normal patch cycle; stolen ASP.NET keys let access survive patching. The AI link rests on vendor readings of logs: Microsoft's direct observation of ARTEX across NemesIIS attacks, and Infrawatch's and SOCRadar's assessments for this operator, which likely describe the same exposed server; Hudson Rock's caution is recorded. Reuters' victim list comes from the attackers' own data; most victims did not respond, and CISA and the FBI gave no comment. No model or provider is named, so there is no provider action to assess. Context: ARTEX entries ACMT-2026-0001, 0034, 0051 and 0071; Maryland's 11 December AI-driven emergency declaration is a separate incident (watch item 21).",
+  "defensive_takeaways": [
+    "Treat a public exploit for an internet-facing, pre-authentication flaw as hours to compromise, not days; patch or isolate immediately.",
+    "After patching a server that was reachable before the fix, rotate ASP.NET machine keys and other application secrets, and check for web shells.",
+    "Search IIS logs and process trees for exploitation and post-exploitation activity from 8 December onward, using vendor guidance."
+  ],
+  "tags": [
+    "ARTEX",
+    "NemesIIS",
+    "CVE-2026-142748",
+    "Microsoft IIS",
+    "US government",
+    "agentic offensive framework"
+  ],
+  "sources": [
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+      "title": "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance",
+      "publisher": "Microsoft Security Blog",
+      "published": "2026-12-11",
+      "kind": "primary"
+    },
+    {
+      "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis",
+      "title": "ARTEX NemesIIS Campaign Compromised 81 U.S. Government Servers",
+      "publisher": "Infrawatch",
+      "published": "2026-12-11",
+      "kind": "primary"
+    },
+    {
+      "url": "https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/",
+      "title": "U.S. Government Hit by NemesIIS (CVE-2026-142748) Hours After PoC",
+      "publisher": "SOCRadar",
+      "published": "2026-12-11",
+      "kind": "primary"
+    },
+    {
+      "url": "https://www.hudsonrock.com/blog/inside-an-exposed-nemesiis-workspace-targeting-government-systems",
+      "title": "Inside an Exposed NemesIIS Workspace Targeting Government Systems",
+      "publisher": "Hudson Rock (Infostealers)",
+      "published": "2026-12-11",
+      "kind": "primary"
+    },
+    {
+      "url": "https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14/",
+      "title": "US space, energy and patent agencies hit by new AI hacking wave, data shows",
+      "publisher": "Reuters",
+      "published": "2026-12-14",
+      "kind": "secondary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-14T21:41:31+00:00",
+    "approved_at": "2026-12-14T22:11:06+00:00",
+    "notes": "Lead: the user named a Decrypt story (14 December 2026), which is secondary and not cited. Primary sources read unfiltered in a browser on 2026-12-14, with indicators, commands and file names filtered from what was copied: Microsoft Security Blog (11 Dec; analysts 'directly observed' ARTEX in many NemesIIS attacks; no victims, actor or model named), Infrawatch (11 Dec; 81 US government servers, ARTEX or a fork 'almost certain', LLM-written exploit tooling), SOCRadar (11 Dec, updated 12-13 Dec; agentic framework with low to moderate confidence, ARTEX 'likely, though not certain'; a second operator ran ARTEX openly), Hudson Rock (11 Dec; its material does not independently establish ARTEX, a model or autonomous operation). Infrawatch and SOCRadar record the same starting task number, so they likely describe the same server. Reuters (14 Dec, secondary) supplies the victim names from the attackers' data and the agencies' statements. Unfiltered text and HTML of every source searched for AI model and provider names: none named; HTML hits on Infrawatch (Claude, GPT) are 'Open in' buttons and on Hudson Rock (Gemini, GPT) an image filename and a site link. Etherscan's notice mentions no AI or actor and is not cited. Bitdefender, Sophos, eSentire and Huntress posts were not read. The collector's Hacker News draft on the same campaign (a998381d) is a duplicate. Corrections to the local model's draft: placeholder 'unknown' provider and model removed (caught by the placeholder lint); novelty new_ttp changed to known_ttp_at_scale; uplift significant changed to moderate; safeguards outcome blocked changed to unknown; provider_response public_disclosure changed to unknown; evidence set to vendor_report B2; Microsoft added as the lead source; summary rewritten to give each vendor's stated confidence and Hudson Rock's caution. The maintainer approved the entry on the assistant's summary and has not said they read it."
+  }
+}

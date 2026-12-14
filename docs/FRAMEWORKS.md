@@ -1,6 +1,6 @@
 # Framework crosswalk
 
-78 of 78 entries mapped · updated 2026-12-12 · [tracker](TRACKER.md) · [statistics](STATS.md)
+78 of 79 entries mapped · updated 2026-12-14 · [tracker](TRACKER.md) · [statistics](STATS.md)
 
 Each mapping is the maintainer's reading of which AI governance practice or obligation an event bears on, and for whom. It shows what the event tests or illustrates. It is not a finding that any organization breached a framework or law. Framework titles are paraphrased; ISO/IEC 42001 is mapped at control-objective level only, because its text is copyrighted. EU AI Act references are to Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
 
@@ -75,20 +75,20 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 
 | Tactic id | Tactic | Entries |
 |---|---|---|
-| TA0001 | initial access | 28 |
-| TA0006 | credential access | 21 |
+| TA0001 | initial access | 29 |
+| TA0006 | credential access | 22 |
 | TA0043 | reconnaissance | 16 |
 | TA0010 | exfiltration | 15 |
-| TA0003 | persistence | 13 |
-| TA0007 | discovery | 11 |
-| TA0004 | privilege escalation | 9 |
+| TA0003 | persistence | 14 |
+| TA0007 | discovery | 12 |
+| TA0004 | privilege escalation | 10 |
 | TA0009 | collection | 8 |
 | TA0040 | impact | 8 |
 | TA0008 | lateral movement | 8 |
+| TA0002 | execution | 4 |
 | TA0042 | resource development | 4 |
 | TA0005 | defense evasion | 4 |
 | TA0011 | command and control | 3 |
-| TA0002 | execution | 3 |
 
 ## Mappings by entry
 
