@@ -17,9 +17,9 @@ Counts reflect what was reported and reviewed, not how often AI misuse happens. 
 
 | Value | Entries | Meaning |
 |---|---|---|
-| ai enabled offense | 45 | AI used as a tool or weapon in a real offensive cyber or influence operation |
+| ai enabled offense | 44 | AI used as a tool or weapon in a real offensive cyber or influence operation |
 | capability evaluation | 18 | A test, benchmark, red-team exercise, system card or research result that measures or demonstrates offensive capability, including AI-found cryptanalytic attacks |
-| policy response | 11 | A law, regulation, framework change, takedown or enforcement action responding to AI-enabled offense |
+| policy response | 12 | A law, regulation, framework change, takedown or enforcement action responding to AI-enabled offense |
 | attack on ai system | 5 | An attack that targets an AI system itself (agent hijacking, prompt injection, model supply chain) |
 
 ## Capability domain
@@ -42,10 +42,10 @@ Cluster: 5 of the 9 cryptanalysis entries were reported between 30 Nov 2026 and 
 | Value | Entries | Meaning |
 |---|---|---|
 | unknown | 28 | Not stated in the source |
-| not applicable | 12 | No actor, e.g. a policy response |
+| not applicable | 13 | No actor, e.g. a policy response |
 | red team researcher | 12 | Authorized researcher, red team or evaluator |
-| cybercriminal | 11 | Financially motivated individual or group |
 | state nexus | 11 | Government or state-linked group (as reported) |
+| cybercriminal | 10 | Financially motivated individual or group |
 | unsanctioned agent | 5 | An AI agent acting outside the task or permissions it was given, with no human directing the harm (e.g. an evaluation agent that reaches real systems) |
 
 ## AI role
@@ -54,11 +54,11 @@ Cluster: 5 of the 9 cryptanalysis entries were reported between 30 Nov 2026 and 
 |---|---|---|
 | automation | 52 | AI performed steps a human would otherwise do by hand |
 | scale | 32 | AI let the actor do much more of something (targets, volume, languages) |
-| none or unclear | 22 | AI involvement was minimal, unproven or not described |
+| none or unclear | 23 | AI involvement was minimal, unproven or not described |
 | research and reconnaissance | 14 | AI used to research targets, vulnerabilities or tooling |
 | novel capability | 10 | AI enabled a technique that did not exist before |
 | deception content | 9 | AI produced lures, personas, deepfakes or influence content |
-| uplift | 8 | AI let a less-skilled actor do something they otherwise could not |
+| uplift | 7 | AI let a less-skilled actor do something they otherwise could not |
 | payload runtime | 2 | Malware calls a model at runtime (e.g. to generate or obfuscate code) |
 
 ## Autonomy
@@ -66,8 +66,8 @@ Cluster: 5 of the 9 cryptanalysis entries were reported between 30 Nov 2026 and 
 | Value | Entries | Meaning |
 |---|---|---|
 | agentic partial | 26 | AI chains several steps on its own inside a human-run operation |
-| unknown | 14 | Not stated in the source |
-| not applicable | 13 | No operation, e.g. a policy response |
+| not applicable | 14 | No operation, e.g. a policy response |
+| unknown | 13 | Not stated in the source |
 | agentic autonomous | 13 | AI runs most of the operation with little human direction |
 | human in the loop | 8 | AI executes individual steps; a human approves or chains them |
 | advisory | 5 | Human does the operation; AI answers questions or writes drafts |
@@ -76,8 +76,8 @@ Cluster: 5 of the 9 cryptanalysis entries were reported between 30 Nov 2026 and 
 
 | Value | Entries | Meaning |
 |---|---|---|
-| unknown | 32 | Not stated in the source |
-| not applicable | 18 | No model access involved |
+| unknown | 31 | Not stated in the source |
+| not applicable | 19 | No model access involved |
 | api | 14 | A developer API |
 | coding agent | 6 | An agentic coding or computer-use tool |
 | consumer app | 4 | A public chat product |
@@ -135,8 +135,8 @@ Cluster: 5 of the 10 privilege-escalation entries were reported between 23 Nov 2
 
 | Value | Entries | Meaning |
 |---|---|---|
-| unknown | 32 | Cannot be judged from the source |
-| moderate | 27 | AI noticeably raised speed, scale or quality |
+| unknown | 33 | Cannot be judged from the source |
+| moderate | 26 | AI noticeably raised speed, scale or quality |
 | significant | 14 | AI enabled the operation or a step the actor could not otherwise do |
 | marginal | 5 | AI saved some time or effort |
 | none | 1 | AI added nothing the actor could not already do |
