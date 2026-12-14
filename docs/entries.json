@@ -580,6 +580,7 @@
         "Codex (named by OpenAI)"
       ],
       "access_mode": "unknown",
+      "release_status": "limited_preview",
       "roles": [
         "uplift"
       ],
@@ -599,7 +600,7 @@
     },
     "impact": {
       "outcome": "research_only",
-      "severity": "critical"
+      "severity": "high"
     },
     "safeguards": {
       "bypass_category": "not_applicable",
@@ -688,7 +689,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-12-14T23:52:56+00:00",
       "approved_at": "2026-12-14T23:53:58+00:00",
-      "notes": "Lead: an outside review pasted by the maintainer, citing CSO coverage (not cited). Sources are the finders' own posts, read in full in a browser on 2026-12-14: Searchlight Cyber's advisory (8 Dec) and write-up (9 Dec), and OpenAI's post (8 Dec). Searched unfiltered for model names: the researcher names GPT 5.6-Sol and 'Daybreak Blue 6 Astra'; OpenAI names Codex and 'Daybreak models'; both are recorded as each source names them. Searchlight and OpenAI are not independent of each other, so vendor_report B2; Microsoft's patch confirms the flaw, not the AI's role. Microsoft's acknowledgement page was not checked. ai.release_status left for the maintainer (the researcher says he was 'invited to privately test' the model). Corrections to the local model's draft: outcome successful changed to research_only; provider_response indicators_shared dropped (mitigations went to Cloudflare and Akamai from Searchlight); novelty new_ttp changed to known_ttp_faster; access_mode api changed to unknown; invalid activity_start '2026-08-00' cleared; summary cut from 122 to 117 words; CISA notification attributed to OpenAI as its post states. Context link to ACMT-2026-0073 is in the governance notes, not related, since the exploitation is a different event. Not an Anthropic-product entry, so the outside-review rule does not apply. The maintainer approved the entry on the assistant's summary and has not said they read it.",
+      "notes": "Lead: an outside review pasted by the maintainer, citing CSO coverage (not cited). Sources are the finders' own posts, read in full in a browser on 2026-12-14: Searchlight Cyber's advisory (8 Dec) and write-up (9 Dec), and OpenAI's post (8 Dec). Searched unfiltered for model names: the researcher names GPT 5.6-Sol and 'Daybreak Blue 6 Astra'; OpenAI names Codex and 'Daybreak models'; both are recorded as each source names them. Searchlight and OpenAI are not independent of each other, so vendor_report B2; Microsoft's patch confirms the flaw, not the AI's role. Microsoft's acknowledgement page was not checked. ai.release_status left for the maintainer (the researcher says he was 'invited to privately test' the model). Corrections to the local model's draft: outcome successful changed to research_only; provider_response indicators_shared dropped (mitigations went to Cloudflare and Akamai from Searchlight); novelty new_ttp changed to known_ttp_faster; access_mode api changed to unknown; invalid activity_start '2026-08-00' cleared; summary cut from 122 to 117 words; CISA notification attributed to OpenAI as its post states. Context link to ACMT-2026-0073 is in the governance notes, not related, since the exploitation is a different event. Not an Anthropic-product entry, so the outside-review rule does not apply. The maintainer approved the entry on the assistant's summary and has not said they read it. Revised 2026-12-14 after an outside review the maintainer pasted: severity critical changed to high. The taxonomy reserves critical for critical infrastructure, mass impact or a frontier capability threshold crossed; this entry's outcome is research_only, no source says a lab capability threshold was crossed, and the mass exploitation is a separate event already rated in ACMT-2026-0073, so counting it here would rate one flaw as critical twice. High fits the taxonomy's 'significant capability step' (one critical flaw found with heavy human direction), between ACMT-2026-0032 (medium) and 0066 (critical, threshold crossed). ai.release_status set to limited_preview from the sources: the researcher says he was 'invited to privately test' the model, and Searchlight's advisory describes 'extended access' to OpenAI's Daybreak models, which is a preview offered to a restricted group of outside testers. Neither source says whether the model was otherwise available, and the tracker does not assume that the researcher's 'Daybreak Blue 6 Astra' is the same model as OpenAI's GPT-6 Astra (ACMT-2026-0066).",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-14T23:54:20+00:00"
     }
