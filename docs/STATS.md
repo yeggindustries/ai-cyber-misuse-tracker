@@ -28,7 +28,7 @@ Counts reflect what was reported and reviewed, not how often AI misuse happens. 
 |---|---|---|
 | exploitation and intrusion | 55 | Exploiting flaws or credentials to gain and expand access |
 | vulnerability discovery | 30 | Finding flaws in software, hardware or configurations |
-| malware development | 12 | Writing, modifying or operating malicious code |
+| malware development | 13 | Writing, modifying or operating malicious code |
 | cryptanalysis | 9 | Attacking cryptographic algorithms or protocols themselves (breaks, key recovery, reduced-round attacks), not their implementations |
 | social engineering | 9 | Phishing, pretexting, impersonation or fraud aimed at people |
 | ai system attack | 7 | Attacks on AI systems: prompt injection, agent hijacking, model or data supply chain |
@@ -129,7 +129,6 @@ Cluster: 5 of the 10 privilege-escalation entries were reported between 23 Nov 2
 | safeguards updated | 11 | Classifiers, filters or policies were changed |
 | accounts banned | 7 | Accounts or keys were terminated |
 | indicators shared | 5 | Indicators were shared with partners or authorities |
-| law enforcement referral | 1 | Referred to or coordinated with law enforcement |
 
 ## Uplift
 
