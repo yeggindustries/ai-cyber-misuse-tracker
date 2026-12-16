@@ -1,6 +1,6 @@
 # Framework crosswalk
 
-84 of 84 entries mapped · updated 2026-12-16 · [tracker](TRACKER.md) · [statistics](STATS.md)
+85 of 85 entries mapped · updated 2026-12-16 · [tracker](TRACKER.md) · [statistics](STATS.md)
 
 Each mapping is the maintainer's reading of which AI governance practice or obligation an event bears on, and for whom. It shows what the event tests or illustrates. It is not a finding that any organization breached a framework or law. Framework titles are paraphrased; ISO/IEC 42001 is mapped at control-objective level only, because its text is copyrighted. EU AI Act references are to Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
 
@@ -28,7 +28,7 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | Ref | Practice or obligation | Entries | Parties | Entry IDs |
 |---|---|---|---|---|
 | 2\.8 Information Integrity | Generative AI lowers the barrier to producing and spreading false, misleading or deceptive content at scale | 2 | ai provider | ACMT-2025-0005, ACMT-2026-0003 |
-| 2\.9 Information Security | Lowered barriers for offensive cyber capabilities, including automated vulnerability discovery and exploitation, and a larger attack surface for generative AI systems themselves | 47 | ai deployer, ai provider, public authority | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0001, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0025, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0032, ACMT-2026-0034, ACMT-2026-0037, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0043, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0048, ACMT-2026-0049, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0055, ACMT-2026-0063, ACMT-2026-0064, ACMT-2026-0065, ACMT-2026-0066, ACMT-2026-0068, ACMT-2026-0069, ACMT-2026-0071, ACMT-2026-0072, ACMT-2026-0073, ACMT-2026-0075, ACMT-2026-0076 |
+| 2\.9 Information Security | Lowered barriers for offensive cyber capabilities, including automated vulnerability discovery and exploitation, and a larger attack surface for generative AI systems themselves | 48 | ai deployer, ai provider, public authority | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0001, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0025, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0032, ACMT-2026-0034, ACMT-2026-0037, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0043, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0048, ACMT-2026-0049, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0055, ACMT-2026-0063, ACMT-2026-0064, ACMT-2026-0065, ACMT-2026-0066, ACMT-2026-0068, ACMT-2026-0069, ACMT-2026-0071, ACMT-2026-0072, ACMT-2026-0073, ACMT-2026-0075, ACMT-2026-0076, ACMT-2026-0079 |
 | 2\.12 Value Chain and Component Integration | Risks from third-party components, data and models integrated into generative AI systems | 3 | ai deployer, ai provider | ACMT-2026-0011, ACMT-2026-0043, ACMT-2026-0070 |
 
 ## NIST Cybersecurity Framework 2.0 \(NIST CSWP 29, February 2024\): categories, for organizations defending against AI-enabled attacks
@@ -38,15 +38,15 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | GV.RM | Risk management strategy: priorities, risk appetite and assumptions are established and used | 2 | defender | ACMT-2026-0025, ACMT-2026-0039 |
 | GV.PO | Organizational cybersecurity policy is established, communicated and enforced | 2 | public authority | ACMT-2026-0036, ACMT-2026-0062 |
 | GV.SC | Cybersecurity supply chain risk management | 4 | defender | ACMT-2026-0047, ACMT-2026-0056, ACMT-2026-0062, ACMT-2026-0070 |
-| ID.AM | Asset management: assets are identified and managed consistent with their importance | 2 | defender | ACMT-2026-0056, ACMT-2026-0077 |
+| ID.AM | Asset management: assets are identified and managed consistent with their importance | 3 | defender | ACMT-2026-0056, ACMT-2026-0077, ACMT-2026-0079 |
 | ID.RA | Risk assessment, including identifying and validating vulnerabilities and threats | 21 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0025, ACMT-2026-0029, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0046, ACMT-2026-0049, ACMT-2026-0050, ACMT-2026-0056, ACMT-2026-0057, ACMT-2026-0060, ACMT-2026-0061, ACMT-2026-0062, ACMT-2026-0072, ACMT-2026-0073, ACMT-2026-0075 |
-| PR.AA | Identity management, authentication and access control | 14 | defender | ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0055, ACMT-2026-0064, ACMT-2026-0068, ACMT-2026-0069, ACMT-2026-0071, ACMT-2026-0072, ACMT-2026-0077 |
+| PR.AA | Identity management, authentication and access control | 15 | defender | ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0055, ACMT-2026-0064, ACMT-2026-0068, ACMT-2026-0069, ACMT-2026-0071, ACMT-2026-0072, ACMT-2026-0077, ACMT-2026-0079 |
 | PR.AT | Awareness and training | 3 | defender | ACMT-2026-0036, ACMT-2026-0055, ACMT-2026-0076 |
 | PR.DS | Data security | 1 | defender | ACMT-2026-0064 |
 | PR.PS | Platform security: hardware, software and services, including patching and configuration | 18 | defender | ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0009, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0051, ACMT-2026-0057, ACMT-2026-0063, ACMT-2026-0069, ACMT-2026-0071, ACMT-2026-0073, ACMT-2026-0075 |
-| DE.CM | Continuous monitoring for anomalies, indicators of compromise and adverse events | 36 | defender | ACMT-2026-0001, ACMT-2026-0002, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0012, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0034, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0041, ACMT-2026-0042, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0048, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0054, ACMT-2026-0057, ACMT-2026-0067, ACMT-2026-0068, ACMT-2026-0073, ACMT-2026-0076, ACMT-2026-0077 |
+| DE.CM | Continuous monitoring for anomalies, indicators of compromise and adverse events | 37 | defender | ACMT-2026-0001, ACMT-2026-0002, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0012, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0034, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0041, ACMT-2026-0042, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0048, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0054, ACMT-2026-0057, ACMT-2026-0067, ACMT-2026-0068, ACMT-2026-0073, ACMT-2026-0076, ACMT-2026-0077, ACMT-2026-0079 |
 | RS.MA | Incident management | 5 | defender | ACMT-2026-0001, ACMT-2026-0012, ACMT-2026-0042, ACMT-2026-0051, ACMT-2026-0074 |
-| RS.CO | Incident response reporting and communication with internal and external stakeholders | 13 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0031, ACMT-2026-0035, ACMT-2026-0038, ACMT-2026-0041, ACMT-2026-0048, ACMT-2026-0057, ACMT-2026-0058, ACMT-2026-0067, ACMT-2026-0071, ACMT-2026-0074, ACMT-2026-0078 |
+| RS.CO | Incident response reporting and communication with internal and external stakeholders | 14 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0031, ACMT-2026-0035, ACMT-2026-0038, ACMT-2026-0041, ACMT-2026-0048, ACMT-2026-0057, ACMT-2026-0058, ACMT-2026-0067, ACMT-2026-0071, ACMT-2026-0074, ACMT-2026-0078, ACMT-2026-0079 |
 | RS.MI | Incident mitigation: containment and eradication | 8 | defender | ACMT-2026-0019, ACMT-2026-0052, ACMT-2026-0054, ACMT-2026-0055, ACMT-2026-0067, ACMT-2026-0076, ACMT-2026-0077, ACMT-2026-0078 |
 | RC.RP | Incident recovery plan execution | 2 | defender | ACMT-2026-0074, ACMT-2026-0078 |
 | RC.CO | Incident recovery communication | 1 | defender | ACMT-2026-0054 |
@@ -76,18 +76,18 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 
 | Tactic id | Tactic | Entries |
 |---|---|---|
-| TA0001 | initial access | 32 |
+| TA0001 | initial access | 33 |
 | TA0006 | credential access | 23 |
-| TA0010 | exfiltration | 16 |
+| TA0010 | exfiltration | 17 |
 | TA0043 | reconnaissance | 16 |
 | TA0003 | persistence | 15 |
 | TA0007 | discovery | 12 |
+| TA0009 | collection | 11 |
 | TA0004 | privilege escalation | 10 |
-| TA0009 | collection | 10 |
+| TA0008 | lateral movement | 9 |
 | TA0040 | impact | 8 |
-| TA0008 | lateral movement | 8 |
 | TA0002 | execution | 5 |
-| TA0042 | resource development | 4 |
+| TA0042 | resource development | 5 |
 | TA0005 | defense evasion | 4 |
 | TA0011 | command and control | 3 |
 
@@ -111,6 +111,11 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 | ACMT-2026-0071 | Australian Government ties an attack wave to criminal use of AI, naming ARTEX, and plans AI standards legislation; no named incident tied to AI | PR.AA | defender | The government's advice to individuals during the wave centred on passphrases and multi-factor authentication. |
 | ACMT-2026-0071 | Australian Government ties an attack wave to criminal use of AI, naming ARTEX, and plans AI standards legislation; no named incident tied to AI | PR.PS | defender | The government asked people and organisations to apply updates straight away while attackers move faster. |
 | ACMT-2026-0071 | Australian Government ties an attack wave to criminal use of AI, naming ARTEX, and plans AI standards legislation; no named incident tied to AI | RS.CO | defender | Businesses were urged to report incidents and unusual activity to the Australian Cyber Security Centre immediately, which brings in ASD technical help and national coordination. |
+| ACMT-2026-0079 | JPCERT/CC: attackers in Japan's AI-assisted intrusion series hijack organisations' AI resources and rotate attack servers within days | 2\.9 Information Security | ai provider | Attackers ran AI attack tools on models reached with exposed cloud keys and leaked accounts, and used Claude Code from a compromised server; JPCERT/CC calls for preventing LLM abuse in the first place. |
+| ACMT-2026-0079 | JPCERT/CC: attackers in Japan's AI-assisted intrusion series hijack organisations' AI resources and rotate attack servers within days | ID.AM | defender | Attackers searched the internet for exposed AI servers and tools; JPCERT/CC advises organisations to check whether the AI servers they run are exposed and access-controlled. |
+| ACMT-2026-0079 | JPCERT/CC: attackers in Japan's AI-assisted intrusion series hijack organisations' AI resources and rotate attack servers within days | PR.AA | defender | Exposed cloud access keys let attackers invoke models through Amazon Bedrock at the victim's cost; JPCERT/CC advises temporary credentials, least privilege and limiting where keys can be used from. |
+| ACMT-2026-0079 | JPCERT/CC: attackers in Japan's AI-assisted intrusion series hijack organisations' AI resources and rotate attack servers within days | DE.CM | defender | JPCERT/CC advises monitoring AI service usage and costs for anomalies, since hijacked credentials showed up as bills of several million yen. |
+| ACMT-2026-0079 | JPCERT/CC: attackers in Japan's AI-assisted intrusion series hijack organisations' AI resources and rotate attack servers within days | RS.CO | defender | JPCERT/CC finds that attack servers go quiet within days, often before victims report, and that sharing indicators now brings little practical benefit. |
 | ACMT-2026-0077 | Group-IB: AI agents reached 54 financial organisations since August; one spent 54 hours inside a financial firm | ID.AM | defender | Group-IB says agents check every forgotten server and unpatched device in full, and advises a continuous inventory of internet-exposed systems and shutting down unused ones. |
 | ACMT-2026-0077 | Group-IB: AI agents reached 54 financial organisations since August; one spent 54 hours inside a financial firm | PR.AA | defender | Group-IB counts stolen API keys and secrets among its cases and advises binding payment keys to the bank's own servers, with loss limits that stop payouts automatically. |
 | ACMT-2026-0077 | Group-IB: AI agents reached 54 financial organisations since August; one spent 54 hours inside a financial firm | DE.CM | defender | Group-IB advises monitoring cyber and fraud signals together, because an agent can move from intrusion to payouts in one run before separate teams compare notes. |

@@ -531,6 +531,155 @@
     }
   },
   {
+    "id": "ACMT-2026-0079",
+    "title": "JPCERT/CC: attackers in Japan's AI-assisted intrusion series hijack organisations' AI resources and rotate attack servers within days",
+    "summary": "JPCERT/CC, Japan's point of contact for incident coordination, published posts on 10 and 14 December 2026 about AI-assisted intrusions reported since September. Attackers used AI penetration-testing frameworks to steal large amounts of data quickly and moved laterally. To run their AI they used exposed cloud keys to invoke models through Amazon Bedrock, leaving victims with large bills, searched for internet-exposed AI servers, and in one case used a compromised cloud server as a stepping stone to attack third parties with Claude Code. Attack servers went quiet within two to three days, and some attackers switched to proxies when blocked. JPCERT/CC has not seen AI used to exploit zero-days and concludes that sharing indicators and taking down servers bring little benefit.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "exploitation_and_intrusion"
+    ],
+    "dates": {
+      "reported": "2026-12-10",
+      "activity_start": "2026-09",
+      "activity_end": null
+    },
+    "actor": {
+      "type": "unknown",
+      "name_as_reported": null,
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [
+        "Amazon",
+        "Anthropic"
+      ],
+      "models": [],
+      "access_mode": "api",
+      "roles": [
+        "automation",
+        "scale"
+      ],
+      "autonomy": "agentic_partial"
+    },
+    "techniques": {
+      "tactics": [
+        "resource-development",
+        "initial-access",
+        "lateral-movement",
+        "collection",
+        "exfiltration"
+      ],
+      "attack": [
+        "T1078.004",
+        "T1496.004"
+      ],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [],
+      "regions": [
+        "Japan",
+        "global"
+      ],
+      "scale": "multiple_organizations"
+    },
+    "impact": {
+      "outcome": "successful",
+      "severity": "high"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "unknown"
+    ],
+    "assessment": {
+      "uplift": "moderate",
+      "uplift_rationale": "JPCERT/CC says the attacks rely mainly on the frameworks' capabilities, so even actors with limited expertise appear able to carry them out, and data is stolen within a short time; it gives no comparison with attacks without AI.",
+      "novelty": "known_ttp_at_scale"
+    },
+    "governance_hooks": [
+      "incident_reporting",
+      "platform_policy"
+    ],
+    "governance_notes": "JPCERT/CC concludes that indicator sharing and takedowns now bring little benefit and that response cannot rely on victims' reports, because attack servers go quiet within two to three days and, since November, some attackers have switched to VPNs and proxies when blocked. That challenges the alert-and-indicator model that national advisories on the same frameworks still follow (ACMT-2026-0001, 0037, 0051). On 330 attack servers JPCERT/CC also found settings for nine LLM services, led by DeepSeek, and gateway tools for switching between models, suggesting attackers draw on many providers; it notes a setting alone does not show a service was used. It believes the frameworks run on hijacked cloud resources and leaked LLM accounts and API keys; Claude Code, a coding agent, was used in one case. It points instead to preventing LLM abuse and disrupting attacks between attack infrastructure and targets, for example at the network level, which puts more weight on AI providers, cloud platforms and network operators.",
+    "frameworks": [
+      {
+        "framework": "nist_ai_600_1",
+        "ref": "2.9 Information Security",
+        "party": "ai_provider",
+        "rationale": "Attackers ran AI attack tools on models reached with exposed cloud keys and leaked accounts, and used Claude Code from a compromised server; JPCERT/CC calls for preventing LLM abuse in the first place."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "ID.AM",
+        "party": "defender",
+        "rationale": "Attackers searched the internet for exposed AI servers and tools; JPCERT/CC advises organisations to check whether the AI servers they run are exposed and access-controlled."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.AA",
+        "party": "defender",
+        "rationale": "Exposed cloud access keys let attackers invoke models through Amazon Bedrock at the victim's cost; JPCERT/CC advises temporary credentials, least privilege and limiting where keys can be used from."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "DE.CM",
+        "party": "defender",
+        "rationale": "JPCERT/CC advises monitoring AI service usage and costs for anomalies, since hijacked credentials showed up as bills of several million yen."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "RS.CO",
+        "party": "defender",
+        "rationale": "JPCERT/CC finds that attack servers go quiet within days, often before victims report, and that sharing indicators now brings little practical benefit."
+      }
+    ],
+    "defensive_takeaways": [
+      "Check that AI servers and tools you run are not exposed to the internet without authentication.",
+      "Replace long-lived cloud keys with temporary credentials, limit who may invoke models, and set spending limits and cost alerts.",
+      "Do not rely on blocking attack-server addresses; JPCERT/CC reports they change within days and some attackers switch to VPNs and proxies."
+    ],
+    "tags": [
+      "jpcert",
+      "japan",
+      "agentic-offensive-frameworks",
+      "llmjacking",
+      "resource-hijacking",
+      "claude-code"
+    ],
+    "sources": [
+      {
+        "url": "https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html",
+        "title": "How Attackers Abuse Your Organization's AI Resources",
+        "publisher": "JPCERT/CC",
+        "published": "2026-12-10",
+        "kind": "primary"
+      },
+      {
+        "url": "https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html",
+        "title": "Challenges in Developing a Long-Term Response to AI-Assisted Cyber Attacks: Lessons from Tracking Attack Infrastructure",
+        "publisher": "JPCERT/CC",
+        "published": "2026-12-14",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "vendor_report",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-16T19:17:14+00:00",
+      "approved_at": "2026-12-16T19:58:44+00:00",
+      "notes": "Approved 2026-12-16 (maintainer: 'Yes, approve at B2') after a source check of both JPCERT/CC posts and its About pages, read in the browser; indicators in the posts' appendices are not recorded. Conflict of interest: this entry involves an Anthropic product (Claude Code; Anthropic in ai.providers), and the assistant that drafted and checked it is an Anthropic model (Claude); see the README. Outside review: Gemini (Google), 2026-12-16, before approval. Adopted: the 'stepping stone' wording; naming JPCERT/CC as Japan's point of contact for incident coordination; Table 1, the gateway tools and the switch to VPNs and proxies added to the notes; access_mode api. Its query on the zero-day sentence led to correcting 'AI-found' to 'used to exploit' zero-days. Rejected: a quotation not in the source; CERT-Bund given as a non-profit CSIRT (it is part of BSI); 'targeted' exposed AI servers (the post says attackers searched for them); review-notes wording that recorded only adopted points and called JPCERT/CC 'designated'. Providers: Amazon (Bedrock invoked with exposed keys) and Anthropic (Claude Code used from a compromised server); the nine services in JPCERT/CC's Table 1 are not listed, since it says a setting alone does not show use. Rating: JPCERT/CC calls itself 'a neutral organization independent of any specific government agency or company', so government_report does not fit literally; rated vendor_report B2. The MACNICA proxy-tampering case the 10 December post reports is left for a separate entry if a public primary source appears. Framework mappings were drafted after the outside review and were not part of it.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-16T19:59:10+00:00"
+    }
+  },
+  {
     "id": "ACMT-2026-0077",
     "title": "Group-IB: AI agents reached 54 financial organisations since August; one spent 54 hours inside a financial firm",
     "summary": "Group-IB said on 10 December 2026 that in one investigation an AI agent spent 54 hours inside an unnamed financial company, writing more than 2,000 attack templates and about 400 scripts and reaching 15.6 million records; Group-IB recovered the agent's logs from the attacker's server. From August to early December it found AI-driven intrusions reaching 54 financial organisations, against one in the first half of 2026. Three financially motivated groups using AI agents reached 10 banks and 16 payment companies since September; six banks and nine payment companies are confirmed compromised. Group-IB says AI removed effort rather than inventing techniques. All figures are its own counts.",

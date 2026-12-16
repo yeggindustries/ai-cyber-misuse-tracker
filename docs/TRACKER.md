@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-84 reviewed entries · updated 2026-12-16 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+85 reviewed entries · updated 2026-12-16 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -10,6 +10,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0074 | 2026-12-11 | [Maryland declares a State of Emergency over AI-driven cyber incidents, including one that took its unemployment insurance system offline](https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | high | A2 government report |
 | ACMT-2026-0073 | 2026-12-11 | [AI agent framework used to exploit Microsoft IIS flaw NemesIIS within hours of a public exploit; attackers' data lists about 80 US government bodies](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic partial | high | B2 multi source corroborated |
 | ACMT-2026-0071 | 2026-12-11 | [Australian Government ties an attack wave to criminal use of AI, naming ARTEX, and plans AI standards legislation; no named incident tied to AI](https://www.pm.gov.au/media/press-conference-sydney-41) | policy response | exploitation and intrusion | not applicable | none or unclear | not applicable | unknown | A1 government report |
+| ACMT-2026-0079 | 2026-12-10 | [JPCERT/CC: attackers in Japan's AI-assisted intrusion series hijack organisations' AI resources and rotate attack servers within days](https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0077 | 2026-12-10 | [Group-IB: AI agents reached 54 financial organisations since August; one spent 54 hours inside a financial firm](https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/) | ai enabled offense | exploitation and intrusion | cybercriminal | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0072 | 2026-12-10 | [Researcher says someone abused the AI assistant in Nigeria's border management system to extract e-visa data; Nigeria has not confirmed](https://eaton-works.com/2026/12/10/god-mode-at-the-border/) | attack on ai system | ai system attack, exploitation and intrusion | unknown | none or unclear | unknown | medium | B3 single source claim |
 | ACMT-2026-0076 | 2026-12-08 | [Microsoft: ClickFix malware runs the OpenCode coding agent on victims' PCs with attacker prompts to steal browser data](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/) | ai enabled offense | malware development, social engineering | unknown | payload runtime | agentic partial | medium | B2 vendor report |
@@ -146,6 +147,22 @@ Governance: A head of government and the national signals agency tie a national 
 Frameworks: 2\.9 Information Security (ai provider); PR.AA (defender); PR.PS (defender); RS.CO (defender) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [Prime Minister of Australia](https://www.pm.gov.au/media/press-conference-sydney-41)
+
+### ACMT-2026-0079: JPCERT/CC: attackers in Japan's AI-assisted intrusion series hijack organisations' AI resources and rotate attack servers within days
+
+JPCERT/CC, Japan's point of contact for incident coordination, published posts on 10 and 14 December 2026 about AI-assisted intrusions reported since September. Attackers used AI penetration-testing frameworks to steal large amounts of data quickly and moved laterally. To run their AI they used exposed cloud keys to invoke models through Amazon Bedrock, leaving victims with large bills, searched for internet-exposed AI servers, and in one case used a compromised cloud server as a stepping stone to attack third parties with Claude Code. Attack servers went quiet within two to three days, and some attackers switched to proxies when blocked. JPCERT/CC has not seen AI used to exploit zero-days and concludes that sharing indicators and taking down servers bring little benefit.
+
+Defensive takeaways: Check that AI servers and tools you run are not exposed to the internet without authentication.; Replace long-lived cloud keys with temporary credentials, limit who may invoke models, and set spending limits and cost alerts.; Do not rely on blocking attack-server addresses; JPCERT/CC reports they change within days and some attackers switch to VPNs and proxies.
+
+Governance: JPCERT/CC concludes that indicator sharing and takedowns now bring little benefit and that response cannot rely on victims' reports, because attack servers go quiet within two to three days and, since November, some attackers have switched to VPNs and proxies when blocked. That challenges the alert-and-indicator model that national advisories on the same frameworks still follow \(ACMT-2026-0001, 0037, 0051\). On 330 attack servers JPCERT/CC also found settings for nine LLM services, led by DeepSeek, and gateway tools for switching between models, suggesting attackers draw on many providers; it notes a setting alone does not show a service was used. It believes the frameworks run on hijacked cloud resources and leaked LLM accounts and API keys; Claude Code, a coding agent, was used in one case. It points instead to preventing LLM abuse and disrupting attacks between attack infrastructure and targets, for example at the network level, which puts more weight on AI providers, cloud platforms and network operators.
+
+Frameworks: 2\.9 Information Security (ai provider); ID.AM (defender); PR.AA (defender); DE.CM (defender); RS.CO (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0042, TA0001, TA0008, TA0009, TA0010
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1078.004 Valid Accounts: Cloud Accounts, T1496.004 Resource Hijacking: Cloud Service Hijacking
+
+Sources: [JPCERT/CC](https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html), [JPCERT/CC](https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html)
 
 ### ACMT-2026-0077: Group-IB: AI agents reached 54 financial organisations since August; one spent 54 hours inside a financial firm
 
