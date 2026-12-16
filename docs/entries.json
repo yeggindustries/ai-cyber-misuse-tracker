@@ -111,7 +111,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-12-16T19:16:34+00:00",
       "approved_at": "2026-12-16T19:40:25+00:00",
-      "notes": "Approved 2026-12-16 (maintainer: 'Yes, approve') after a source check against Allstate's own 8-K (Item 8.01), read in the browser. AI involvement rests on Allstate's word alone, with no tool, method or evidence given (single_source_claim). Rated B2 under the README's stated-versus-suspected rule: 'now believes' is the company's stated current view after an investigation with outside forensic experts, unlike the College Board's 'preliminary assessment' (ACMT-2026-0035, B3). Outcome is unknown: the filing says suspicious activity occurred and containment disrupted service, not whether attackers took data or reached their objective. Lead came from a news sweep; no secondary source is cited.",
+      "notes": "Approved 2026-12-16 (maintainer: 'Yes, approve') after a source check against Allstate's own 8-K (Item 8.01), read in the browser. AI involvement rests on Allstate's word alone, with no tool, method or evidence given (single_source_claim). Rated B2 under the README's stated-versus-suspected rule: 'now believes' is the company's stated current view after an investigation with outside forensic experts, unlike the College Board's 'preliminary assessment' (ACMT-2026-0035, B3). Outcome is unknown: the filing says suspicious activity occurred and containment disrupted service, not whether attackers took data or reached their objective. Lead came from a news sweep; no secondary source is cited. The maintainer read the published entry after the push (2026-12-16: 'I did read them').",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-16T19:41:13+00:00"
     }
@@ -651,7 +651,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-12-16T19:17:00+00:00",
       "approved_at": "2026-12-16T19:40:25+00:00",
-      "notes": "Approved 2026-12-16 (maintainer: 'Yes, approve') after a source check against Group-IB's press release, read in the browser. The full report, Heist on Autopilot, is behind a sign-up page and was not used; all figures are Group-IB's own counts as given in the press release. Its 54 'reached' organisations include partial access, access recorded only in attackers' files and access through partners; six banks and nine payment companies are stated as confirmed compromises. activity_start is August 2026, the start of Group-IB's counting window. Lead came from a news sweep; no secondary source is cited.",
+      "notes": "Approved 2026-12-16 (maintainer: 'Yes, approve') after a source check against Group-IB's press release, read in the browser. The full report, Heist on Autopilot, is behind a sign-up page and was not used; all figures are Group-IB's own counts as given in the press release. Its 54 'reached' organisations include partial access, access recorded only in attackers' files and access through partners; six banks and nine payment companies are stated as confirmed compromises. activity_start is August 2026, the start of Group-IB's counting window. Lead came from a news sweep; no secondary source is cited. The maintainer read the published entry after the push (2026-12-16: 'I did read them').",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-16T19:41:13+00:00"
     }
@@ -923,7 +923,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-12-16T19:16:47+00:00",
       "approved_at": "2026-12-16T19:40:25+00:00",
-      "notes": "Approved 2026-12-16 (maintainer: 'Yes, approve') after a source check against Microsoft's own post, read in the browser; commands, file paths, prompt text and indicators are not recorded. ai.providers is empty: Microsoft names the OpenCode agent and three free-tier model IDs but no model provider, and naming providers from the IDs would be inference (as in ACMT-2026-0064). Safeguards outcome is unknown: Microsoft says the framing was likely added to lower model refusal rates, not whether models refused. Outcome is 'attempted': no victim count or confirmed theft is reported. Lead came from a news sweep; no secondary source is cited.",
+      "notes": "Approved 2026-12-16 (maintainer: 'Yes, approve') after a source check against Microsoft's own post, read in the browser; commands, file paths, prompt text and indicators are not recorded. ai.providers is empty: Microsoft names the OpenCode agent and three free-tier model IDs but no model provider, and naming providers from the IDs would be inference (as in ACMT-2026-0064). Safeguards outcome is unknown: Microsoft says the framing was likely added to lower model refusal rates, not whether models refused. Outcome is 'attempted': no victim count or confirmed theft is reported. Lead came from a news sweep; no secondary source is cited. The maintainer read the published entry after the push (2026-12-16: 'I did read them').",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-16T19:41:13+00:00"
     }

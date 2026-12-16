@@ -127,7 +127,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-12-16T19:16:47+00:00",
     "approved_at": "2026-12-16T19:40:25+00:00",
-    "notes": "Approved 2026-12-16 (maintainer: 'Yes, approve') after a source check against Microsoft's own post, read in the browser; commands, file paths, prompt text and indicators are not recorded. ai.providers is empty: Microsoft names the OpenCode agent and three free-tier model IDs but no model provider, and naming providers from the IDs would be inference (as in ACMT-2026-0064). Safeguards outcome is unknown: Microsoft says the framing was likely added to lower model refusal rates, not whether models refused. Outcome is 'attempted': no victim count or confirmed theft is reported. Lead came from a news sweep; no secondary source is cited.",
+    "notes": "Approved 2026-12-16 (maintainer: 'Yes, approve') after a source check against Microsoft's own post, read in the browser; commands, file paths, prompt text and indicators are not recorded. ai.providers is empty: Microsoft names the OpenCode agent and three free-tier model IDs but no model provider, and naming providers from the IDs would be inference (as in ACMT-2026-0064). Safeguards outcome is unknown: Microsoft says the framing was likely added to lower model refusal rates, not whether models refused. Outcome is 'attempted': no victim count or confirmed theft is reported. Lead came from a news sweep; no secondary source is cited. The maintainer read the published entry after the push (2026-12-16: 'I did read them').",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-16T19:41:13+00:00"
   }

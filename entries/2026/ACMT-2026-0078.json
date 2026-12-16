@@ -110,7 +110,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-12-16T19:16:34+00:00",
     "approved_at": "2026-12-16T19:40:25+00:00",
-    "notes": "Approved 2026-12-16 (maintainer: 'Yes, approve') after a source check against Allstate's own 8-K (Item 8.01), read in the browser. AI involvement rests on Allstate's word alone, with no tool, method or evidence given (single_source_claim). Rated B2 under the README's stated-versus-suspected rule: 'now believes' is the company's stated current view after an investigation with outside forensic experts, unlike the College Board's 'preliminary assessment' (ACMT-2026-0035, B3). Outcome is unknown: the filing says suspicious activity occurred and containment disrupted service, not whether attackers took data or reached their objective. Lead came from a news sweep; no secondary source is cited.",
+    "notes": "Approved 2026-12-16 (maintainer: 'Yes, approve') after a source check against Allstate's own 8-K (Item 8.01), read in the browser. AI involvement rests on Allstate's word alone, with no tool, method or evidence given (single_source_claim). Rated B2 under the README's stated-versus-suspected rule: 'now believes' is the company's stated current view after an investigation with outside forensic experts, unlike the College Board's 'preliminary assessment' (ACMT-2026-0035, B3). Outcome is unknown: the filing says suspicious activity occurred and containment disrupted service, not whether attackers took data or reached their objective. Lead came from a news sweep; no secondary source is cited. The maintainer read the published entry after the push (2026-12-16: 'I did read them').",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-16T19:41:13+00:00"
   }
