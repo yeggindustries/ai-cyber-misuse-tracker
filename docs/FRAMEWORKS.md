@@ -1,6 +1,6 @@
 # Framework crosswalk
 
-81 of 81 entries mapped · updated 2026-12-14 · [tracker](TRACKER.md) · [statistics](STATS.md)
+84 of 84 entries mapped · updated 2026-12-16 · [tracker](TRACKER.md) · [statistics](STATS.md)
 
 Each mapping is the maintainer's reading of which AI governance practice or obligation an event bears on, and for whom. It shows what the event tests or illustrates. It is not a finding that any organization breached a framework or law. Framework titles are paraphrased; ISO/IEC 42001 is mapped at control-objective level only, because its text is copyrighted. EU AI Act references are to Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
 
@@ -28,7 +28,7 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | Ref | Practice or obligation | Entries | Parties | Entry IDs |
 |---|---|---|---|---|
 | 2\.8 Information Integrity | Generative AI lowers the barrier to producing and spreading false, misleading or deceptive content at scale | 2 | ai provider | ACMT-2025-0005, ACMT-2026-0003 |
-| 2\.9 Information Security | Lowered barriers for offensive cyber capabilities, including automated vulnerability discovery and exploitation, and a larger attack surface for generative AI systems themselves | 46 | ai deployer, ai provider, public authority | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0001, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0025, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0032, ACMT-2026-0034, ACMT-2026-0037, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0043, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0048, ACMT-2026-0049, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0055, ACMT-2026-0063, ACMT-2026-0064, ACMT-2026-0065, ACMT-2026-0066, ACMT-2026-0068, ACMT-2026-0069, ACMT-2026-0071, ACMT-2026-0072, ACMT-2026-0073, ACMT-2026-0075 |
+| 2\.9 Information Security | Lowered barriers for offensive cyber capabilities, including automated vulnerability discovery and exploitation, and a larger attack surface for generative AI systems themselves | 47 | ai deployer, ai provider, public authority | ACMT-2025-0001, ACMT-2025-0002, ACMT-2025-0003, ACMT-2025-0004, ACMT-2025-0005, ACMT-2025-0006, ACMT-2026-0001, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0025, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0032, ACMT-2026-0034, ACMT-2026-0037, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0043, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0048, ACMT-2026-0049, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0055, ACMT-2026-0063, ACMT-2026-0064, ACMT-2026-0065, ACMT-2026-0066, ACMT-2026-0068, ACMT-2026-0069, ACMT-2026-0071, ACMT-2026-0072, ACMT-2026-0073, ACMT-2026-0075, ACMT-2026-0076 |
 | 2\.12 Value Chain and Component Integration | Risks from third-party components, data and models integrated into generative AI systems | 3 | ai deployer, ai provider | ACMT-2026-0011, ACMT-2026-0043, ACMT-2026-0070 |
 
 ## NIST Cybersecurity Framework 2.0 \(NIST CSWP 29, February 2024\): categories, for organizations defending against AI-enabled attacks
@@ -38,17 +38,17 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | GV.RM | Risk management strategy: priorities, risk appetite and assumptions are established and used | 2 | defender | ACMT-2026-0025, ACMT-2026-0039 |
 | GV.PO | Organizational cybersecurity policy is established, communicated and enforced | 2 | public authority | ACMT-2026-0036, ACMT-2026-0062 |
 | GV.SC | Cybersecurity supply chain risk management | 4 | defender | ACMT-2026-0047, ACMT-2026-0056, ACMT-2026-0062, ACMT-2026-0070 |
-| ID.AM | Asset management: assets are identified and managed consistent with their importance | 1 | defender | ACMT-2026-0056 |
+| ID.AM | Asset management: assets are identified and managed consistent with their importance | 2 | defender | ACMT-2026-0056, ACMT-2026-0077 |
 | ID.RA | Risk assessment, including identifying and validating vulnerabilities and threats | 21 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0025, ACMT-2026-0029, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0046, ACMT-2026-0049, ACMT-2026-0050, ACMT-2026-0056, ACMT-2026-0057, ACMT-2026-0060, ACMT-2026-0061, ACMT-2026-0062, ACMT-2026-0072, ACMT-2026-0073, ACMT-2026-0075 |
-| PR.AA | Identity management, authentication and access control | 13 | defender | ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0055, ACMT-2026-0064, ACMT-2026-0068, ACMT-2026-0069, ACMT-2026-0071, ACMT-2026-0072 |
-| PR.AT | Awareness and training | 2 | defender | ACMT-2026-0036, ACMT-2026-0055 |
+| PR.AA | Identity management, authentication and access control | 14 | defender | ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0055, ACMT-2026-0064, ACMT-2026-0068, ACMT-2026-0069, ACMT-2026-0071, ACMT-2026-0072, ACMT-2026-0077 |
+| PR.AT | Awareness and training | 3 | defender | ACMT-2026-0036, ACMT-2026-0055, ACMT-2026-0076 |
 | PR.DS | Data security | 1 | defender | ACMT-2026-0064 |
 | PR.PS | Platform security: hardware, software and services, including patching and configuration | 18 | defender | ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0009, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0051, ACMT-2026-0057, ACMT-2026-0063, ACMT-2026-0069, ACMT-2026-0071, ACMT-2026-0073, ACMT-2026-0075 |
-| DE.CM | Continuous monitoring for anomalies, indicators of compromise and adverse events | 34 | defender | ACMT-2026-0001, ACMT-2026-0002, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0012, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0034, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0041, ACMT-2026-0042, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0048, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0054, ACMT-2026-0057, ACMT-2026-0067, ACMT-2026-0068, ACMT-2026-0073 |
+| DE.CM | Continuous monitoring for anomalies, indicators of compromise and adverse events | 36 | defender | ACMT-2026-0001, ACMT-2026-0002, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0012, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0034, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0041, ACMT-2026-0042, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0048, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0054, ACMT-2026-0057, ACMT-2026-0067, ACMT-2026-0068, ACMT-2026-0073, ACMT-2026-0076, ACMT-2026-0077 |
 | RS.MA | Incident management | 5 | defender | ACMT-2026-0001, ACMT-2026-0012, ACMT-2026-0042, ACMT-2026-0051, ACMT-2026-0074 |
-| RS.CO | Incident response reporting and communication with internal and external stakeholders | 12 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0031, ACMT-2026-0035, ACMT-2026-0038, ACMT-2026-0041, ACMT-2026-0048, ACMT-2026-0057, ACMT-2026-0058, ACMT-2026-0067, ACMT-2026-0071, ACMT-2026-0074 |
-| RS.MI | Incident mitigation: containment and eradication | 5 | defender | ACMT-2026-0019, ACMT-2026-0052, ACMT-2026-0054, ACMT-2026-0055, ACMT-2026-0067 |
-| RC.RP | Incident recovery plan execution | 1 | defender | ACMT-2026-0074 |
+| RS.CO | Incident response reporting and communication with internal and external stakeholders | 13 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0031, ACMT-2026-0035, ACMT-2026-0038, ACMT-2026-0041, ACMT-2026-0048, ACMT-2026-0057, ACMT-2026-0058, ACMT-2026-0067, ACMT-2026-0071, ACMT-2026-0074, ACMT-2026-0078 |
+| RS.MI | Incident mitigation: containment and eradication | 8 | defender | ACMT-2026-0019, ACMT-2026-0052, ACMT-2026-0054, ACMT-2026-0055, ACMT-2026-0067, ACMT-2026-0076, ACMT-2026-0077, ACMT-2026-0078 |
+| RC.RP | Incident recovery plan execution | 2 | defender | ACMT-2026-0074, ACMT-2026-0078 |
 | RC.CO | Incident recovery communication | 1 | defender | ACMT-2026-0054 |
 
 ## EU AI Act, Regulation \(EU\) 2024/1689 \(OJ L, 12 July 2024\), as amended by Regulation \(EU\) 2026/1744, the Digital Omnibus on AI \(OJ L, 24 July 2026\)
@@ -76,17 +76,17 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 
 | Tactic id | Tactic | Entries |
 |---|---|---|
-| TA0001 | initial access | 29 |
-| TA0006 | credential access | 22 |
+| TA0001 | initial access | 32 |
+| TA0006 | credential access | 23 |
+| TA0010 | exfiltration | 16 |
 | TA0043 | reconnaissance | 16 |
-| TA0010 | exfiltration | 15 |
-| TA0003 | persistence | 14 |
+| TA0003 | persistence | 15 |
 | TA0007 | discovery | 12 |
 | TA0004 | privilege escalation | 10 |
-| TA0009 | collection | 8 |
+| TA0009 | collection | 10 |
 | TA0040 | impact | 8 |
 | TA0008 | lateral movement | 8 |
-| TA0002 | execution | 4 |
+| TA0002 | execution | 5 |
 | TA0042 | resource development | 4 |
 | TA0005 | defense evasion | 4 |
 | TA0011 | command and control | 3 |
@@ -97,6 +97,9 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 
 | ID | Entry | Ref | Party | Rationale |
 |---|---|---|---|---|
+| ACMT-2026-0078 | Allstate says it now believes suspicious activity from 18 November was AI-driven cyberattacks | RS.CO | defender | Allstate notified law enforcement, is answering regulators' inquiries and says it will notify regulators, affected parties and individuals as appropriate. |
+| ACMT-2026-0078 | Allstate says it now believes suspicious activity from 18 November was AI-driven cyberattacks | RS.MI | defender | Allstate contained the activity by taking applications offline and suspending access to some systems, which temporarily disrupted customer service, agent support and sales. |
+| ACMT-2026-0078 | Allstate says it now believes suspicious activity from 18 November was AI-driven cyberattacks | RC.RP | defender | Allstate used backup plans to keep claims and roadside assistance running and says it took steps so customers would not lose coverage or pay late fees. |
 | ACMT-2026-0074 | Maryland declares a State of Emergency over AI-driven cyber incidents, including one that took its unemployment insurance system offline | RS.MA | defender | The state took the benefits system offline and activated its emergency operations plan, which illustrates containment decided under uncertainty about what the attackers reached. |
 | ACMT-2026-0074 | Maryland declares a State of Emergency over AI-driven cyber incidents, including one that took its unemployment insurance system offline | RS.CO | defender | Public messages during the outage warned residents about scams and named official channels, illustrating incident communication when an outage itself creates a fraud opportunity. |
 | ACMT-2026-0074 | Maryland declares a State of Emergency over AI-driven cyber incidents, including one that took its unemployment insurance system offline | RC.RP | defender | With the portal offline, the state had to build other ways to take claims and certifications, which shows why recovery plans for public services need fallback channels prepared in advance. |
@@ -108,11 +111,19 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 | ACMT-2026-0071 | Australian Government ties an attack wave to criminal use of AI, naming ARTEX, and plans AI standards legislation; no named incident tied to AI | PR.AA | defender | The government's advice to individuals during the wave centred on passphrases and multi-factor authentication. |
 | ACMT-2026-0071 | Australian Government ties an attack wave to criminal use of AI, naming ARTEX, and plans AI standards legislation; no named incident tied to AI | PR.PS | defender | The government asked people and organisations to apply updates straight away while attackers move faster. |
 | ACMT-2026-0071 | Australian Government ties an attack wave to criminal use of AI, naming ARTEX, and plans AI standards legislation; no named incident tied to AI | RS.CO | defender | Businesses were urged to report incidents and unusual activity to the Australian Cyber Security Centre immediately, which brings in ASD technical help and national coordination. |
+| ACMT-2026-0077 | Group-IB: AI agents reached 54 financial organisations since August; one spent 54 hours inside a financial firm | ID.AM | defender | Group-IB says agents check every forgotten server and unpatched device in full, and advises a continuous inventory of internet-exposed systems and shutting down unused ones. |
+| ACMT-2026-0077 | Group-IB: AI agents reached 54 financial organisations since August; one spent 54 hours inside a financial firm | PR.AA | defender | Group-IB counts stolen API keys and secrets among its cases and advises binding payment keys to the bank's own servers, with loss limits that stop payouts automatically. |
+| ACMT-2026-0077 | Group-IB: AI agents reached 54 financial organisations since August; one spent 54 hours inside a financial firm | DE.CM | defender | Group-IB advises monitoring cyber and fraud signals together, because an agent can move from intrusion to payouts in one run before separate teams compare notes. |
+| ACMT-2026-0077 | Group-IB: AI agents reached 54 financial organisations since August; one spent 54 hours inside a financial firm | RS.MI | defender | Group-IB advises giving the person on duty authority to cut off a server, block an account and stop payouts without waiting for approval. |
 | ACMT-2026-0072 | Researcher says someone abused the AI assistant in Nigeria's border management system to extract e-visa data; Nigeria has not confirmed | MEASURE 2.7 | ai deployer | An AI assistant with query access to border records was reportedly used to extract e-visa data, so what such an assistant can retrieve is part of the security the deployer has to evaluate. |
 | ACMT-2026-0072 | Researcher says someone abused the AI assistant in Nigeria's border management system to extract e-visa data; Nigeria has not confirmed | MANAGE 4.1 | ai deployer | The assistant's chat history is what showed the abuse; monitoring an AI system's use after deployment is the practice this illustrates. |
 | ACMT-2026-0072 | Researcher says someone abused the AI assistant in Nigeria's border management system to extract e-visa data; Nigeria has not confirmed | 2\.9 Information Security | ai deployer | A generative AI assistant inside a government system became a reported route to sensitive personal data, an information-security risk of connecting such assistants to records. |
 | ACMT-2026-0072 | Researcher says someone abused the AI assistant in Nigeria's border management system to extract e-visa data; Nigeria has not confirmed | ID.RA | defender | The researcher reports that four of six national CERTs never answered his vulnerability reports; receiving and acting on outside disclosures is part of risk assessment. |
 | ACMT-2026-0072 | Researcher says someone abused the AI assistant in Nigeria's border management system to extract e-visa data; Nigeria has not confirmed | PR.AA | defender | The researcher says multi-factor authentication, IP and country restrictions and geofencing were in place and the abuse still happened, which points to who and what can reach the assistant. |
+| ACMT-2026-0076 | Microsoft: ClickFix malware runs the OpenCode coding agent on victims' PCs with attacker prompts to steal browser data | 2\.9 Information Security | ai provider | Malware installs a legitimate coding agent and feeds it attacker prompts framed as an authorized backup, which Microsoft says was likely meant to lower model refusal rates. |
+| ACMT-2026-0076 | Microsoft: ClickFix malware runs the OpenCode coding agent on victims' PCs with attacker prompts to steal browser data | PR.AT | defender | The campaign depends on users pasting a command from a fake CAPTCHA into the Run dialog; Microsoft's guidance includes warning users about such paste-and-run prompts. |
+| ACMT-2026-0076 | Microsoft: ClickFix malware runs the OpenCode coding agent on victims' PCs with attacker prompts to steal browser data | DE.CM | defender | A legitimate coding agent started by a scheduled task ran attacker prompts and uploaded browser data, so AI agents on endpoints are a possible malware runtime to watch. |
+| ACMT-2026-0076 | Microsoft: ClickFix malware runs the OpenCode coding agent on victims' PCs with attacker prompts to steal browser data | RS.MI | defender | Microsoft says removing the extension alone does not remove persistence: the agent runner and scheduled task must also go, and browser sessions be checked for exposure. |
 | ACMT-2026-0075 | Researcher finds critical Microsoft IIS flaw NemesIIS with heavy help from OpenAI models; it was mass-exploited days after disclosure | MAP 3 | ai provider | The newer model found a flaw an earlier one missed on the same target, which shows why a model's offensive-relevant capability has to be characterised for each release rather than assumed from its predecessor. |
 | ACMT-2026-0075 | Researcher finds critical Microsoft IIS flaw NemesIIS with heavy help from OpenAI models; it was mass-exploited days after disclosure | 2\.9 Information Security | ai provider | A frontier model helped find a critical, widely deployed flaw that attackers then exploited at scale, the dual-use side of AI vulnerability research this section describes. |
 | ACMT-2026-0075 | Researcher finds critical Microsoft IIS flaw NemesIIS with heavy help from OpenAI models; it was mass-exploited days after disclosure | ID.RA | defender | AI-assisted research is surfacing critical flaws in long-deployed software, which increases the volume of vulnerability disclosures that organisations must receive, assess and prioritise. |

@@ -1,0 +1,117 @@
+{
+  "id": "ACMT-2026-0078",
+  "title": "Allstate says it now believes suspicious activity from 18 November was AI-driven cyberattacks",
+  "summary": "Allstate said in an SEC filing on 15 December 2026 that, beginning 18 November, it identified periods of suspicious activity in its technology environment which it now believes were artificial intelligence-driven cyberattacks. It took applications offline and suspended access to some systems, which temporarily disrupted customer service, agent support and new business sales, and used backup plans for claims and roadside assistance. It engaged outside forensic experts, notified law enforcement and is answering regulators' inquiries. The investigation is ongoing and the full scope is not yet known; Allstate does not expect a material financial impact. The filing does not say what the AI did, how Allstate reached that view, or whether data was taken.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-12-15",
+    "activity_start": "2026-11-18",
+    "activity_end": null
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": null,
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "none_or_unclear"
+    ],
+    "autonomy": "unknown"
+  },
+  "techniques": {
+    "tactics": [
+      "initial-access"
+    ],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "insurance"
+    ],
+    "regions": [
+      "United States"
+    ],
+    "scale": "single_organization"
+  },
+  "impact": {
+    "outcome": "unknown",
+    "severity": "medium"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "unknown"
+  ],
+  "assessment": {
+    "uplift": "unknown",
+    "uplift_rationale": "Allstate names no tool or model and does not say what the AI did, so whether it changed what the attackers could do cannot be judged.",
+    "novelty": "unknown"
+  },
+  "governance_hooks": [
+    "incident_reporting"
+  ],
+  "governance_notes": "Allstate's attribution is in a filing to the US Securities and Exchange Commission rather than a customer notice (compare ACMT-2026-0035, 0057), but like those it gives no basis for calling the attacks AI-driven. It filed under the 'other events' item because it does not expect a material impact, and the filing is about business disruption, not method. Without a shared standard for what a company must establish before labelling an attack AI-driven, such statements cannot be compared or counted.",
+  "frameworks": [
+    {
+      "framework": "nist_csf_2",
+      "ref": "RS.CO",
+      "party": "defender",
+      "rationale": "Allstate notified law enforcement, is answering regulators' inquiries and says it will notify regulators, affected parties and individuals as appropriate."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "RS.MI",
+      "party": "defender",
+      "rationale": "Allstate contained the activity by taking applications offline and suspending access to some systems, which temporarily disrupted customer service, agent support and sales."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "RC.RP",
+      "party": "defender",
+      "rationale": "Allstate used backup plans to keep claims and roadside assistance running and says it took steps so customers would not lose coverage or pay late fees."
+    }
+  ],
+  "defensive_takeaways": [
+    "Plan how claims, service and sales keep running when containment means taking customer-facing applications offline.",
+    "Decide in advance how customers are protected from lapses or late fees caused by your own containment steps.",
+    "When attributing an attack to AI in a public statement or filing, say what the evidence is."
+  ],
+  "tags": [
+    "allstate",
+    "victim-attribution",
+    "sec-8-k",
+    "insurance"
+  ],
+  "sources": [
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm",
+      "title": "The Allstate Corporation Form 8-K (Item 8.01 Other Events)",
+      "publisher": "The Allstate Corporation (SEC EDGAR)",
+      "published": "2026-12-15",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "single_source_claim",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-16T19:16:34+00:00",
+    "approved_at": "2026-12-16T19:40:25+00:00",
+    "notes": "Approved 2026-12-16 (maintainer: 'Yes, approve') after a source check against Allstate's own 8-K (Item 8.01), read in the browser. AI involvement rests on Allstate's word alone, with no tool, method or evidence given (single_source_claim). Rated B2 under the README's stated-versus-suspected rule: 'now believes' is the company's stated current view after an investigation with outside forensic experts, unlike the College Board's 'preliminary assessment' (ACMT-2026-0035, B3). Outcome is unknown: the filing says suspicious activity occurred and containment disrupted service, not whether attackers took data or reached their objective. Lead came from a news sweep; no secondary source is cited.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-16T19:41:13+00:00"
+  }
+}

@@ -1,15 +1,18 @@
 # AI Cyber Misuse Tracker
 
-81 reviewed entries · updated 2026-12-14 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+84 reviewed entries · updated 2026-12-16 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
+| ACMT-2026-0078 | 2026-12-15 | [Allstate says it now believes suspicious activity from 18 November was AI-driven cyberattacks](https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | medium | B2 single source claim |
 | ACMT-2026-0074 | 2026-12-11 | [Maryland declares a State of Emergency over AI-driven cyber incidents, including one that took its unemployment insurance system offline](https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | high | A2 government report |
 | ACMT-2026-0073 | 2026-12-11 | [AI agent framework used to exploit Microsoft IIS flaw NemesIIS within hours of a public exploit; attackers' data lists about 80 US government bodies](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic partial | high | B2 multi source corroborated |
 | ACMT-2026-0071 | 2026-12-11 | [Australian Government ties an attack wave to criminal use of AI, naming ARTEX, and plans AI standards legislation; no named incident tied to AI](https://www.pm.gov.au/media/press-conference-sydney-41) | policy response | exploitation and intrusion | not applicable | none or unclear | not applicable | unknown | A1 government report |
+| ACMT-2026-0077 | 2026-12-10 | [Group-IB: AI agents reached 54 financial organisations since August; one spent 54 hours inside a financial firm](https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/) | ai enabled offense | exploitation and intrusion | cybercriminal | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0072 | 2026-12-10 | [Researcher says someone abused the AI assistant in Nigeria's border management system to extract e-visa data; Nigeria has not confirmed](https://eaton-works.com/2026/12/10/god-mode-at-the-border/) | attack on ai system | ai system attack, exploitation and intrusion | unknown | none or unclear | unknown | medium | B3 single source claim |
+| ACMT-2026-0076 | 2026-12-08 | [Microsoft: ClickFix malware runs the OpenCode coding agent on victims' PCs with attacker prompts to steal browser data](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/) | ai enabled offense | malware development, social engineering | unknown | payload runtime | agentic partial | medium | B2 vendor report |
 | ACMT-2026-0075 | 2026-12-08 | [Researcher finds critical Microsoft IIS flaw NemesIIS with heavy help from OpenAI models; it was mass-exploited days after disclosure](https://www.slcyber.io/research/nemesiis-writeup) | capability evaluation | vulnerability discovery | red team researcher | uplift | human in the loop | high | B2 vendor report |
 | ACMT-2026-0065 | 2026-12-08 | [Anthropic bans using Claude to develop new attacks on widely used cryptography and widens cryptanalysis safeguards](https://claude.com/changelog/cyber-safeguards-cryptanalysis) | policy response | cryptanalysis | not applicable | none or unclear | not applicable | unknown | B1 vendor report |
 | ACMT-2026-0063 | 2026-12-08 | [Microsoft asks Congress for frontier AI safety law in 2027, including limits on AI designed to break encryption](https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/) | policy response | cryptanalysis, vulnerability discovery | not applicable | none or unclear | not applicable | unknown | B1 vendor report |
@@ -90,6 +93,20 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 
 ## Entry details
 
+### ACMT-2026-0078: Allstate says it now believes suspicious activity from 18 November was AI-driven cyberattacks
+
+Allstate said in an SEC filing on 15 December 2026 that, beginning 18 November, it identified periods of suspicious activity in its technology environment which it now believes were artificial intelligence-driven cyberattacks. It took applications offline and suspended access to some systems, which temporarily disrupted customer service, agent support and new business sales, and used backup plans for claims and roadside assistance. It engaged outside forensic experts, notified law enforcement and is answering regulators' inquiries. The investigation is ongoing and the full scope is not yet known; Allstate does not expect a material financial impact. The filing does not say what the AI did, how Allstate reached that view, or whether data was taken.
+
+Defensive takeaways: Plan how claims, service and sales keep running when containment means taking customer-facing applications offline.; Decide in advance how customers are protected from lapses or late fees caused by your own containment steps.; When attributing an attack to AI in a public statement or filing, say what the evidence is.
+
+Governance: Allstate's attribution is in a filing to the US Securities and Exchange Commission rather than a customer notice \(compare ACMT-2026-0035, 0057\), but like those it gives no basis for calling the attacks AI-driven. It filed under the 'other events' item because it does not expect a material impact, and the filing is about business disruption, not method. Without a shared standard for what a company must establish before labelling an attack AI-driven, such statements cannot be compared or counted.
+
+Frameworks: RS.CO (defender); RS.MI (defender); RC.RP (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0001
+
+Sources: [The Allstate Corporation \(SEC EDGAR\)](https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm)
+
 ### ACMT-2026-0074: Maryland declares a State of Emergency over AI-driven cyber incidents, including one that took its unemployment insurance system offline
 
 Maryland Governor Wes Moore declared a State of Emergency on 11 December 2026 over 'a wave of recent artificial intelligence \(AI\)-driven cybersecurity incidents', including one affecting BEACON, the state's unemployment insurance system, which the Labor and IT departments took offline to protect user data. New claims and weekly certifications were paused. The governor said states across the country face coordinated AI-driven incidents, and the release says attackers use AI tools to find and exploit weaknesses faster than defenders can respond, and that vendor backlogs limit outside help. The National Guard's cyber units joined the response. The state gives no date, actor, method, account of how AI was used, or word on whether data was taken.
@@ -130,6 +147,20 @@ Frameworks: 2\.9 Information Security (ai provider); PR.AA (defender); PR.PS (de
 
 Sources: [Prime Minister of Australia](https://www.pm.gov.au/media/press-conference-sydney-41)
 
+### ACMT-2026-0077: Group-IB: AI agents reached 54 financial organisations since August; one spent 54 hours inside a financial firm
+
+Group-IB said on 10 December 2026 that in one investigation an AI agent spent 54 hours inside an unnamed financial company, writing more than 2,000 attack templates and about 400 scripts and reaching 15.6 million records; Group-IB recovered the agent's logs from the attacker's server. From August to early December it found AI-driven intrusions reaching 54 financial organisations, against one in the first half of 2026. Three financially motivated groups using AI agents reached 10 banks and 16 payment companies since September; six banks and nine payment companies are confirmed compromised. Group-IB says AI removed effort rather than inventing techniques. All figures are its own counts.
+
+Defensive takeaways: Let the analyst on duty cut off a server, block an account and stop payouts without waiting for approval.; Assume payment API keys can be stolen: bind them to your own servers and set loss limits that stop payouts automatically.; Keep a continuous inventory of internet-facing systems and shut down forgotten test servers and unused interfaces.
+
+Governance: Group-IB's counts come mostly from attacker infrastructure and records it recovered, and its 54 'reached' organisations include partial access, access seen only in attackers' files, and access through partners, not only confirmed compromise. Its main recommendation, that cyber and fraud teams monitor together and the person on duty may stop payouts without waiting for approval, treats agent speed as a reason to change who may act, not only what is detected. The frameworks it counts include ARTEX, the subject of government warnings \(ACMT-2026-0001, 0051\).
+
+Frameworks: ID.AM (defender); PR.AA (defender); DE.CM (defender); RS.MI (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0001, TA0006, TA0009
+
+Sources: [Group-IB](https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/)
+
 ### ACMT-2026-0072: Researcher says someone abused the AI assistant in Nigeria's border management system to extract e-visa data; Nigeria has not confirmed
 
 Security researcher Eaton Zveare, disclosing at Black Hat Europe on 10 December 2026 flaws he found and reported in passport, visa and border systems of six countries, said Nigeria's Border Management Information System includes an AI assistant for immigration officers, and that its chat history showed someone trying to abuse it to extract sensitive information, in some cases successfully obtaining e-visa data. He says the system's multi-factor authentication, IP and country restrictions and geofencing did not stop this. He gives no date, actor, method or record count, and the Nigeria Immigration Service has published no statement on it. His own research did not use AI.
@@ -145,6 +176,22 @@ ATT&CK tactics: TA0009, TA0010
 ATLAS techniques (MITRE ATLAS 2026.11): AML.T0085 Data from AI Services, AML.T0136 Exfiltration via AI User Interface
 
 Sources: [Eaton Works \(Eaton Zveare\)](https://eaton-works.com/2026/12/10/god-mode-at-the-border/)
+
+### ACMT-2026-0076: Microsoft: ClickFix malware runs the OpenCode coding agent on victims' PCs with attacker prompts to steal browser data
+
+Microsoft Threat Intelligence reported on 8 December 2026 a ClickFix campaign against cryptocurrency users. A fake CAPTCHA tricks users into running a command that installs a data-stealing browser extension and a task runner. The runner downloads OpenCode, a legitimate AI coding agent, and periodically gives it remotely fetched attacker prompts, so the agent collects host details and browser data on the device and uploads them. The prompt presents this as an authorized emergency backup, which Microsoft says was likely meant to lower model refusal rates. The agent was set to use free-tier models, with fallbacks. A retained prompt seeking wallet files and seed phrases was found but not seen in use. Microsoft gives no victim count or start date.
+
+Defensive takeaways: Teach users that a page asking them to paste a command into Run or a terminal is an attack, whatever it claims to verify.; Inventory AI coding agents on endpoints and alert when one is installed or launched by a scheduled task or a non-developer process.; After an infection, remove the agent runner and scheduled task as well as the extension, and revoke browser sessions.
+
+Governance: The malware does not carry its own model: it installs a legitimate open-source coding agent and points it at free-tier models, so the requests reach model providers as ordinary agent use from the victim's own machine. The prompt is written to look authorized to get past refusals. Microsoft does not say whether the agent's developers or the model providers were told or acted. Earlier entries record malware calling models at runtime directly \(ACMT-2026-0020, 0053\); here the model is reached through an installed agent, which defenders may already allow on developer machines.
+
+Frameworks: 2\.9 Information Security (ai provider); PR.AT (defender); DE.CM (defender); RS.MI (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0001, TA0002, TA0003, TA0009, TA0010
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1204.004 User Execution: Malicious Copy and Paste, T1176.001 Software Extensions: Browser Extensions
+
+Sources: [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)
 
 ### ACMT-2026-0075: Researcher finds critical Microsoft IIS flaw NemesIIS with heavy help from OpenAI models; it was mass-exploited days after disclosure
 

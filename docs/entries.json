@@ -1,5 +1,122 @@
 [
   {
+    "id": "ACMT-2026-0078",
+    "title": "Allstate says it now believes suspicious activity from 18 November was AI-driven cyberattacks",
+    "summary": "Allstate said in an SEC filing on 15 December 2026 that, beginning 18 November, it identified periods of suspicious activity in its technology environment which it now believes were artificial intelligence-driven cyberattacks. It took applications offline and suspended access to some systems, which temporarily disrupted customer service, agent support and new business sales, and used backup plans for claims and roadside assistance. It engaged outside forensic experts, notified law enforcement and is answering regulators' inquiries. The investigation is ongoing and the full scope is not yet known; Allstate does not expect a material financial impact. The filing does not say what the AI did, how Allstate reached that view, or whether data was taken.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "exploitation_and_intrusion"
+    ],
+    "dates": {
+      "reported": "2026-12-15",
+      "activity_start": "2026-11-18",
+      "activity_end": null
+    },
+    "actor": {
+      "type": "unknown",
+      "name_as_reported": null,
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "unknown",
+      "roles": [
+        "none_or_unclear"
+      ],
+      "autonomy": "unknown"
+    },
+    "techniques": {
+      "tactics": [
+        "initial-access"
+      ],
+      "attack": [],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "insurance"
+      ],
+      "regions": [
+        "United States"
+      ],
+      "scale": "single_organization"
+    },
+    "impact": {
+      "outcome": "unknown",
+      "severity": "medium"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "unknown"
+    ],
+    "assessment": {
+      "uplift": "unknown",
+      "uplift_rationale": "Allstate names no tool or model and does not say what the AI did, so whether it changed what the attackers could do cannot be judged.",
+      "novelty": "unknown"
+    },
+    "governance_hooks": [
+      "incident_reporting"
+    ],
+    "governance_notes": "Allstate's attribution is in a filing to the US Securities and Exchange Commission rather than a customer notice (compare ACMT-2026-0035, 0057), but like those it gives no basis for calling the attacks AI-driven. It filed under the 'other events' item because it does not expect a material impact, and the filing is about business disruption, not method. Without a shared standard for what a company must establish before labelling an attack AI-driven, such statements cannot be compared or counted.",
+    "frameworks": [
+      {
+        "framework": "nist_csf_2",
+        "ref": "RS.CO",
+        "party": "defender",
+        "rationale": "Allstate notified law enforcement, is answering regulators' inquiries and says it will notify regulators, affected parties and individuals as appropriate."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "RS.MI",
+        "party": "defender",
+        "rationale": "Allstate contained the activity by taking applications offline and suspending access to some systems, which temporarily disrupted customer service, agent support and sales."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "RC.RP",
+        "party": "defender",
+        "rationale": "Allstate used backup plans to keep claims and roadside assistance running and says it took steps so customers would not lose coverage or pay late fees."
+      }
+    ],
+    "defensive_takeaways": [
+      "Plan how claims, service and sales keep running when containment means taking customer-facing applications offline.",
+      "Decide in advance how customers are protected from lapses or late fees caused by your own containment steps.",
+      "When attributing an attack to AI in a public statement or filing, say what the evidence is."
+    ],
+    "tags": [
+      "allstate",
+      "victim-attribution",
+      "sec-8-k",
+      "insurance"
+    ],
+    "sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm",
+        "title": "The Allstate Corporation Form 8-K (Item 8.01 Other Events)",
+        "publisher": "The Allstate Corporation (SEC EDGAR)",
+        "published": "2026-12-15",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "single_source_claim",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-16T19:16:34+00:00",
+      "approved_at": "2026-12-16T19:40:25+00:00",
+      "notes": "Approved 2026-12-16 (maintainer: 'Yes, approve') after a source check against Allstate's own 8-K (Item 8.01), read in the browser. AI involvement rests on Allstate's word alone, with no tool, method or evidence given (single_source_claim). Rated B2 under the README's stated-versus-suspected rule: 'now believes' is the company's stated current view after an investigation with outside forensic experts, unlike the College Board's 'preliminary assessment' (ACMT-2026-0035, B3). Outcome is unknown: the filing says suspicious activity occurred and containment disrupted service, not whether attackers took data or reached their objective. Lead came from a news sweep; no secondary source is cited.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-16T19:41:13+00:00"
+    }
+  },
+  {
     "id": "ACMT-2026-0074",
     "title": "Maryland declares a State of Emergency over AI-driven cyber incidents, including one that took its unemployment insurance system offline",
     "summary": "Maryland Governor Wes Moore declared a State of Emergency on 11 December 2026 over 'a wave of recent artificial intelligence (AI)-driven cybersecurity incidents', including one affecting BEACON, the state's unemployment insurance system, which the Labor and IT departments took offline to protect user data. New claims and weekly certifications were paused. The governor said states across the country face coordinated AI-driven incidents, and the release says attackers use AI tools to find and exploit weaknesses faster than defenders can respond, and that vendor backlogs limit outside help. The National Guard's cyber units joined the response. The state gives no date, actor, method, account of how AI was used, or word on whether data was taken.",
@@ -414,6 +531,132 @@
     }
   },
   {
+    "id": "ACMT-2026-0077",
+    "title": "Group-IB: AI agents reached 54 financial organisations since August; one spent 54 hours inside a financial firm",
+    "summary": "Group-IB said on 10 December 2026 that in one investigation an AI agent spent 54 hours inside an unnamed financial company, writing more than 2,000 attack templates and about 400 scripts and reaching 15.6 million records; Group-IB recovered the agent's logs from the attacker's server. From August to early December it found AI-driven intrusions reaching 54 financial organisations, against one in the first half of 2026. Three financially motivated groups using AI agents reached 10 banks and 16 payment companies since September; six banks and nine payment companies are confirmed compromised. Group-IB says AI removed effort rather than inventing techniques. All figures are its own counts.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "exploitation_and_intrusion"
+    ],
+    "dates": {
+      "reported": "2026-12-10",
+      "activity_start": "2026-08",
+      "activity_end": null
+    },
+    "actor": {
+      "type": "cybercriminal",
+      "name_as_reported": null,
+      "attributed_country": null,
+      "attribution_basis": "source"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "unknown",
+      "roles": [
+        "automation",
+        "scale"
+      ],
+      "autonomy": "agentic_partial"
+    },
+    "techniques": {
+      "tactics": [
+        "initial-access",
+        "credential-access",
+        "collection"
+      ],
+      "attack": [],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "banking",
+        "payments"
+      ],
+      "regions": [],
+      "scale": "multiple_organizations"
+    },
+    "impact": {
+      "outcome": "successful",
+      "severity": "high"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "unknown"
+    ],
+    "assessment": {
+      "uplift": "moderate",
+      "uplift_rationale": "Group-IB says the agents check every known weakness in full, and that one operator attacked ten companies in two weeks for $700 to $1,500 in computing costs; it gives no figures for the same work without AI.",
+      "novelty": "known_ttp_at_scale"
+    },
+    "governance_hooks": [
+      "critical_infrastructure"
+    ],
+    "governance_notes": "Group-IB's counts come mostly from attacker infrastructure and records it recovered, and its 54 'reached' organisations include partial access, access seen only in attackers' files, and access through partners, not only confirmed compromise. Its main recommendation, that cyber and fraud teams monitor together and the person on duty may stop payouts without waiting for approval, treats agent speed as a reason to change who may act, not only what is detected. The frameworks it counts include ARTEX, the subject of government warnings (ACMT-2026-0001, 0051).",
+    "frameworks": [
+      {
+        "framework": "nist_csf_2",
+        "ref": "ID.AM",
+        "party": "defender",
+        "rationale": "Group-IB says agents check every forgotten server and unpatched device in full, and advises a continuous inventory of internet-exposed systems and shutting down unused ones."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.AA",
+        "party": "defender",
+        "rationale": "Group-IB counts stolen API keys and secrets among its cases and advises binding payment keys to the bank's own servers, with loss limits that stop payouts automatically."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "DE.CM",
+        "party": "defender",
+        "rationale": "Group-IB advises monitoring cyber and fraud signals together, because an agent can move from intrusion to payouts in one run before separate teams compare notes."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "RS.MI",
+        "party": "defender",
+        "rationale": "Group-IB advises giving the person on duty authority to cut off a server, block an account and stop payouts without waiting for approval."
+      }
+    ],
+    "defensive_takeaways": [
+      "Let the analyst on duty cut off a server, block an account and stop payouts without waiting for approval.",
+      "Assume payment API keys can be stolen: bind them to your own servers and set loss limits that stop payouts automatically.",
+      "Keep a continuous inventory of internet-facing systems and shut down forgotten test servers and unused interfaces."
+    ],
+    "tags": [
+      "group-ib",
+      "financial-sector",
+      "payments",
+      "ai-agents",
+      "agentic-offensive-frameworks"
+    ],
+    "sources": [
+      {
+        "url": "https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/",
+        "title": "Group-IB recovers logs of an AI agent that spent 54 hours inside a financial company, reaching 15.6 million records",
+        "publisher": "Group-IB",
+        "published": "2026-12-10",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "vendor_report",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-16T19:17:00+00:00",
+      "approved_at": "2026-12-16T19:40:25+00:00",
+      "notes": "Approved 2026-12-16 (maintainer: 'Yes, approve') after a source check against Group-IB's press release, read in the browser. The full report, Heist on Autopilot, is behind a sign-up page and was not used; all figures are Group-IB's own counts as given in the press release. Its 54 'reached' organisations include partial access, access recorded only in attackers' files and access through partners; six banks and nine payment companies are stated as confirmed compromises. activity_start is August 2026, the start of Group-IB's counting window. Lead came from a news sweep; no secondary source is cited.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-16T19:41:13+00:00"
+    }
+  },
+  {
     "id": "ACMT-2026-0072",
     "title": "Researcher says someone abused the AI assistant in Nigeria's border management system to extract e-visa data; Nigeria has not confirmed",
     "summary": "Security researcher Eaton Zveare, disclosing at Black Hat Europe on 10 December 2026 flaws he found and reported in passport, visa and border systems of six countries, said Nigeria's Border Management Information System includes an AI assistant for immigration officers, and that its chat history showed someone trying to abuse it to extract sensitive information, in some cases successfully obtaining e-visa data. He says the system's multi-factor authentication, IP and country restrictions and geofencing did not stop this. He gives no date, actor, method or record count, and the Nigeria Immigration Service has published no statement on it. His own research did not use AI.",
@@ -549,6 +792,140 @@
       "notes": "Drafted from the researcher's own disclosure post (Eaton Works, 10 December 2026, published with his Black Hat Europe briefing), read in full in a browser on 2026-12-12, including every mention of AI; the lead was a ZeroHedge story (not cited). The entry covers only the reported abuse of Nigeria's BMIS AI assistant; the researcher's own findings in six countries did not involve AI. Nigeria Immigration Service website checked 2026-12-12: no statement on the findings; press reports of an NIS acknowledgment of a cyberattack 'last year' were not seen first-hand and are not relied on. The add command queued the source but classification did not run; it was run separately. Corrections to the local model's draft: scope changed from ai_enabled_offense to attack_on_ai_system, following ACMT-2026-0055; uplift moderate (based on the researcher's opinion about AI and hacking, not on this event) changed to unknown; roles and autonomy set to none_or_unclear / unknown; placeholder 'unknown' values removed from ai.providers and ai.models (caught by the placeholder lint); provider_response changed from public_disclosure to unknown; regions cut to Nigeria; severity lowered from high to medium because no date, actor, method or volume is given and the researcher's inference of wider access is unconfirmed; outcome set to partially_successful ('in some cases' successful); ATLAS AML.T0085 and AML.T0136 added; evidence set to single_source_claim B3. Names of people whose records were exposed and all technique detail were left out. The maintainer approved the entry on the assistant's summary and has not said they read it. Revised 2026-12-14 after an outside review the maintainer pasted (the reviewer is also an Anthropic model): ATLAS IDs checked against MITRE's definitions on atlas.mitre.org. AML.T0085 Data from AI Services: using access to an organisation's AI service to collect sensitive information available to it, which is what the researcher describes (someone using the assistant to obtain e-visa data). AML.T0136 Exfiltration via AI User Interface: information leaving through the AI system's own responses, which the researcher's evidence implies, since the abuse was seen in the assistant's chats. Both are parent techniques; no sub-technique (such as RAG databases or agent tools) is used because the source gives no method. Both kept. Maintainer's read, recorded 2026-12-14, in their words about ACMT-2026-0014, 0071, 0072 and 0073 together: \"I've read and approved of them.\" They did not say which parts or sources they checked, and the earlier notes saying the maintainer had not said they read the entry are superseded.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-13T01:56:16+00:00"
+    }
+  },
+  {
+    "id": "ACMT-2026-0076",
+    "title": "Microsoft: ClickFix malware runs the OpenCode coding agent on victims' PCs with attacker prompts to steal browser data",
+    "summary": "Microsoft Threat Intelligence reported on 8 December 2026 a ClickFix campaign against cryptocurrency users. A fake CAPTCHA tricks users into running a command that installs a data-stealing browser extension and a task runner. The runner downloads OpenCode, a legitimate AI coding agent, and periodically gives it remotely fetched attacker prompts, so the agent collects host details and browser data on the device and uploads them. The prompt presents this as an authorized emergency backup, which Microsoft says was likely meant to lower model refusal rates. The agent was set to use free-tier models, with fallbacks. A retained prompt seeking wallet files and seed phrases was found but not seen in use. Microsoft gives no victim count or start date.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "malware_development",
+      "social_engineering"
+    ],
+    "dates": {
+      "reported": "2026-12-08",
+      "activity_start": null,
+      "activity_end": null
+    },
+    "actor": {
+      "type": "unknown",
+      "name_as_reported": null,
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [],
+      "models": [
+        "opencode/big-pickle",
+        "nemotron-3.5-lightning-free",
+        "ling-3.0-flash-fin-free"
+      ],
+      "access_mode": "coding_agent",
+      "roles": [
+        "payload_runtime"
+      ],
+      "autonomy": "agentic_partial"
+    },
+    "techniques": {
+      "tactics": [
+        "initial-access",
+        "execution",
+        "persistence",
+        "collection",
+        "exfiltration"
+      ],
+      "attack": [
+        "T1204.004",
+        "T1176.001"
+      ],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "individuals"
+      ],
+      "regions": [],
+      "scale": "individuals"
+    },
+    "impact": {
+      "outcome": "attempted",
+      "severity": "medium"
+    },
+    "safeguards": {
+      "bypass_category": "pretext",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "unknown"
+    ],
+    "assessment": {
+      "uplift": "marginal",
+      "uplift_rationale": "Microsoft says the agent lets the attacker set different tasks per device without changing the malware and collect data in a free-form way; the extension already stole cookies, and Microsoft gives no comparison with the malware alone.",
+      "novelty": "unknown"
+    },
+    "governance_hooks": [
+      "platform_policy"
+    ],
+    "governance_notes": "The malware does not carry its own model: it installs a legitimate open-source coding agent and points it at free-tier models, so the requests reach model providers as ordinary agent use from the victim's own machine. The prompt is written to look authorized to get past refusals. Microsoft does not say whether the agent's developers or the model providers were told or acted. Earlier entries record malware calling models at runtime directly (ACMT-2026-0020, 0053); here the model is reached through an installed agent, which defenders may already allow on developer machines.",
+    "frameworks": [
+      {
+        "framework": "nist_ai_600_1",
+        "ref": "2.9 Information Security",
+        "party": "ai_provider",
+        "rationale": "Malware installs a legitimate coding agent and feeds it attacker prompts framed as an authorized backup, which Microsoft says was likely meant to lower model refusal rates."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.AT",
+        "party": "defender",
+        "rationale": "The campaign depends on users pasting a command from a fake CAPTCHA into the Run dialog; Microsoft's guidance includes warning users about such paste-and-run prompts."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "DE.CM",
+        "party": "defender",
+        "rationale": "A legitimate coding agent started by a scheduled task ran attacker prompts and uploaded browser data, so AI agents on endpoints are a possible malware runtime to watch."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "RS.MI",
+        "party": "defender",
+        "rationale": "Microsoft says removing the extension alone does not remove persistence: the agent runner and scheduled task must also go, and browser sessions be checked for exposure."
+      }
+    ],
+    "defensive_takeaways": [
+      "Teach users that a page asking them to paste a command into Run or a terminal is an attack, whatever it claims to verify.",
+      "Inventory AI coding agents on endpoints and alert when one is installed or launched by a scheduled task or a non-developer process.",
+      "After an infection, remove the agent runner and scheduled task as well as the extension, and revoke browser sessions."
+    ],
+    "tags": [
+      "clickfix",
+      "opencode",
+      "coding-agent-abuse",
+      "infostealer",
+      "cryptocurrency"
+    ],
+    "sources": [
+      {
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+        "title": "ClickFix campaign targets crypto users with AI coding agent",
+        "publisher": "Microsoft",
+        "published": "2026-12-08",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "vendor_report",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-16T19:16:47+00:00",
+      "approved_at": "2026-12-16T19:40:25+00:00",
+      "notes": "Approved 2026-12-16 (maintainer: 'Yes, approve') after a source check against Microsoft's own post, read in the browser; commands, file paths, prompt text and indicators are not recorded. ai.providers is empty: Microsoft names the OpenCode agent and three free-tier model IDs but no model provider, and naming providers from the IDs would be inference (as in ACMT-2026-0064). Safeguards outcome is unknown: Microsoft says the framing was likely added to lower model refusal rates, not whether models refused. Outcome is 'attempted': no victim count or confirmed theft is reported. Lead came from a news sweep; no secondary source is cited.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-16T19:41:13+00:00"
     }
   },
   {

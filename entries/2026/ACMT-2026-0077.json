@@ -1,0 +1,126 @@
+{
+  "id": "ACMT-2026-0077",
+  "title": "Group-IB: AI agents reached 54 financial organisations since August; one spent 54 hours inside a financial firm",
+  "summary": "Group-IB said on 10 December 2026 that in one investigation an AI agent spent 54 hours inside an unnamed financial company, writing more than 2,000 attack templates and about 400 scripts and reaching 15.6 million records; Group-IB recovered the agent's logs from the attacker's server. From August to early December it found AI-driven intrusions reaching 54 financial organisations, against one in the first half of 2026. Three financially motivated groups using AI agents reached 10 banks and 16 payment companies since September; six banks and nine payment companies are confirmed compromised. Group-IB says AI removed effort rather than inventing techniques. All figures are its own counts.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-12-10",
+    "activity_start": "2026-08",
+    "activity_end": null
+  },
+  "actor": {
+    "type": "cybercriminal",
+    "name_as_reported": null,
+    "attributed_country": null,
+    "attribution_basis": "source"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "automation",
+      "scale"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [
+      "initial-access",
+      "credential-access",
+      "collection"
+    ],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "banking",
+      "payments"
+    ],
+    "regions": [],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "unknown"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "uplift_rationale": "Group-IB says the agents check every known weakness in full, and that one operator attacked ten companies in two weeks for $700 to $1,500 in computing costs; it gives no figures for the same work without AI.",
+    "novelty": "known_ttp_at_scale"
+  },
+  "governance_hooks": [
+    "critical_infrastructure"
+  ],
+  "governance_notes": "Group-IB's counts come mostly from attacker infrastructure and records it recovered, and its 54 'reached' organisations include partial access, access seen only in attackers' files, and access through partners, not only confirmed compromise. Its main recommendation, that cyber and fraud teams monitor together and the person on duty may stop payouts without waiting for approval, treats agent speed as a reason to change who may act, not only what is detected. The frameworks it counts include ARTEX, the subject of government warnings (ACMT-2026-0001, 0051).",
+  "frameworks": [
+    {
+      "framework": "nist_csf_2",
+      "ref": "ID.AM",
+      "party": "defender",
+      "rationale": "Group-IB says agents check every forgotten server and unpatched device in full, and advises a continuous inventory of internet-exposed systems and shutting down unused ones."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.AA",
+      "party": "defender",
+      "rationale": "Group-IB counts stolen API keys and secrets among its cases and advises binding payment keys to the bank's own servers, with loss limits that stop payouts automatically."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "DE.CM",
+      "party": "defender",
+      "rationale": "Group-IB advises monitoring cyber and fraud signals together, because an agent can move from intrusion to payouts in one run before separate teams compare notes."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "RS.MI",
+      "party": "defender",
+      "rationale": "Group-IB advises giving the person on duty authority to cut off a server, block an account and stop payouts without waiting for approval."
+    }
+  ],
+  "defensive_takeaways": [
+    "Let the analyst on duty cut off a server, block an account and stop payouts without waiting for approval.",
+    "Assume payment API keys can be stolen: bind them to your own servers and set loss limits that stop payouts automatically.",
+    "Keep a continuous inventory of internet-facing systems and shut down forgotten test servers and unused interfaces."
+  ],
+  "tags": [
+    "group-ib",
+    "financial-sector",
+    "payments",
+    "ai-agents",
+    "agentic-offensive-frameworks"
+  ],
+  "sources": [
+    {
+      "url": "https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/",
+      "title": "Group-IB recovers logs of an AI agent that spent 54 hours inside a financial company, reaching 15.6 million records",
+      "publisher": "Group-IB",
+      "published": "2026-12-10",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-16T19:17:00+00:00",
+    "approved_at": "2026-12-16T19:40:25+00:00",
+    "notes": "Approved 2026-12-16 (maintainer: 'Yes, approve') after a source check against Group-IB's press release, read in the browser. The full report, Heist on Autopilot, is behind a sign-up page and was not used; all figures are Group-IB's own counts as given in the press release. Its 54 'reached' organisations include partial access, access recorded only in attackers' files and access through partners; six banks and nine payment companies are stated as confirmed compromises. activity_start is August 2026, the start of Group-IB's counting window. Lead came from a news sweep; no secondary source is cited.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-16T19:41:13+00:00"
+  }
+}
