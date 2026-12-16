@@ -58,7 +58,7 @@ verified that evidence, the summary says so and `review.notes` explains the choi
 being breached, the outcome is `attempted` or `disrupted_before_impact`.
 
 ### Ratings
-`evidence.admiralty` follows four conventions that can look odd without context:
+`evidence.admiralty` follows five conventions that can look odd without context:
 
 - **Self-published statements get credibility 1.** When the event is an organization's own statement or policy,
   the rating covers the fact that the statement was made, and its own page confirms that directly. So a statement
@@ -79,6 +79,11 @@ being breached, the outcome is `attempted` or `disrupted_before_impact`.
   it, or calls it a preliminary assessment, rates `B3` (ACMT-2026-0035). As with governments, the rating covers the
   attack, which the victim confirms first-hand, and `review.notes` says when the AI claim rests on its word alone.
   Reports by outside researchers about other organizations' incidents are rated on their own evidence.
+- **National CSIRTs that are not government agencies rate as `vendor_report` `B2`.** A national coordination centre
+  set up as an independent body, such as JPCERT/CC, is not "a government agency or court", so `government_report`
+  does not fit; reporting incidents it handled itself, it rates `B2` like other organizations' own investigations
+  (ACMT-2026-0079), and `review.notes` records its status. National CSIRTs that are government agencies, such as
+  CERT-In, are government sources (ACMT-2026-0023).
 
 ### Uplift
 `assessment.uplift` is set above `unknown` only when the source describes what the AI let the actor do: more
