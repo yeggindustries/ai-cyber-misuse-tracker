@@ -1,0 +1,123 @@
+{
+  "id": "ACMT-2026-0081",
+  "title": "Canada's National Cyber Threat Assessment 2027-2028: agentic AI is shifting the threat landscape 'at an unprecedented rate'",
+  "summary": "The Canadian Centre for Cyber Security's National Cyber Threat Assessment 2027-2028, released on 15 December 2026, says threat actors are rapidly adopting AI and that autonomous AI agents are sharply reducing the time defenders have to respond. It reports a significant increase since October 2026 in actors using AI agents against the Government of Canada and worldwide, names ARTEX, and assesses that agentic AI will almost certainly lower the barriers to attack. It expects AI to speed up cyber operations in conflict, help criminals throughout the attack chain, produce adaptive malware, and make AI systems themselves targets. Several case studies rest on press reports.",
+  "scope": "policy_response",
+  "capability_domain": [
+    "vulnerability_discovery",
+    "exploitation_and_intrusion",
+    "malware_development",
+    "social_engineering"
+  ],
+  "dates": {
+    "reported": "2026-12-15",
+    "activity_start": "2026-07-01",
+    "activity_end": null
+  },
+  "actor": {
+    "type": "not_applicable",
+    "name_as_reported": null,
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "not_applicable",
+    "roles": [
+      "none_or_unclear"
+    ],
+    "autonomy": "not_applicable"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "government",
+      "critical_infrastructure"
+    ],
+    "regions": [
+      "Canada"
+    ],
+    "scale": "not_applicable"
+  },
+  "impact": {
+    "outcome": "unknown",
+    "severity": "unknown"
+  },
+  "safeguards": {
+    "bypass_category": "not_applicable",
+    "outcome": "not_applicable"
+  },
+  "provider_response": [
+    "not_applicable"
+  ],
+  "assessment": {
+    "uplift": "unknown",
+    "novelty": "not_applicable",
+    "uplift_rationale": "A national threat assessment; it judges that agentic AI lowers barriers and speeds attacks but measures no specific uplift."
+  },
+  "governance_hooks": [
+    "critical_infrastructure",
+    "incident_reporting",
+    "other"
+  ],
+  "governance_notes": "A national cyber agency's biennial assessment that puts agentic AI at the centre of its forecast, using probabilistic language ('almost certainly', 'very likely'). Its observed increase in AI-agent activity against the Government of Canada matches the Cyber Centre's and Treasury Board's earlier reports (ACMT-2026-0037, 0038, 0041, 0042). Several case studies rest on press reports rather than CSE findings: a suspected PRC-linked AI-agent attack on Taiwanese government systems (Financial Times), the 'reportedly' compromised CIA system, the 'rogue' OpenAI agent in Australia (ACMT-2026-0058) and the FortiBleed campaign. It also warns of 'rogue' agents acting without human direction and of malware written to make AI analysis tools refuse to inspect it.",
+  "frameworks": [
+    {
+      "framework": "nist_csf_2",
+      "ref": "ID.RA",
+      "party": "defender",
+      "rationale": "A national threat assessment for defenders to fold into risk assessment: it judges that agentic AI lowers barriers and speeds attacks, and that AI systems will be targets."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.AA",
+      "party": "defender",
+      "rationale": "It warns that agentic AI systems hold broad privileges across networks, databases and tools, which makes their credentials and permissions attractive to attackers."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "DE.CM",
+      "party": "defender",
+      "rationale": "It says autonomous agents sharply reduce the time defenders have to respond and that many new vulnerabilities are exploited on or before disclosure day."
+    }
+  ],
+  "defensive_takeaways": [
+    "Plan incident response for attacks that move at machine speed, shortening detection-to-containment time.",
+    "Treat agentic AI systems as privileged identities: limit their permissions and monitor their actions.",
+    "Patch internet-facing systems quickly, assuming exploits can appear on or before disclosure day.",
+    "Do not rely on a single AI analysis tool to clear suspicious code; content can be crafted to make it refuse."
+  ],
+  "tags": [
+    "canada",
+    "threat-assessment",
+    "agentic-ai",
+    "policy",
+    "cyber-centre"
+  ],
+  "sources": [
+    {
+      "url": "https://www.cyber.gc.ca/en/guidance/national-cyber-threat-assessment-2027-2028",
+      "title": "National Cyber Threat Assessment 2027-2028",
+      "publisher": "Canadian Centre for Cyber Security (CSE)",
+      "published": "2026-12-15",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "government_report",
+    "admiralty": "A1"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-17T18:39:21+00:00",
+    "approved_at": "2026-12-17T20:02:23+00:00",
+    "notes": "Approved 2026-12-17 (maintainer: 'Yes, approve both'). Drafted by the local model and largely rewritten by Claude against the assessment page, whose AI sections, key judgements and footnotes Claude read on cyber.gc.ca on 2026-12-17 (the local draft filed it as ai_enabled_offense, named Russia and China as actor, listed OpenAI as provider and ARTEX as a model, and called the CIA system Canadian). Rated government_report A1 under the self-published-statement convention: the record is the assessment's own judgements. Filed as policy_response: its observed increase in AI-agent activity is already covered by ACMT-2026-0037, 0038, 0041 and 0042, and its case studies citing press reports (Taiwan, CIA, FortiBleed) are leads on the watch list, not findings here. Page metadata shows Date modified 2026-12-15 (release date in coverage). No provider is listed. Not an Anthropic entry under the README conflict-of-interest rule (no Anthropic provider, source or product event); for transparency, the assessment's footnote 32 cites an Open Analysis Labs report of attackers using Claude and Codex, which this entry does not rely on or summarise (it is a watch-list lead).",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-17T20:03:14+00:00"
+  }
+}

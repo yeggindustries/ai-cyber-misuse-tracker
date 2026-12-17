@@ -1,12 +1,14 @@
 # AI Cyber Misuse Tracker
 
-85 reviewed entries · updated 2026-12-16 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+87 reviewed entries · updated 2026-12-17 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
+| ACMT-2026-0081 | 2026-12-15 | [Canada's National Cyber Threat Assessment 2027-2028: agentic AI is shifting the threat landscape 'at an unprecedented rate'](https://www.cyber.gc.ca/en/guidance/national-cyber-threat-assessment-2027-2028) | policy response | vulnerability discovery, exploitation and intrusion, malware development, social engineering | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0078 | 2026-12-15 | [Allstate says it now believes suspicious activity from 18 November was AI-driven cyberattacks](https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | medium | B2 single source claim |
+| ACMT-2026-0080 | 2026-12-11 | [US presidential memorandum NSPM-19 orders federal agencies to use 'Super Intelligence' tools to harden systems and prepare for SI-enabled threats](https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/) | policy response | vulnerability discovery, exploitation and intrusion | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0074 | 2026-12-11 | [Maryland declares a State of Emergency over AI-driven cyber incidents, including one that took its unemployment insurance system offline](https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | high | A2 government report |
 | ACMT-2026-0073 | 2026-12-11 | [AI agent framework used to exploit Microsoft IIS flaw NemesIIS within hours of a public exploit; attackers' data lists about 80 US government bodies](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic partial | high | B2 multi source corroborated |
 | ACMT-2026-0071 | 2026-12-11 | [Australian Government ties an attack wave to criminal use of AI, naming ARTEX, and plans AI standards legislation; no named incident tied to AI](https://www.pm.gov.au/media/press-conference-sydney-41) | policy response | exploitation and intrusion | not applicable | none or unclear | not applicable | unknown | A1 government report |
@@ -94,6 +96,18 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 
 ## Entry details
 
+### ACMT-2026-0081: Canada's National Cyber Threat Assessment 2027-2028: agentic AI is shifting the threat landscape 'at an unprecedented rate'
+
+The Canadian Centre for Cyber Security's National Cyber Threat Assessment 2027-2028, released on 15 December 2026, says threat actors are rapidly adopting AI and that autonomous AI agents are sharply reducing the time defenders have to respond. It reports a significant increase since October 2026 in actors using AI agents against the Government of Canada and worldwide, names ARTEX, and assesses that agentic AI will almost certainly lower the barriers to attack. It expects AI to speed up cyber operations in conflict, help criminals throughout the attack chain, produce adaptive malware, and make AI systems themselves targets. Several case studies rest on press reports.
+
+Defensive takeaways: Plan incident response for attacks that move at machine speed, shortening detection-to-containment time.; Treat agentic AI systems as privileged identities: limit their permissions and monitor their actions.; Patch internet-facing systems quickly, assuming exploits can appear on or before disclosure day.; Do not rely on a single AI analysis tool to clear suspicious code; content can be crafted to make it refuse.
+
+Governance: A national cyber agency's biennial assessment that puts agentic AI at the centre of its forecast, using probabilistic language \('almost certainly', 'very likely'\). Its observed increase in AI-agent activity against the Government of Canada matches the Cyber Centre's and Treasury Board's earlier reports \(ACMT-2026-0037, 0038, 0041, 0042\). Several case studies rest on press reports rather than CSE findings: a suspected PRC-linked AI-agent attack on Taiwanese government systems \(Financial Times\), the 'reportedly' compromised CIA system, the 'rogue' OpenAI agent in Australia \(ACMT-2026-0058\) and the FortiBleed campaign. It also warns of 'rogue' agents acting without human direction and of malware written to make AI analysis tools refuse to inspect it.
+
+Frameworks: ID.RA (defender); PR.AA (defender); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
+
+Sources: [Canadian Centre for Cyber Security \(CSE\)](https://www.cyber.gc.ca/en/guidance/national-cyber-threat-assessment-2027-2028)
+
 ### ACMT-2026-0078: Allstate says it now believes suspicious activity from 18 November was AI-driven cyberattacks
 
 Allstate said in an SEC filing on 15 December 2026 that, beginning 18 November, it identified periods of suspicious activity in its technology environment which it now believes were artificial intelligence-driven cyberattacks. It took applications offline and suspended access to some systems, which temporarily disrupted customer service, agent support and new business sales, and used backup plans for claims and roadside assistance. It engaged outside forensic experts, notified law enforcement and is answering regulators' inquiries. The investigation is ongoing and the full scope is not yet known; Allstate does not expect a material financial impact. The filing does not say what the AI did, how Allstate reached that view, or whether data was taken.
@@ -107,6 +121,18 @@ Frameworks: RS.CO (defender); RS.MI (defender); RC.RP (defender) · [crosswalk](
 ATT&CK tactics: TA0001
 
 Sources: [The Allstate Corporation \(SEC EDGAR\)](https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm)
+
+### ACMT-2026-0080: US presidential memorandum NSPM-19 orders federal agencies to use 'Super Intelligence' tools to harden systems and prepare for SI-enabled threats
+
+National Security Presidential Memorandum 19, signed on 11 December 2026, directs federal civilian agencies to use 'Super Intelligence' \(SI\) models and tools to inventory internet-facing IT and OT systems within 30 days, assess and remediate them, and replace end-of-life systems within 12 months. It orders a 60-day review that may make some federal funding conditional on minimum cybersecurity practices, promotes secure SI test environments for critical infrastructure, and calls for updated incident response playbooks 'to address SI-enabled threats and the prospect of simultaneous cross-agency incidents'. Agencies are to limit penalties for good-faith reporting and disclosure. The memorandum names no threat actor and describes no specific incident.
+
+Defensive takeaways: Keep a continuously updated inventory of internet-facing IT and OT systems and remove exposure that is not needed.; Rank high-impact systems first for deeper vulnerability analysis, and document compensating controls where patching is not feasible.; Plan replacement, or Zero Trust isolation, for end-of-life systems that cannot be patched.; Update incident response playbooks for several simultaneous incidents across organizations.
+
+Governance: The memorandum says 'Super Intelligence \(SI\)', not AI, as in the ONCD/NSA/CISA joint statement of 2 December \(context for ACMT-2026-0050 and 0056\); it builds on Executive Order 14409's SI cybersecurity clearinghouse. Press coverage framed it as a response to attacks on state unemployment systems \(see ACMT-2026-0074\), but the memorandum does not mention state systems or any incident, and its funding conditions are a review to be applied 'as appropriate', not yet requirements. The fact sheet differs from the memorandum in two places: it gives 120 days for low-impact systems where the memorandum gives 180 days for non-high-impact systems, and it attributes the clearinghouse to EO 14412 rather than EO 14409.
+
+Frameworks: GV.PO (public authority); ID.AM (defender); ID.RA (defender); ID.IM (public authority) · [crosswalk](FRAMEWORKS.md)
+
+Sources: [The White House](https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/), [The White House](https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-strengthens-american-cybersecurity-in-the-era-of-super-intelligence/)
 
 ### ACMT-2026-0074: Maryland declares a State of Emergency over AI-driven cyber incidents, including one that took its unemployment insurance system offline
 
