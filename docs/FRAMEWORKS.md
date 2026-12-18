@@ -1,6 +1,6 @@
 # Framework crosswalk
 
-89 of 89 entries mapped · updated 2026-12-18 · [tracker](TRACKER.md) · [statistics](STATS.md)
+90 of 90 entries mapped · updated 2026-12-18 · [tracker](TRACKER.md) · [statistics](STATS.md)
 
 Each mapping is the maintainer's reading of which AI governance practice or obligation an event bears on, and for whom. It shows what the event tests or illustrates. It is not a finding that any organization breached a framework or law. Framework titles are paraphrased; ISO/IEC 42001 is mapped at control-objective level only, because its text is copyrighted. EU AI Act references are to Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
 
@@ -39,14 +39,14 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | GV.PO | Organizational cybersecurity policy is established, communicated and enforced | 3 | public authority | ACMT-2026-0036, ACMT-2026-0062, ACMT-2026-0080 |
 | GV.SC | Cybersecurity supply chain risk management | 4 | defender | ACMT-2026-0047, ACMT-2026-0056, ACMT-2026-0062, ACMT-2026-0070 |
 | ID.AM | Asset management: assets are identified and managed consistent with their importance | 4 | defender | ACMT-2026-0056, ACMT-2026-0077, ACMT-2026-0079, ACMT-2026-0080 |
-| ID.RA | Risk assessment, including identifying and validating vulnerabilities and threats | 25 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0025, ACMT-2026-0029, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0046, ACMT-2026-0049, ACMT-2026-0050, ACMT-2026-0056, ACMT-2026-0057, ACMT-2026-0060, ACMT-2026-0061, ACMT-2026-0062, ACMT-2026-0072, ACMT-2026-0073, ACMT-2026-0075, ACMT-2026-0080, ACMT-2026-0081, ACMT-2026-0082, ACMT-2026-0083 |
+| ID.RA | Risk assessment, including identifying and validating vulnerabilities and threats | 26 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0025, ACMT-2026-0029, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0046, ACMT-2026-0049, ACMT-2026-0050, ACMT-2026-0056, ACMT-2026-0057, ACMT-2026-0060, ACMT-2026-0061, ACMT-2026-0062, ACMT-2026-0072, ACMT-2026-0073, ACMT-2026-0075, ACMT-2026-0080, ACMT-2026-0081, ACMT-2026-0082, ACMT-2026-0083, ACMT-2026-0084 |
 | ID.IM | Improvements to cybersecurity risk management are identified across all functions | 1 | public authority | ACMT-2026-0080 |
 | PR.AA | Identity management, authentication and access control | 17 | defender | ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0055, ACMT-2026-0064, ACMT-2026-0068, ACMT-2026-0069, ACMT-2026-0071, ACMT-2026-0072, ACMT-2026-0077, ACMT-2026-0079, ACMT-2026-0081, ACMT-2026-0083 |
 | PR.AT | Awareness and training | 3 | defender | ACMT-2026-0036, ACMT-2026-0055, ACMT-2026-0076 |
 | PR.DS | Data security | 1 | defender | ACMT-2026-0064 |
-| PR.PS | Platform security: hardware, software and services, including patching and configuration | 19 | defender | ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0009, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0051, ACMT-2026-0057, ACMT-2026-0063, ACMT-2026-0069, ACMT-2026-0071, ACMT-2026-0073, ACMT-2026-0075, ACMT-2026-0083 |
+| PR.PS | Platform security: hardware, software and services, including patching and configuration | 20 | defender | ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0009, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0051, ACMT-2026-0057, ACMT-2026-0063, ACMT-2026-0069, ACMT-2026-0071, ACMT-2026-0073, ACMT-2026-0075, ACMT-2026-0083, ACMT-2026-0084 |
 | PR.IR | Technology infrastructure resilience | 1 | defender | ACMT-2026-0082 |
-| DE.CM | Continuous monitoring for anomalies, indicators of compromise and adverse events | 39 | defender | ACMT-2026-0001, ACMT-2026-0002, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0012, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0034, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0041, ACMT-2026-0042, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0048, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0054, ACMT-2026-0057, ACMT-2026-0067, ACMT-2026-0068, ACMT-2026-0073, ACMT-2026-0076, ACMT-2026-0077, ACMT-2026-0079, ACMT-2026-0081, ACMT-2026-0082 |
+| DE.CM | Continuous monitoring for anomalies, indicators of compromise and adverse events | 40 | defender | ACMT-2026-0001, ACMT-2026-0002, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0012, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0034, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0041, ACMT-2026-0042, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0048, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0054, ACMT-2026-0057, ACMT-2026-0067, ACMT-2026-0068, ACMT-2026-0073, ACMT-2026-0076, ACMT-2026-0077, ACMT-2026-0079, ACMT-2026-0081, ACMT-2026-0082, ACMT-2026-0084 |
 | RS.MA | Incident management | 5 | defender | ACMT-2026-0001, ACMT-2026-0012, ACMT-2026-0042, ACMT-2026-0051, ACMT-2026-0074 |
 | RS.CO | Incident response reporting and communication with internal and external stakeholders | 14 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0031, ACMT-2026-0035, ACMT-2026-0038, ACMT-2026-0041, ACMT-2026-0048, ACMT-2026-0057, ACMT-2026-0058, ACMT-2026-0067, ACMT-2026-0071, ACMT-2026-0074, ACMT-2026-0078, ACMT-2026-0079 |
 | RS.MI | Incident mitigation: containment and eradication | 9 | defender | ACMT-2026-0019, ACMT-2026-0052, ACMT-2026-0054, ACMT-2026-0055, ACMT-2026-0067, ACMT-2026-0076, ACMT-2026-0077, ACMT-2026-0078, ACMT-2026-0082 |
@@ -80,17 +80,17 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 |---|---|---|
 | TA0001 | initial access | 34 |
 | TA0006 | credential access | 23 |
-| TA0010 | exfiltration | 17 |
+| TA0010 | exfiltration | 18 |
+| TA0003 | persistence | 16 |
 | TA0043 | reconnaissance | 16 |
-| TA0003 | persistence | 15 |
 | TA0007 | discovery | 12 |
-| TA0009 | collection | 11 |
+| TA0009 | collection | 12 |
 | TA0004 | privilege escalation | 10 |
 | TA0008 | lateral movement | 9 |
 | TA0040 | impact | 8 |
 | TA0002 | execution | 5 |
 | TA0042 | resource development | 5 |
-| TA0005 | defense evasion | 4 |
+| TA0005 | defense evasion | 5 |
 | TA0011 | command and control | 3 |
 
 ## Mappings by entry
@@ -335,6 +335,9 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 | ACMT-2026-0061 | Anthropic internal model explains the origin of the NIST elliptic-curve seeds; no weakness found | GOVERN 4.3 | ai provider | Anthropic published the result openly and the bounty holder verified it independently, an example of sharing capability findings so outsiders can check them. |
 | ACMT-2026-0061 | Anthropic internal model explains the origin of the NIST elliptic-curve seeds; no weakness found | MEASURE 2.6 | ai provider | A frontier red team tested what an internal model can do on a real cryptographic question, the kind of capability evaluation providers run before release. |
 | ACMT-2026-0061 | Anthropic internal model explains the origin of the NIST elliptic-curve seeds; no weakness found | ID.RA | defender | Organisations that weighed the unexplained seeds as a possible backdoor risk in the NIST curves can reassess that risk as lower. |
+| ACMT-2026-0084 | Unit 42: CL-UNK-1211 used AI-generated payloads in a long-running intrusion campaign against government Linux infrastructure | ID.RA | defender | Attackers using AI to generate and adapt intrusion scripts quickly illustrates a threat that government risk assessments of internet-facing servers need to include. |
+| ACMT-2026-0084 | Unit 42: CL-UNK-1211 used AI-generated payloads in a long-running intrusion campaign against government Linux infrastructure | PR.PS | defender | Persistence through web shells and server configuration changes, and attempts to disable endpoint protection and erase logs, illustrate the need to protect platform configuration and log integrity. |
+| ACMT-2026-0084 | Unit 42: CL-UNK-1211 used AI-generated payloads in a long-running intrusion campaign against government Linux infrastructure | DE.CM | defender | Long-running access, credential harvesting and attempted mailbox exfiltration on Linux servers illustrate the need for continuous monitoring of server and mail activity. |
 | ACMT-2026-0023 | CERT-In: AI providers disclose evaluation agents reached Indian organisations' systems; advisory sets expectations for labs | GOVERN 4.3 | public authority | The policy response illustrates how a national authority can set expectations for incident reporting and information sharing between AI labs and regulators. |
 | ACMT-2026-0023 | CERT-In: AI providers disclose evaluation agents reached Indian organisations' systems; advisory sets expectations for labs | MEASURE 2.6 | ai provider | The event illustrates how AI providers can identify safety risks during the evaluation of agentic systems that interact with live production environments. |
 | ACMT-2026-0023 | CERT-In: AI providers disclose evaluation agents reached Indian organisations' systems; advisory sets expectations for labs | MANAGE 4.3 | ai provider | AI providers voluntarily disclosed that evaluation agents reached organisations' systems, an example of communicating incidents to affected parties. |
