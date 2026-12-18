@@ -1,0 +1,135 @@
+{
+  "id": "ACMT-2026-0083",
+  "title": "CERT Polska's AI agents, run on OpenAI Daybreak models, find flaws given 44 CVE IDs in tools incident responders rely on",
+  "summary": "CERT Polska, the national CSIRT team within Poland's NASK research institute, reported on 16 December 2026 that it reviewed Request Tracker, Mattermost, MISP, MWDB Core and nginx with kosa, its own plugin for OpenAI's Codex CLI, as part of NASK's Daybreak collaboration with OpenAI. Agents reviewed code, formed hypotheses and ran tests; analysts verified findings before reporting them to vendors. The flaws found were assigned 44 CVE IDs (11 high, 28 medium, 5 low), some letting users read private messages or alter shared threat intelligence. CERT Polska notes its tools can miss flaws and that its scope limits cover only commands its own layer runs.",
+  "scope": "capability_evaluation",
+  "capability_domain": [
+    "vulnerability_discovery"
+  ],
+  "dates": {
+    "reported": "2026-12-16",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "red_team_researcher",
+    "name_as_reported": "CERT Polska (NASK), with OpenAI under Daybreak",
+    "attributed_country": null,
+    "attribution_basis": "stated_by_source"
+  },
+  "ai": {
+    "providers": [
+      "OpenAI"
+    ],
+    "models": [
+      "gpt-5.5-cyber",
+      "daybreak-red",
+      "daybreak-blue",
+      "gpt-6-astra",
+      "gpt-astra-6.2"
+    ],
+    "access_mode": "coding_agent",
+    "release_status": "limited_preview",
+    "roles": [
+      "automation",
+      "scale"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "software",
+      "cybersecurity"
+    ],
+    "regions": [],
+    "scale": "not_applicable"
+  },
+  "impact": {
+    "outcome": "research_only",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "not_applicable",
+    "outcome": "not_applicable"
+  },
+  "provider_response": [
+    "not_applicable"
+  ],
+  "assessment": {
+    "uplift": "unknown",
+    "novelty": "unknown",
+    "uplift_rationale": "Agents found flaws that received 44 CVE IDs across five projects, but CERT Polska gives no time, cost or manual baseline, and warns that untested AI hypotheses can cost more time than they save."
+  },
+  "governance_hooks": [
+    "disclosure_norms",
+    "lab_frontier_framework"
+  ],
+  "governance_notes": "A national CSIRT used a frontier lab's restricted cyber models to audit the tools incident responders themselves depend on, which makes defenders' own tooling part of the attack surface AI can now search. The post is candid about limits: an analyst verifies every finding, scope and tool limits apply only to commands its own execution layer runs, and testing can still disrupt services. Counts are CVE IDs, and one ID may cover several similar flaws. Context: CERT Polska's earlier Daybreak finds in MikroTik RouterOS (ACMT-2026-0021) and another Daybreak-assisted discovery (ACMT-2026-0075).",
+  "frameworks": [
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.9 Information Security",
+      "party": "ai_provider",
+      "rationale": "Restricted cyber models in a partly autonomous agent setup found flaws given 44 CVE IDs, the dual-use vulnerability-discovery capability this section describes, here used defensively under a provider programme."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "ID.RA",
+      "party": "defender",
+      "rationale": "AI-assisted review is surfacing many flaws at once in tools defenders depend on, adding to the vulnerability disclosures organisations must receive, assess and prioritise."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.AA",
+      "party": "defender",
+      "rationale": "Several flaws let users read private messages or modify shared threat intelligence without the necessary permissions, which are authorization failures in the affected tools."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.PS",
+      "party": "defender",
+      "rationale": "Ticketing, chat, threat-intelligence and malware-repository tools used in incident response need the same prompt patching as other software once fixes for these CVEs are released."
+    }
+  ],
+  "defensive_takeaways": [
+    "Patch incident response, ticketing, chat and threat-intelligence sharing tools as promptly as other internet-facing software.",
+    "Check access controls in shared tools so users cannot read others' private messages or change shared threat intelligence.",
+    "If using AI agents for security testing, isolate them separately; a tool's own scope limits may cover only the commands it runs.",
+    "Have an analyst verify AI-generated findings with defined expected results before reporting them."
+  ],
+  "tags": [
+    "cert-polska",
+    "nask",
+    "openai-daybreak",
+    "codex",
+    "ai-assisted-vulnerability-discovery",
+    "csirt-tools",
+    "coordinated-disclosure"
+  ],
+  "sources": [
+    {
+      "url": "https://cert.pl/en/posts/2026/12/csirt-bughunting/",
+      "title": "Finding vulnerabilities in CSIRT tools with kosa",
+      "publisher": "CERT Polska (NASK)",
+      "published": "2026-12-16",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-18T19:09:44+00:00",
+    "approved_at": "2026-12-18T19:10:50+00:00",
+    "notes": "Approved 2026-12-18 (maintainer: 'Yes, approve'). Drafted by the local model and largely rewritten by Claude against CERT Polska's post (16 Dec 2026), which Claude read in a browser on 2026-12-18, including the results table and limitations section; model identifiers are recorded as the post names them. The local draft claimed a speed gain over manual review that the post does not state, rated novelty new_ttp and uplift moderate, and said findings went to vendors for remediation; all corrected. Rated vendor_report B2 under the README national-CSIRT convention: CERT Polska's About page (read 2026-12-18) says it operates within NASK, 'a research institute', and carries out statutory duties of CSIRT NASK, one of three national-level CSIRTs, so it is not a government agency. CERT Polska and OpenAI are partners in this work, so the AI's role is not independently corroborated; the CVE IDs confirm the flaws, not the AI's contribution. The post's abbreviated agent prompts are deliberately not reproduced. Lead: TLDR InfoSec newsletter link. No Anthropic angle.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-18T19:11:14+00:00"
+  }
+}

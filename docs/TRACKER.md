@@ -1,11 +1,12 @@
 # AI Cyber Misuse Tracker
 
-88 reviewed entries · updated 2026-12-18 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+89 reviewed entries · updated 2026-12-18 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
+| ACMT-2026-0083 | 2026-12-16 | [CERT Polska's AI agents, run on OpenAI Daybreak models, find flaws given 44 CVE IDs in tools incident responders rely on](https://cert.pl/en/posts/2026/12/csirt-bughunting/) | capability evaluation | vulnerability discovery | red team researcher | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0082 | 2026-12-16 | [Austria's Interior Ministry says an 'AI-generated attack' hit part of its intelligence directorate's network](https://www.bmi.gv.at/news50cc.html?id=6a53575a534b494d372f553d) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | unknown | medium | A2 government report |
 | ACMT-2026-0081 | 2026-12-15 | [Canada's National Cyber Threat Assessment 2027-2028: agentic AI is shifting the threat landscape 'at an unprecedented rate'](https://www.cyber.gc.ca/en/guidance/national-cyber-threat-assessment-2027-2028) | policy response | vulnerability discovery, exploitation and intrusion, malware development, social engineering | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0078 | 2026-12-15 | [Allstate says it now believes suspicious activity from 18 November was AI-driven cyberattacks](https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | medium | B2 single source claim |
@@ -96,6 +97,18 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2025-0003 | 2025-01-29 | [Adversarial Misuse of Generative AI by Government-Backed Actors](https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai) | ai enabled offense | social engineering, malware development, vulnerability discovery | state nexus | automation, scale, research and reconnaissance, deception content | advisory | unknown | B2 vendor report |
 
 ## Entry details
+
+### ACMT-2026-0083: CERT Polska's AI agents, run on OpenAI Daybreak models, find flaws given 44 CVE IDs in tools incident responders rely on
+
+CERT Polska, the national CSIRT team within Poland's NASK research institute, reported on 16 December 2026 that it reviewed Request Tracker, Mattermost, MISP, MWDB Core and nginx with kosa, its own plugin for OpenAI's Codex CLI, as part of NASK's Daybreak collaboration with OpenAI. Agents reviewed code, formed hypotheses and ran tests; analysts verified findings before reporting them to vendors. The flaws found were assigned 44 CVE IDs \(11 high, 28 medium, 5 low\), some letting users read private messages or alter shared threat intelligence. CERT Polska notes its tools can miss flaws and that its scope limits cover only commands its own layer runs.
+
+Defensive takeaways: Patch incident response, ticketing, chat and threat-intelligence sharing tools as promptly as other internet-facing software.; Check access controls in shared tools so users cannot read others' private messages or change shared threat intelligence.; If using AI agents for security testing, isolate them separately; a tool's own scope limits may cover only the commands it runs.; Have an analyst verify AI-generated findings with defined expected results before reporting them.
+
+Governance: A national CSIRT used a frontier lab's restricted cyber models to audit the tools incident responders themselves depend on, which makes defenders' own tooling part of the attack surface AI can now search. The post is candid about limits: an analyst verifies every finding, scope and tool limits apply only to commands its own execution layer runs, and testing can still disrupt services. Counts are CVE IDs, and one ID may cover several similar flaws. Context: CERT Polska's earlier Daybreak finds in MikroTik RouterOS \(ACMT-2026-0021\) and another Daybreak-assisted discovery \(ACMT-2026-0075\).
+
+Frameworks: 2\.9 Information Security (ai provider); ID.RA (defender); PR.AA (defender); PR.PS (defender) · [crosswalk](FRAMEWORKS.md)
+
+Sources: [CERT Polska \(NASK\)](https://cert.pl/en/posts/2026/12/csirt-bughunting/)
 
 ### ACMT-2026-0082: Austria's Interior Ministry says an 'AI-generated attack' hit part of its intelligence directorate's network
 
