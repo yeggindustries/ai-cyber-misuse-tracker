@@ -1,6 +1,6 @@
 # Framework crosswalk
 
-87 of 87 entries mapped · updated 2026-12-17 · [tracker](TRACKER.md) · [statistics](STATS.md)
+88 of 88 entries mapped · updated 2026-12-18 · [tracker](TRACKER.md) · [statistics](STATS.md)
 
 Each mapping is the maintainer's reading of which AI governance practice or obligation an event bears on, and for whom. It shows what the event tests or illustrates. It is not a finding that any organization breached a framework or law. Framework titles are paraphrased; ISO/IEC 42001 is mapped at control-objective level only, because its text is copyrighted. EU AI Act references are to Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
 
@@ -39,16 +39,17 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | GV.PO | Organizational cybersecurity policy is established, communicated and enforced | 3 | public authority | ACMT-2026-0036, ACMT-2026-0062, ACMT-2026-0080 |
 | GV.SC | Cybersecurity supply chain risk management | 4 | defender | ACMT-2026-0047, ACMT-2026-0056, ACMT-2026-0062, ACMT-2026-0070 |
 | ID.AM | Asset management: assets are identified and managed consistent with their importance | 4 | defender | ACMT-2026-0056, ACMT-2026-0077, ACMT-2026-0079, ACMT-2026-0080 |
-| ID.RA | Risk assessment, including identifying and validating vulnerabilities and threats | 23 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0025, ACMT-2026-0029, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0046, ACMT-2026-0049, ACMT-2026-0050, ACMT-2026-0056, ACMT-2026-0057, ACMT-2026-0060, ACMT-2026-0061, ACMT-2026-0062, ACMT-2026-0072, ACMT-2026-0073, ACMT-2026-0075, ACMT-2026-0080, ACMT-2026-0081 |
+| ID.RA | Risk assessment, including identifying and validating vulnerabilities and threats | 24 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0025, ACMT-2026-0029, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0046, ACMT-2026-0049, ACMT-2026-0050, ACMT-2026-0056, ACMT-2026-0057, ACMT-2026-0060, ACMT-2026-0061, ACMT-2026-0062, ACMT-2026-0072, ACMT-2026-0073, ACMT-2026-0075, ACMT-2026-0080, ACMT-2026-0081, ACMT-2026-0082 |
 | ID.IM | Improvements to cybersecurity risk management are identified across all functions | 1 | public authority | ACMT-2026-0080 |
 | PR.AA | Identity management, authentication and access control | 16 | defender | ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0055, ACMT-2026-0064, ACMT-2026-0068, ACMT-2026-0069, ACMT-2026-0071, ACMT-2026-0072, ACMT-2026-0077, ACMT-2026-0079, ACMT-2026-0081 |
 | PR.AT | Awareness and training | 3 | defender | ACMT-2026-0036, ACMT-2026-0055, ACMT-2026-0076 |
 | PR.DS | Data security | 1 | defender | ACMT-2026-0064 |
 | PR.PS | Platform security: hardware, software and services, including patching and configuration | 18 | defender | ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0009, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0051, ACMT-2026-0057, ACMT-2026-0063, ACMT-2026-0069, ACMT-2026-0071, ACMT-2026-0073, ACMT-2026-0075 |
-| DE.CM | Continuous monitoring for anomalies, indicators of compromise and adverse events | 38 | defender | ACMT-2026-0001, ACMT-2026-0002, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0012, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0034, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0041, ACMT-2026-0042, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0048, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0054, ACMT-2026-0057, ACMT-2026-0067, ACMT-2026-0068, ACMT-2026-0073, ACMT-2026-0076, ACMT-2026-0077, ACMT-2026-0079, ACMT-2026-0081 |
+| PR.IR | Technology infrastructure resilience | 1 | defender | ACMT-2026-0082 |
+| DE.CM | Continuous monitoring for anomalies, indicators of compromise and adverse events | 39 | defender | ACMT-2026-0001, ACMT-2026-0002, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0012, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0034, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0041, ACMT-2026-0042, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0048, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0054, ACMT-2026-0057, ACMT-2026-0067, ACMT-2026-0068, ACMT-2026-0073, ACMT-2026-0076, ACMT-2026-0077, ACMT-2026-0079, ACMT-2026-0081, ACMT-2026-0082 |
 | RS.MA | Incident management | 5 | defender | ACMT-2026-0001, ACMT-2026-0012, ACMT-2026-0042, ACMT-2026-0051, ACMT-2026-0074 |
 | RS.CO | Incident response reporting and communication with internal and external stakeholders | 14 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0031, ACMT-2026-0035, ACMT-2026-0038, ACMT-2026-0041, ACMT-2026-0048, ACMT-2026-0057, ACMT-2026-0058, ACMT-2026-0067, ACMT-2026-0071, ACMT-2026-0074, ACMT-2026-0078, ACMT-2026-0079 |
-| RS.MI | Incident mitigation: containment and eradication | 8 | defender | ACMT-2026-0019, ACMT-2026-0052, ACMT-2026-0054, ACMT-2026-0055, ACMT-2026-0067, ACMT-2026-0076, ACMT-2026-0077, ACMT-2026-0078 |
+| RS.MI | Incident mitigation: containment and eradication | 9 | defender | ACMT-2026-0019, ACMT-2026-0052, ACMT-2026-0054, ACMT-2026-0055, ACMT-2026-0067, ACMT-2026-0076, ACMT-2026-0077, ACMT-2026-0078, ACMT-2026-0082 |
 | RC.RP | Incident recovery plan execution | 2 | defender | ACMT-2026-0074, ACMT-2026-0078 |
 | RC.CO | Incident recovery communication | 1 | defender | ACMT-2026-0054 |
 
@@ -77,7 +78,7 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 
 | Tactic id | Tactic | Entries |
 |---|---|---|
-| TA0001 | initial access | 33 |
+| TA0001 | initial access | 34 |
 | TA0006 | credential access | 23 |
 | TA0010 | exfiltration | 17 |
 | TA0043 | reconnaissance | 16 |
@@ -98,6 +99,10 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 
 | ID | Entry | Ref | Party | Rationale |
 |---|---|---|---|---|
+| ACMT-2026-0082 | Austria's Interior Ministry says an 'AI-generated attack' hit part of its intelligence directorate's network | ID.RA | defender | The ministry says a vulnerability in widely used Microsoft web server technology is being exploited worldwide by AI-supported tools, with new successful attacks known daily. |
+| ACMT-2026-0082 | Austria's Interior Ministry says an 'AI-generated attack' hit part of its intelligence directorate's network | PR.IR | defender | The DSN keeps sensitive and classified networks off the internet and segmented, and says those networks were not affected; only unclassified systems are being checked. |
+| ACMT-2026-0082 | Austria's Interior Ministry says an 'AI-generated attack' hit part of its intelligence directorate's network | DE.CM | defender | The ministry says the DSN detected the AI-generated attack on part of its network. |
+| ACMT-2026-0082 | Austria's Interior Ministry says an 'AI-generated attack' hit part of its intelligence directorate's network | RS.MI | defender | After detecting it, the DSN took immediate security measures to end the attack, and is now checking which unclassified data were affected. |
 | ACMT-2026-0081 | Canada's National Cyber Threat Assessment 2027-2028: agentic AI is shifting the threat landscape 'at an unprecedented rate' | ID.RA | defender | A national threat assessment for defenders to fold into risk assessment: it judges that agentic AI lowers barriers and speeds attacks, and that AI systems will be targets. |
 | ACMT-2026-0081 | Canada's National Cyber Threat Assessment 2027-2028: agentic AI is shifting the threat landscape 'at an unprecedented rate' | PR.AA | defender | It warns that agentic AI systems hold broad privileges across networks, databases and tools, which makes their credentials and permissions attractive to attackers. |
 | ACMT-2026-0081 | Canada's National Cyber Threat Assessment 2027-2028: agentic AI is shifting the threat landscape 'at an unprecedented rate' | DE.CM | defender | It says autonomous agents sharply reduce the time defenders have to respond and that many new vulnerabilities are exploited on or before disclosure day. |

@@ -1,11 +1,12 @@
 # AI Cyber Misuse Tracker
 
-87 reviewed entries · updated 2026-12-17 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+88 reviewed entries · updated 2026-12-18 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
+| ACMT-2026-0082 | 2026-12-16 | [Austria's Interior Ministry says an 'AI-generated attack' hit part of its intelligence directorate's network](https://www.bmi.gv.at/news50cc.html?id=6a53575a534b494d372f553d) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | unknown | medium | A2 government report |
 | ACMT-2026-0081 | 2026-12-15 | [Canada's National Cyber Threat Assessment 2027-2028: agentic AI is shifting the threat landscape 'at an unprecedented rate'](https://www.cyber.gc.ca/en/guidance/national-cyber-threat-assessment-2027-2028) | policy response | vulnerability discovery, exploitation and intrusion, malware development, social engineering | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0078 | 2026-12-15 | [Allstate says it now believes suspicious activity from 18 November was AI-driven cyberattacks](https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | medium | B2 single source claim |
 | ACMT-2026-0080 | 2026-12-11 | [US presidential memorandum NSPM-19 orders federal agencies to use 'Super Intelligence' tools to harden systems and prepare for SI-enabled threats](https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/) | policy response | vulnerability discovery, exploitation and intrusion | not applicable | none or unclear | not applicable | unknown | A1 government report |
@@ -95,6 +96,22 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2025-0003 | 2025-01-29 | [Adversarial Misuse of Generative AI by Government-Backed Actors](https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai) | ai enabled offense | social engineering, malware development, vulnerability discovery | state nexus | automation, scale, research and reconnaissance, deception content | advisory | unknown | B2 vendor report |
 
 ## Entry details
+
+### ACMT-2026-0082: Austria's Interior Ministry says an 'AI-generated attack' hit part of its intelligence directorate's network
+
+Austria's Federal Ministry of the Interior said on 16 December 2026 that part of the network of the Directorate State Protection and Intelligence Service \(DSN\) was affected by a worldwide wave of 'AI-generated' attacks exploiting a vulnerability in Microsoft web server technology, in which AI-supported tools find vulnerable systems automatically and attack them at high speed. The ministry says the DSN detected an AI-generated attack and stopped it, is checking which data on unclassified systems were affected, and is investigating who was responsible. Isolated networks for classified and international information were not affected. It names no vulnerability, tool, AI model or attacker.
+
+Defensive takeaways: Patch internet-facing Microsoft web servers promptly during a mass-exploitation wave, assuming automated tools will find and attack them at high speed.; Keep classified and sensitive networks segmented from internet-facing systems, as the ministry credits for limiting impact.; Review what non-confidential data sits on internet-connected drives, since that is what the ministry is now checking.
+
+Governance: A national intelligence and state-protection service says on the record that it was hit by an AI-generated attack, which rests on the ministry's word: it publishes no evidence and names no tool. 'KI-generiert' \(AI-generated\) does not say whether AI wrote the tooling or ran the operation. The statement places the attack in an early-December worldwide wave against Microsoft web server technology that hit over 80 US government bodies, which matches the NemesIIS campaign \(ACMT-2026-0073\), but it does not name the flaw.
+
+Frameworks: ID.RA (defender); PR.IR (defender); DE.CM (defender); RS.MI (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0001
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1190 Exploit Public-Facing Application
+
+Sources: [Bundesministerium für Inneres \(Austria\)](https://www.bmi.gv.at/news50cc.html?id=6a53575a534b494d372f553d)
 
 ### ACMT-2026-0081: Canada's National Cyber Threat Assessment 2027-2028: agentic AI is shifting the threat landscape 'at an unprecedented rate'
 
