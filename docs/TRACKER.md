@@ -1,11 +1,12 @@
 # AI Cyber Misuse Tracker
 
-90 reviewed entries · updated 2026-12-18 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+91 reviewed entries · updated 2026-12-23 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
+| ACMT-2026-0085 | 2026-12-21 | [Kansas declares a disaster after confirming an AI agent took personal data from its unemployment insurance system](https://www.governor.ks.gov/Home/Components/News/News/1192/56) | ai enabled offense | exploitation and intrusion | unknown | automation | unknown | high | A2 government report |
 | ACMT-2026-0083 | 2026-12-16 | [CERT Polska's AI agents, run on OpenAI Daybreak models, find flaws given 44 CVE IDs in tools incident responders rely on](https://cert.pl/en/posts/2026/12/csirt-bughunting/) | capability evaluation | vulnerability discovery | red team researcher | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0082 | 2026-12-16 | [Austria's Interior Ministry says an 'AI-generated attack' hit part of its intelligence directorate's network](https://www.bmi.gv.at/news50cc.html?id=6a53575a534b494d372f553d) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | unknown | medium | A2 government report |
 | ACMT-2026-0081 | 2026-12-15 | [Canada's National Cyber Threat Assessment 2027-2028: agentic AI is shifting the threat landscape 'at an unprecedented rate'](https://www.cyber.gc.ca/en/guidance/national-cyber-threat-assessment-2027-2028) | policy response | vulnerability discovery, exploitation and intrusion, malware development, social engineering | not applicable | none or unclear | not applicable | unknown | A1 government report |
@@ -98,6 +99,20 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2025-0003 | 2025-01-29 | [Adversarial Misuse of Generative AI by Government-Backed Actors](https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai) | ai enabled offense | social engineering, malware development, vulnerability discovery | state nexus | automation, scale, research and reconnaissance, deception content | advisory | unknown | B2 vendor report |
 
 ## Entry details
+
+### ACMT-2026-0085: Kansas declares a disaster after confirming an AI agent took personal data from its unemployment insurance system
+
+Kansas Governor Laura Kelly declared a state of disaster emergency on 21 December 2026 over an 'AI-driven cyberattack' on the state Department of Labor. The department says its investigation 'confirmed that an AI agent had accessed and obtained some degree of personal information' from its vendor-maintained unemployment insurance system. People who filed claims between July 2018 and 9 December 2026 may be affected; the data may include Social Security numbers and banking information. Staff found suspicious activity on 7 December and the system went offline, blocking new claims. The state has found no signs of altered records or fraudulent claims, and says over 30 states were targeted. It names no AI model, attacker, vendor or vulnerability.
+
+Defensive takeaways: Set security and incident-response duties in contracts with vendors that maintain benefit systems.; Limit how many years of claimant records stay reachable from public-facing systems; this exposure goes back to 2018.; Prepare a separate route for weekly certifications and new claims, and rules for backdating them, before an outage.
+
+Governance: The AI finding rests on the state's word: none of the three documents explains how investigators established that an AI agent was involved or how far it acted on its own. Kansas goes further than Maryland, which declared an emergency over the same kind of attack without saying whether data was taken \(ACMT-2026-0074\). The Kansas order uses emergency powers mainly to waive claim deadlines, so people do not lose benefits because a system was offline. The documents do not mention Microsoft, IIS or ARTEX, so no link to ACMT-2026-0073 is claimed. They differ on when public access was disabled: 7 December in the proclamation, 8 December in the release.
+
+Frameworks: GV.SC (defender); DE.CM (defender); RS.CO (defender); RC.RP (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0010
+
+Sources: [Office of Governor Laura Kelly](https://www.governor.ks.gov/Home/Components/News/News/1192/56), [State of Kansas](https://content.govdelivery.com/attachments/KSOG/2026/12/21/file_attachments/3905563/December%202026%20KDOL%20UI%20Cyberattack%20Disaster%20Declaration.pdf), [State of Kansas](https://content.govdelivery.com/attachments/KSOG/2026/12/21/file_attachments/3905562/EO%2026-08%20KDOL%20Cyberattack%20Response%20Executed.pdf)
 
 ### ACMT-2026-0083: CERT Polska's AI agents, run on OpenAI Daybreak models, find flaws given 44 CVE IDs in tools incident responders rely on
 
