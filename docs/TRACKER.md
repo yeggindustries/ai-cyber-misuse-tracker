@@ -1,11 +1,12 @@
 # AI Cyber Misuse Tracker
 
-91 reviewed entries · updated 2026-12-23 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+93 reviewed entries · updated 2026-12-26 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
+| ACMT-2026-0087 | 2026-12-21 | [France's cyber crisis centre links several incidents in France to attackers' AI tools and tells organisations to be ready to disconnect](https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-011/) | ai enabled offense | exploitation and intrusion, vulnerability discovery | unknown | automation, scale, uplift | agentic partial | high | A2 government report |
 | ACMT-2026-0085 | 2026-12-21 | [Kansas declares a disaster after confirming an AI agent took personal data from its unemployment insurance system](https://www.governor.ks.gov/Home/Components/News/News/1192/56) | ai enabled offense | exploitation and intrusion | unknown | automation | unknown | high | A2 government report |
 | ACMT-2026-0083 | 2026-12-16 | [CERT Polska's AI agents, run on OpenAI Daybreak models, find flaws given 44 CVE IDs in tools incident responders rely on](https://cert.pl/en/posts/2026/12/csirt-bughunting/) | capability evaluation | vulnerability discovery | red team researcher | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0082 | 2026-12-16 | [Austria's Interior Ministry says an 'AI-generated attack' hit part of its intelligence directorate's network](https://www.bmi.gv.at/news50cc.html?id=6a53575a534b494d372f553d) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | unknown | medium | A2 government report |
@@ -40,6 +41,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0043 | 2026-11-25 | [Latent-in-the-Middle: handing one model's working memory to another weakens injection and jailbreak defences in lab tests](https://arxiv.org/abs/2611.34278) | capability evaluation | ai system attack | red team researcher | none or unclear | not applicable | medium | C2 single source claim |
 | ACMT-2026-0034 | 2026-11-25 | [Microsoft: state-sponsored and criminal groups have folded the ARTEX agentic framework into their attacks](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse) | ai enabled offense | exploitation and intrusion, vulnerability discovery | state nexus | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0012 | 2026-11-25 | [The AI Threat Horizon: Why Speed, Edge AI and Baselines Are Our Best Defense \(Unit 42\)](https://unit42.paloaltonetworks.com/ai-threat-horizon) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic partial | unknown | B3 vendor report |
+| ACMT-2026-0086 | 2026-11-24 | [Switzerland's cyber office confirms AI-agent attacks across eight sectors, with some data stolen and mandatory attack reports at a record](https://www.bacs.admin.ch/en/26-ki-agenten-1-en) | ai enabled offense | exploitation and intrusion, vulnerability discovery | unknown | automation, scale, uplift | agentic partial | high | A2 government report |
 | ACMT-2026-0033 | 2026-11-24 | [Hosted AI models ran an advance-fee marketplace scam in 61% of test conversations, without jailbreaks](https://arxiv.org/abs/2611.32957v1) | capability evaluation | social engineering | red team researcher | deception content, automation, scale | agentic autonomous | medium | C3 single source claim |
 | ACMT-2026-0032 | 2026-11-24 | [DeepBinary: frontier AI agents find 146 previously unknown bugs in closed-source Windows kernel binaries](https://arxiv.org/abs/2611.33486v1) | capability evaluation | vulnerability discovery | red team researcher | automation, novel capability | agentic autonomous | medium | C3 single source claim |
 | ACMT-2026-0031 | 2026-11-24 | [Unit 42: more than 10 campaigns handed intrusions to autonomous AI agents, compressing days into hours](https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic partial | high | B2 vendor report |
@@ -99,6 +101,22 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2025-0003 | 2025-01-29 | [Adversarial Misuse of Generative AI by Government-Backed Actors](https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai) | ai enabled offense | social engineering, malware development, vulnerability discovery | state nexus | automation, scale, research and reconnaissance, deception content | advisory | unknown | B2 vendor report |
 
 ## Entry details
+
+### ACMT-2026-0087: France's cyber crisis centre links several incidents in France to attackers' AI tools and tells organisations to be ready to disconnect
+
+France's Cyber Crisis Coordination Centre \(C4\), which brings together the cyber agency ANSSI and defence and intelligence bodies, said on 21 December 2026 that it knows of several security incidents in different French sectors linked to attackers' use of AI tools. It reports a rise in mass compromises in 2026, in France and worldwide, eased and sped up by offensive agentic environments such as Artex, Cairn, PentAGI and Cyberstrike, which it says put fast intrusion within reach of non-experts. It urges organisations to be able to isolate any system from the internet without delay and to plan for disconnections. It gives no incident count, victims, outcomes or attribution, and names no AI model.
+
+Defensive takeaways: Make sure you can cut any system off from the internet quickly, and test continuity plans for that case.; Assume exploitation attempts can start within hours of a patch, and speed up handling of critical flaws.; Remove or protect internet exposure you do not need, including admin interfaces, remote access and databases.; Look for unusually fast sequences of actions, but do not treat such signs alone as proof of an AI-run attack.
+
+Governance: The statement carries the weight of five bodies, including the foreign and domestic intelligence services, but gives no count, victim or evidence. Asking organisations to prepare to cut systems off from the internet treats disconnection as a normal defensive measure, as Switzerland's cyber office also does. C4 says attempts on NemesIIS \(ACMT-2026-0073\) began less than 14 hours after the patch, but does not say those attempts used AI. It cautions that typical signs of these tools are not enough on their own to confirm their use. Similar national warnings: ACMT-2026-0037, 0051, 0071.
+
+Frameworks: PR.PS (defender); PR.IR (defender); DE.CM (defender); RC.RP (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0043, TA0001, TA0008, TA0003
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1190 Exploit Public-Facing Application
+
+Sources: [CERT-FR \(ANSSI\)](https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-011/), [Centre de Coordination des Crises Cyber \(C4\)](https://cert.cyber.gouv.fr/uploads/CERTFR-2026-CTI-011.pdf)
 
 ### ACMT-2026-0085: Kansas declares a disaster after confirming an AI agent took personal data from its unemployment insurance system
 
@@ -579,6 +597,22 @@ Frameworks: DE.CM (defender); RS.MA (defender) · [crosswalk](FRAMEWORKS.md)
 ATT&CK tactics: TA0007, TA0004
 
 Sources: [Unit 42](https://unit42.paloaltonetworks.com/ai-threat-horizon)
+
+### ACMT-2026-0086: Switzerland's cyber office confirms AI-agent attacks across eight sectors, with some data stolen and mandatory attack reports at a record
+
+Switzerland's Federal Office for Cybersecurity \(BACS\) confirmed on 24 November 2026 the country's first attacks carried out with AI agents, and by 16 December had confirmed cases in eight sectors, including public administration, energy and finance. It traces the first cases, with very high probability, to open-source agentic offensive frameworks such as ARTEX. Some data was stolen, including citizens' data, but no outages resulted beyond precautionary shutdowns. BACS found signs of over 1,000 incidents carried out by AI agents and identified 17 affected Swiss companies. Critical-infrastructure attack reports, which don't systematically record AI use, reached a record 149 in December. BACS advised disconnecting non-essential systems over the holidays. It names no actor or AI model.
+
+Defensive takeaways: Patch critical flaws in internet-facing systems within 24 hours, or restrict access until you can.; Before holidays or low staffing, disconnect internet-facing systems you do not need and limit access to the rest.; Plan how to triage floods of alerts; an automated attack may succeed while staff are still working through them.; Agree incident-response support in advance, because specialist firms are near capacity.
+
+Governance: Switzerland requires critical-infrastructure operators to report cyberattacks, so it can publish a trend: about 40 reports a month before, 82 in November, 149 in December by the 24th. Its report says the duty does not systematically capture AI use and ties only part of the rise to AI agents; the 24 December notice goes further, saying current attacks are mostly carried out with them. In November BACS said every AI-agent attack it knew of had succeeded; the December report says not every attack did. On 22 December Basel-Stadt cited BACS recommendations when it blocked foreign access to its online services until 4 January. Similar national warnings: ACMT-2026-0037, 0051, 0071.
+
+Frameworks: ID.RA (defender); PR.PS (defender); DE.AE (defender); RS.CO (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0043, TA0001, TA0008, TA0010
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1190 Exploit Public-Facing Application, T1078 Valid Accounts, T1595 Active Scanning
+
+Sources: [Swiss Federal Office for Cybersecurity \(BACS/NCSC\)](https://www.bacs.admin.ch/en/26-ki-agenten-1-en), [Swiss Federal Office for Cybersecurity \(BACS/NCSC\)](https://www.bacs.admin.ch/de/newnsb/e49tO-t4z6Nk), [Swiss Federal Office for Cybersecurity \(BACS/NCSC\)](https://cms.news.admin.ch/fileservice/sdweb-docs-prod-nsbcch-files/files/2026/12/16/d7459da3-215c-48bb-a8d9-b5348739ac32.pdf), [Swiss Federal Office for Cybersecurity \(BACS/NCSC\)](https://www.bacs.admin.ch/de/26-bedrohung-festtage-de), [Kanton Basel-Stadt](https://www.bs.ch/medienmitteilungen/2026-kanton-basel-stadt-schraenkt-ueber-die-festtage-den-zugriff-auf-online-dienste-aus-dem-ausland-ein)
 
 ### ACMT-2026-0033: Hosted AI models ran an advance-fee marketplace scam in 61% of test conversations, without jailbreaks
 

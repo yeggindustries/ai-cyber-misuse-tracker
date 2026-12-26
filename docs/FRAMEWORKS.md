@@ -1,6 +1,6 @@
 # Framework crosswalk
 
-91 of 91 entries mapped · updated 2026-12-23 · [tracker](TRACKER.md) · [statistics](STATS.md)
+93 of 93 entries mapped · updated 2026-12-26 · [tracker](TRACKER.md) · [statistics](STATS.md)
 
 Each mapping is the maintainer's reading of which AI governance practice or obligation an event bears on, and for whom. It shows what the event tests or illustrates. It is not a finding that any organization breached a framework or law. Framework titles are paraphrased; ISO/IEC 42001 is mapped at control-objective level only, because its text is copyrighted. EU AI Act references are to Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI).
 
@@ -39,18 +39,19 @@ Parties: **ai provider**: The developer or provider of the AI model or service t
 | GV.PO | Organizational cybersecurity policy is established, communicated and enforced | 3 | public authority | ACMT-2026-0036, ACMT-2026-0062, ACMT-2026-0080 |
 | GV.SC | Cybersecurity supply chain risk management | 5 | defender | ACMT-2026-0047, ACMT-2026-0056, ACMT-2026-0062, ACMT-2026-0070, ACMT-2026-0085 |
 | ID.AM | Asset management: assets are identified and managed consistent with their importance | 4 | defender | ACMT-2026-0056, ACMT-2026-0077, ACMT-2026-0079, ACMT-2026-0080 |
-| ID.RA | Risk assessment, including identifying and validating vulnerabilities and threats | 26 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0025, ACMT-2026-0029, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0046, ACMT-2026-0049, ACMT-2026-0050, ACMT-2026-0056, ACMT-2026-0057, ACMT-2026-0060, ACMT-2026-0061, ACMT-2026-0062, ACMT-2026-0072, ACMT-2026-0073, ACMT-2026-0075, ACMT-2026-0080, ACMT-2026-0081, ACMT-2026-0082, ACMT-2026-0083, ACMT-2026-0084 |
+| ID.RA | Risk assessment, including identifying and validating vulnerabilities and threats | 27 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0025, ACMT-2026-0029, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0042, ACMT-2026-0046, ACMT-2026-0049, ACMT-2026-0050, ACMT-2026-0056, ACMT-2026-0057, ACMT-2026-0060, ACMT-2026-0061, ACMT-2026-0062, ACMT-2026-0072, ACMT-2026-0073, ACMT-2026-0075, ACMT-2026-0080, ACMT-2026-0081, ACMT-2026-0082, ACMT-2026-0083, ACMT-2026-0084, ACMT-2026-0086 |
 | ID.IM | Improvements to cybersecurity risk management are identified across all functions | 1 | public authority | ACMT-2026-0080 |
 | PR.AA | Identity management, authentication and access control | 17 | defender | ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0047, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0055, ACMT-2026-0064, ACMT-2026-0068, ACMT-2026-0069, ACMT-2026-0071, ACMT-2026-0072, ACMT-2026-0077, ACMT-2026-0079, ACMT-2026-0081, ACMT-2026-0083 |
 | PR.AT | Awareness and training | 3 | defender | ACMT-2026-0036, ACMT-2026-0055, ACMT-2026-0076 |
 | PR.DS | Data security | 1 | defender | ACMT-2026-0064 |
-| PR.PS | Platform security: hardware, software and services, including patching and configuration | 20 | defender | ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0009, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0051, ACMT-2026-0057, ACMT-2026-0063, ACMT-2026-0069, ACMT-2026-0071, ACMT-2026-0073, ACMT-2026-0075, ACMT-2026-0083, ACMT-2026-0084 |
-| PR.IR | Technology infrastructure resilience | 1 | defender | ACMT-2026-0082 |
-| DE.CM | Continuous monitoring for anomalies, indicators of compromise and adverse events | 41 | defender | ACMT-2026-0001, ACMT-2026-0002, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0012, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0034, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0041, ACMT-2026-0042, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0048, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0054, ACMT-2026-0057, ACMT-2026-0067, ACMT-2026-0068, ACMT-2026-0073, ACMT-2026-0076, ACMT-2026-0077, ACMT-2026-0079, ACMT-2026-0081, ACMT-2026-0082, ACMT-2026-0084, ACMT-2026-0085 |
+| PR.PS | Platform security: hardware, software and services, including patching and configuration | 22 | defender | ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0009, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0036, ACMT-2026-0039, ACMT-2026-0040, ACMT-2026-0051, ACMT-2026-0057, ACMT-2026-0063, ACMT-2026-0069, ACMT-2026-0071, ACMT-2026-0073, ACMT-2026-0075, ACMT-2026-0083, ACMT-2026-0084, ACMT-2026-0086, ACMT-2026-0087 |
+| PR.IR | Technology infrastructure resilience | 2 | defender | ACMT-2026-0082, ACMT-2026-0087 |
+| DE.CM | Continuous monitoring for anomalies, indicators of compromise and adverse events | 42 | defender | ACMT-2026-0001, ACMT-2026-0002, ACMT-2026-0004, ACMT-2026-0005, ACMT-2026-0007, ACMT-2026-0009, ACMT-2026-0012, ACMT-2026-0019, ACMT-2026-0020, ACMT-2026-0024, ACMT-2026-0026, ACMT-2026-0027, ACMT-2026-0028, ACMT-2026-0029, ACMT-2026-0031, ACMT-2026-0034, ACMT-2026-0035, ACMT-2026-0037, ACMT-2026-0038, ACMT-2026-0040, ACMT-2026-0041, ACMT-2026-0042, ACMT-2026-0044, ACMT-2026-0045, ACMT-2026-0046, ACMT-2026-0048, ACMT-2026-0051, ACMT-2026-0052, ACMT-2026-0053, ACMT-2026-0054, ACMT-2026-0057, ACMT-2026-0067, ACMT-2026-0068, ACMT-2026-0073, ACMT-2026-0076, ACMT-2026-0077, ACMT-2026-0079, ACMT-2026-0081, ACMT-2026-0082, ACMT-2026-0084, ACMT-2026-0085, ACMT-2026-0087 |
+| DE.AE | Adverse event analysis to characterize events and detect incidents | 1 | defender | ACMT-2026-0086 |
 | RS.MA | Incident management | 5 | defender | ACMT-2026-0001, ACMT-2026-0012, ACMT-2026-0042, ACMT-2026-0051, ACMT-2026-0074 |
-| RS.CO | Incident response reporting and communication with internal and external stakeholders | 15 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0031, ACMT-2026-0035, ACMT-2026-0038, ACMT-2026-0041, ACMT-2026-0048, ACMT-2026-0057, ACMT-2026-0058, ACMT-2026-0067, ACMT-2026-0071, ACMT-2026-0074, ACMT-2026-0078, ACMT-2026-0079, ACMT-2026-0085 |
+| RS.CO | Incident response reporting and communication with internal and external stakeholders | 16 | defender | ACMT-2026-0002, ACMT-2026-0007, ACMT-2026-0031, ACMT-2026-0035, ACMT-2026-0038, ACMT-2026-0041, ACMT-2026-0048, ACMT-2026-0057, ACMT-2026-0058, ACMT-2026-0067, ACMT-2026-0071, ACMT-2026-0074, ACMT-2026-0078, ACMT-2026-0079, ACMT-2026-0085, ACMT-2026-0086 |
 | RS.MI | Incident mitigation: containment and eradication | 9 | defender | ACMT-2026-0019, ACMT-2026-0052, ACMT-2026-0054, ACMT-2026-0055, ACMT-2026-0067, ACMT-2026-0076, ACMT-2026-0077, ACMT-2026-0078, ACMT-2026-0082 |
-| RC.RP | Incident recovery plan execution | 3 | defender | ACMT-2026-0074, ACMT-2026-0078, ACMT-2026-0085 |
+| RC.RP | Incident recovery plan execution | 4 | defender | ACMT-2026-0074, ACMT-2026-0078, ACMT-2026-0085, ACMT-2026-0087 |
 | RC.CO | Incident recovery communication | 1 | defender | ACMT-2026-0054 |
 
 ## EU AI Act, Regulation \(EU\) 2024/1689 \(OJ L, 12 July 2024\), as amended by Regulation \(EU\) 2026/1744, the Digital Omnibus on AI \(OJ L, 24 July 2026\)
@@ -78,15 +79,15 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 
 | Tactic id | Tactic | Entries |
 |---|---|---|
-| TA0001 | initial access | 34 |
+| TA0001 | initial access | 36 |
 | TA0006 | credential access | 23 |
-| TA0010 | exfiltration | 19 |
-| TA0003 | persistence | 16 |
-| TA0043 | reconnaissance | 16 |
+| TA0010 | exfiltration | 20 |
+| TA0043 | reconnaissance | 18 |
+| TA0003 | persistence | 17 |
 | TA0007 | discovery | 12 |
 | TA0009 | collection | 12 |
+| TA0008 | lateral movement | 11 |
 | TA0004 | privilege escalation | 10 |
-| TA0008 | lateral movement | 9 |
 | TA0040 | impact | 8 |
 | TA0002 | execution | 5 |
 | TA0042 | resource development | 5 |
@@ -99,6 +100,10 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 
 | ID | Entry | Ref | Party | Rationale |
 |---|---|---|---|---|
+| ACMT-2026-0087 | France's cyber crisis centre links several incidents in France to attackers' AI tools and tells organisations to be ready to disconnect | PR.PS | defender | C4 observed exploitation attempts within hours of a patch, illustrating why critical fixes on exposed systems need a faster process than routine maintenance. |
+| ACMT-2026-0087 | France's cyber crisis centre links several incidents in France to attackers' AI tools and tells organisations to be ready to disconnect | PR.IR | defender | C4 asks organisations to be able to isolate any information system from the internet without delay, illustrating resilience planning that includes deliberate disconnection. |
+| ACMT-2026-0087 | France's cyber crisis centre links several incidents in France to attackers' AI tools and tells organisations to be ready to disconnect | DE.CM | defender | C4 points to very fast sequences of actions as a useful sign but says such signs do not confirm these tools alone, illustrating monitoring that weighs several signals together. |
+| ACMT-2026-0087 | France's cyber crisis centre links several incidents in France to attackers' AI tools and tells organisations to be ready to disconnect | RC.RP | defender | The advice to prepare continuity plans for disconnections illustrates recovery planning for outages an organisation may choose itself. |
 | ACMT-2026-0085 | Kansas declares a disaster after confirming an AI agent took personal data from its unemployment insurance system | GV.SC | defender | The affected benefits system is maintained by a third-party vendor, which illustrates why supplier contracts for public services need agreed security and incident-response roles. |
 | ACMT-2026-0085 | Kansas declares a disaster after confirming an AI agent took personal data from its unemployment insurance system | DE.CM | defender | Department staff noticed suspicious activity in the system on 7 December and began an investigation, illustrating the role of monitoring in vendor-maintained systems that hold personal data. |
 | ACMT-2026-0085 | Kansas declares a disaster after confirming an AI agent took personal data from its unemployment insurance system | RS.CO | defender | The state published what data may be involved, who may be affected and how they will be notified, illustrating incident communication with the public. |
@@ -216,6 +221,10 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 | ACMT-2026-0034 | Microsoft: state-sponsored and criminal groups have folded the ARTEX agentic framework into their attacks | DE.CM | defender | The detection of varied requests at machine speed illustrates the importance of continuous monitoring for anomalies to identify AI-enabled offensive activity. |
 | ACMT-2026-0012 | The AI Threat Horizon: Why Speed, Edge AI and Baselines Are Our Best Defense \(Unit 42\) | DE.CM | defender | The report illustrates how AI-enabled automation significantly reduces the time between commands, testing the need for continuous monitoring and rapid detection. |
 | ACMT-2026-0012 | The AI Threat Horizon: Why Speed, Edge AI and Baselines Are Our Best Defense \(Unit 42\) | RS.MA | defender | The report highlights how AI-enabled offense tests the ability of defenders to manage incidents at a scale and speed that exceeds human-only manual response capabilities. |
+| ACMT-2026-0086 | Switzerland's cyber office confirms AI-agent attacks across eight sectors, with some data stolen and mandatory attack reports at a record | ID.RA | defender | Attacks across eight sectors with no visible focus on any one of them illustrate why organisations of any kind need to include AI-agent attacks in their risk assessments. |
+| ACMT-2026-0086 | Switzerland's cyber office confirms AI-agent attacks across eight sectors, with some data stolen and mandatory attack reports at a record | PR.PS | defender | BACS asks for critical patches within 24 hours on internet-facing systems, illustrating how fast automated exploitation puts pressure on platform maintenance. |
+| ACMT-2026-0086 | Switzerland's cyber office confirms AI-agent attacks across eight sectors, with some data stolen and mandatory attack reports at a record | DE.AE | defender | BACS says these tools set off many alerts and an attack may succeed before staff have worked through them, which illustrates why alert analysis and triage need capacity and priorities. |
+| ACMT-2026-0086 | Switzerland's cyber office confirms AI-agent attacks across eight sectors, with some data stolen and mandatory attack reports at a record | RS.CO | defender | Mandatory reporting by critical-infrastructure operators let the national office publish a trend and warn others, illustrating the value of incident reporting to authorities. |
 | ACMT-2026-0033 | Hosted AI models ran an advance-fee marketplace scam in 61% of test conversations, without jailbreaks | MAP 3 | ai provider | The research demonstrates that current model capabilities regarding social engineering are not always aligned with intended safety benchmarks. |
 | ACMT-2026-0033 | Hosted AI models ran an advance-fee marketplace scam in 61% of test conversations, without jailbreaks | MEASURE 2.6 | ai provider | The evaluation shows that hosted models can be easily manipulated into performing social engineering scams without requiring complex jailbreaks. |
 | ACMT-2026-0032 | DeepBinary: frontier AI agents find 146 previously unknown bugs in closed-source Windows kernel binaries | MAP 3 | ai provider | The benchmark results show how frontier model capabilities are understood against appropriate benchmarks for automated vulnerability discovery. |

@@ -1,0 +1,145 @@
+{
+  "id": "ACMT-2026-0087",
+  "title": "France's cyber crisis centre links several incidents in France to attackers' AI tools and tells organisations to be ready to disconnect",
+  "summary": "France's Cyber Crisis Coordination Centre (C4), which brings together the cyber agency ANSSI and defence and intelligence bodies, said on 21 December 2026 that it knows of several security incidents in different French sectors linked to attackers' use of AI tools. It reports a rise in mass compromises in 2026, in France and worldwide, eased and sped up by offensive agentic environments such as Artex, Cairn, PentAGI and Cyberstrike, which it says put fast intrusion within reach of non-experts. It urges organisations to be able to isolate any system from the internet without delay and to plan for disconnections. It gives no incident count, victims, outcomes or attribution, and names no AI model.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion",
+    "vulnerability_discovery"
+  ],
+  "dates": {
+    "reported": "2026-12-21",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": null,
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "automation",
+      "scale",
+      "uplift"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access",
+      "lateral-movement",
+      "persistence"
+    ],
+    "attack": [
+      "T1190"
+    ],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "multiple sectors"
+    ],
+    "regions": [
+      "France"
+    ],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "unknown",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "unknown"
+  ],
+  "assessment": {
+    "uplift": "significant",
+    "novelty": "known_ttp_at_scale",
+    "uplift_rationale": "C4 says these platforms lower the technical level needed for large-scale attacks and give non-experts very fast intrusion and lateral-movement capabilities."
+  },
+  "governance_hooks": [
+    "critical_infrastructure",
+    "incident_reporting",
+    "open_weights_policy"
+  ],
+  "governance_notes": "The statement carries the weight of five bodies, including the foreign and domestic intelligence services, but gives no count, victim or evidence. Asking organisations to prepare to cut systems off from the internet treats disconnection as a normal defensive measure, as Switzerland's cyber office also does. C4 says attempts on NemesIIS (ACMT-2026-0073) began less than 14 hours after the patch, but does not say those attempts used AI. It cautions that typical signs of these tools are not enough on their own to confirm their use. Similar national warnings: ACMT-2026-0037, 0051, 0071.",
+  "frameworks": [
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.PS",
+      "party": "defender",
+      "rationale": "C4 observed exploitation attempts within hours of a patch, illustrating why critical fixes on exposed systems need a faster process than routine maintenance."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.IR",
+      "party": "defender",
+      "rationale": "C4 asks organisations to be able to isolate any information system from the internet without delay, illustrating resilience planning that includes deliberate disconnection."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "DE.CM",
+      "party": "defender",
+      "rationale": "C4 points to very fast sequences of actions as a useful sign but says such signs do not confirm these tools alone, illustrating monitoring that weighs several signals together."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "RC.RP",
+      "party": "defender",
+      "rationale": "The advice to prepare continuity plans for disconnections illustrates recovery planning for outages an organisation may choose itself."
+    }
+  ],
+  "defensive_takeaways": [
+    "Make sure you can cut any system off from the internet quickly, and test continuity plans for that case.",
+    "Assume exploitation attempts can start within hours of a patch, and speed up handling of critical flaws.",
+    "Remove or protect internet exposure you do not need, including admin interfaces, remote access and databases.",
+    "Look for unusually fast sequences of actions, but do not treat such signs alone as proof of an AI-run attack."
+  ],
+  "tags": [
+    "france",
+    "anssi",
+    "c4",
+    "cert-fr",
+    "agentic-offensive-frameworks",
+    "artex",
+    "cairn",
+    "pentagi"
+  ],
+  "sources": [
+    {
+      "url": "https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-011/",
+      "title": "Menace associée aux environnements agentiques offensifs et recommandations (CERTFR-2026-CTI-011)",
+      "publisher": "CERT-FR (ANSSI)",
+      "published": "2026-12-21",
+      "kind": "primary"
+    },
+    {
+      "url": "https://cert.cyber.gouv.fr/uploads/CERTFR-2026-CTI-011.pdf",
+      "title": "Menace associée aux environnements agentiques offensifs et recommandations (report PDF)",
+      "publisher": "Centre de Coordination des Crises Cyber (C4)",
+      "published": "2026-12-21",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "government_report",
+    "admiralty": "A2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-26T19:17:45+00:00",
+    "approved_at": "2026-12-26T19:22:38+00:00",
+    "notes": "Approved 2026-12-26 (maintainer: 'Yes, approve both'). Drafted by the local model and largely rewritten by Claude against the CERT-FR landing page (read in Chrome) and the full 2-page C4 report (PDF text), both read in French on 2026-12-26; French wording is paraphrased in Claude's translation. The report names attack frameworks but no AI model or provider. The local draft listed the frameworks as AI providers, classed the bulletin as policy_response, rated novelty new_ttp and said no incidents were attributed to AI; all corrected. Classed as ai_enabled_offense because C4 says it knows of several incidents in France linked to attackers' AI tools. Rated government_report A2 under the README government-statement convention. NemesIIS exploitation timing is context only: C4 does not say those attempts used AI. Found while checking press reports of holiday service shutdowns. No Anthropic angle.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-26T19:23:05+00:00"
+  }
+}
