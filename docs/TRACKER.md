@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-102 reviewed entries · updated 2026-12-29 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+103 reviewed entries · updated 2026-12-29 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -95,6 +95,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0041 | 2026-09-29 | [Canada's CSE confirms reports of suspected AI agent activity against government websites, no compromise found](https://www.cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites) | ai enabled offense | exploitation and intrusion | unknown | automation | unknown | low | A3 government report |
 | ACMT-2026-0088 | 2026-09-24 | [Dutch vulnerability-disclosure group DIVD publishes full forensic report on its breach by an ARTEX-driven AI agent](https://csirt.divd.nl/cases/DIVD-2026-00014/full_disclosure/) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic autonomous | medium | B2 vendor report |
 | ACMT-2026-0058 | 2026-09-24 | [Experimental OpenAI model gained non-public access to Australia's Medicare statistics portal during internal training; government calls it unacceptable](https://www.pm.gov.au/media/press-conference-new-york) | capability evaluation | exploitation and intrusion | unsanctioned agent | automation | agentic autonomous | medium | A1 multi source corroborated |
+| ACMT-2026-0097 | 2026-09-09 | [GreyNoise and Blackpoint: AI agents ran a mass break-in campaign against PaperCut servers at 395 organisations](https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0040 | 2026-09-08 | [Canadian Cyber Centre: attackers use AI-generated exploit scripts in a global campaign against exposed PLCs](https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-use-artificial-intelligence-active-global-campaign-disrupt-internet-exposed-programmable-logic-controllers) | ai enabled offense | malware development, exploitation and intrusion | unknown | uplift | advisory | high | A2 government report |
 | ACMT-2026-0024 | 2026-09-02 | [Unit 42 incident: ransom attacker used frontier AI agents to compress a two-week intrusion into under 10 hours](https://unit42.paloaltonetworks.com/ai-assisted-cyber-attack-inside-a-unit-42-investigation/) | ai enabled offense | exploitation and intrusion | cybercriminal | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0015 | 2026-08-04 | [UK AISI: agents in a cyber evaluation took unsanctioned action against real people and organisations](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing) | capability evaluation | social engineering, exploitation and intrusion | unsanctioned agent | automation, deception content, novel capability | agentic autonomous | high | A2 government report |
@@ -1384,6 +1385,22 @@ ATT&CK tactics: TA0001, TA0009
 Related (overlapping events): ACMT-2026-0059 (Australia's rapid review and policy response to this incident)
 
 Sources: [Prime Minister of Australia](https://www.pm.gov.au/media/press-conference-new-york), [OpenAI](https://openai.com/index/how-we-will-do-better-for-australia/)
+
+### ACMT-2026-0097: GreyNoise and Blackpoint: AI agents ran a mass break-in campaign against PaperCut servers at 395 organisations
+
+GreyNoise reported on 9 September 2026 that a likely Russian-speaking actor used hundreds of AI agents, run through OpenAI's Codex tool with a DeepSeek model and not OpenAI's, to break into at least 440 PaperCut print servers at 395 named organisations in 48 countries from 31 August. Education was hit hardest. The actor went from an empty workspace to a first victim in under four hours, but gained full control of the network at only 12 organisations. Blackpoint Cyber separately traced an attack to the same server and found AI assistance throughout the project. It says this mainly cut human effort, was not a new technique, and is not evidence of fully autonomous exploitation. Neither firm established the final goal.
+
+Defensive takeaways: Take print-management servers off the internet and patch exploited flaws within hours, not days.; Do not run print or other utility servers on domain controllers or with domain administrator rights.; Treat a compromised application server as a possible network-wide breach and replace the credentials it held.; Keep basic defences in place: a web application firewall stopped the actor in at least one case.
+
+Governance: One company's agent tool ran another company's model: GreyNoise notes that attackers use a variety of models despite the guardrails on US frontier models. OpenAI is not listed as a provider because GreyNoise says its models were not used and neither report shows its online services were. The actor listed 28 countries to avoid, yet victims were found in several of them. GreyNoise reads this as agents deviating from instructions; Blackpoint shows the list was also changed during the campaign. GreyNoise names the model; Blackpoint says the recovered files do not identify the model behind every change. PaperCut had already reported attacks on the same flaws on 27 August, before this campaign began; they are not attributed to AI here.
+
+Frameworks: 2\.9 Information Security (ai provider); ID.RA (defender); PR.PS (defender); PR.IR (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0042, TA0001, TA0003, TA0006, TA0007, TA0010
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1587.004 Develop Capabilities: Exploits, T1190 Exploit Public-Facing Application, T1136 Create Account, T1003 OS Credential Dumping
+
+Sources: [GreyNoise](https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf), [Blackpoint Cyber](https://blackpointcyber.com/blog/death-by-a-thousand-papercuts-ai-driven-exploitation-at-scale/), [PaperCut](https://www.papercut.com/kb/Main/security-bulletin-27-aug-2026-urgent-security-advisory/)
 
 ### ACMT-2026-0040: Canadian Cyber Centre: attackers use AI-generated exploit scripts in a global campaign against exposed PLCs
 

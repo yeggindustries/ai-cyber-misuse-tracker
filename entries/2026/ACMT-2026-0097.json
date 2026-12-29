@@ -1,0 +1,160 @@
+{
+  "id": "ACMT-2026-0097",
+  "title": "GreyNoise and Blackpoint: AI agents ran a mass break-in campaign against PaperCut servers at 395 organisations",
+  "summary": "GreyNoise reported on 9 September 2026 that a likely Russian-speaking actor used hundreds of AI agents, run through OpenAI's Codex tool with a DeepSeek model and not OpenAI's, to break into at least 440 PaperCut print servers at 395 named organisations in 48 countries from 31 August. Education was hit hardest. The actor went from an empty workspace to a first victim in under four hours, but gained full control of the network at only 12 organisations. Blackpoint Cyber separately traced an attack to the same server and found AI assistance throughout the project. It says this mainly cut human effort, was not a new technique, and is not evidence of fully autonomous exploitation. Neither firm established the final goal.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-09-09",
+    "activity_start": "2026-08-31",
+    "activity_end": null
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": "Unnamed, likely Russian-speaking actor",
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [
+      "DeepSeek"
+    ],
+    "models": [
+      "DeepSeek (version not stated)"
+    ],
+    "access_mode": "coding_agent",
+    "roles": [
+      "automation",
+      "scale"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [
+      "resource-development",
+      "initial-access",
+      "persistence",
+      "credential-access",
+      "discovery",
+      "exfiltration"
+    ],
+    "attack": [
+      "T1587.004",
+      "T1190",
+      "T1136",
+      "T1003"
+    ],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "education",
+      "multiple sectors"
+    ],
+    "regions": [
+      "global"
+    ],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "none_reported"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "novelty": "known_ttp_at_scale",
+    "uplift_rationale": "GreyNoise says AI let the actor move at greater speed and scale. Blackpoint says it reduced the human effort of research, debugging and retries across hundreds of systems. Neither gives a comparison with the same campaign run without AI."
+  },
+  "governance_hooks": [
+    "criminal_law",
+    "open_weights_policy",
+    "platform_policy"
+  ],
+  "governance_notes": "One company's agent tool ran another company's model: GreyNoise notes that attackers use a variety of models despite the guardrails on US frontier models. OpenAI is not listed as a provider because GreyNoise says its models were not used and neither report shows its online services were. The actor listed 28 countries to avoid, yet victims were found in several of them. GreyNoise reads this as agents deviating from instructions; Blackpoint shows the list was also changed during the campaign. GreyNoise names the model; Blackpoint says the recovered files do not identify the model behind every change. PaperCut had already reported attacks on the same flaws on 27 August, before this campaign began; they are not attributed to AI here.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.9 Information Security",
+      "party": "ai_provider",
+      "rationale": "Agents running on a widely available model carried a campaign from patch comparison to hundreds of break-ins, illustrating how AI can lower the effort of offensive cyber operations."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "ID.RA",
+      "party": "defender",
+      "rationale": "The attacker had working tooling within hours, days after the fix was published, which challenges risk assessments that allow a routine patch cycle for exploited internet-facing flaws."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.PS",
+      "party": "defender",
+      "rationale": "Print servers exposed to the internet, some running on domain controllers or with administrator rights, turned one flaw into network-wide access, illustrating the role of platform hardening."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.IR",
+      "party": "defender",
+      "rationale": "A web application firewall stopped the attacker in at least one case, illustrating that conventional network protection still limits AI-run campaigns."
+    }
+  ],
+  "defensive_takeaways": [
+    "Take print-management servers off the internet and patch exploited flaws within hours, not days.",
+    "Do not run print or other utility servers on domain controllers or with domain administrator rights.",
+    "Treat a compromised application server as a possible network-wide breach and replace the credentials it held.",
+    "Keep basic defences in place: a web application firewall stopped the actor in at least one case."
+  ],
+  "tags": [
+    "papercut",
+    "greynoise",
+    "blackpoint-cyber",
+    "deepseek",
+    "codex",
+    "ai-agents",
+    "education",
+    "mass-exploitation"
+  ],
+  "sources": [
+    {
+      "url": "https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf",
+      "title": "Agents Gone Wild: An AI-Orchestrated Global Campaign Against PaperCut NG/MF",
+      "publisher": "GreyNoise",
+      "published": "2026-09-09",
+      "kind": "primary"
+    },
+    {
+      "url": "https://blackpointcyber.com/blog/death-by-a-thousand-papercuts-ai-driven-exploitation-at-scale/",
+      "title": "Death by a Thousand PaperCuts: AI-Driven Exploitation at Scale",
+      "publisher": "Blackpoint Cyber",
+      "published": "2026-09-09",
+      "kind": "primary"
+    },
+    {
+      "url": "https://www.papercut.com/kb/Main/security-bulletin-27-aug-2026-urgent-security-advisory/",
+      "title": "URGENT Security Advisory: PaperCut NG/MF Security Bulletin (27 Aug 2026)",
+      "publisher": "PaperCut",
+      "published": "2026-08-27",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-29T20:19:18+00:00",
+    "approved_at": "2026-12-29T20:31:37+00:00",
+    "notes": "Approved 2026-12-29 (maintainer: 'Yes, approve'). Drafted by the local model and largely rewritten by Claude against GreyNoise's report and Blackpoint Cyber's report, both of 9 September 2026 and read in Chrome on 2026-12-29 (GreyNoise's embedded interactive timeline was not opened), and PaperCut's bulletin of 27 August 2026 (only the passages on exploitation and AI were read). The HTML of both reports was searched for AI model and provider names: GreyNoise names only OpenAI, Codex and DeepSeek; Blackpoint names none. Rated vendor_report B2, not multi_source_corroborated, because both firms' AI evidence comes from the same attacker server (the approach taken in ACMT-2026-0073). GreyNoise alone names the model; Blackpoint says the recovered data does not identify the model behind every change. OpenAI, listed by the local model, was removed from ai.providers: GreyNoise says the agents used OpenAI's Codex as the harness with 'a DeepSeek model (not OpenAI models)', and neither report shows an OpenAI online service in use; Codex is named in the summary. Uplift was lowered from significant to moderate and novelty from new_ttp: Blackpoint says the AI's strongest effect was less human effort, 'not a novel exploit technique'. Autonomy is agentic_partial because Blackpoint says the campaign 'is not evidence of fully autonomous exploitation'. The victim counts (440 servers, 395 named organisations) are GreyNoise's. Outcome is successful because servers were compromised and credentials taken; GreyNoise says it is unclear whether the access was meant for other actors. The first attacks on these flaws, reported by PaperCut on 27 August, are not attributed to AI in this entry. No Anthropic model or product is named in the sources as used, attacked or evaluated. Indicators, commands and tool names are not reproduced.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-29T20:31:44+00:00"
+  }
+}
