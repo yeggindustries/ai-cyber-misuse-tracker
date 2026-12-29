@@ -1,7 +1,7 @@
 {
   "id": "ACMT-2026-0052",
   "title": "Microsoft: CyberStrikeAI-linked intrusion reached an ISP's subscriber records in minutes; seven more suspected AI-tool intrusions",
-  "summary": "Microsoft reported on 1 December 2026 that an unnamed actor operating a CyberStrikeAI console, a self-hosted AI penetration-testing platform, broke into an internet service provider. About seven minutes after the first recovered command it was querying subscriber records, and within 13 minutes it had placed web shells on three peer servers; it was contained within hours. Microsoft says rapid adaptation after failures suggests AI-assisted orchestration, but the evidence does not establish full autonomy and the human role is unclear. It also describes seven other intrusions, at government, retail, telecoms, rail, education and hosting organisations, that it assesses were driven by AI-enabled tooling but could not link to one console or campaign.",
+  "summary": "Microsoft reported on 1 December 2026 that an unnamed actor operating a CyberStrikeAI console, a self-hosted AI penetration-testing platform, broke into an internet service provider. About seven minutes after the first recovered command it was querying subscriber records, and within 13 minutes it had placed web shells on three peer servers; it was contained within hours. Microsoft says rapid adaptation after failures suggests AI-assisted orchestration, but the evidence does not show which actions ran through the platform or establish full autonomy. It also describes seven other intrusions, at government, retail, telecoms, rail, education and hosting organisations, that it assesses were driven by AI-enabled tooling but could not link to one console or campaign.",
   "scope": "ai_enabled_offense",
   "capability_domain": [
     "exploitation_and_intrusion"
@@ -33,13 +33,15 @@
       "lateral-movement",
       "collection",
       "credential-access",
-      "command-and-control"
+      "command-and-control",
+      "exfiltration"
     ],
     "attack": [
       "T1190",
       "T1505.003",
       "T1213",
-      "T1090"
+      "T1090",
+      "T1567.004"
     ],
     "atlas": [
       "AML.T0117"
@@ -69,21 +71,21 @@
     "unknown"
   ],
   "assessment": {
-    "uplift": "moderate",
-    "uplift_rationale": "AI-assisted orchestration plausibly sped up retries and rerouting, but the techniques were conventional and the activity was not uniformly efficient.",
+    "uplift": "unknown",
+    "uplift_rationale": "Microsoft says AI may have accelerated parts of the ISP intrusion, but cannot say how actions were divided between the operator and AI, and gives no comparison with unaided work.",
     "novelty": "known_ttp_faster"
   },
   "governance_hooks": [
     "platform_policy",
     "critical_infrastructure"
   ],
-  "governance_notes": "A dual-use penetration-testing platform was run by an attacker against a telecoms provider. Microsoft is careful to separate what the evidence shows from claims of autonomy, a useful standard for reporting AI-enabled intrusions. No model or AI provider is named, so model-level controls cannot be assessed.",
+  "governance_notes": "An attacker with a console for a dual-use penetration-testing platform broke into a telecoms provider. Microsoft is careful to separate what the evidence shows from claims of autonomy, a useful standard for reporting AI-enabled intrusions. No model or AI provider is named, so model-level controls cannot be assessed. Microsoft's follow-up of 21 December 2026 calls the ISP activity associated with the console's infrastructure 'rather than confirmed CyberStrikeAI execution'. It also reports, citing ThreatBook, that the company acquired the platform in September 2026, withdrew the open-source edition on 26 November because of malicious use, and now offers a closed edition to verified enterprises; unofficial copies remain, as with ARTEX (ACMT-2026-0001).",
   "frameworks": [
     {
       "framework": "nist_ai_600_1",
       "ref": "2.9 Information Security",
       "party": "ai_provider",
-      "rationale": "A self-hosted AI penetration-testing platform helped an attacker reach subscriber records and peer servers within minutes, retrying and rerouting quickly."
+      "rationale": "An intrusion linked to a self-hosted AI penetration-testing platform reached subscriber records and peer servers within minutes; Microsoft says AI may have accelerated parts of it."
     },
     {
       "framework": "nist_csf_2",
@@ -125,6 +127,13 @@
       "kind": "primary"
     },
     {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
+      "title": "Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks",
+      "publisher": "Microsoft Security Blog",
+      "published": "2026-12-21",
+      "kind": "primary"
+    },
+    {
       "url": "https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/",
       "title": "AI pentest tool used to breach ISP's Linux servers, steal customer data",
       "publisher": "BleepingComputer",
@@ -140,7 +149,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-12-03T17:59:29+00:00",
     "approved_at": "2026-12-03T18:12:28+00:00",
-    "notes": "Drafted from Microsoft's post, read 2026-12-03 (indicators omitted). Microsoft describes queries of subscriber records but does not explicitly confirm exfiltration; BleepingComputer's 'steal' headline goes further, so the summary says 'querying'. Outcome successful under the README rule: the ISP was breached. No calendar dates for activity are given. Microsoft notes the operator later swapped the console for a rebranded ARTEX build, which does not link it to other ARTEX activity, so no related links.",
+    "notes": "Drafted from Microsoft's post, read 2026-12-03 (indicators omitted). Microsoft describes queries of subscriber records but does not explicitly confirm exfiltration; BleepingComputer's 'steal' headline goes further, so the summary says 'querying'. Outcome successful under the README rule: the ISP was breached. No calendar dates for activity are given. Microsoft notes the operator later swapped the console for a rebranded ARTEX build, which does not link it to other ARTEX activity, so no related links. Updated 2026-12-29 after Microsoft's follow-up post of 21 December 2026 (read in Chrome that day; the 1 December post's account of the ISP intrusion was re-read too, and the rest of it by keyword): follow-up added as a source; summary sentence on the evidence reworded; uplift changed from moderate to unknown, because both posts say only that AI-assisted orchestration may or could have saved time, which the README uplift rule does not accept as a described effect. Exfiltration (T1567.004) added: Microsoft's technique table says files and command output from the ISP intrusion were sent to public webhook and notification services. It does not say subscriber records were among them, so the summary still says 'querying'. Neither post names an AI model or provider. One governance-notes sentence and the NIST AI 600-1 mapping rationale were reworded the same day, because they said the platform itself carried out or helped the intrusion.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-03T18:13:56+00:00"
   }

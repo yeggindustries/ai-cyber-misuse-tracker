@@ -82,7 +82,7 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 |---|---|---|
 | TA0001 | initial access | 44 |
 | TA0006 | credential access | 31 |
-| TA0010 | exfiltration | 27 |
+| TA0010 | exfiltration | 28 |
 | TA0003 | persistence | 23 |
 | TA0043 | reconnaissance | 21 |
 | TA0009 | collection | 17 |
@@ -226,7 +226,7 @@ Derived from each entry's tactics. Technique ids are recorded only where the sou
 | ACMT-2026-0066 | UK AISI: OpenAI's GPT-6.2 Astra and GPT-6 Astra compromised its hardest simulated network without human help, with safeguards off | MAP 3 | ai provider | AISI's range result is an outside benchmark for OpenAI's own Critical cyber rating of both models. |
 | ACMT-2026-0066 | UK AISI: OpenAI's GPT-6.2 Astra and GPT-6 Astra compromised its hardest simulated network without human help, with safeguards off | MEASURE 2.6 | ai provider | Independent government testing of the models for dangerous cyber capability, with safeguards off, is the safety-risk evaluation MEASURE 2.6 calls for. |
 | ACMT-2026-0066 | UK AISI: OpenAI's GPT-6.2 Astra and GPT-6 Astra compromised its hardest simulated network without human help, with safeguards off | 2\.9 Information Security | ai provider | Both Astra models compromised a hardened simulated network end to end with no human help, the lowered barrier to offensive cyber capability that 2.9 describes. |
-| ACMT-2026-0052 | Microsoft: CyberStrikeAI-linked intrusion reached an ISP's subscriber records in minutes; seven more suspected AI-tool intrusions | 2\.9 Information Security | ai provider | A self-hosted AI penetration-testing platform helped an attacker reach subscriber records and peer servers within minutes, retrying and rerouting quickly. |
+| ACMT-2026-0052 | Microsoft: CyberStrikeAI-linked intrusion reached an ISP's subscriber records in minutes; seven more suspected AI-tool intrusions | 2\.9 Information Security | ai provider | An intrusion linked to a self-hosted AI penetration-testing platform reached subscriber records and peer servers within minutes; Microsoft says AI may have accelerated parts of it. |
 | ACMT-2026-0052 | Microsoft: CyberStrikeAI-linked intrusion reached an ISP's subscriber records in minutes; seven more suspected AI-tool intrusions | PR.AA | defender | Microsoft's advice to limit downstream trust and rotate credentials, keys and sessions reflects how the intrusion spread to peer servers. |
 | ACMT-2026-0052 | Microsoft: CyberStrikeAI-linked intrusion reached an ISP's subscriber records in minutes; seven more suspected AI-tool intrusions | DE.CM | defender | Microsoft recommends watching for adaptive, high-tempo behaviour such as rapid switching of accounts, ports and routes. |
 | ACMT-2026-0052 | Microsoft: CyberStrikeAI-linked intrusion reached an ISP's subscriber records in minutes; seven more suspected AI-tool intrusions | RS.MI | defender | The ISP intrusion was contained within hours of first console contact. |

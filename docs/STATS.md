@@ -91,7 +91,7 @@ Cluster: 5 of the 9 cryptanalysis entries were reported between 30 Nov 2026 and 
 |---|---|---|
 | initial-access | 44 | ATT&CK TA0001 |
 | credential-access | 31 | ATT&CK TA0006 |
-| exfiltration | 27 | ATT&CK TA0010 |
+| exfiltration | 28 | ATT&CK TA0010 |
 | persistence | 23 | ATT&CK TA0003 |
 | reconnaissance | 21 | ATT&CK TA0043 |
 | collection | 17 | ATT&CK TA0009 |
@@ -133,8 +133,8 @@ Cluster: 5 of the 9 cryptanalysis entries were reported between 30 Nov 2026 and 
 
 | Value | Entries | Meaning |
 |---|---|---|
-| unknown | 44 | Cannot be judged from the source |
-| moderate | 34 | AI noticeably raised speed, scale or quality |
+| unknown | 45 | Cannot be judged from the source |
+| moderate | 33 | AI noticeably raised speed, scale or quality |
 | significant | 17 | AI enabled the operation or a step the actor could not otherwise do |
 | marginal | 8 | AI saved some time or effort |
 | none | 1 | AI added nothing the actor could not already do |

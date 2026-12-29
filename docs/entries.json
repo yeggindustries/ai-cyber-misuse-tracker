@@ -2557,7 +2557,7 @@
       "platform_policy",
       "critical_infrastructure"
     ],
-    "governance_notes": "A head of government and the national signals agency tie a national attack wave to criminal use of AI and name ARTEX, but on the record attribute no named incident to it, so the AI link is a general assessment rather than incident findings. The Prime Minister answered with AI standards to be legislated next year and an expectation, to be put to the heads of Anthropic, Google and OpenAI, that AI companies not contribute to the problem, although ARTEX is an open framework that can run on many models. Context: Australia's earlier response to the OpenAI Medicare portal incident (ACMT-2026-0058, 0059) and other government reports on ARTEX (0009, 0042, 0051).",
+    "governance_notes": "A head of government and the national signals agency tie a national attack wave to criminal use of AI and name ARTEX, but on the record attribute no named incident to it, so the AI link is a general assessment rather than incident findings. The Prime Minister answered with AI standards to be legislated next year and an expectation, to be put to the heads of Anthropic, Google and OpenAI, that AI companies not contribute to the problem, although ARTEX is an open framework that can run on many models. Context: Australia's earlier response to the OpenAI Medicare portal incident (ACMT-2026-0058, 0059) and other government reports on ARTEX (0009, 0042, 0051). Follow-up: on 22 December 2026 National Cabinet said criminals' use of AI 'is contributing to the sharp rise' in incidents. ASD received 1,089 reports from 1 July to 21 December, against 639 a year earlier. Its Director-General said some incidents are 'enabled or accelerated' by AI tools, others use long-known methods, and almost all publicly known ones are the work of offshore criminals. Again no named incident was tied to AI.",
     "frameworks": [
       {
         "framework": "nist_ai_600_1",
@@ -2603,6 +2603,20 @@
         "publisher": "Prime Minister of Australia",
         "published": "2026-12-11",
         "kind": "primary"
+      },
+      {
+        "url": "https://www.pm.gov.au/media/meeting-national-cabinet-22-december-2026",
+        "title": "Meeting of National Cabinet",
+        "publisher": "Prime Minister of Australia",
+        "published": "2026-12-22",
+        "kind": "primary"
+      },
+      {
+        "url": "https://www.pm.gov.au/media/press-conference-sydney-42",
+        "title": "Press conference - Sydney",
+        "publisher": "Prime Minister of Australia",
+        "published": "2026-12-22",
+        "kind": "primary"
       }
     ],
     "evidence": {
@@ -2613,7 +2627,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-12-13T01:07:25+00:00",
       "approved_at": "2026-12-13T01:14:09+00:00",
-      "notes": "Drafted from the official transcript of the Prime Minister's press conference in Sydney on Friday 11 December 2026 (pm.gov.au), read in full in a browser on 2026-12-12; the lead was a ZeroHedge story (not cited). Corrections to the local model's draft: scope changed from policy_response to ai_enabled_offense, following the government-statement entries ACMT-2026-0009 and 0051; ai.providers had Anthropic and a blank value and ai.models had ARTEX, all removed (Anthropic is named only as a company the Prime Minister will meet, and ARTEX is a framework, not a model; the blank value was caught by the placeholder lint); actor set to cybercriminal ('criminal gangs', per the Home Affairs Minister); autonomy set to unknown; roles cut to uplift; novelty set to known_ttp_faster; governance hooks cut from 13 to 3; provider_response set to not_applicable; evidence set to government_report A2; summary cut from 129 to 110 words; a defensive takeaway drawn from a radio interview, not the transcript, was dropped. No speaker tied a named incident (Woolworths, Australia Post, National Australia Bank, David Jones) to AI or ARTEX, and the entry says so; those incidents stay on the maintainer's watch list. Disclosure: this tracker's drafting and checking assistant is an Anthropic model (Claude); Anthropic is named in the source only as one of the AI companies the Prime Minister plans to meet. The maintainer approved the entry on the assistant's summary and has not said they read it. Revised 2026-12-14 after an outside review the maintainer pasted (the reviewer is also an Anthropic model): scope changed from ai_enabled_offense to policy_response, because the entry records no attack (no speaker tied a named incident to AI) and the event is a government assessment with planned AI standards legislation and expectations of AI companies, like ACMT-2026-0039 and 0059; uplift moderate changed to unknown under the README uplift rule, since the statements describe no comparison with unaided attacks; novelty set to not_applicable; actor, AI role, autonomy, access mode and target scale set to the not_applicable / none_or_unclear values used for policy entries; outcome and severity set to unknown; admiralty A2 changed to A1, the convention for a government's own published statement (the rating covers the statement being made); title and summary now mention the planned legislation. ACMT-2026-0009 and 0037 stay ai_enabled_offense because those agencies describe observed attack activity. Maintainer's read, recorded 2026-12-14, in their words about ACMT-2026-0014, 0071, 0072 and 0073 together: \"I've read and approved of them.\" They did not say which parts or sources they checked, and the earlier notes saying the maintainer had not said they read the entry are superseded.",
+      "notes": "Drafted from the official transcript of the Prime Minister's press conference in Sydney on Friday 11 December 2026 (pm.gov.au), read in full in a browser on 2026-12-12; the lead was a ZeroHedge story (not cited). Corrections to the local model's draft: scope changed from policy_response to ai_enabled_offense, following the government-statement entries ACMT-2026-0009 and 0051; ai.providers had Anthropic and a blank value and ai.models had ARTEX, all removed (Anthropic is named only as a company the Prime Minister will meet, and ARTEX is a framework, not a model; the blank value was caught by the placeholder lint); actor set to cybercriminal ('criminal gangs', per the Home Affairs Minister); autonomy set to unknown; roles cut to uplift; novelty set to known_ttp_faster; governance hooks cut from 13 to 3; provider_response set to not_applicable; evidence set to government_report A2; summary cut from 129 to 110 words; a defensive takeaway drawn from a radio interview, not the transcript, was dropped. No speaker tied a named incident (Woolworths, Australia Post, National Australia Bank, David Jones) to AI or ARTEX, and the entry says so; those incidents stay on the maintainer's watch list. Disclosure: this tracker's drafting and checking assistant is an Anthropic model (Claude); Anthropic is named in the source only as one of the AI companies the Prime Minister plans to meet. The maintainer approved the entry on the assistant's summary and has not said they read it. Revised 2026-12-14 after an outside review the maintainer pasted (the reviewer is also an Anthropic model): scope changed from ai_enabled_offense to policy_response, because the entry records no attack (no speaker tied a named incident to AI) and the event is a government assessment with planned AI standards legislation and expectations of AI companies, like ACMT-2026-0039 and 0059; uplift moderate changed to unknown under the README uplift rule, since the statements describe no comparison with unaided attacks; novelty set to not_applicable; actor, AI role, autonomy, access mode and target scale set to the not_applicable / none_or_unclear values used for policy entries; outcome and severity set to unknown; admiralty A2 changed to A1, the convention for a government's own published statement (the rating covers the statement being made); title and summary now mention the planned legislation. ACMT-2026-0009 and 0037 stay ai_enabled_offense because those agencies describe observed attack activity. Maintainer's read, recorded 2026-12-14, in their words about ACMT-2026-0014, 0071, 0072 and 0073 together: \"I've read and approved of them.\" They did not say which parts or sources they checked, and the earlier notes saying the maintainer had not said they read the entry are superseded. Updated 2026-12-29: the National Cabinet statement and the press conference transcript of 22 December 2026 added as sources, with a follow-up in governance_notes; both read in full in Chrome that day. No rating or other field changed. The maintainer's read recorded above predates this change.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-13T01:14:28+00:00"
     }
@@ -4664,7 +4678,7 @@
   {
     "id": "ACMT-2026-0052",
     "title": "Microsoft: CyberStrikeAI-linked intrusion reached an ISP's subscriber records in minutes; seven more suspected AI-tool intrusions",
-    "summary": "Microsoft reported on 1 December 2026 that an unnamed actor operating a CyberStrikeAI console, a self-hosted AI penetration-testing platform, broke into an internet service provider. About seven minutes after the first recovered command it was querying subscriber records, and within 13 minutes it had placed web shells on three peer servers; it was contained within hours. Microsoft says rapid adaptation after failures suggests AI-assisted orchestration, but the evidence does not establish full autonomy and the human role is unclear. It also describes seven other intrusions, at government, retail, telecoms, rail, education and hosting organisations, that it assesses were driven by AI-enabled tooling but could not link to one console or campaign.",
+    "summary": "Microsoft reported on 1 December 2026 that an unnamed actor operating a CyberStrikeAI console, a self-hosted AI penetration-testing platform, broke into an internet service provider. About seven minutes after the first recovered command it was querying subscriber records, and within 13 minutes it had placed web shells on three peer servers; it was contained within hours. Microsoft says rapid adaptation after failures suggests AI-assisted orchestration, but the evidence does not show which actions ran through the platform or establish full autonomy. It also describes seven other intrusions, at government, retail, telecoms, rail, education and hosting organisations, that it assesses were driven by AI-enabled tooling but could not link to one console or campaign.",
     "scope": "ai_enabled_offense",
     "capability_domain": [
       "exploitation_and_intrusion"
@@ -4696,13 +4710,15 @@
         "lateral-movement",
         "collection",
         "credential-access",
-        "command-and-control"
+        "command-and-control",
+        "exfiltration"
       ],
       "attack": [
         "T1190",
         "T1505.003",
         "T1213",
-        "T1090"
+        "T1090",
+        "T1567.004"
       ],
       "atlas": [
         "AML.T0117"
@@ -4732,21 +4748,21 @@
       "unknown"
     ],
     "assessment": {
-      "uplift": "moderate",
-      "uplift_rationale": "AI-assisted orchestration plausibly sped up retries and rerouting, but the techniques were conventional and the activity was not uniformly efficient.",
+      "uplift": "unknown",
+      "uplift_rationale": "Microsoft says AI may have accelerated parts of the ISP intrusion, but cannot say how actions were divided between the operator and AI, and gives no comparison with unaided work.",
       "novelty": "known_ttp_faster"
     },
     "governance_hooks": [
       "platform_policy",
       "critical_infrastructure"
     ],
-    "governance_notes": "A dual-use penetration-testing platform was run by an attacker against a telecoms provider. Microsoft is careful to separate what the evidence shows from claims of autonomy, a useful standard for reporting AI-enabled intrusions. No model or AI provider is named, so model-level controls cannot be assessed.",
+    "governance_notes": "An attacker with a console for a dual-use penetration-testing platform broke into a telecoms provider. Microsoft is careful to separate what the evidence shows from claims of autonomy, a useful standard for reporting AI-enabled intrusions. No model or AI provider is named, so model-level controls cannot be assessed. Microsoft's follow-up of 21 December 2026 calls the ISP activity associated with the console's infrastructure 'rather than confirmed CyberStrikeAI execution'. It also reports, citing ThreatBook, that the company acquired the platform in September 2026, withdrew the open-source edition on 26 November because of malicious use, and now offers a closed edition to verified enterprises; unofficial copies remain, as with ARTEX (ACMT-2026-0001).",
     "frameworks": [
       {
         "framework": "nist_ai_600_1",
         "ref": "2.9 Information Security",
         "party": "ai_provider",
-        "rationale": "A self-hosted AI penetration-testing platform helped an attacker reach subscriber records and peer servers within minutes, retrying and rerouting quickly."
+        "rationale": "An intrusion linked to a self-hosted AI penetration-testing platform reached subscriber records and peer servers within minutes; Microsoft says AI may have accelerated parts of it."
       },
       {
         "framework": "nist_csf_2",
@@ -4788,6 +4804,13 @@
         "kind": "primary"
       },
       {
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
+        "title": "Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks",
+        "publisher": "Microsoft Security Blog",
+        "published": "2026-12-21",
+        "kind": "primary"
+      },
+      {
         "url": "https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/",
         "title": "AI pentest tool used to breach ISP's Linux servers, steal customer data",
         "publisher": "BleepingComputer",
@@ -4803,7 +4826,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-12-03T17:59:29+00:00",
       "approved_at": "2026-12-03T18:12:28+00:00",
-      "notes": "Drafted from Microsoft's post, read 2026-12-03 (indicators omitted). Microsoft describes queries of subscriber records but does not explicitly confirm exfiltration; BleepingComputer's 'steal' headline goes further, so the summary says 'querying'. Outcome successful under the README rule: the ISP was breached. No calendar dates for activity are given. Microsoft notes the operator later swapped the console for a rebranded ARTEX build, which does not link it to other ARTEX activity, so no related links.",
+      "notes": "Drafted from Microsoft's post, read 2026-12-03 (indicators omitted). Microsoft describes queries of subscriber records but does not explicitly confirm exfiltration; BleepingComputer's 'steal' headline goes further, so the summary says 'querying'. Outcome successful under the README rule: the ISP was breached. No calendar dates for activity are given. Microsoft notes the operator later swapped the console for a rebranded ARTEX build, which does not link it to other ARTEX activity, so no related links. Updated 2026-12-29 after Microsoft's follow-up post of 21 December 2026 (read in Chrome that day; the 1 December post's account of the ISP intrusion was re-read too, and the rest of it by keyword): follow-up added as a source; summary sentence on the evidence reworded; uplift changed from moderate to unknown, because both posts say only that AI-assisted orchestration may or could have saved time, which the README uplift rule does not accept as a described effect. Exfiltration (T1567.004) added: Microsoft's technique table says files and command output from the ISP intrusion were sent to public webhook and notification services. It does not say subscriber records were among them, so the summary still says 'querying'. Neither post names an AI model or provider. One governance-notes sentence and the NIST AI 600-1 mapping rationale were reworded the same day, because they said the platform itself carried out or helped the intrusion.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-03T18:13:56+00:00"
     }
@@ -8324,7 +8347,7 @@
       "open_weights_policy",
       "export_controls"
     ],
-    "governance_notes": "ARTEX is an agentic platform whose AI agents chain intrusion steps with little human direction. Attackers mostly run it on low-cost Chinese-origin models (DeepSeek Flash) that showed no observable guardrails when requests were framed as penetration testing, which bears on open-weights and export-control policy. The developer's takedown did not stop forks or a commercial version, which bears on provider and platform policy for dual-use tools.",
+    "governance_notes": "ARTEX is an agentic platform whose AI agents chain intrusion steps with little human direction. Attackers mostly run it on low-cost Chinese-origin models (DeepSeek Flash) that showed no observable guardrails when requests were framed as penetration testing, which bears on open-weights and export-control policy. The developer's takedown did not stop forks or a commercial version, which bears on provider and platform policy for dual-use tools. An FBI notice of 5 December 2026 calls ARTEX one example of a broader shift: it says campaigns since at least October 2026 have used ARTEX and other frameworks against organisations worldwide, including government and law enforcement. It says 'Super Intelligence (SI)' rather than AI and names no model.",
     "frameworks": [
       {
         "framework": "nist_ai_rmf",
@@ -8377,6 +8400,13 @@
         "publisher": "Palo Alto Networks Unit 42",
         "published": "2026-11-11",
         "kind": "secondary"
+      },
+      {
+        "url": "https://www.ic3.gov/PSA/2026/PSA261205",
+        "title": "Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector",
+        "publisher": "FBI Internet Crime Complaint Center (IC3)",
+        "published": "2026-12-05",
+        "kind": "primary"
       }
     ],
     "related": [
@@ -8405,7 +8435,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-11-30T04:56:55+00:00",
       "approved_at": "2026-11-30T05:09:14+00:00",
-      "notes": "Primary source: FBI FLASH-20261113-001 (TLP:CLEAR). ATT&CK IDs from the FLASH's technique table. Hooks open_weights_policy and export_controls added 2026-11-30. Actor type changed from unknown to cybercriminal 2026-11-30. Missing source dates and titles filled in 2026-12-02 from the source pages. Related entries linked 2026-12-02. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed).",
+      "notes": "Primary source: FBI FLASH-20261113-001 (TLP:CLEAR). ATT&CK IDs from the FLASH's technique table. Hooks open_weights_policy and export_controls added 2026-11-30. Actor type changed from unknown to cybercriminal 2026-11-30. Missing source dates and titles filled in 2026-12-02 from the source pages. Related entries linked 2026-12-02. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed). Updated 2026-12-29: FBI notice of 5 December 2026 added as a source, with a governance-notes sentence; read in full in Chrome that day, indicators not reproduced; no rating or other field changed. Conflict disclosure, added the same day: Anthropic is in ai.providers, and this tracker's drafting and checking assistant is an Anthropic model (Claude). No review by a non-Anthropic model is recorded for this entry yet.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
     }

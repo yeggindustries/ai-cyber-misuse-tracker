@@ -138,7 +138,7 @@
     "open_weights_policy",
     "export_controls"
   ],
-  "governance_notes": "ARTEX is an agentic platform whose AI agents chain intrusion steps with little human direction. Attackers mostly run it on low-cost Chinese-origin models (DeepSeek Flash) that showed no observable guardrails when requests were framed as penetration testing, which bears on open-weights and export-control policy. The developer's takedown did not stop forks or a commercial version, which bears on provider and platform policy for dual-use tools.",
+  "governance_notes": "ARTEX is an agentic platform whose AI agents chain intrusion steps with little human direction. Attackers mostly run it on low-cost Chinese-origin models (DeepSeek Flash) that showed no observable guardrails when requests were framed as penetration testing, which bears on open-weights and export-control policy. The developer's takedown did not stop forks or a commercial version, which bears on provider and platform policy for dual-use tools. An FBI notice of 5 December 2026 calls ARTEX one example of a broader shift: it says campaigns since at least October 2026 have used ARTEX and other frameworks against organisations worldwide, including government and law enforcement. It says 'Super Intelligence (SI)' rather than AI and names no model.",
   "frameworks": [
     {
       "framework": "nist_ai_rmf",
@@ -191,6 +191,13 @@
       "publisher": "Palo Alto Networks Unit 42",
       "published": "2026-11-11",
       "kind": "secondary"
+    },
+    {
+      "url": "https://www.ic3.gov/PSA/2026/PSA261205",
+      "title": "Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector",
+      "publisher": "FBI Internet Crime Complaint Center (IC3)",
+      "published": "2026-12-05",
+      "kind": "primary"
     }
   ],
   "related": [
@@ -219,7 +226,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T04:56:55+00:00",
     "approved_at": "2026-11-30T05:09:14+00:00",
-    "notes": "Primary source: FBI FLASH-20261113-001 (TLP:CLEAR). ATT&CK IDs from the FLASH's technique table. Hooks open_weights_policy and export_controls added 2026-11-30. Actor type changed from unknown to cybercriminal 2026-11-30. Missing source dates and titles filled in 2026-12-02 from the source pages. Related entries linked 2026-12-02. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed).",
+    "notes": "Primary source: FBI FLASH-20261113-001 (TLP:CLEAR). ATT&CK IDs from the FLASH's technique table. Hooks open_weights_policy and export_controls added 2026-11-30. Actor type changed from unknown to cybercriminal 2026-11-30. Missing source dates and titles filled in 2026-12-02 from the source pages. Related entries linked 2026-12-02. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed). Updated 2026-12-29: FBI notice of 5 December 2026 added as a source, with a governance-notes sentence; read in full in Chrome that day, indicators not reproduced; no rating or other field changed. Conflict disclosure, added the same day: Anthropic is in ai.providers, and this tracker's drafting and checking assistant is an Anthropic model (Claude). No review by a non-Anthropic model is recorded for this entry yet.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }

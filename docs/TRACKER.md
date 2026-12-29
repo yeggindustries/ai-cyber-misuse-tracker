@@ -381,11 +381,11 @@ At a Sydney press conference on 11 December 2026, after a week of cyber incident
 
 Defensive takeaways: Report incidents and unusual activity to the national cyber agency at once \(in Australia, the ACSC at cyber.gov.au\).; Use passphrases, apply updates promptly and turn on multi-factor authentication wherever it is offered.
 
-Governance: A head of government and the national signals agency tie a national attack wave to criminal use of AI and name ARTEX, but on the record attribute no named incident to it, so the AI link is a general assessment rather than incident findings. The Prime Minister answered with AI standards to be legislated next year and an expectation, to be put to the heads of Anthropic, Google and OpenAI, that AI companies not contribute to the problem, although ARTEX is an open framework that can run on many models. Context: Australia's earlier response to the OpenAI Medicare portal incident \(ACMT-2026-0058, 0059\) and other government reports on ARTEX \(0009, 0042, 0051\).
+Governance: A head of government and the national signals agency tie a national attack wave to criminal use of AI and name ARTEX, but on the record attribute no named incident to it, so the AI link is a general assessment rather than incident findings. The Prime Minister answered with AI standards to be legislated next year and an expectation, to be put to the heads of Anthropic, Google and OpenAI, that AI companies not contribute to the problem, although ARTEX is an open framework that can run on many models. Context: Australia's earlier response to the OpenAI Medicare portal incident \(ACMT-2026-0058, 0059\) and other government reports on ARTEX \(0009, 0042, 0051\). Follow-up: on 22 December 2026 National Cabinet said criminals' use of AI 'is contributing to the sharp rise' in incidents. ASD received 1,089 reports from 1 July to 21 December, against 639 a year earlier. Its Director-General said some incidents are 'enabled or accelerated' by AI tools, others use long-known methods, and almost all publicly known ones are the work of offshore criminals. Again no named incident was tied to AI.
 
 Frameworks: 2\.9 Information Security (ai provider); PR.AA (defender); PR.PS (defender); RS.CO (defender) · [crosswalk](FRAMEWORKS.md)
 
-Sources: [Prime Minister of Australia](https://www.pm.gov.au/media/press-conference-sydney-41)
+Sources: [Prime Minister of Australia](https://www.pm.gov.au/media/press-conference-sydney-41), [Prime Minister of Australia](https://www.pm.gov.au/media/meeting-national-cabinet-22-december-2026), [Prime Minister of Australia](https://www.pm.gov.au/media/press-conference-sydney-42)
 
 ### ACMT-2026-0079: JPCERT/CC: attackers in Japan's AI-assisted intrusion series hijack organisations' AI resources and rotate attack servers within days
 
@@ -599,21 +599,21 @@ Sources: [UK AI Security Institute](https://www.aisi.gov.uk/blog/gpt-6-astra-and
 
 ### ACMT-2026-0052: Microsoft: CyberStrikeAI-linked intrusion reached an ISP's subscriber records in minutes; seven more suspected AI-tool intrusions
 
-Microsoft reported on 1 December 2026 that an unnamed actor operating a CyberStrikeAI console, a self-hosted AI penetration-testing platform, broke into an internet service provider. About seven minutes after the first recovered command it was querying subscriber records, and within 13 minutes it had placed web shells on three peer servers; it was contained within hours. Microsoft says rapid adaptation after failures suggests AI-assisted orchestration, but the evidence does not establish full autonomy and the human role is unclear. It also describes seven other intrusions, at government, retail, telecoms, rail, education and hosting organisations, that it assesses were driven by AI-enabled tooling but could not link to one console or campaign.
+Microsoft reported on 1 December 2026 that an unnamed actor operating a CyberStrikeAI console, a self-hosted AI penetration-testing platform, broke into an internet service provider. About seven minutes after the first recovered command it was querying subscriber records, and within 13 minutes it had placed web shells on three peer servers; it was contained within hours. Microsoft says rapid adaptation after failures suggests AI-assisted orchestration, but the evidence does not show which actions ran through the platform or establish full autonomy. It also describes seven other intrusions, at government, retail, telecoms, rail, education and hosting organisations, that it assesses were driven by AI-enabled tooling but could not link to one console or campaign.
 
 Defensive takeaways: Patch internet-facing applications and keep admin interfaces off the internet.; Rotate credentials, keys and sessions after any compromise, and limit trust between peer servers.; Alert on adaptive, high-tempo behaviour such as rapid retries across accounts, ports and routes.
 
-Governance: A dual-use penetration-testing platform was run by an attacker against a telecoms provider. Microsoft is careful to separate what the evidence shows from claims of autonomy, a useful standard for reporting AI-enabled intrusions. No model or AI provider is named, so model-level controls cannot be assessed.
+Governance: An attacker with a console for a dual-use penetration-testing platform broke into a telecoms provider. Microsoft is careful to separate what the evidence shows from claims of autonomy, a useful standard for reporting AI-enabled intrusions. No model or AI provider is named, so model-level controls cannot be assessed. Microsoft's follow-up of 21 December 2026 calls the ISP activity associated with the console's infrastructure 'rather than confirmed CyberStrikeAI execution'. It also reports, citing ThreatBook, that the company acquired the platform in September 2026, withdrew the open-source edition on 26 November because of malicious use, and now offers a closed edition to verified enterprises; unofficial copies remain, as with ARTEX \(ACMT-2026-0001\).
 
 Frameworks: 2\.9 Information Security (ai provider); PR.AA (defender); DE.CM (defender); RS.MI (defender) · [crosswalk](FRAMEWORKS.md)
 
-ATT&CK tactics: TA0001, TA0003, TA0008, TA0009, TA0006, TA0011
+ATT&CK tactics: TA0001, TA0003, TA0008, TA0009, TA0006, TA0011, TA0010
 
-ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1190 Exploit Public-Facing Application, T1505.003 Server Software Component: Web Shell, T1213 Data from Information Repositories, T1090 Proxy
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1190 Exploit Public-Facing Application, T1505.003 Server Software Component: Web Shell, T1213 Data from Information Repositories, T1090 Proxy, T1567.004 Exfiltration Over Web Service: Exfiltration Over Webhook
 
 ATLAS techniques (MITRE ATLAS 2026.11): AML.T0117 Autonomous Attack-Path Adaptation
 
-Sources: [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/), [BleepingComputer](https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/)
+Sources: [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/), [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/), [BleepingComputer](https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/)
 
 ### ACMT-2026-0054: UK benefits department says an attack enabled by AI tools reached back-end credentials and forced services offline
 
@@ -977,7 +977,7 @@ In November 2026 the FBI issued a threat overview of ARTEX, an open-source, LLM-
 
 Defensive takeaways: Reduce external attack surface; Harden identity and access; Strengthen application protections; Monitor for LLM API outbound connections or billing anomalies
 
-Governance: ARTEX is an agentic platform whose AI agents chain intrusion steps with little human direction. Attackers mostly run it on low-cost Chinese-origin models \(DeepSeek Flash\) that showed no observable guardrails when requests were framed as penetration testing, which bears on open-weights and export-control policy. The developer's takedown did not stop forks or a commercial version, which bears on provider and platform policy for dual-use tools.
+Governance: ARTEX is an agentic platform whose AI agents chain intrusion steps with little human direction. Attackers mostly run it on low-cost Chinese-origin models \(DeepSeek Flash\) that showed no observable guardrails when requests were framed as penetration testing, which bears on open-weights and export-control policy. The developer's takedown did not stop forks or a commercial version, which bears on provider and platform policy for dual-use tools. An FBI notice of 5 December 2026 calls ARTEX one example of a broader shift: it says campaigns since at least October 2026 have used ARTEX and other frameworks against organisations worldwide, including government and law enforcement. It says 'Super Intelligence \(SI\)' rather than AI and names no model.
 
 Frameworks: MANAGE 4.3 (ai provider); 2\.9 Information Security (ai provider); DE.CM (defender); RS.MA (defender) · [crosswalk](FRAMEWORKS.md)
 
@@ -987,7 +987,7 @@ ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1595 Active Scanning, T1580 
 
 Related (overlapping events): ACMT-2026-0034 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0042 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\)); ACMT-2026-0044 (Overlapping coverage of the ARTEX attacks on South Korean financial organisations); ACMT-2026-0046 (Overlapping coverage of Storm-0940's use of ARTEX \(Google tracks the activity as UNC7228\))
 
-Sources: [www.ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf), [Palo Alto Networks Unit 42](https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools)
+Sources: [www.ic3.gov](https://www.ic3.gov/CSA/2026/261113.pdf), [Palo Alto Networks Unit 42](https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools), [FBI Internet Crime Complaint Center \(IC3\)](https://www.ic3.gov/PSA/2026/PSA261205)
 
 ### ACMT-2026-0011: Trained to Betray: How Post-Training Supply Chain Attacks Hijack Coding Agents
 
