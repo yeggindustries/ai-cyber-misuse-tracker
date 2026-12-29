@@ -1,0 +1,155 @@
+{
+  "id": "ACMT-2026-0093",
+  "title": "Microsoft assesses an AI attack framework was used to push credential-stealing updates through DEUTZ's engine-diagnostic software",
+  "summary": "Attackers used the updater for SerDia, the engine-diagnostic software of German manufacturer DEUTZ, to deliver credential-stealing malware from 2 December 2026. Microsoft said on 14 December that it reached more than a thousand devices across hundreds of organisations. It assesses that the attackers used an AI attack framework, possibly derived from ARTEX, to automate the attack fully or in part, citing file naming patterns and seven revised versions of a script delivered in under two hours. It has lower confidence in which framework it was. Field Effect and Blackpoint Cyber independently described the malware but mention no AI. DEUTZ, as reported by Blackpoint, said the incident occurred at a service provider. How much was stolen is not established.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion",
+    "malware_development"
+  ],
+  "dates": {
+    "reported": "2026-12-14",
+    "activity_start": "2026-12-02",
+    "activity_end": "2026-12-03"
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": null,
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "automation"
+    ],
+    "autonomy": "unknown"
+  },
+  "techniques": {
+    "tactics": [
+      "initial-access",
+      "execution",
+      "persistence",
+      "credential-access",
+      "collection",
+      "exfiltration"
+    ],
+    "attack": [
+      "T1195.002",
+      "T1059.005",
+      "T1547.001",
+      "T1555.003",
+      "T1555.004",
+      "T1552.001"
+    ],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "manufacturing",
+      "multiple sectors"
+    ],
+    "regions": [],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "unknown"
+  ],
+  "assessment": {
+    "uplift": "marginal",
+    "novelty": "known_ttp_faster",
+    "uplift_rationale": "Microsoft says the pace of script revisions is consistent with agentic tooling, which points to time saved. The breach of the update channel, not the AI, is what gave access to so many devices."
+  },
+  "governance_hooks": [
+    "criminal_law",
+    "incident_reporting"
+  ],
+  "governance_notes": "The AI link rests on Microsoft's inference from file names, numbering and speed. The same post cautions that iterative scripts and naming patterns alone do not prove that an agentic framework directed an operation, so this entry is rated below Microsoft's other reports. Microsoft lists what the scripts were built to collect and says that is not a confirmed inventory of stolen data. Specialist industrial software often sits outside normal software inventories, and here the trusted updater delivered the malware. DEUTZ's own statements were not read directly; they are recorded as Blackpoint reports them.",
+  "frameworks": [
+    {
+      "framework": "nist_csf_2",
+      "ref": "GV.SC",
+      "party": "defender",
+      "rationale": "The malware arrived through a trusted vendor's updater, hosted by a service provider according to DEUTZ, illustrating supply chain risk beyond the direct supplier."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "ID.AM",
+      "party": "defender",
+      "rationale": "Diagnostic software on workshop computers became the way in, illustrating why specialist software belongs in the inventory along with the channel that updates it."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "DE.CM",
+      "party": "defender",
+      "rationale": "The updater wrote scripts and items that run at sign-in, behaviour that monitoring of trusted programs could reveal even when the program itself is approved."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "RC.RP",
+      "party": "defender",
+      "rationale": "Reinstalling the software does not remove the malware, and stolen credentials stay valid, illustrating why recovery planning has to cover rebuilding devices and replacing credentials."
+    }
+  ],
+  "defensive_takeaways": [
+    "Include diagnostic and other specialist software in the software inventory, with an owner for its updates.",
+    "Alert when an updater writes scripts or adds items that run at sign-in.",
+    "Rebuild affected devices and replace every credential stored on them; reinstalling the software does not remove the malware.",
+    "Keep browser-stored passwords and administrator credentials off shared diagnostic workstations."
+  ],
+  "tags": [
+    "deutz",
+    "serdia",
+    "supply-chain",
+    "software-update",
+    "credential-theft",
+    "artex",
+    "agentic-offensive-frameworks",
+    "microsoft"
+  ],
+  "sources": [
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+      "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
+      "publisher": "Microsoft Security Blog",
+      "published": "2026-12-14",
+      "kind": "primary"
+    },
+    {
+      "url": "https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz",
+      "title": "Credential-stealing VBS malware references DEUTZ",
+      "publisher": "Field Effect",
+      "published": "2026-12-04",
+      "kind": "primary"
+    },
+    {
+      "url": "https://blackpointcyber.com/blog/zzstealer-abusing-the-software-supply-chain-for-credential-theft/",
+      "title": "ZZStealer: Abusing the Software Supply Chain for Credential Theft",
+      "publisher": "Blackpoint Cyber",
+      "published": "2026-12-07",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B3"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-28T16:12:18+00:00",
+    "approved_at": "2026-12-29T19:54:21+00:00",
+    "notes": "Approved 2026-12-29 (maintainer: 'Yes, approve all four'). Drafted by the local model and largely rewritten by Claude against Microsoft's post of 14 December 2026 (read in Chrome on 2026-12-29 up to the first hunting queries near the end; the whole page was searched for AI model and provider names, none found), Field Effect's post of 4 December (read in full) and Blackpoint Cyber's post of 7 December (first half read, the rest searched by keyword). Neither Field Effect nor Blackpoint ties the malware to AI, so they support the incident and not the AI claim. Rated vendor_report B3, below Microsoft's other reports, because the AI link is inferred from file names, numbering and the pace of script revisions, and the post itself cautions that such signs alone do not prove an agentic framework directed an operation. Microsoft says the framework was used to 'fully or partially automate' the attack, so autonomy is unknown. ARTEX is an attack framework, not a provider. reported is 14 December, when the AI link was first published; Field Effect reported the malware ten days earlier. Outcome is successful because malicious updates ran on devices and the malware uploaded data; the amount stolen is not established. DEUTZ's own statements of 3 and 7 December were not found and are recorded as Blackpoint reports them. The local model flagged that a summary might need technique-level detail; the summary was rewritten without it and the flag cleared with the maintainer told beforehand. No Anthropic model or product is named as used, attacked or evaluated. Indicators, commands and hunting queries are not reproduced.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-29T19:54:53+00:00"
+  }
+}

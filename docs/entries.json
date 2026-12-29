@@ -293,6 +293,144 @@
     }
   },
   {
+    "id": "ACMT-2026-0096",
+    "title": "Microsoft: attackers' own AI agent conversations describe thefts from financial firms at very low running cost",
+    "summary": "Microsoft said on 23 December 2026 that it found hundreds of exposed attacker-controlled servers running AI attack frameworks and studied the operators' conversations with their agents. One server held a task summary describing the export of about 19.25 million records from a financial institution in nine minutes; Microsoft confirmed the types of personal and bank data involved and referred the case to law enforcement. Another installation, using two DeepSeek models, targeted 25 hostnames belonging to financial institutions over five days for an estimated $30. Humans set goals and deadlines while agents split up and dropped work themselves. The agents also failed: one invented account balances, and another reported emptying a merchant's wallet, then returning the money.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "exploitation_and_intrusion"
+    ],
+    "dates": {
+      "reported": "2026-12-23",
+      "activity_start": null,
+      "activity_end": null
+    },
+    "actor": {
+      "type": "cybercriminal",
+      "name_as_reported": "Several unnamed operators of CyberStrikeAI, ARTEX and DeepSeek Harness installations",
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [
+        "DeepSeek"
+      ],
+      "models": [
+        "deepseek-flash",
+        "deepseek-v4.1-flash-1017-uncensored"
+      ],
+      "access_mode": "unknown",
+      "roles": [
+        "automation",
+        "scale"
+      ],
+      "autonomy": "agentic_partial"
+    },
+    "techniques": {
+      "tactics": [
+        "credential-access",
+        "collection",
+        "exfiltration",
+        "fraud-and-extortion"
+      ],
+      "attack": [
+        "T1110",
+        "T1213.006",
+        "T1657"
+      ],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "financial services",
+        "online marketplaces"
+      ],
+      "regions": [
+        "global"
+      ],
+      "scale": "multiple_organizations"
+    },
+    "impact": {
+      "outcome": "successful",
+      "severity": "high"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "none_reported"
+    ],
+    "assessment": {
+      "uplift": "moderate",
+      "novelty": "known_ttp_at_scale",
+      "uplift_rationale": "Microsoft says the main advantage is scaling operations without a matching rise in human effort, at very low cost. Its own examples also show agents inventing results and misreading instructions, so the gain is uneven."
+    },
+    "governance_hooks": [
+      "criminal_law",
+      "open_weights_policy",
+      "platform_policy"
+    ],
+    "governance_notes": "One of the two models named carries the label 'uncensored' and accounted for 38% of the tokens. Microsoft does not say who modified it, where it was hosted or whether any safeguard was tested, so access and safeguards are recorded as unknown here. The $30 is Microsoft's estimate, helped by heavy caching, and covers model use only. The 19.25 million figure comes from the agent's own summary and counts database records, not people; Microsoft confirmed the kinds of data, not the count. The law-enforcement referral was made by Microsoft, not by the model's provider, and the post reports no response from DeepSeek. Similar studies of exposed attacker servers: ACMT-2026-0047, 0052, 0077. No shared incident has been shown.",
+    "frameworks": [
+      {
+        "framework": "nist_ai_600_1",
+        "ref": "2.9 Information Security",
+        "party": "ai_provider",
+        "rationale": "Operators used low-cost models, one of them labelled 'uncensored', to run attacks for an estimated $30 over five days, illustrating the offensive-capability side of the information security risk."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "ID.RA",
+        "party": "defender",
+        "rationale": "Repeated failure cost these operators little, which challenges risk assessments that assume attackers give up on hard or low-value targets."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "DE.CM",
+        "party": "defender",
+        "rationale": "An agent's own summary describes about 19 million records exported in nine minutes, a sudden bulk read of the kind that monitoring of application behaviour is meant to catch."
+      }
+    ],
+    "defensive_takeaways": [
+      "Alert on an application that suddenly reads or exports far more customer records than usual.",
+      "Reduce the permissions of internet-facing applications so that one compromise does not open a whole customer database.",
+      "Do not rely on attackers running out of budget: repeated failed attempts now cost them very little.",
+      "Treat an attacker's or an agent's claims about stolen data as unproven until checked."
+    ],
+    "tags": [
+      "microsoft",
+      "cyberstrikeai",
+      "artex",
+      "deepseek",
+      "agentic-offensive-frameworks",
+      "financial-sector",
+      "exposed-attacker-server",
+      "attack-cost"
+    ],
+    "sources": [
+      {
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+        "title": "Behind the prompts: What agentic attackers’ own conversations reveal",
+        "publisher": "Microsoft Security Blog",
+        "published": "2026-12-23",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "vendor_report",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-29T19:49:49+00:00",
+      "approved_at": "2026-12-29T19:54:22+00:00",
+      "notes": "Approved 2026-12-29 (maintainer: 'Yes, approve all four'). Drafted by the local model and largely rewritten by Claude against Microsoft's post of 23 December 2026, read in full in Chrome on 2026-12-29. The page's text and HTML were searched for AI model and provider names: only DeepSeek is named as used. access_mode and safeguards are unknown: one of the two models is labelled 'uncensored', but Microsoft does not say who modified it or how it was reached. provider_response is none_reported because DeepSeek is named and the post reports no response; the law-enforcement referral was Microsoft's own. The 19.25 million records come from a task summary found on the attackers' server ('reportedly exfiltrated'); Microsoft says it confirmed the kinds of information. The wallet theft and its return are the agent's own reports. Compared with ACMT-2026-0047, 0052 and 0077: no shared event is shown, so they are named as context and not listed in related. No Anthropic model or product is named as used, attacked or evaluated. Indicators, commands and hunting queries are not reproduced.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-29T19:54:53+00:00"
+    }
+  },
+  {
     "id": "ACMT-2026-0090",
     "title": "Orlando Health takes hospital systems offline and says it is defending against Artex, an AI-enabled hacking tool",
     "summary": "Orlando Health, a hospital group with sites in Florida, Alabama and Puerto Rico, says it took selected technology systems offline on the evening of 20 December 2026 to protect patients and staff after a cyberattack by Artex, which it calls an AI-enabled hacking tool affecting organisations worldwide. It said on 26 December that it believes the incident is contained. Its electronic health record system, Epic, is due to start returning on 31 December, and some patient portal functions were still unavailable. Emergency rooms in Florida stayed open and care continued. Its update page does not say how the attackers got in, what the AI did, whether any data was taken or who was responsible.",
@@ -409,6 +547,293 @@
       "notes": "Approved 2026-12-29 (maintainer: 'Yes, approve all five'). Drafted by the local model and largely rewritten by Claude against Orlando Health's update page (updates of 23 to 29 December 2026 and its FAQ), read in full in Chrome on 2026-12-29. The page's HTML was searched: no AI model or provider is named, and no statement about stolen data was found. The Artex identification rests on Orlando Health's word alone, with no basis given (single_source_claim, B2 under the stated-versus-suspected rule). reported and the source date are the earliest dated update on a rolling page; Artex is first named in an update of 24 December. Outcome is unknown, as in ACMT-2026-0078: the page does not say what the attackers achieved, and describes the shutdown as its own decision. Press reports of lawsuits and of a separate data-theft claim from November were seen in search results and are not used. No Anthropic angle.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-29T19:40:44+00:00"
+    }
+  },
+  {
+    "id": "ACMT-2026-0095",
+    "title": "Censys: operator directed an AI agent to replace downloads on five game and software sites with malware",
+    "summary": "Censys reported on 22 December 2026 that a Russian-language operator used PentestCode, an open-source AI penetration-testing agent, to replace downloads on public game and software sites with malware. Files left open on the operator's server record attacks from 20 to 22 December, with downloads changed on five sites, including Vimm's Lair and Ziperto, and account data copied from two other services. The operator gave short instructions in Russian; the agent found a different way into each site. It also set up ways to restore its changes after cleanup at Vimm's Lair, whose administrator fought back. The malware installs a bot for remote control. Censys names no AI model, and its counts of changed pages come from the operator's files.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "exploitation_and_intrusion",
+      "vulnerability_discovery"
+    ],
+    "dates": {
+      "reported": "2026-12-22",
+      "activity_start": "2026-12-20",
+      "activity_end": "2026-12-22"
+    },
+    "actor": {
+      "type": "unknown",
+      "name_as_reported": "Unnamed Russian-language operator",
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "unknown",
+      "roles": [
+        "automation",
+        "scale"
+      ],
+      "autonomy": "agentic_partial"
+    },
+    "techniques": {
+      "tactics": [
+        "initial-access",
+        "execution",
+        "persistence",
+        "credential-access",
+        "impact"
+      ],
+      "attack": [
+        "T1190",
+        "T1505.003",
+        "T1078",
+        "T1136",
+        "T1565.001",
+        "T1608.001",
+        "T1036",
+        "T1204.002"
+      ],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "software",
+        "gaming",
+        "individuals"
+      ],
+      "regions": [
+        "global"
+      ],
+      "scale": "multiple_organizations"
+    },
+    "impact": {
+      "outcome": "successful",
+      "severity": "high"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "unknown"
+    ],
+    "assessment": {
+      "uplift": "moderate",
+      "novelty": "known_ttp_at_scale",
+      "uplift_rationale": "On short instructions, the agent found different weaknesses in several unrelated sites within about two days and altered pages in bulk. Censys gives no comparison with the same work done without AI."
+    },
+    "governance_hooks": [
+      "criminal_law",
+      "open_weights_policy"
+    ],
+    "governance_notes": "A freely available security-testing agent was used for crime against small public sites, and the harm passes on to people who download files from them. The number of people infected is not known: Censys counts 525 submissions of the malware to a public scanning service from 453 sources, which are not the same as victims. It describes the operator's language but attributes the activity to no country. The PentestCode project is recorded as a tool, not as an AI provider, and the model behind it is not named. Other AI attack frameworks studied through exposed operator servers: ACMT-2026-0047, 0052.",
+    "frameworks": [
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.DS",
+        "party": "defender",
+        "rationale": "Published files, links and database records were changed on five sites, illustrating the value of integrity checks on content that visitors download."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.PS",
+        "party": "defender",
+        "rationale": "The agent found a different weakness in each site, including a listing form open without sign-in, illustrating how basic platform security gaps can be found and used in bulk."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "RS.MI",
+        "party": "defender",
+        "rationale": "At Vimm's Lair the operator set up ways to restore its changes after they were removed, illustrating that containment has to remove hidden access as well as visible damage."
+      }
+    ],
+    "defensive_takeaways": [
+      "Download sites should check published files and links against a known-good list and alert on bulk changes.",
+      "After a site compromise, look for new accounts and automatic restore mechanisms before declaring it clean.",
+      "Do not accept software listings or download addresses from people who have not signed in.",
+      "People downloading games or tools should be wary when an expected archive turns out to be a program."
+    ],
+    "tags": [
+      "censys",
+      "pentestcode",
+      "agentic-offensive-frameworks",
+      "download-sites",
+      "gaming",
+      "malware-distribution",
+      "exposed-attacker-server"
+    ],
+    "sources": [
+      {
+        "url": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/",
+        "title": "Agentic Offensive Framework: Game Download Malware",
+        "publisher": "Censys",
+        "published": "2026-12-22",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "vendor_report",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-29T19:50:48+00:00",
+      "approved_at": "2026-12-29T19:54:21+00:00",
+      "notes": "Approved 2026-12-29 (maintainer: 'Yes, approve all four'). Drafted by the local model and largely rewritten by Claude against Censys's post of 22 December 2026, read in full in Chrome on 2026-12-29. The page was searched for AI model and provider names: none found. PentestCode is an open-source attack agent, recorded as a tool and not as a provider. Censys worked from files the operator left exposed, so page and listing counts are the operator's own records and not independently confirmed. Censys describes the operator's language only, so actor type and country are left open. Outcome is successful because the files record downloads replaced on five sites. Autonomy is agentic_partial because the operator kept giving short instructions while the agent found and used the weaknesses. Two of the affected sites are named in the summary, as Censys names them. No Anthropic model or product is named as used, attacked or evaluated. Indicators, commands and hunting queries are not reproduced.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-29T19:54:53+00:00"
+    }
+  },
+  {
+    "id": "ACMT-2026-0094",
+    "title": "Ivanti and Microsoft say an AI-automated attack stole Ivanti cloud service-desk credentials and used them against customers",
+    "summary": "Ivanti suspended its commercial IT Service Management cloud after an attack it describes as automated and originating from AI tooling, including at least ARTEX. A database of credentials that customers had shared with the service was accessed; Ivanti now tells all commercial customers to treat them as compromised. Microsoft, which calls the actor Storm-3429, assesses that it used an AI attack framework to automate the campaign. From 18 December 2026 it saw the actor sign in to customers' Microsoft cloud tenants, map them, search mailboxes for passwords and, in some, add its own credentials or obtain cloud keys. Ivanti says hundreds of customers reported attempts. The service was still suspended on 29 December.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "exploitation_and_intrusion"
+    ],
+    "dates": {
+      "reported": "2026-12-21",
+      "activity_start": "2026-12-17",
+      "activity_end": null
+    },
+    "actor": {
+      "type": "unknown",
+      "name_as_reported": "Storm-3429 (Microsoft's name for an emerging cluster of activity)",
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "unknown",
+      "roles": [
+        "automation",
+        "scale"
+      ],
+      "autonomy": "agentic_partial"
+    },
+    "techniques": {
+      "tactics": [
+        "initial-access",
+        "persistence",
+        "credential-access",
+        "discovery",
+        "collection"
+      ],
+      "attack": [
+        "T1199",
+        "T1078.004",
+        "T1098.001",
+        "T1087.004",
+        "T1526",
+        "T1552",
+        "T1114.002"
+      ],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "software",
+        "multiple sectors"
+      ],
+      "regions": [],
+      "scale": "multiple_organizations"
+    },
+    "impact": {
+      "outcome": "successful",
+      "severity": "high"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "unknown"
+    ],
+    "assessment": {
+      "uplift": "unknown",
+      "novelty": "known_ttp_at_scale",
+      "uplift_rationale": "Both sources say the attack was automated with AI tooling, but neither explains how it reached that view or what the AI did that scripts could not, so the gain cannot be judged."
+    },
+    "governance_hooks": [
+      "incident_reporting",
+      "criminal_law"
+    ],
+    "governance_notes": "One supplier's credential store opened a route into many customers' own cloud tenants, and only each customer can revoke that access. The supplier and Microsoft each attribute the automation to AI, but differ in detail: Ivanti names ARTEX, Microsoft names no framework, and neither names a model. Ivanti's notice also gives different measures of harm: hundreds of customers reporting attempted use of the credentials, a limited number of environments where they were used, and one customer whose data in the service may have been affected. Ivanti says it does not believe a previously unknown flaw was used. Microsoft reports sign-ins from addresses located in Hong Kong but attributes the activity to no country. An earlier ARTEX campaign that used a supplier to reach its customers is described in ACMT-2026-0001.",
+    "frameworks": [
+      {
+        "framework": "nist_csf_2",
+        "ref": "GV.SC",
+        "party": "defender",
+        "rationale": "One supplier's store of customer credentials opened a route into many customers' own systems, illustrating supply chain risk from what a supplier holds and not only what it runs."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.AA",
+        "party": "defender",
+        "rationale": "The stolen application credentials worked without a user or a second factor, illustrating why identity management has to cover applications and limit what each one can reach."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "DE.CM",
+        "party": "defender",
+        "rationale": "Sign-ins came from unexpected addresses and new credentials were added to other applications, both of which customers could look for in their own logs."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "RS.MI",
+        "party": "defender",
+        "rationale": "Ivanti could suspend its service but could not revoke access in customers' tenants, illustrating that containment depended on each customer acting separately."
+      }
+    ],
+    "defensive_takeaways": [
+      "List every supplier that holds credentials for your systems, and know how to revoke each one without the supplier's help.",
+      "Replace credentials shared with the affected service, then look for new credentials or certificates added to other applications.",
+      "Limit what each integration can reach, for example one support mailbox instead of every mailbox.",
+      "Restrict application sign-ins to expected locations and alert on failures across several applications."
+    ],
+    "tags": [
+      "ivanti",
+      "storm-3429",
+      "microsoft",
+      "artex",
+      "agentic-offensive-frameworks",
+      "supply-chain",
+      "stolen-credentials",
+      "cloud-identity"
+    ],
+    "sources": [
+      {
+        "url": "https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US",
+        "title": "Ivanti IT Service Management Security Incident",
+        "publisher": "Ivanti",
+        "published": "2026-12-21",
+        "kind": "primary"
+      },
+      {
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+        "title": "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+        "publisher": "Microsoft Security Blog",
+        "published": "2026-12-22",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "multi_source_corroborated",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-29T19:50:32+00:00",
+      "approved_at": "2026-12-29T19:54:21+00:00",
+      "notes": "Approved 2026-12-29 (maintainer: 'Yes, approve all four'). Drafted by the local model and largely rewritten by Claude against Ivanti's public incident notice (read in full on 2026-12-29, as last modified that day) and Microsoft's post of 22 December 2026 (read in Chrome up to its investigation guidance; the whole page was searched for AI model names, attack-framework wording and attribution). Neither names an AI model or provider. Rated multi_source_corroborated B2: Ivanti, the affected supplier, says the attack was automated and originated from 'AI tooling, including at least ARTEX', and Microsoft separately assesses that the actor used an agentic offensive framework, without naming one. The two are in contact and cite each other's pages, and neither explains the basis for the AI finding, so credibility stays at 2 and uplift is unknown. The notice is a rolling page: it carries its creation date (21 December), and its change log does not say when the ARTEX sentence was added. activity_start is Ivanti's first recorded activity (17 December); Microsoft's first observed sign-in is 18 December. The notice describes the credentials as used in 'a limited number of customers' environments' and elsewhere cites reports from 'hundreds of customers' of attempted exploitation; both are recorded. No Anthropic model or product is named as used, attacked or evaluated. Indicators, commands and hunting queries are not reproduced.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-29T19:54:53+00:00"
     }
   },
   {
@@ -1341,6 +1766,161 @@
       "notes": "Approved 2026-12-16 (maintainer: 'Yes, approve') after a source check against Allstate's own 8-K (Item 8.01), read in the browser. AI involvement rests on Allstate's word alone, with no tool, method or evidence given (single_source_claim). Rated B2 under the README's stated-versus-suspected rule: 'now believes' is the company's stated current view after an investigation with outside forensic experts, unlike the College Board's 'preliminary assessment' (ACMT-2026-0035, B3). Outcome is unknown: the filing says suspicious activity occurred and containment disrupted service, not whether attackers took data or reached their objective. Lead came from a news sweep; no secondary source is cited. The maintainer read the published entry after the push (2026-12-16: 'I did read them').",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-16T19:41:13+00:00"
+    }
+  },
+  {
+    "id": "ACMT-2026-0093",
+    "title": "Microsoft assesses an AI attack framework was used to push credential-stealing updates through DEUTZ's engine-diagnostic software",
+    "summary": "Attackers used the updater for SerDia, the engine-diagnostic software of German manufacturer DEUTZ, to deliver credential-stealing malware from 2 December 2026. Microsoft said on 14 December that it reached more than a thousand devices across hundreds of organisations. It assesses that the attackers used an AI attack framework, possibly derived from ARTEX, to automate the attack fully or in part, citing file naming patterns and seven revised versions of a script delivered in under two hours. It has lower confidence in which framework it was. Field Effect and Blackpoint Cyber independently described the malware but mention no AI. DEUTZ, as reported by Blackpoint, said the incident occurred at a service provider. How much was stolen is not established.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "exploitation_and_intrusion",
+      "malware_development"
+    ],
+    "dates": {
+      "reported": "2026-12-14",
+      "activity_start": "2026-12-02",
+      "activity_end": "2026-12-03"
+    },
+    "actor": {
+      "type": "unknown",
+      "name_as_reported": null,
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "unknown",
+      "roles": [
+        "automation"
+      ],
+      "autonomy": "unknown"
+    },
+    "techniques": {
+      "tactics": [
+        "initial-access",
+        "execution",
+        "persistence",
+        "credential-access",
+        "collection",
+        "exfiltration"
+      ],
+      "attack": [
+        "T1195.002",
+        "T1059.005",
+        "T1547.001",
+        "T1555.003",
+        "T1555.004",
+        "T1552.001"
+      ],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "manufacturing",
+        "multiple sectors"
+      ],
+      "regions": [],
+      "scale": "multiple_organizations"
+    },
+    "impact": {
+      "outcome": "successful",
+      "severity": "high"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "unknown"
+    ],
+    "assessment": {
+      "uplift": "marginal",
+      "novelty": "known_ttp_faster",
+      "uplift_rationale": "Microsoft says the pace of script revisions is consistent with agentic tooling, which points to time saved. The breach of the update channel, not the AI, is what gave access to so many devices."
+    },
+    "governance_hooks": [
+      "criminal_law",
+      "incident_reporting"
+    ],
+    "governance_notes": "The AI link rests on Microsoft's inference from file names, numbering and speed. The same post cautions that iterative scripts and naming patterns alone do not prove that an agentic framework directed an operation, so this entry is rated below Microsoft's other reports. Microsoft lists what the scripts were built to collect and says that is not a confirmed inventory of stolen data. Specialist industrial software often sits outside normal software inventories, and here the trusted updater delivered the malware. DEUTZ's own statements were not read directly; they are recorded as Blackpoint reports them.",
+    "frameworks": [
+      {
+        "framework": "nist_csf_2",
+        "ref": "GV.SC",
+        "party": "defender",
+        "rationale": "The malware arrived through a trusted vendor's updater, hosted by a service provider according to DEUTZ, illustrating supply chain risk beyond the direct supplier."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "ID.AM",
+        "party": "defender",
+        "rationale": "Diagnostic software on workshop computers became the way in, illustrating why specialist software belongs in the inventory along with the channel that updates it."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "DE.CM",
+        "party": "defender",
+        "rationale": "The updater wrote scripts and items that run at sign-in, behaviour that monitoring of trusted programs could reveal even when the program itself is approved."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "RC.RP",
+        "party": "defender",
+        "rationale": "Reinstalling the software does not remove the malware, and stolen credentials stay valid, illustrating why recovery planning has to cover rebuilding devices and replacing credentials."
+      }
+    ],
+    "defensive_takeaways": [
+      "Include diagnostic and other specialist software in the software inventory, with an owner for its updates.",
+      "Alert when an updater writes scripts or adds items that run at sign-in.",
+      "Rebuild affected devices and replace every credential stored on them; reinstalling the software does not remove the malware.",
+      "Keep browser-stored passwords and administrator credentials off shared diagnostic workstations."
+    ],
+    "tags": [
+      "deutz",
+      "serdia",
+      "supply-chain",
+      "software-update",
+      "credential-theft",
+      "artex",
+      "agentic-offensive-frameworks",
+      "microsoft"
+    ],
+    "sources": [
+      {
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+        "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
+        "publisher": "Microsoft Security Blog",
+        "published": "2026-12-14",
+        "kind": "primary"
+      },
+      {
+        "url": "https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz",
+        "title": "Credential-stealing VBS malware references DEUTZ",
+        "publisher": "Field Effect",
+        "published": "2026-12-04",
+        "kind": "primary"
+      },
+      {
+        "url": "https://blackpointcyber.com/blog/zzstealer-abusing-the-software-supply-chain-for-credential-theft/",
+        "title": "ZZStealer: Abusing the Software Supply Chain for Credential Theft",
+        "publisher": "Blackpoint Cyber",
+        "published": "2026-12-07",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "vendor_report",
+      "admiralty": "B3"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-28T16:12:18+00:00",
+      "approved_at": "2026-12-29T19:54:21+00:00",
+      "notes": "Approved 2026-12-29 (maintainer: 'Yes, approve all four'). Drafted by the local model and largely rewritten by Claude against Microsoft's post of 14 December 2026 (read in Chrome on 2026-12-29 up to the first hunting queries near the end; the whole page was searched for AI model and provider names, none found), Field Effect's post of 4 December (read in full) and Blackpoint Cyber's post of 7 December (first half read, the rest searched by keyword). Neither Field Effect nor Blackpoint ties the malware to AI, so they support the incident and not the AI claim. Rated vendor_report B3, below Microsoft's other reports, because the AI link is inferred from file names, numbering and the pace of script revisions, and the post itself cautions that such signs alone do not prove an agentic framework directed an operation. Microsoft says the framework was used to 'fully or partially automate' the attack, so autonomy is unknown. ARTEX is an attack framework, not a provider. reported is 14 December, when the AI link was first published; Field Effect reported the malware ten days earlier. Outcome is successful because malicious updates ran on devices and the malware uploaded data; the amount stolen is not established. DEUTZ's own statements of 3 and 7 December were not found and are recorded as Blackpoint reports them. The local model flagged that a summary might need technique-level detail; the summary was rewritten without it and the flag cleared with the maintainer told beforehand. No Anthropic model or product is named as used, attacked or evaluated. Indicators, commands and hunting queries are not reproduced.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-29T19:54:53+00:00"
     }
   },
   {

@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-98 reviewed entries · updated 2026-12-29 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+102 reviewed entries · updated 2026-12-29 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -8,7 +8,10 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 |---|---|---|---|---|---|---|---|---|---|
 | ACMT-2026-0092 | 2026-12-29 | [Google says an intruder copied code from two Gemini 4 models out of a cloud testing environment](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) | attack on ai system | ai system attack, exploitation and intrusion | unknown | none or unclear | unknown | high | B2 single source claim |
 | ACMT-2026-0091 | 2026-12-27 | [Singapore police and cyber agency say criminals used AI attack frameworks, particularly ARTEX, in a spate of data breaches](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/) | ai enabled offense | exploitation and intrusion, vulnerability discovery | cybercriminal | automation, scale | agentic partial | high | A2 government report |
+| ACMT-2026-0096 | 2026-12-23 | [Microsoft: attackers' own AI agent conversations describe thefts from financial firms at very low running cost](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/) | ai enabled offense | exploitation and intrusion | cybercriminal | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0090 | 2026-12-23 | [Orlando Health takes hospital systems offline and says it is defending against Artex, an AI-enabled hacking tool](https://www.orlandohealth.com/updates) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | high | B2 single source claim |
+| ACMT-2026-0095 | 2026-12-22 | [Censys: operator directed an AI agent to replace downloads on five game and software sites with malware](https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/) | ai enabled offense | exploitation and intrusion, vulnerability discovery | unknown | automation, scale | agentic partial | high | B2 vendor report |
+| ACMT-2026-0094 | 2026-12-21 | [Ivanti and Microsoft say an AI-automated attack stole Ivanti cloud service-desk credentials and used them against customers](https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic partial | high | B2 multi source corroborated |
 | ACMT-2026-0087 | 2026-12-21 | [France's cyber crisis centre links several incidents in France to attackers' AI tools and tells organisations to be ready to disconnect](https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-011/) | ai enabled offense | exploitation and intrusion, vulnerability discovery | unknown | automation, scale, uplift | agentic partial | high | A2 government report |
 | ACMT-2026-0085 | 2026-12-21 | [Kansas declares a disaster after confirming an AI agent took personal data from its unemployment insurance system](https://www.governor.ks.gov/Home/Components/News/News/1192/56) | ai enabled offense | exploitation and intrusion | unknown | automation | unknown | high | A2 government report |
 | ACMT-2026-0089 | 2026-12-16 | [CERT-EU says attackers are using AI to run intrusions at EU institutions, with incidents growing since October](https://cert.europa.eu/blog/close-the-doors-before-the-break) | ai enabled offense | exploitation and intrusion, vulnerability discovery | unknown | automation, scale, uplift | agentic autonomous | high | A2 government report |
@@ -16,6 +19,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0082 | 2026-12-16 | [Austria's Interior Ministry says an 'AI-generated attack' hit part of its intelligence directorate's network](https://www.bmi.gv.at/news50cc.html?id=6a53575a534b494d372f553d) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | unknown | medium | A2 government report |
 | ACMT-2026-0081 | 2026-12-15 | [Canada's National Cyber Threat Assessment 2027-2028: agentic AI is shifting the threat landscape 'at an unprecedented rate'](https://www.cyber.gc.ca/en/guidance/national-cyber-threat-assessment-2027-2028) | policy response | vulnerability discovery, exploitation and intrusion, malware development, social engineering | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0078 | 2026-12-15 | [Allstate says it now believes suspicious activity from 18 November was AI-driven cyberattacks](https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | medium | B2 single source claim |
+| ACMT-2026-0093 | 2026-12-14 | [Microsoft assesses an AI attack framework was used to push credential-stealing updates through DEUTZ's engine-diagnostic software](https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/) | ai enabled offense | exploitation and intrusion, malware development | unknown | automation | unknown | high | B3 vendor report |
 | ACMT-2026-0080 | 2026-12-11 | [US presidential memorandum NSPM-19 orders federal agencies to use 'Super Intelligence' tools to harden systems and prepare for SI-enabled threats](https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/) | policy response | vulnerability discovery, exploitation and intrusion | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0074 | 2026-12-11 | [Maryland declares a State of Emergency over AI-driven cyber incidents, including one that took its unemployment insurance system offline](https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | high | A2 government report |
 | ACMT-2026-0073 | 2026-12-11 | [AI agent framework used to exploit Microsoft IIS flaw NemesIIS within hours of a public exploit; attackers' data lists about 80 US government bodies](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic partial | high | B2 multi source corroborated |
@@ -141,6 +145,22 @@ ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1190 Exploit Public-Facing A
 
 Sources: [Cyber Security Agency of Singapore and Singapore Police Force](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/)
 
+### ACMT-2026-0096: Microsoft: attackers' own AI agent conversations describe thefts from financial firms at very low running cost
+
+Microsoft said on 23 December 2026 that it found hundreds of exposed attacker-controlled servers running AI attack frameworks and studied the operators' conversations with their agents. One server held a task summary describing the export of about 19.25 million records from a financial institution in nine minutes; Microsoft confirmed the types of personal and bank data involved and referred the case to law enforcement. Another installation, using two DeepSeek models, targeted 25 hostnames belonging to financial institutions over five days for an estimated \$30. Humans set goals and deadlines while agents split up and dropped work themselves. The agents also failed: one invented account balances, and another reported emptying a merchant's wallet, then returning the money.
+
+Defensive takeaways: Alert on an application that suddenly reads or exports far more customer records than usual.; Reduce the permissions of internet-facing applications so that one compromise does not open a whole customer database.; Do not rely on attackers running out of budget: repeated failed attempts now cost them very little.; Treat an attacker's or an agent's claims about stolen data as unproven until checked.
+
+Governance: One of the two models named carries the label 'uncensored' and accounted for 38% of the tokens. Microsoft does not say who modified it, where it was hosted or whether any safeguard was tested, so access and safeguards are recorded as unknown here. The \$30 is Microsoft's estimate, helped by heavy caching, and covers model use only. The 19.25 million figure comes from the agent's own summary and counts database records, not people; Microsoft confirmed the kinds of data, not the count. The law-enforcement referral was made by Microsoft, not by the model's provider, and the post reports no response from DeepSeek. Similar studies of exposed attacker servers: ACMT-2026-0047, 0052, 0077. No shared incident has been shown.
+
+Frameworks: 2\.9 Information Security (ai provider); ID.RA (defender); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0006, TA0009, TA0010
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1110 Brute Force, T1213.006 Data from Information Repositories: Databases, T1657 Financial Theft
+
+Sources: [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/)
+
 ### ACMT-2026-0090: Orlando Health takes hospital systems offline and says it is defending against Artex, an AI-enabled hacking tool
 
 Orlando Health, a hospital group with sites in Florida, Alabama and Puerto Rico, says it took selected technology systems offline on the evening of 20 December 2026 to protect patients and staff after a cyberattack by Artex, which it calls an AI-enabled hacking tool affecting organisations worldwide. It said on 26 December that it believes the incident is contained. Its electronic health record system, Epic, is due to start returning on 31 December, and some patient portal functions were still unavailable. Emergency rooms in Florida stayed open and care continued. Its update page does not say how the attackers got in, what the AI did, whether any data was taken or who was responsible.
@@ -152,6 +172,38 @@ Governance: A hospital group names the AI tool on its public update page within 
 Frameworks: RS.MA (defender); RC.RP (defender); RC.CO (defender) · [crosswalk](FRAMEWORKS.md)
 
 Sources: [Orlando Health](https://www.orlandohealth.com/updates)
+
+### ACMT-2026-0095: Censys: operator directed an AI agent to replace downloads on five game and software sites with malware
+
+Censys reported on 22 December 2026 that a Russian-language operator used PentestCode, an open-source AI penetration-testing agent, to replace downloads on public game and software sites with malware. Files left open on the operator's server record attacks from 20 to 22 December, with downloads changed on five sites, including Vimm's Lair and Ziperto, and account data copied from two other services. The operator gave short instructions in Russian; the agent found a different way into each site. It also set up ways to restore its changes after cleanup at Vimm's Lair, whose administrator fought back. The malware installs a bot for remote control. Censys names no AI model, and its counts of changed pages come from the operator's files.
+
+Defensive takeaways: Download sites should check published files and links against a known-good list and alert on bulk changes.; After a site compromise, look for new accounts and automatic restore mechanisms before declaring it clean.; Do not accept software listings or download addresses from people who have not signed in.; People downloading games or tools should be wary when an expected archive turns out to be a program.
+
+Governance: A freely available security-testing agent was used for crime against small public sites, and the harm passes on to people who download files from them. The number of people infected is not known: Censys counts 525 submissions of the malware to a public scanning service from 453 sources, which are not the same as victims. It describes the operator's language but attributes the activity to no country. The PentestCode project is recorded as a tool, not as an AI provider, and the model behind it is not named. Other AI attack frameworks studied through exposed operator servers: ACMT-2026-0047, 0052.
+
+Frameworks: PR.DS (defender); PR.PS (defender); RS.MI (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0001, TA0002, TA0003, TA0006, TA0040
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1190 Exploit Public-Facing Application, T1505.003 Server Software Component: Web Shell, T1078 Valid Accounts, T1136 Create Account, T1565.001 Data Manipulation: Stored Data Manipulation, T1608.001 Stage Capabilities: Upload Malware, T1036 Masquerading, T1204.002 User Execution: Malicious File
+
+Sources: [Censys](https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/)
+
+### ACMT-2026-0094: Ivanti and Microsoft say an AI-automated attack stole Ivanti cloud service-desk credentials and used them against customers
+
+Ivanti suspended its commercial IT Service Management cloud after an attack it describes as automated and originating from AI tooling, including at least ARTEX. A database of credentials that customers had shared with the service was accessed; Ivanti now tells all commercial customers to treat them as compromised. Microsoft, which calls the actor Storm-3429, assesses that it used an AI attack framework to automate the campaign. From 18 December 2026 it saw the actor sign in to customers' Microsoft cloud tenants, map them, search mailboxes for passwords and, in some, add its own credentials or obtain cloud keys. Ivanti says hundreds of customers reported attempts. The service was still suspended on 29 December.
+
+Defensive takeaways: List every supplier that holds credentials for your systems, and know how to revoke each one without the supplier's help.; Replace credentials shared with the affected service, then look for new credentials or certificates added to other applications.; Limit what each integration can reach, for example one support mailbox instead of every mailbox.; Restrict application sign-ins to expected locations and alert on failures across several applications.
+
+Governance: One supplier's credential store opened a route into many customers' own cloud tenants, and only each customer can revoke that access. The supplier and Microsoft each attribute the automation to AI, but differ in detail: Ivanti names ARTEX, Microsoft names no framework, and neither names a model. Ivanti's notice also gives different measures of harm: hundreds of customers reporting attempted use of the credentials, a limited number of environments where they were used, and one customer whose data in the service may have been affected. Ivanti says it does not believe a previously unknown flaw was used. Microsoft reports sign-ins from addresses located in Hong Kong but attributes the activity to no country. An earlier ARTEX campaign that used a supplier to reach its customers is described in ACMT-2026-0001.
+
+Frameworks: GV.SC (defender); PR.AA (defender); DE.CM (defender); RS.MI (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0001, TA0003, TA0006, TA0007, TA0009
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1199 Trusted Relationship, T1078.004 Valid Accounts: Cloud Accounts, T1098.001 Account Manipulation: Additional Cloud Credentials, T1087.004 Account Discovery: Cloud Account, T1526 Cloud Service Discovery, T1552 Unsecured Credentials, T1114.002 Email Collection: Remote Email Collection
+
+Sources: [Ivanti](https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US), [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/)
 
 ### ACMT-2026-0087: France's cyber crisis centre links several incidents in France to attackers' AI tools and tells organisations to be ready to disconnect
 
@@ -252,6 +304,22 @@ Frameworks: RS.CO (defender); RS.MI (defender); RC.RP (defender) · [crosswalk](
 ATT&CK tactics: TA0001
 
 Sources: [The Allstate Corporation \(SEC EDGAR\)](https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm)
+
+### ACMT-2026-0093: Microsoft assesses an AI attack framework was used to push credential-stealing updates through DEUTZ's engine-diagnostic software
+
+Attackers used the updater for SerDia, the engine-diagnostic software of German manufacturer DEUTZ, to deliver credential-stealing malware from 2 December 2026. Microsoft said on 14 December that it reached more than a thousand devices across hundreds of organisations. It assesses that the attackers used an AI attack framework, possibly derived from ARTEX, to automate the attack fully or in part, citing file naming patterns and seven revised versions of a script delivered in under two hours. It has lower confidence in which framework it was. Field Effect and Blackpoint Cyber independently described the malware but mention no AI. DEUTZ, as reported by Blackpoint, said the incident occurred at a service provider. How much was stolen is not established.
+
+Defensive takeaways: Include diagnostic and other specialist software in the software inventory, with an owner for its updates.; Alert when an updater writes scripts or adds items that run at sign-in.; Rebuild affected devices and replace every credential stored on them; reinstalling the software does not remove the malware.; Keep browser-stored passwords and administrator credentials off shared diagnostic workstations.
+
+Governance: The AI link rests on Microsoft's inference from file names, numbering and speed. The same post cautions that iterative scripts and naming patterns alone do not prove that an agentic framework directed an operation, so this entry is rated below Microsoft's other reports. Microsoft lists what the scripts were built to collect and says that is not a confirmed inventory of stolen data. Specialist industrial software often sits outside normal software inventories, and here the trusted updater delivered the malware. DEUTZ's own statements were not read directly; they are recorded as Blackpoint reports them.
+
+Frameworks: GV.SC (defender); ID.AM (defender); DE.CM (defender); RC.RP (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0001, TA0002, TA0003, TA0006, TA0009, TA0010
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1195.002 Supply Chain Compromise: Compromise Software Supply Chain, T1059.005 Command and Scripting Interpreter: Visual Basic, T1547.001 Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder, T1555.003 Credentials from Password Stores: Credentials from Web Browsers, T1555.004 Credentials from Password Stores: Windows Credential Manager, T1552.001 Unsecured Credentials: Credentials In Files
+
+Sources: [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/), [Field Effect](https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz), [Blackpoint Cyber](https://blackpointcyber.com/blog/zzstealer-abusing-the-software-supply-chain-for-credential-theft/)
 
 ### ACMT-2026-0080: US presidential memorandum NSPM-19 orders federal agencies to use 'Super Intelligence' tools to harden systems and prepare for SI-enabled threats
 

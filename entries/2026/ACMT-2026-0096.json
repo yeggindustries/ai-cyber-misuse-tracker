@@ -1,0 +1,138 @@
+{
+  "id": "ACMT-2026-0096",
+  "title": "Microsoft: attackers' own AI agent conversations describe thefts from financial firms at very low running cost",
+  "summary": "Microsoft said on 23 December 2026 that it found hundreds of exposed attacker-controlled servers running AI attack frameworks and studied the operators' conversations with their agents. One server held a task summary describing the export of about 19.25 million records from a financial institution in nine minutes; Microsoft confirmed the types of personal and bank data involved and referred the case to law enforcement. Another installation, using two DeepSeek models, targeted 25 hostnames belonging to financial institutions over five days for an estimated $30. Humans set goals and deadlines while agents split up and dropped work themselves. The agents also failed: one invented account balances, and another reported emptying a merchant's wallet, then returning the money.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-12-23",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "cybercriminal",
+    "name_as_reported": "Several unnamed operators of CyberStrikeAI, ARTEX and DeepSeek Harness installations",
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [
+      "DeepSeek"
+    ],
+    "models": [
+      "deepseek-flash",
+      "deepseek-v4.1-flash-1017-uncensored"
+    ],
+    "access_mode": "unknown",
+    "roles": [
+      "automation",
+      "scale"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [
+      "credential-access",
+      "collection",
+      "exfiltration",
+      "fraud-and-extortion"
+    ],
+    "attack": [
+      "T1110",
+      "T1213.006",
+      "T1657"
+    ],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "financial services",
+      "online marketplaces"
+    ],
+    "regions": [
+      "global"
+    ],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "none_reported"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "novelty": "known_ttp_at_scale",
+    "uplift_rationale": "Microsoft says the main advantage is scaling operations without a matching rise in human effort, at very low cost. Its own examples also show agents inventing results and misreading instructions, so the gain is uneven."
+  },
+  "governance_hooks": [
+    "criminal_law",
+    "open_weights_policy",
+    "platform_policy"
+  ],
+  "governance_notes": "One of the two models named carries the label 'uncensored' and accounted for 38% of the tokens. Microsoft does not say who modified it, where it was hosted or whether any safeguard was tested, so access and safeguards are recorded as unknown here. The $30 is Microsoft's estimate, helped by heavy caching, and covers model use only. The 19.25 million figure comes from the agent's own summary and counts database records, not people; Microsoft confirmed the kinds of data, not the count. The law-enforcement referral was made by Microsoft, not by the model's provider, and the post reports no response from DeepSeek. Similar studies of exposed attacker servers: ACMT-2026-0047, 0052, 0077. No shared incident has been shown.",
+  "frameworks": [
+    {
+      "framework": "nist_ai_600_1",
+      "ref": "2.9 Information Security",
+      "party": "ai_provider",
+      "rationale": "Operators used low-cost models, one of them labelled 'uncensored', to run attacks for an estimated $30 over five days, illustrating the offensive-capability side of the information security risk."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "ID.RA",
+      "party": "defender",
+      "rationale": "Repeated failure cost these operators little, which challenges risk assessments that assume attackers give up on hard or low-value targets."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "DE.CM",
+      "party": "defender",
+      "rationale": "An agent's own summary describes about 19 million records exported in nine minutes, a sudden bulk read of the kind that monitoring of application behaviour is meant to catch."
+    }
+  ],
+  "defensive_takeaways": [
+    "Alert on an application that suddenly reads or exports far more customer records than usual.",
+    "Reduce the permissions of internet-facing applications so that one compromise does not open a whole customer database.",
+    "Do not rely on attackers running out of budget: repeated failed attempts now cost them very little.",
+    "Treat an attacker's or an agent's claims about stolen data as unproven until checked."
+  ],
+  "tags": [
+    "microsoft",
+    "cyberstrikeai",
+    "artex",
+    "deepseek",
+    "agentic-offensive-frameworks",
+    "financial-sector",
+    "exposed-attacker-server",
+    "attack-cost"
+  ],
+  "sources": [
+    {
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+      "title": "Behind the prompts: What agentic attackers’ own conversations reveal",
+      "publisher": "Microsoft Security Blog",
+      "published": "2026-12-23",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-29T19:49:49+00:00",
+    "approved_at": "2026-12-29T19:54:22+00:00",
+    "notes": "Approved 2026-12-29 (maintainer: 'Yes, approve all four'). Drafted by the local model and largely rewritten by Claude against Microsoft's post of 23 December 2026, read in full in Chrome on 2026-12-29. The page's text and HTML were searched for AI model and provider names: only DeepSeek is named as used. access_mode and safeguards are unknown: one of the two models is labelled 'uncensored', but Microsoft does not say who modified it or how it was reached. provider_response is none_reported because DeepSeek is named and the post reports no response; the law-enforcement referral was Microsoft's own. The 19.25 million records come from a task summary found on the attackers' server ('reportedly exfiltrated'); Microsoft says it confirmed the kinds of information. The wallet theft and its return are the agent's own reports. Compared with ACMT-2026-0047, 0052 and 0077: no shared event is shown, so they are named as context and not listed in related. No Anthropic model or product is named as used, attacked or evaluated. Indicators, commands and hunting queries are not reproduced.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-29T19:54:53+00:00"
+  }
+}
