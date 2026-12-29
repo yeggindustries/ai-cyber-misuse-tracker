@@ -122,8 +122,8 @@ Cluster: 5 of the 9 cryptanalysis entries were reported between 30 Nov 2026 and 
 |---|---|---|
 | unknown | 41 | Not stated in the source |
 | not applicable | 23 | No AI provider involved |
-| public disclosure | 21 | The provider published a report |
-| none reported | 16 | The source reports no response |
+| public disclosure | 19 | The provider published a report |
+| none reported | 18 | The source reports no response |
 | safeguards updated | 11 | Classifiers, filters or policies were changed |
 | accounts banned | 7 | Accounts or keys were terminated |
 | indicators shared | 5 | Indicators were shared with partners or authorities |

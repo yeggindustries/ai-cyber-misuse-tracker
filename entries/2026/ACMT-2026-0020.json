@@ -1,7 +1,7 @@
 {
   "id": "ACMT-2026-0020",
   "title": "VOLTA infostealer sends stolen data to AI models to rank victims by value (Cisco Talos)",
-  "summary": "Cisco Talos reported on 31 October 2026 on VOLTA, a self-deleting Windows infostealer with an optional AI layer. After stealing passwords, session tokens, payment cards and cryptocurrency wallets, it builds a profile of the victim (location, employer, accounts), enriches it using the stolen sessions, and sends it through the OpenRouter API to a commercial model framed as a forensic analyst. The model ranks the victim's assets by how easily they can be monetised and assesses their security habits. If a model refuses, the malware falls back through up to three models from different providers. Talos says the AI acts as the operator's intelligence analyst rather than a malware capability, and that the design anticipates model refusals.",
+  "summary": "Cisco Talos reported on 31 October 2026 on VOLTA, a self-deleting Windows infostealer with an optional AI layer. After stealing passwords, session tokens, payment cards and cryptocurrency wallets, it builds a profile of the victim, enriches it using the stolen sessions, and sends it through the OpenRouter API to a model told to act as a forensic analyst: Claude Opus 4.6 by default, then Kimi K2 and Gemini 2.5 Flash if it detects a refusal. The model ranks the victim's assets by ease of monetisation and assesses their security habits. Public reporting does not show how often models refused or which one produced the profiles. Talos says the AI acts as the operator's intelligence analyst rather than a malware capability.",
   "scope": "ai_enabled_offense",
   "capability_domain": [
     "malware_development"
@@ -127,7 +127,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T18:55:47+00:00",
     "approved_at": "2026-11-30T19:56:49+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged. Conflict disclosure, added 2026-12-29: an Anthropic model (Claude Opus 4.6) is among the models listed in the entry; this tracker's drafting and checking assistant is an Anthropic model (Claude). No review by a non-Anthropic model is recorded for this entry yet.",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged. Conflict disclosure, added 2026-12-29: an Anthropic model (Claude Opus 4.6) is among the models listed in the entry; this tracker's drafting and checking assistant is an Anthropic model (Claude). No review by a non-Anthropic model is recorded for this entry yet. Corrected 2026-12-29 after the assistant re-read the sources while preparing the outside review: the summary now names the three models and says Claude Opus 4.6 is the default, which it had left out ('a commercial model'), and adds the Cloud Security Alliance's caution that public reporting does not show how often models refused or which produced the profiles.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }

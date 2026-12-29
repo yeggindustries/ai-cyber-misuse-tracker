@@ -1,7 +1,7 @@
 {
   "id": "ACMT-2026-0017",
   "title": "Anthropic shortens its vulnerability disclosure deadlines, citing AI-driven discovery and rediscovery",
-  "summary": "Anthropic said on 16 November 2026 that it will shorten its coordinated vulnerability disclosure window from 90 to 30 days for high- and critical-severity issues and to 45 days for all others, for reports made from 1 January 2027. It will escalate to an outside coordinator after 15 days without a maintainer response, and wait 30 days after a patch before releasing full details. Anthropic argues that older norms assumed human-speed fixes and unlikely rediscovery, and that neither holds now that models find bugs other models also find. Hard-to-patch software such as critical infrastructure gets negotiated timelines; the seven-day window for actively exploited bugs is unchanged. Overdue unpublished reports get 30 more days.",
+  "summary": "Anthropic said on 16 November 2026 that it will cut its coordinated vulnerability disclosure window from 90 to 30 days for high- and critical-severity issues and to 45 days for others, for reports made from 1 January 2027. Google Project Zero had announced a cut from 90 to 60 days three days earlier. Anthropic will aim to escalate to an outside coordinator after 15 days without a response, and will share full details 30 days after a patch. It argues that a bug one model finds is increasingly likely to be found by another. Hard-to-patch software gets negotiated timelines. Serious flaws already past Anthropic's own 90-day deadline but still unpublished get 30 more days.",
   "scope": "policy_response",
   "capability_domain": [
     "vulnerability_discovery"
@@ -60,7 +60,7 @@
     "disclosure_norms",
     "critical_infrastructure"
   ],
-  "governance_notes": "A frontier lab that is also one of the largest vulnerability finders is moving away from the 90-day industry norm because AI makes rediscovery likely. Shorter windows shift pressure onto volunteer maintainers; Anthropic pairs the change with free scanning and model access for maintainers. Unreviewed AI-only findings are excluded from the policy.",
+  "governance_notes": "Google Project Zero moved first, and CSO reports Anthropic following suit with shorter deadlines: both are leaving the 90-day norm because AI makes rediscovery more likely. Shorter windows shift pressure onto maintainers; Anthropic acknowledges this and offers eligible maintainers free scanning and model access. CSO also cites a VulnCheck analysis that only 217 of the 7,349 flaws made public so far by Anthropic's vulnerability programme have been fixed, and reports of AI-generated patches often being incomplete. AI findings without human review are excluded from the policy.",
   "frameworks": [
     {
       "framework": "nist_ai_rmf",
@@ -103,7 +103,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T18:46:18+00:00",
     "approved_at": "2026-11-30T18:46:41+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged. Conflict disclosure, added 2026-12-29: the entry records Anthropic's own disclosure policy, and Anthropic's publication is the main source; this tracker's drafting and checking assistant is an Anthropic model (Claude). No review by a non-Anthropic model is recorded for this entry yet.",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged. Conflict disclosure, added 2026-12-29: the entry records Anthropic's own disclosure policy, and Anthropic's publication is the main source; this tracker's drafting and checking assistant is an Anthropic model (Claude). No review by a non-Anthropic model is recorded for this entry yet. Corrected 2026-12-29 after the assistant re-read the sources while preparing the outside review: Google Project Zero's earlier announcement, the VulnCheck figures and the reports on AI-generated patches added from the CSO article already cited; the summary now says the overdue reports are past Anthropic's own deadline; 'one of the largest vulnerability finders' removed as unsupported by the cited sources.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }

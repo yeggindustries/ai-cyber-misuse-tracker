@@ -1,7 +1,7 @@
 {
   "id": "ACMT-2026-0001",
   "title": "FBI Threat Overview of ARTEX Autonomous Penetration Testing Framework",
-  "summary": "In November 2026 the FBI issued a threat overview of ARTEX, an open-source, LLM-driven agentic platform that malicious actors use to automate multi-phase intrusions at machine speed. Its specialised AI agents turn natural-language goals into commands, enabling rapid reconnaissance, exploitation and exfiltration with little human input. Since August 2026 it has been used against industries including financial services, government, defence and healthcare, notably a financially motivated attack on South Korean financial institutions and a nation-state campaign against ConnectWise Cloud Backup customers to compromise downstream tenants. The FBI says it can go from targeting to privileged access in under three hours. The developer removed the GitHub repository in October 2026, but community forks and a commercial version (ARTEX PRO) remain available.",
+  "summary": "In November 2026 the FBI issued a threat overview of ARTEX, an open-source, LLM-driven agentic platform used to automate multi-phase intrusions at machine speed. Its AI agents turn natural-language goals into commands, enabling rapid reconnaissance, exploitation and exfiltration with little human input. Since August 2026 it has been used against industries including financial services, government, defence and healthcare, notably a financially motivated attack on South Korean financial institutions and a supply-chain compromise of ConnectWise Cloud Backup customers, with attempted sign-ins to over 2,250 downstream tenants. The FBI says some intrusions went from targeting to privileged access in under three hours. The developer removed the GitHub repository in October 2026, but community forks and a commercial version (ARTEX PRO) remain available.",
   "scope": "ai_enabled_offense",
   "capability_domain": [
     "vulnerability_discovery",
@@ -21,12 +21,12 @@
   },
   "ai": {
     "providers": [
-      "Anthropic Claude",
-      "OpenAI GPT",
+      "Anthropic",
+      "OpenAI",
       "DeepSeek",
-      "GLM",
-      "Grok",
-      "Kimi"
+      "Zhipu AI",
+      "xAI",
+      "Moonshot AI"
     ],
     "models": [
       "DeepSeek Flash family"
@@ -126,7 +126,7 @@
     "outcome": "unknown"
   },
   "provider_response": [
-    "public_disclosure"
+    "none_reported"
   ],
   "assessment": {
     "uplift": "significant",
@@ -226,7 +226,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T04:56:55+00:00",
     "approved_at": "2026-11-30T05:09:14+00:00",
-    "notes": "Primary source: FBI FLASH-20261113-001 (TLP:CLEAR). ATT&CK IDs from the FLASH's technique table. Hooks open_weights_policy and export_controls added 2026-11-30. Actor type changed from unknown to cybercriminal 2026-11-30. Missing source dates and titles filled in 2026-12-02 from the source pages. Related entries linked 2026-12-02. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed). Updated 2026-12-29: FBI notice of 5 December 2026 added as a source, with a governance-notes sentence; read in full in Chrome that day, indicators not reproduced; no rating or other field changed. Conflict disclosure, added the same day: Anthropic is in ai.providers, and this tracker's drafting and checking assistant is an Anthropic model (Claude). No review by a non-Anthropic model is recorded for this entry yet.",
+    "notes": "Primary source: FBI FLASH-20261113-001 (TLP:CLEAR). ATT&CK IDs from the FLASH's technique table. Hooks open_weights_policy and export_controls added 2026-11-30. Actor type changed from unknown to cybercriminal 2026-11-30. Missing source dates and titles filled in 2026-12-02 from the source pages. Related entries linked 2026-12-02. Summary trimmed to the 120-word limit 2026-12-03 (wording only; no facts changed). Updated 2026-12-29: FBI notice of 5 December 2026 added as a source, with a governance-notes sentence; read in full in Chrome that day, indicators not reproduced; no rating or other field changed. Conflict disclosure, added the same day: Anthropic is in ai.providers, and this tracker's drafting and checking assistant is an Anthropic model (Claude). No review by a non-Anthropic model is recorded for this entry yet. Corrected 2026-12-29 after the assistant re-read the sources while preparing the outside review: provider_response changed from public_disclosure to none_reported (the FBI disclosed this, not an AI provider); provider names changed to the company names used elsewhere in the tracker, with no provider added or removed; 'nation-state' removed from the summary, because the FBI's notice uses it only in the title of a Microsoft report it cites; the three-hour figure limited to 'some intrusions', as the FBI words it.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
