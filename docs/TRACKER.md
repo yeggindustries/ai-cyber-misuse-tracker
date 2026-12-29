@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-103 reviewed entries · updated 2026-12-29 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+104 reviewed entries · updated 2026-12-29 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -17,6 +17,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0089 | 2026-12-16 | [CERT-EU says attackers are using AI to run intrusions at EU institutions, with incidents growing since October](https://cert.europa.eu/blog/close-the-doors-before-the-break) | ai enabled offense | exploitation and intrusion, vulnerability discovery | unknown | automation, scale, uplift | agentic autonomous | high | A2 government report |
 | ACMT-2026-0083 | 2026-12-16 | [CERT Polska's AI agents, run on OpenAI Daybreak models, find flaws given 44 CVE IDs in tools incident responders rely on](https://cert.pl/en/posts/2026/12/csirt-bughunting/) | capability evaluation | vulnerability discovery | red team researcher | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0082 | 2026-12-16 | [Austria's Interior Ministry says an 'AI-generated attack' hit part of its intelligence directorate's network](https://www.bmi.gv.at/news50cc.html?id=6a53575a534b494d372f553d) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | unknown | medium | A2 government report |
+| ACMT-2026-0098 | 2026-12-15 | [Missouri declares a State of Emergency over AI-driven cyber incidents nationwide, while reporting no recent breach of state systems](https://governor.mo.gov/press-releases/archive/governor-kehoe-signs-executive-order-declaring-state-emergency-further) | policy response | exploitation and intrusion | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0081 | 2026-12-15 | [Canada's National Cyber Threat Assessment 2027-2028: agentic AI is shifting the threat landscape 'at an unprecedented rate'](https://www.cyber.gc.ca/en/guidance/national-cyber-threat-assessment-2027-2028) | policy response | vulnerability discovery, exploitation and intrusion, malware development, social engineering | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0078 | 2026-12-15 | [Allstate says it now believes suspicious activity from 18 November was AI-driven cyberattacks](https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | medium | B2 single source claim |
 | ACMT-2026-0093 | 2026-12-14 | [Microsoft assesses an AI attack framework was used to push credential-stealing updates through DEUTZ's engine-diagnostic software](https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/) | ai enabled offense | exploitation and intrusion, malware development | unknown | automation | unknown | high | B3 vendor report |
@@ -279,6 +280,18 @@ ATT&CK tactics: TA0001
 ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1190 Exploit Public-Facing Application
 
 Sources: [Bundesministerium für Inneres \(Austria\)](https://www.bmi.gv.at/news50cc.html?id=6a53575a534b494d372f553d)
+
+### ACMT-2026-0098: Missouri declares a State of Emergency over AI-driven cyber incidents nationwide, while reporting no recent breach of state systems
+
+Missouri Governor Mike Kehoe signed Executive Order 26-23 on 15 December 2026, declaring a State of Emergency 'in light of recent artificial intelligence \(AI\)-driven cybersecurity incidents' affecting public and private networks nationwide. The order directs the state's Office of Cyber Security to assess and take the steps needed to protect state systems and to help affected organisations, and tells agencies to keep reporting suspected incidents. It runs to 31 March 2027. The state says its systems have had no recent data breaches. It says an early-December attempt to get into its unemployment insurance system, UInteract, was contained and blocked, and does not say AI was used in it.
+
+Defensive takeaways: Decide in advance who can direct a cross-agency cyber response, so authority does not have to be created during an incident.; Require agencies to report suspected incidents and anomalies to one central team, not only confirmed breaches.; Restrict exposed functions early when suspicious activity appears, and tell users what is unavailable.
+
+Governance: Missouri declared its emergency as a precaution. Maryland \(ACMT-2026-0074\) and Kansas \(ACMT-2026-0085\) declared theirs after incidents they called AI-driven in their own unemployment systems. The release and the order differ in emphasis: the release calls the nationwide incidents AI-driven, while the order speaks of a coordinated series of increasingly sophisticated attacks and mentions AI separately, as a change in the technology landscape and a future threat. The order also cites the risk that quantum computing could break today's encryption. It gives a figure of 20 billion attempted cyberattacks a month without saying how they are counted. The state's updates of 10 and 14 December on UInteract do not mention AI; the governor refers only to 'advances in technology'.
+
+Frameworks: GV.PO (public authority); ID.RA (public authority); RS.CO (public authority); RS.MI (defender) · [crosswalk](FRAMEWORKS.md)
+
+Sources: [Office of Governor Mike Kehoe](https://governor.mo.gov/press-releases/archive/governor-kehoe-signs-executive-order-declaring-state-emergency-further), [Missouri Secretary of State](https://www.sos.mo.gov/library/reference/orders/2026/eo23), [Office of Governor Mike Kehoe](https://governor.mo.gov/press-releases/archive/state-missouri-provides-update-it-system-security), [Missouri Department of Labor and Industrial Relations](https://labor.mo.gov/news/press-releases/update-unemployment-insurance-application-uinteract)
 
 ### ACMT-2026-0081: Canada's National Cyber Threat Assessment 2027-2028: agentic AI is shifting the threat landscape 'at an unprecedented rate'
 

@@ -1,0 +1,146 @@
+{
+  "id": "ACMT-2026-0098",
+  "title": "Missouri declares a State of Emergency over AI-driven cyber incidents nationwide, while reporting no recent breach of state systems",
+  "summary": "Missouri Governor Mike Kehoe signed Executive Order 26-23 on 15 December 2026, declaring a State of Emergency 'in light of recent artificial intelligence (AI)-driven cybersecurity incidents' affecting public and private networks nationwide. The order directs the state's Office of Cyber Security to assess and take the steps needed to protect state systems and to help affected organisations, and tells agencies to keep reporting suspected incidents. It runs to 31 March 2027. The state says its systems have had no recent data breaches. It says an early-December attempt to get into its unemployment insurance system, UInteract, was contained and blocked, and does not say AI was used in it.",
+  "scope": "policy_response",
+  "capability_domain": [
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-12-15",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "not_applicable",
+    "name_as_reported": null,
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "not_applicable",
+    "roles": [
+      "none_or_unclear"
+    ],
+    "autonomy": "not_applicable"
+  },
+  "techniques": {
+    "tactics": [],
+    "attack": [],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "government"
+    ],
+    "regions": [
+      "United States (Missouri)"
+    ],
+    "scale": "not_applicable"
+  },
+  "impact": {
+    "outcome": "unknown",
+    "severity": "unknown"
+  },
+  "safeguards": {
+    "bypass_category": "not_applicable",
+    "outcome": "not_applicable"
+  },
+  "provider_response": [
+    "not_applicable"
+  ],
+  "assessment": {
+    "uplift": "unknown",
+    "novelty": "not_applicable",
+    "uplift_rationale": "An emergency declaration; it refers to AI-driven incidents and threats in general but describes no attack and measures no uplift."
+  },
+  "governance_hooks": [
+    "critical_infrastructure",
+    "incident_reporting",
+    "pqc_migration"
+  ],
+  "governance_notes": "Missouri declared its emergency as a precaution. Maryland (ACMT-2026-0074) and Kansas (ACMT-2026-0085) declared theirs after incidents they called AI-driven in their own unemployment systems. The release and the order differ in emphasis: the release calls the nationwide incidents AI-driven, while the order speaks of a coordinated series of increasingly sophisticated attacks and mentions AI separately, as a change in the technology landscape and a future threat. The order also cites the risk that quantum computing could break today's encryption. It gives a figure of 20 billion attempted cyberattacks a month without saying how they are counted. The state's updates of 10 and 14 December on UInteract do not mention AI; the governor refers only to 'advances in technology'.",
+  "frameworks": [
+    {
+      "framework": "nist_csf_2",
+      "ref": "GV.PO",
+      "party": "public_authority",
+      "rationale": "The order sets state cybersecurity policy by emergency declaration: the Office of Cyber Security leads the protection of state systems and every executive agency must assist it."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "ID.RA",
+      "party": "public_authority",
+      "rationale": "The order starts with an immediate assessment of the steps and assets needed, and cites both AI-driven threats and the risk that quantum computers break today's encryption."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "RS.CO",
+      "party": "public_authority",
+      "rationale": "Agencies must keep reporting suspected incidents and anomalies to one central office, illustrating internal reporting that does not wait for a confirmed breach."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "RS.MI",
+      "party": "defender",
+      "rationale": "The state disabled some UInteract functions and briefly took the system offline after suspicious activity, illustrating early containment while existing users kept a way to file claims."
+    }
+  ],
+  "defensive_takeaways": [
+    "Decide in advance who can direct a cross-agency cyber response, so authority does not have to be created during an incident.",
+    "Require agencies to report suspected incidents and anomalies to one central team, not only confirmed breaches.",
+    "Restrict exposed functions early when suspicious activity appears, and tell users what is unavailable."
+  ],
+  "tags": [
+    "Missouri",
+    "state of emergency",
+    "state government",
+    "unemployment insurance",
+    "UInteract",
+    "executive-order"
+  ],
+  "sources": [
+    {
+      "url": "https://governor.mo.gov/press-releases/archive/governor-kehoe-signs-executive-order-declaring-state-emergency-further",
+      "title": "Governor Kehoe Signs Executive Order Declaring a State of Emergency to Further Defend Missourians Against Cyber Attacks",
+      "publisher": "Office of Governor Mike Kehoe",
+      "published": "2026-12-15",
+      "kind": "primary"
+    },
+    {
+      "url": "https://www.sos.mo.gov/library/reference/orders/2026/eo23",
+      "title": "Executive Order 26-23",
+      "publisher": "Missouri Secretary of State",
+      "published": "2026-12-15",
+      "kind": "primary"
+    },
+    {
+      "url": "https://governor.mo.gov/press-releases/archive/state-missouri-provides-update-it-system-security",
+      "title": "State of Missouri Provides Update on IT System Security",
+      "publisher": "Office of Governor Mike Kehoe",
+      "published": "2026-12-10",
+      "kind": "primary"
+    },
+    {
+      "url": "https://labor.mo.gov/news/press-releases/update-unemployment-insurance-application-uinteract",
+      "title": "Update on Unemployment Insurance Application (UInteract)",
+      "publisher": "Missouri Department of Labor and Industrial Relations",
+      "published": "2026-12-14",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "government_report",
+    "admiralty": "A1"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-28T16:13:24+00:00",
+    "approved_at": "2026-12-29T20:42:30+00:00",
+    "notes": "Approved 2026-12-29 (maintainer: 'Yes, approve'). Drafted by the local model and largely rewritten by Claude against four Missouri state documents, each read in full in Chrome on 2026-12-29: the governor's release and Executive Order 26-23 (both 15 December 2026), and the state's updates on its unemployment insurance system of 10 and 14 December 2026. Rated government_report A1 as a policy statement, the approach taken for ACMT-2026-0039, 0071 and 0080: the documents are authoritative for what Missouri declared and ordered, not evidence that AI was used in any particular attack. Scope is policy_response, not ai_enabled_offense as for Maryland (ACMT-2026-0074) and Kansas (ACMT-2026-0085), because none of the four documents says AI was used in the attempt on UInteract. Press reports that link the UInteract attempt to AI are not cited. The release calls the nationwide incidents AI-driven; the order's text does not use that description for current attacks, and the governance notes say so. The state's figure of 20 billion attempted cyberattacks a month is kept out of the summary because no counting method is given. The end date of 31 March 2027 is stated in both the release and the order. No AI model, provider or attacker is named in the sources.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-29T20:43:04+00:00"
+  }
+}
