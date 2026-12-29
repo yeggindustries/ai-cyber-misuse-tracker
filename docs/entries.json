@@ -1,5 +1,417 @@
 [
   {
+    "id": "ACMT-2026-0092",
+    "title": "Google says an intruder copied code from two Gemini 4 models out of a cloud testing environment",
+    "summary": "Google disclosed on 29 December 2026 that on 24 and 25 December an attacker broke into a standalone cloud testing environment hosting Gemini models. The attacker exploited a vulnerability involving an employee credential to obtain copies of code from versions of two widely available models, Gemini 4 Hydrogen and Gemini 4 Carbon. Google says it blocked the access and sees no signs of model tampering, insider involvement, or access to customer, user or training data or to its other models, including unreleased ones. It is working with law enforcement to identify the attacker. Parent company Alphabet reported the intrusion to the US securities regulator. Google does not say whether model weights were taken, or that the attacker used AI.",
+    "scope": "attack_on_ai_system",
+    "capability_domain": [
+      "ai_system_attack",
+      "exploitation_and_intrusion"
+    ],
+    "dates": {
+      "reported": "2026-12-29",
+      "activity_start": "2026-12-24",
+      "activity_end": "2026-12-25"
+    },
+    "actor": {
+      "type": "unknown",
+      "name_as_reported": null,
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [
+        "Google"
+      ],
+      "models": [
+        "Gemini 4 Hydrogen",
+        "Gemini 4 Carbon"
+      ],
+      "access_mode": "not_applicable",
+      "release_status": "released",
+      "roles": [
+        "none_or_unclear"
+      ],
+      "autonomy": "unknown"
+    },
+    "techniques": {
+      "tactics": [
+        "initial-access",
+        "collection",
+        "exfiltration"
+      ],
+      "attack": [
+        "T1078"
+      ],
+      "atlas": [
+        "AML.T0012",
+        "AML.T0025",
+        "AML.T0048.004"
+      ]
+    },
+    "targets": {
+      "sectors": [
+        "AI developers",
+        "technology"
+      ],
+      "regions": [],
+      "scale": "single_organization"
+    },
+    "impact": {
+      "outcome": "successful",
+      "severity": "high"
+    },
+    "safeguards": {
+      "bypass_category": "not_applicable",
+      "outcome": "not_applicable"
+    },
+    "provider_response": [
+      "public_disclosure",
+      "law_enforcement_referral"
+    ],
+    "assessment": {
+      "uplift": "unknown",
+      "novelty": "unknown",
+      "uplift_rationale": "No attacker use of AI is reported; the AI models were what was stolen from, so uplift cannot be judged."
+    },
+    "governance_hooks": [
+      "incident_reporting",
+      "lab_frontier_framework",
+      "eu_ai_act_gpai"
+    ],
+    "governance_notes": "A frontier AI developer publicly confirms that material from its models was copied out, four days after the last activity. Alphabet filed under Item 1.05, the US securities item for material cybersecurity incidents. Both texts say 'copies of code' and leave open whether that includes model weights, which decides how much the theft matters: weights would let others run the models outside Google's safeguards. The weak point was a test environment and an employee credential, not the models' own safeguards. Google adds that it has seen a number of attempts to access, distill or exfiltrate code of AI models from it and other AI companies. Related theme, different method: ACMT-2026-0018 (distillation of OpenAI models).",
+    "frameworks": [
+      {
+        "framework": "nist_ai_rmf",
+        "ref": "MEASURE 2.7",
+        "party": "ai_provider",
+        "rationale": "An intruder copied code from models hosted in a standalone test environment, which tests whether AI security evaluation covers every place a model is held."
+      },
+      {
+        "framework": "nist_ai_rmf",
+        "ref": "MANAGE 4.3",
+        "party": "ai_provider",
+        "rationale": "Google published an account within days and says it is working with law enforcement, an example of communicating an AI security incident."
+      },
+      {
+        "framework": "eu_ai_act",
+        "ref": "Art. 55(1)(d)",
+        "party": "ai_provider",
+        "rationale": "Art. 55(1)(d) covers cybersecurity protection for general-purpose models with systemic risk and their infrastructure; a theft of model code from a test environment illustrates what that protection is for."
+      },
+      {
+        "framework": "iso_42001",
+        "ref": "A.4",
+        "party": "ai_provider",
+        "rationale": "The environment hosting the models was the point of entry, illustrating why test infrastructure belongs among the documented resources of an AI system."
+      },
+      {
+        "framework": "iso_42001",
+        "ref": "A.8",
+        "party": "ai_provider",
+        "rationale": "Google's post and Alphabet's securities filing are examples of external communication about an incident affecting AI systems."
+      }
+    ],
+    "defensive_takeaways": [
+      "Protect test environments that hold models to the same standard as production, including credentials and outbound transfers.",
+      "Keep an inventory of every place model code and weights are held, including standalone test environments.",
+      "When disclosing model theft, say whether weights were taken; others need it to judge the risk."
+    ],
+    "tags": [
+      "google",
+      "gemini",
+      "model-theft",
+      "testing-environment",
+      "employee-credential",
+      "sec-8-k"
+    ],
+    "sources": [
+      {
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+        "title": "Unauthorized exfiltration from a testing environment",
+        "publisher": "Google",
+        "published": "2026-12-29",
+        "kind": "primary"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+        "title": "Alphabet Inc. Form 8-K (Item 1.05 Material Cybersecurity Incidents)",
+        "publisher": "Alphabet Inc. (SEC EDGAR)",
+        "published": "2026-12-29",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "single_source_claim",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-29T19:29:41+00:00",
+      "approved_at": "2026-12-29T19:39:41+00:00",
+      "notes": "Approved 2026-12-29 (maintainer: 'Yes, approve all five'). Drafted by the local model and largely rewritten by Claude against Google's post and Alphabet's Form 8-K (Item 1.05), both dated 29 December 2026 and read in full in Chrome that day. The two texts are nearly identical and come from the same company, so the entry is single_source_claim B2, not corroborated. Scope is attack_on_ai_system because neither text says the attacker used AI. Both say 'copies of code'; neither mentions model weights, so the entry does not say weights were taken. release_status is released because Google calls both models widely available. T1078 and AML.T0012 were chosen because access involved an employee credential; Google does not describe the vulnerability further. provider_response records Google's publication and its statement that it is working with law enforcement. No Anthropic angle.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-29T19:40:54+00:00"
+    }
+  },
+  {
+    "id": "ACMT-2026-0091",
+    "title": "Singapore police and cyber agency say criminals used AI attack frameworks, particularly ARTEX, in a spate of data breaches",
+    "summary": "The Singapore Police Force and the Cyber Security Agency of Singapore (CSA) said on 27 December 2026 they have established that a recent spate of data breaches against organisations in Singapore involved AI-enabled tools, including agentic offensive frameworks. Their investigations found that cybercriminals used such frameworks, particularly ARTEX, to find and exploit basic weaknesses such as exposed credentials, misconfigured systems and poorly secured internet-facing applications. The attackers are believed to be overseas. Police have identified individuals who may be linked to some of the attacks and have asked foreign law enforcement for help. The advisory names no victims, gives no number of breaches, and names no AI model.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "exploitation_and_intrusion",
+      "vulnerability_discovery"
+    ],
+    "dates": {
+      "reported": "2026-12-27",
+      "activity_start": null,
+      "activity_end": null
+    },
+    "actor": {
+      "type": "cybercriminal",
+      "name_as_reported": "Cybercriminals believed to be based overseas (unnamed)",
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "unknown",
+      "roles": [
+        "automation",
+        "scale"
+      ],
+      "autonomy": "agentic_partial"
+    },
+    "techniques": {
+      "tactics": [
+        "reconnaissance",
+        "initial-access",
+        "credential-access",
+        "exfiltration"
+      ],
+      "attack": [
+        "T1190",
+        "T1552",
+        "T1078"
+      ],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "multiple sectors"
+      ],
+      "regions": [
+        "Singapore"
+      ],
+      "scale": "multiple_organizations"
+    },
+    "impact": {
+      "outcome": "successful",
+      "severity": "high"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "unknown"
+    ],
+    "assessment": {
+      "uplift": "moderate",
+      "novelty": "known_ttp_at_scale",
+      "uplift_rationale": "The advisory says these frameworks let criminals attack faster and at larger scale by automating steps and targeting several organisations at once. It gives no comparison with unaided attacks on the Singapore victims."
+    },
+    "governance_hooks": [
+      "criminal_law",
+      "incident_reporting",
+      "open_weights_policy"
+    ],
+    "governance_notes": "A police force, not only a cyber agency, attributes a set of real breaches to criminals using AI attack frameworks and says it has identified possible suspects, which makes this a test of whether cross-border criminal law can reach people who run such tools. The advisory stresses that the weaknesses exploited were basic ones. It reminds organisations of possible notification duties under the Personal Data Protection Act and warns that stolen records are being used to make scams more convincing. It does not say which breaches are included, so incidents disclosed by individual organisations cannot be tied to it. Similar national statements: ACMT-2026-0086, 0087.",
+    "frameworks": [
+      {
+        "framework": "nist_csf_2",
+        "ref": "ID.AM",
+        "party": "defender",
+        "rationale": "Exposed credentials and poorly secured internet-facing applications were among the weaknesses used, illustrating why organisations need to know what they have exposed."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.AA",
+        "party": "defender",
+        "rationale": "The advisory asks for multi-factor authentication and removal of unused accounts, illustrating access control as a basic defence against automated credential abuse."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.PS",
+        "party": "defender",
+        "rationale": "Attackers exploited misconfigured systems, and the agencies advise faster patching of internet-facing systems, illustrating the role of platform security."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "RS.CO",
+        "party": "defender",
+        "rationale": "The agencies ask affected organisations to report incidents and to check whether notification rules apply, illustrating incident reporting to authorities and affected people."
+      }
+    ],
+    "defensive_takeaways": [
+      "Remove internet access from admin panels, databases and cloud storage that do not need it, and disable unused accounts and services.",
+      "Search public code and assets for exposed credentials, and replace anything found.",
+      "Patch critical flaws in internet-facing systems as soon as possible, or restrict or disconnect the system until you can.",
+      "After a breach, warn affected people that scammers may quote their stolen records to sound genuine."
+    ],
+    "tags": [
+      "singapore",
+      "singapore-police-force",
+      "csa-singapore",
+      "agentic-offensive-frameworks",
+      "artex",
+      "data-breach",
+      "cybercrime"
+    ],
+    "sources": [
+      {
+        "url": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/",
+        "title": "Joint Advisory by the Singapore Police Force (SPF) and the Cyber Security Agency of Singapore (CSA) on the Use of Agentic Offensive Frameworks Such as ARTEX",
+        "publisher": "Cyber Security Agency of Singapore and Singapore Police Force",
+        "published": "2026-12-27",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "government_report",
+      "admiralty": "A2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-29T19:29:11+00:00",
+      "approved_at": "2026-12-29T19:39:41+00:00",
+      "notes": "Approved 2026-12-29 (maintainer: 'Yes, approve all five'). Drafted by the local model and largely rewritten by Claude against the joint advisory AD-2026-021 (six-page PDF linked from the CSA page, full text read on 2026-12-29; the CSA page itself was opened in Chrome). The text names no AI model or provider, only attack frameworks (ARTEX, CyberStrikeAI, Cairn). Rated government_report A2 under the README government-statement convention; the AI claim rests on the two agencies' word, with no evidence described. Outcome is successful because the advisory concerns data breaches. Uplift is moderate, not significant, because the advisory describes what such frameworks do in general. Country of the actors is not stated beyond 'based overseas'. Breaches announced by individual Singapore organisations are not cited, because the advisory does not say which ones it covers. No Anthropic angle.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-29T19:40:54+00:00"
+    }
+  },
+  {
+    "id": "ACMT-2026-0090",
+    "title": "Orlando Health takes hospital systems offline and says it is defending against Artex, an AI-enabled hacking tool",
+    "summary": "Orlando Health, a hospital group with sites in Florida, Alabama and Puerto Rico, says it took selected technology systems offline on the evening of 20 December 2026 to protect patients and staff after a cyberattack by Artex, which it calls an AI-enabled hacking tool affecting organisations worldwide. It said on 26 December that it believes the incident is contained. Its electronic health record system, Epic, is due to start returning on 31 December, and some patient portal functions were still unavailable. Emergency rooms in Florida stayed open and care continued. Its update page does not say how the attackers got in, what the AI did, whether any data was taken or who was responsible.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "exploitation_and_intrusion"
+    ],
+    "dates": {
+      "reported": "2026-12-23",
+      "activity_start": "2026-12-20",
+      "activity_end": null
+    },
+    "actor": {
+      "type": "unknown",
+      "name_as_reported": null,
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "unknown",
+      "roles": [
+        "none_or_unclear"
+      ],
+      "autonomy": "unknown"
+    },
+    "techniques": {
+      "tactics": [],
+      "attack": [],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "healthcare"
+      ],
+      "regions": [
+        "United States"
+      ],
+      "scale": "single_organization"
+    },
+    "impact": {
+      "outcome": "unknown",
+      "severity": "high"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "unknown"
+    ],
+    "assessment": {
+      "uplift": "unknown",
+      "novelty": "unknown",
+      "uplift_rationale": "Orlando Health names the tool but does not say what it did or how it reached that view, so whether AI changed what the attackers could do cannot be judged."
+    },
+    "governance_hooks": [
+      "critical_infrastructure",
+      "incident_reporting"
+    ],
+    "governance_notes": "A hospital group names the AI tool on its public update page within days, but gives no basis for the identification. The disruption it describes comes from its own decision to disconnect: about 11 days between the shutdown and the planned start of the health record system's return, with staff rebuilding patient lists by hospital before going live. That is the cost side of the disconnect-early advice national agencies now give (ACMT-2026-0086, 0087). It says other hospital systems shared their experience and that it is sharing its own lessons.",
+    "frameworks": [
+      {
+        "framework": "nist_csf_2",
+        "ref": "RS.MA",
+        "party": "defender",
+        "rationale": "Orlando Health took selected systems offline by its own decision, illustrating incident management where the response itself disrupts services."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "RC.RP",
+        "party": "defender",
+        "rationale": "The health record system was due to start returning about 11 days after the shutdown, once patient lists were rebuilt, illustrating how recovery planning sets the length of an outage."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "RC.CO",
+        "party": "defender",
+        "rationale": "Dated public updates told patients and staff what was working and what was not, an example of communication during recovery."
+      }
+    ],
+    "defensive_takeaways": [
+      "Rehearse running wards, prescriptions and payroll without the electronic health record for more than a week.",
+      "Plan the return as well as the shutdown: password resets, vendor sign-off and rebuilding patient lists all take time.",
+      "Tell patients early what works, what does not, and how to recognise scammers posing as hospital staff.",
+      "When naming an AI tool publicly, say what the identification is based on."
+    ],
+    "tags": [
+      "orlando-health",
+      "healthcare",
+      "hospital",
+      "artex",
+      "victim-attribution",
+      "system-shutdown"
+    ],
+    "sources": [
+      {
+        "url": "https://www.orlandohealth.com/updates",
+        "title": "Cyber Event Updates",
+        "publisher": "Orlando Health",
+        "published": "2026-12-23",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "single_source_claim",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-29T19:29:25+00:00",
+      "approved_at": "2026-12-29T19:39:41+00:00",
+      "notes": "Approved 2026-12-29 (maintainer: 'Yes, approve all five'). Drafted by the local model and largely rewritten by Claude against Orlando Health's update page (updates of 23 to 29 December 2026 and its FAQ), read in full in Chrome on 2026-12-29. The page's HTML was searched: no AI model or provider is named, and no statement about stolen data was found. The Artex identification rests on Orlando Health's word alone, with no basis given (single_source_claim, B2 under the stated-versus-suspected rule). reported and the source date are the earliest dated update on a rolling page; Artex is first named in an update of 24 December. Outcome is unknown, as in ACMT-2026-0078: the page does not say what the attackers achieved, and describes the shutdown as its own decision. Press reports of lawsuits and of a separate data-theft claim from November were seen in search results and are not used. No Anthropic angle.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-29T19:40:44+00:00"
+    }
+  },
+  {
     "id": "ACMT-2026-0087",
     "title": "France's cyber crisis centre links several incidents in France to attackers' AI tools and tells organisations to be ready to disconnect",
     "summary": "France's Cyber Crisis Coordination Centre (C4), which brings together the cyber agency ANSSI and defence and intelligence bodies, said on 21 December 2026 that it knows of several security incidents in different French sectors linked to attackers' use of AI tools. It reports a rise in mass compromises in 2026, in France and worldwide, eased and sped up by offensive agentic environments such as Artex, Cairn, PentAGI and Cyberstrike, which it says put fast intrusion within reach of non-experts. It urges organisations to be able to isolate any system from the internet without delay and to plan for disconnections. It gives no incident count, victims, outcomes or attribution, and names no AI model.",
@@ -283,6 +695,148 @@
       "notes": "Approved 2026-12-23 (maintainer: 'Yes, approve'). Drafted by the local model and largely rewritten by Claude against three State of Kansas documents of 21 Dec 2026, read on 2026-12-21: the governor's release (in Chrome, including a search of the page HTML for model, vendor, vulnerability and actor names, with no hits), and the disaster proclamation and Executive Order 26-08 (scanned PDFs, read as images). The local draft dated the AI-agent finding to 15 Dec, when the release says only that the attack was confirmed as AI-enabled; rated uplift moderate, autonomy human_in_the_loop and scale multiple_organizations; credited a provider disclosure with no provider named; and added an invented tag; all corrected. Rated government_report A2 under the README government-statement convention: the state says an AI agent took the data but does not publish how it established that. Found via a ZeroHedge story (not cited). Same wave of state unemployment-system attacks as ACMT-2026-0074 but a separate incident, so it is context in governance_notes, not related. No Anthropic angle: no model or provider is named.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-24T01:27:44+00:00"
+    }
+  },
+  {
+    "id": "ACMT-2026-0089",
+    "title": "CERT-EU says attackers are using AI to run intrusions at EU institutions, with incidents growing since October",
+    "summary": "CERT-EU, the cybersecurity service for the EU's institutions and agencies, said on 16 December 2026 that since October it has been responding to a growing number of incidents in which attackers used AI to drive the attack itself, a first among the bodies it serves, with human operators likely keeping an oversight role. The tools got in through ordinary weaknesses such as default passwords, then stole credentials, spread and planted backdoors, with thousands of actions in a matter of hours. In recent cases, identifiable traces of the tools have become rare. CERT-EU expects such attacks to keep increasing, including through suppliers. It gives no incident count, and names no affected institution, attacker or AI model.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "exploitation_and_intrusion",
+      "vulnerability_discovery"
+    ],
+    "dates": {
+      "reported": "2026-12-16",
+      "activity_start": "2026-10",
+      "activity_end": null
+    },
+    "actor": {
+      "type": "unknown",
+      "name_as_reported": null,
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "unknown",
+      "roles": [
+        "automation",
+        "scale",
+        "uplift"
+      ],
+      "autonomy": "agentic_autonomous"
+    },
+    "techniques": {
+      "tactics": [
+        "reconnaissance",
+        "initial-access",
+        "credential-access",
+        "lateral-movement",
+        "persistence",
+        "exfiltration"
+      ],
+      "attack": [
+        "T1190",
+        "T1078",
+        "T1552"
+      ],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "government"
+      ],
+      "regions": [
+        "European Union"
+      ],
+      "scale": "multiple_organizations"
+    },
+    "impact": {
+      "outcome": "successful",
+      "severity": "high"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "unknown"
+    ],
+    "assessment": {
+      "uplift": "significant",
+      "novelty": "known_ttp_at_scale",
+      "uplift_rationale": "CERT-EU says the techniques are not new but the speed and scale are: it saw thousands of actions in hours without human help, and says abilities that once needed a skilled team are now open to anyone."
+    },
+    "governance_hooks": [
+      "critical_infrastructure",
+      "incident_reporting",
+      "open_weights_policy"
+    ],
+    "governance_notes": "CERT-EU describes incidents it handled itself, so this goes further than a general warning. The European Commission attack in ACMT-2026-0002 was detected in the same period and falls in CERT-EU's remit, but the post names no institution, so the two are not linked as one event. It says ARTEX copies remain freely available after the original was taken down, and cannot rule out quieter tools that have gone unnoticed, which means counts of confirmed cases are likely too low. It shortens its own April advice on patching exposed systems from days to one day or less, and asks leaders to agree in advance who may take systems offline. Similar statements: ACMT-2026-0086, 0087.",
+    "frameworks": [
+      {
+        "framework": "nist_csf_2",
+        "ref": "GV.SC",
+        "party": "defender",
+        "rationale": "CERT-EU expects more AI-driven attacks through suppliers and advises limiting and monitoring supplier access, illustrating supply chain risk management."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.AA",
+        "party": "defender",
+        "rationale": "Default passwords, dormant accounts and exposed tokens were common ways in, illustrating the weight of identity and credential management against these tools."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.PS",
+        "party": "defender",
+        "rationale": "CERT-EU asks for exposed systems to be patched within a day or less, illustrating how automated exploitation puts pressure on platform maintenance."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "DE.CM",
+        "party": "defender",
+        "rationale": "With identifiable traces of the tools becoming rare, CERT-EU advises watching for suspicious sequences of activity, which tests monitoring built on single indicators."
+      }
+    ],
+    "defensive_takeaways": [
+      "Fix low-severity findings too; these tools chain small weaknesses into serious breaches.",
+      "After an intrusion, replace every secret and check for accounts the attacker created before reconnecting anything.",
+      "Detect suspicious sequences of activity rather than the traces of one tool, because those traces are disappearing.",
+      "Give on-duty staff authority in advance to isolate systems without waiting for approval."
+    ],
+    "tags": [
+      "cert-eu",
+      "eu-institutions",
+      "agentic-offensive-frameworks",
+      "artex",
+      "cyberstrikeai",
+      "cairn",
+      "pentagi",
+      "hexstrike"
+    ],
+    "sources": [
+      {
+        "url": "https://cert.europa.eu/blog/close-the-doors-before-the-break",
+        "title": "AI-driven attacks are here. Close the doors before the break",
+        "publisher": "CERT-EU",
+        "published": "2026-12-16",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "government_report",
+      "admiralty": "A2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-29T19:29:55+00:00",
+      "approved_at": "2026-12-29T19:39:41+00:00",
+      "notes": "Approved 2026-12-29 (maintainer: 'Yes, approve all five'). Drafted by the local model and largely rewritten by Claude against CERT-EU's post of 16 December 2026, read in full in Chrome on 2026-12-29. The page's HTML was searched for AI model and provider names as models used: none found. Rated government_report A2 under the README government-statement convention, because CERT-EU, the EU institutions' own cybersecurity service, describes incidents it is responding to; it gives no count or evidence. Outcome is successful because it describes stolen credentials, spread and backdoors in incidents it handled. Autonomy is agentic_autonomous because it says attackers use AI to carry out the operation, with humans 'likely keeping an oversight role'. ACMT-2026-0002 (European Commission) is context only: the post names no institution, so it is not listed in related. The figures it quotes from CrowdStrike, Microsoft and Google are not repeated here. No Anthropic angle.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-29T19:40:44+00:00"
     }
   },
   {
@@ -10750,6 +11304,166 @@
       "notes": "Reviewed against the CSE statement; AI agent activity suspected, not confirmed; no compromise found, so A3, attempted, low severity. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
+    }
+  },
+  {
+    "id": "ACMT-2026-0088",
+    "title": "Dutch vulnerability-disclosure group DIVD publishes full forensic report on its breach by an ARTEX-driven AI agent",
+    "summary": "The Dutch Institute for Vulnerability Disclosure (DIVD), a volunteer group that warns organisations about security flaws, was breached on 21 September 2026 through two previously unknown flaws in its helpdesk software, Zammad. DIVD says the attacker used ARTEX, an open-source agentic framework, and that the agent chose each next step itself; forensic firm Merlon calls ARTEX use likely. Over about 26 hours it wrote 990 scripts, reached DIVD's Jira and Confluence, and took some 41,000 ticket titles, 4,121 personal email addresses and 34 phone numbers. DIVD isolated its network, informed those affected, filed a police report and published the forensic report. The sources name no attacker or AI model.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "exploitation_and_intrusion"
+    ],
+    "dates": {
+      "reported": "2026-09-24",
+      "activity_start": "2026-09-21",
+      "activity_end": "2026-09-23"
+    },
+    "actor": {
+      "type": "unknown",
+      "name_as_reported": null,
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "unknown",
+      "roles": [
+        "automation",
+        "scale"
+      ],
+      "autonomy": "agentic_autonomous"
+    },
+    "techniques": {
+      "tactics": [
+        "reconnaissance",
+        "initial-access",
+        "privilege-escalation",
+        "credential-access",
+        "persistence",
+        "lateral-movement",
+        "collection",
+        "exfiltration"
+      ],
+      "attack": [
+        "T1190",
+        "T1068",
+        "T1557.002",
+        "T1552",
+        "T1136",
+        "T1213"
+      ],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [
+        "cybersecurity",
+        "nonprofit"
+      ],
+      "regions": [
+        "Netherlands"
+      ],
+      "scale": "single_organization"
+    },
+    "impact": {
+      "outcome": "successful",
+      "severity": "medium"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "unknown"
+    ],
+    "assessment": {
+      "uplift": "moderate",
+      "novelty": "known_ttp_faster",
+      "uplift_rationale": "Merlon says the volume of custom scripts, 990 in about a day, would be practically infeasible for a human; DIVD says a person would need a few dozen at most. The sources do not say whether AI found the two flaws."
+    },
+    "governance_hooks": [
+      "disclosure_norms",
+      "incident_reporting",
+      "open_weights_policy"
+    ],
+    "governance_notes": "Merlon says the case is exceptional because the whole investigation is open to scrutiny. That openness exposes useful differences: DIVD states ARTEX use as fact, Merlon says 'likely', and NVISO, which examined the cloud accounts, says ARTEX traces point to an autonomous agentic framework. The first alert fired about 15 minutes after the break-in, but the first response came more than seven hours later, so detection worked and staffing at night did not keep up. Network separation stopped the agent from spreading further. DIVD handled the two flaws as a disclosure case of its own, and Zammad has fixed both. DIVD holds sensitive vulnerability data; part of its vulnerable-system lists leaked, along with older disclosure emails that Merlon says were past their disclosure limit.",
+    "frameworks": [
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.IR",
+        "party": "defender",
+        "rationale": "Network separation kept the agent from reaching the source-code server and other systems, illustrating how infrastructure design limits an automated intruder."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "DE.AE",
+        "party": "defender",
+        "rationale": "The first alert fired about 15 minutes after the break-in but was first acted on more than seven hours later, illustrating that alert analysis depends on someone being available to do it."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "RS.CO",
+        "party": "defender",
+        "rationale": "DIVD informed those affected, filed a police report and published the full forensic report, an example of open incident communication."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "RS.MI",
+        "party": "defender",
+        "rationale": "A stolen token was still being used after the network was cut off, illustrating that containment has to cover cloud accounts as well as on-site systems."
+      }
+    ],
+    "defensive_takeaways": [
+      "Make sure someone can act on alerts at night; an automated attack can take over a server within minutes.",
+      "Separate networks so that one compromised application cannot reach code, secrets or backups.",
+      "Isolate cloud accounts as well as on-site systems; stolen tokens kept working after the network was cut off.",
+      "Publish what happened after an incident, including what failed, so others can learn from it."
+    ],
+    "tags": [
+      "divd",
+      "netherlands",
+      "artex",
+      "zammad",
+      "zero-day",
+      "forensic-report",
+      "merlon",
+      "nviso"
+    ],
+    "sources": [
+      {
+        "url": "https://csirt.divd.nl/cases/DIVD-2026-00014/full_disclosure/",
+        "title": "Full disclosure on our hack",
+        "publisher": "DIVD CSIRT",
+        "published": "2026-11-25",
+        "kind": "primary"
+      },
+      {
+        "url": "https://csirt.divd.nl/downloads/DIVD-2026-00014/DIVD-2026-00014-forensics-report.pdf",
+        "title": "Investigating the breach of DIVD's internal network (Project Fazant)",
+        "publisher": "Merlon Security, with NVISO",
+        "published": "2026-11-24",
+        "kind": "primary"
+      },
+      {
+        "url": "https://www.divd.nl/hacked/",
+        "title": "We got hacked, here's everything we know",
+        "publisher": "DIVD",
+        "published": "2026-09-24",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "vendor_report",
+      "admiralty": "B2"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-29T19:30:12+00:00",
+      "approved_at": "2026-12-29T19:39:41+00:00",
+      "notes": "Approved 2026-12-29 (maintainer: 'Yes, approve all five'). Drafted by the local model and largely rewritten by Claude against DIVD's own pages (its hack page including updates 8 and 9, and its CSIRT case page, read in Chrome on 2026-12-29) and the 209-page forensic report, version 1.5, whose text was extracted the same day. Read in the report: the executive and technical summaries, the ARTEX section, the conclusions, the closing words and two pages of the annexed NVISO report; the rest was searched by keyword, not read through. No source names the attacker's AI model or provider. The GLM models the report names were run by Merlon for its own analysis, and a footnote headline about Claude agents concerns the South Korean bank attacks, a different incident. DIVD says ARTEX 'was used'; Merlon says 'likely'; the summary gives both. Counts differ between sources: 990 scripts in the report and update 9 (used here), 'more than 2.500' in update 8; root access twelve minutes after initial access in update 8, about 19 minutes after the network breach in the report. activity_end is the last token request NVISO saw (23 September); the network was isolated on 22 September. reported is DIVD's first public statement (24 September), and the hack page carries that date because it is a rolling page. Rated vendor_report B2 as an organisation's own incident backed by forensic firms working for it, not independent corroboration. Uplift is moderate: the sources compare script volume with human work but do not say whether AI found the two flaws. The local model flagged that a summary might need technique-level detail; the summary was rewritten without it and the flag cleared with the maintainer told beforehand. Indicators, scripts and personal data in the report are not reproduced; the tracker links to it as the primary source. No Anthropic angle.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-29T19:40:44+00:00"
     }
   },
   {

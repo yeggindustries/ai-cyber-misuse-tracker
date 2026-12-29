@@ -1,0 +1,142 @@
+{
+  "id": "ACMT-2026-0089",
+  "title": "CERT-EU says attackers are using AI to run intrusions at EU institutions, with incidents growing since October",
+  "summary": "CERT-EU, the cybersecurity service for the EU's institutions and agencies, said on 16 December 2026 that since October it has been responding to a growing number of incidents in which attackers used AI to drive the attack itself, a first among the bodies it serves, with human operators likely keeping an oversight role. The tools got in through ordinary weaknesses such as default passwords, then stole credentials, spread and planted backdoors, with thousands of actions in a matter of hours. In recent cases, identifiable traces of the tools have become rare. CERT-EU expects such attacks to keep increasing, including through suppliers. It gives no incident count, and names no affected institution, attacker or AI model.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion",
+    "vulnerability_discovery"
+  ],
+  "dates": {
+    "reported": "2026-12-16",
+    "activity_start": "2026-10",
+    "activity_end": null
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": null,
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "automation",
+      "scale",
+      "uplift"
+    ],
+    "autonomy": "agentic_autonomous"
+  },
+  "techniques": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access",
+      "credential-access",
+      "lateral-movement",
+      "persistence",
+      "exfiltration"
+    ],
+    "attack": [
+      "T1190",
+      "T1078",
+      "T1552"
+    ],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "government"
+    ],
+    "regions": [
+      "European Union"
+    ],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "unknown"
+  ],
+  "assessment": {
+    "uplift": "significant",
+    "novelty": "known_ttp_at_scale",
+    "uplift_rationale": "CERT-EU says the techniques are not new but the speed and scale are: it saw thousands of actions in hours without human help, and says abilities that once needed a skilled team are now open to anyone."
+  },
+  "governance_hooks": [
+    "critical_infrastructure",
+    "incident_reporting",
+    "open_weights_policy"
+  ],
+  "governance_notes": "CERT-EU describes incidents it handled itself, so this goes further than a general warning. The European Commission attack in ACMT-2026-0002 was detected in the same period and falls in CERT-EU's remit, but the post names no institution, so the two are not linked as one event. It says ARTEX copies remain freely available after the original was taken down, and cannot rule out quieter tools that have gone unnoticed, which means counts of confirmed cases are likely too low. It shortens its own April advice on patching exposed systems from days to one day or less, and asks leaders to agree in advance who may take systems offline. Similar statements: ACMT-2026-0086, 0087.",
+  "frameworks": [
+    {
+      "framework": "nist_csf_2",
+      "ref": "GV.SC",
+      "party": "defender",
+      "rationale": "CERT-EU expects more AI-driven attacks through suppliers and advises limiting and monitoring supplier access, illustrating supply chain risk management."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.AA",
+      "party": "defender",
+      "rationale": "Default passwords, dormant accounts and exposed tokens were common ways in, illustrating the weight of identity and credential management against these tools."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.PS",
+      "party": "defender",
+      "rationale": "CERT-EU asks for exposed systems to be patched within a day or less, illustrating how automated exploitation puts pressure on platform maintenance."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "DE.CM",
+      "party": "defender",
+      "rationale": "With identifiable traces of the tools becoming rare, CERT-EU advises watching for suspicious sequences of activity, which tests monitoring built on single indicators."
+    }
+  ],
+  "defensive_takeaways": [
+    "Fix low-severity findings too; these tools chain small weaknesses into serious breaches.",
+    "After an intrusion, replace every secret and check for accounts the attacker created before reconnecting anything.",
+    "Detect suspicious sequences of activity rather than the traces of one tool, because those traces are disappearing.",
+    "Give on-duty staff authority in advance to isolate systems without waiting for approval."
+  ],
+  "tags": [
+    "cert-eu",
+    "eu-institutions",
+    "agentic-offensive-frameworks",
+    "artex",
+    "cyberstrikeai",
+    "cairn",
+    "pentagi",
+    "hexstrike"
+  ],
+  "sources": [
+    {
+      "url": "https://cert.europa.eu/blog/close-the-doors-before-the-break",
+      "title": "AI-driven attacks are here. Close the doors before the break",
+      "publisher": "CERT-EU",
+      "published": "2026-12-16",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "government_report",
+    "admiralty": "A2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-29T19:29:55+00:00",
+    "approved_at": "2026-12-29T19:39:41+00:00",
+    "notes": "Approved 2026-12-29 (maintainer: 'Yes, approve all five'). Drafted by the local model and largely rewritten by Claude against CERT-EU's post of 16 December 2026, read in full in Chrome on 2026-12-29. The page's HTML was searched for AI model and provider names as models used: none found. Rated government_report A2 under the README government-statement convention, because CERT-EU, the EU institutions' own cybersecurity service, describes incidents it is responding to; it gives no count or evidence. Outcome is successful because it describes stolen credentials, spread and backdoors in incidents it handled. Autonomy is agentic_autonomous because it says attackers use AI to carry out the operation, with humans 'likely keeping an oversight role'. ACMT-2026-0002 (European Commission) is context only: the post names no institution, so it is not listed in related. The figures it quotes from CrowdStrike, Microsoft and Google are not repeated here. No Anthropic angle.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-29T19:40:44+00:00"
+  }
+}

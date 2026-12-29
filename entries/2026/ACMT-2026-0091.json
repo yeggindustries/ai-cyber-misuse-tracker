@@ -1,0 +1,138 @@
+{
+  "id": "ACMT-2026-0091",
+  "title": "Singapore police and cyber agency say criminals used AI attack frameworks, particularly ARTEX, in a spate of data breaches",
+  "summary": "The Singapore Police Force and the Cyber Security Agency of Singapore (CSA) said on 27 December 2026 they have established that a recent spate of data breaches against organisations in Singapore involved AI-enabled tools, including agentic offensive frameworks. Their investigations found that cybercriminals used such frameworks, particularly ARTEX, to find and exploit basic weaknesses such as exposed credentials, misconfigured systems and poorly secured internet-facing applications. The attackers are believed to be overseas. Police have identified individuals who may be linked to some of the attacks and have asked foreign law enforcement for help. The advisory names no victims, gives no number of breaches, and names no AI model.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion",
+    "vulnerability_discovery"
+  ],
+  "dates": {
+    "reported": "2026-12-27",
+    "activity_start": null,
+    "activity_end": null
+  },
+  "actor": {
+    "type": "cybercriminal",
+    "name_as_reported": "Cybercriminals believed to be based overseas (unnamed)",
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "automation",
+      "scale"
+    ],
+    "autonomy": "agentic_partial"
+  },
+  "techniques": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access",
+      "credential-access",
+      "exfiltration"
+    ],
+    "attack": [
+      "T1190",
+      "T1552",
+      "T1078"
+    ],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "multiple sectors"
+    ],
+    "regions": [
+      "Singapore"
+    ],
+    "scale": "multiple_organizations"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "unknown"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "novelty": "known_ttp_at_scale",
+    "uplift_rationale": "The advisory says these frameworks let criminals attack faster and at larger scale by automating steps and targeting several organisations at once. It gives no comparison with unaided attacks on the Singapore victims."
+  },
+  "governance_hooks": [
+    "criminal_law",
+    "incident_reporting",
+    "open_weights_policy"
+  ],
+  "governance_notes": "A police force, not only a cyber agency, attributes a set of real breaches to criminals using AI attack frameworks and says it has identified possible suspects, which makes this a test of whether cross-border criminal law can reach people who run such tools. The advisory stresses that the weaknesses exploited were basic ones. It reminds organisations of possible notification duties under the Personal Data Protection Act and warns that stolen records are being used to make scams more convincing. It does not say which breaches are included, so incidents disclosed by individual organisations cannot be tied to it. Similar national statements: ACMT-2026-0086, 0087.",
+  "frameworks": [
+    {
+      "framework": "nist_csf_2",
+      "ref": "ID.AM",
+      "party": "defender",
+      "rationale": "Exposed credentials and poorly secured internet-facing applications were among the weaknesses used, illustrating why organisations need to know what they have exposed."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.AA",
+      "party": "defender",
+      "rationale": "The advisory asks for multi-factor authentication and removal of unused accounts, illustrating access control as a basic defence against automated credential abuse."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.PS",
+      "party": "defender",
+      "rationale": "Attackers exploited misconfigured systems, and the agencies advise faster patching of internet-facing systems, illustrating the role of platform security."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "RS.CO",
+      "party": "defender",
+      "rationale": "The agencies ask affected organisations to report incidents and to check whether notification rules apply, illustrating incident reporting to authorities and affected people."
+    }
+  ],
+  "defensive_takeaways": [
+    "Remove internet access from admin panels, databases and cloud storage that do not need it, and disable unused accounts and services.",
+    "Search public code and assets for exposed credentials, and replace anything found.",
+    "Patch critical flaws in internet-facing systems as soon as possible, or restrict or disconnect the system until you can.",
+    "After a breach, warn affected people that scammers may quote their stolen records to sound genuine."
+  ],
+  "tags": [
+    "singapore",
+    "singapore-police-force",
+    "csa-singapore",
+    "agentic-offensive-frameworks",
+    "artex",
+    "data-breach",
+    "cybercrime"
+  ],
+  "sources": [
+    {
+      "url": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/",
+      "title": "Joint Advisory by the Singapore Police Force (SPF) and the Cyber Security Agency of Singapore (CSA) on the Use of Agentic Offensive Frameworks Such as ARTEX",
+      "publisher": "Cyber Security Agency of Singapore and Singapore Police Force",
+      "published": "2026-12-27",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "government_report",
+    "admiralty": "A2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-29T19:29:11+00:00",
+    "approved_at": "2026-12-29T19:39:41+00:00",
+    "notes": "Approved 2026-12-29 (maintainer: 'Yes, approve all five'). Drafted by the local model and largely rewritten by Claude against the joint advisory AD-2026-021 (six-page PDF linked from the CSA page, full text read on 2026-12-29; the CSA page itself was opened in Chrome). The text names no AI model or provider, only attack frameworks (ARTEX, CyberStrikeAI, Cairn). Rated government_report A2 under the README government-statement convention; the AI claim rests on the two agencies' word, with no evidence described. Outcome is successful because the advisory concerns data breaches. Uplift is moderate, not significant, because the advisory describes what such frameworks do in general. Country of the actors is not stated beyond 'based overseas'. Breaches announced by individual Singapore organisations are not cited, because the advisory does not say which ones it covers. No Anthropic angle.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-29T19:40:54+00:00"
+  }
+}

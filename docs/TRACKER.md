@@ -1,13 +1,17 @@
 # AI Cyber Misuse Tracker
 
-93 reviewed entries · updated 2026-12-26 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+98 reviewed entries · updated 2026-12-29 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
 | ID | Reported | Entry | Scope | Domain | Actor | AI role | Autonomy | Severity | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
+| ACMT-2026-0092 | 2026-12-29 | [Google says an intruder copied code from two Gemini 4 models out of a cloud testing environment](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) | attack on ai system | ai system attack, exploitation and intrusion | unknown | none or unclear | unknown | high | B2 single source claim |
+| ACMT-2026-0091 | 2026-12-27 | [Singapore police and cyber agency say criminals used AI attack frameworks, particularly ARTEX, in a spate of data breaches](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/) | ai enabled offense | exploitation and intrusion, vulnerability discovery | cybercriminal | automation, scale | agentic partial | high | A2 government report |
+| ACMT-2026-0090 | 2026-12-23 | [Orlando Health takes hospital systems offline and says it is defending against Artex, an AI-enabled hacking tool](https://www.orlandohealth.com/updates) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | high | B2 single source claim |
 | ACMT-2026-0087 | 2026-12-21 | [France's cyber crisis centre links several incidents in France to attackers' AI tools and tells organisations to be ready to disconnect](https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-011/) | ai enabled offense | exploitation and intrusion, vulnerability discovery | unknown | automation, scale, uplift | agentic partial | high | A2 government report |
 | ACMT-2026-0085 | 2026-12-21 | [Kansas declares a disaster after confirming an AI agent took personal data from its unemployment insurance system](https://www.governor.ks.gov/Home/Components/News/News/1192/56) | ai enabled offense | exploitation and intrusion | unknown | automation | unknown | high | A2 government report |
+| ACMT-2026-0089 | 2026-12-16 | [CERT-EU says attackers are using AI to run intrusions at EU institutions, with incidents growing since October](https://cert.europa.eu/blog/close-the-doors-before-the-break) | ai enabled offense | exploitation and intrusion, vulnerability discovery | unknown | automation, scale, uplift | agentic autonomous | high | A2 government report |
 | ACMT-2026-0083 | 2026-12-16 | [CERT Polska's AI agents, run on OpenAI Daybreak models, find flaws given 44 CVE IDs in tools incident responders rely on](https://cert.pl/en/posts/2026/12/csirt-bughunting/) | capability evaluation | vulnerability discovery | red team researcher | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0082 | 2026-12-16 | [Austria's Interior Ministry says an 'AI-generated attack' hit part of its intelligence directorate's network](https://www.bmi.gv.at/news50cc.html?id=6a53575a534b494d372f553d) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | unknown | medium | A2 government report |
 | ACMT-2026-0081 | 2026-12-15 | [Canada's National Cyber Threat Assessment 2027-2028: agentic AI is shifting the threat landscape 'at an unprecedented rate'](https://www.cyber.gc.ca/en/guidance/national-cyber-threat-assessment-2027-2028) | policy response | vulnerability discovery, exploitation and intrusion, malware development, social engineering | not applicable | none or unclear | not applicable | unknown | A1 government report |
@@ -85,6 +89,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2026-0036 | 2026-10-01 | [Canada directs federal departments to prepare for frontier-AI-enabled cyber attacks](https://www.canada.ca/en/government/system/digital-government/policies-standards/spin/direction-government-canada-cyber-security-readiness-frontier-artificial-intelligence-era.html) | policy response | vulnerability discovery, exploitation and intrusion, social engineering | not applicable | none or unclear | not applicable | unknown | A1 government report |
 | ACMT-2026-0018 | 2026-09-30 | [OpenAI disrupts a coordinated campaign to extract its models' hidden reasoning \(adversarial distillation\)](https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign) | attack on ai system | ai system attack | unknown | none or unclear | not applicable | medium | B2 vendor report |
 | ACMT-2026-0041 | 2026-09-29 | [Canada's CSE confirms reports of suspected AI agent activity against government websites, no compromise found](https://www.cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites) | ai enabled offense | exploitation and intrusion | unknown | automation | unknown | low | A3 government report |
+| ACMT-2026-0088 | 2026-09-24 | [Dutch vulnerability-disclosure group DIVD publishes full forensic report on its breach by an ARTEX-driven AI agent](https://csirt.divd.nl/cases/DIVD-2026-00014/full_disclosure/) | ai enabled offense | exploitation and intrusion | unknown | automation, scale | agentic autonomous | medium | B2 vendor report |
 | ACMT-2026-0058 | 2026-09-24 | [Experimental OpenAI model gained non-public access to Australia's Medicare statistics portal during internal training; government calls it unacceptable](https://www.pm.gov.au/media/press-conference-new-york) | capability evaluation | exploitation and intrusion | unsanctioned agent | automation | agentic autonomous | medium | A1 multi source corroborated |
 | ACMT-2026-0040 | 2026-09-08 | [Canadian Cyber Centre: attackers use AI-generated exploit scripts in a global campaign against exposed PLCs](https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-use-artificial-intelligence-active-global-campaign-disrupt-internet-exposed-programmable-logic-controllers) | ai enabled offense | malware development, exploitation and intrusion | unknown | uplift | advisory | high | A2 government report |
 | ACMT-2026-0024 | 2026-09-02 | [Unit 42 incident: ransom attacker used frontier AI agents to compress a two-week intrusion into under 10 hours](https://unit42.paloaltonetworks.com/ai-assisted-cyber-attack-inside-a-unit-42-investigation/) | ai enabled offense | exploitation and intrusion | cybercriminal | automation, scale | agentic partial | high | B2 vendor report |
@@ -101,6 +106,52 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 | ACMT-2025-0003 | 2025-01-29 | [Adversarial Misuse of Generative AI by Government-Backed Actors](https://cloud.google.com/blog/topics/threat-intelligence/adversarial-misuse-generative-ai) | ai enabled offense | social engineering, malware development, vulnerability discovery | state nexus | automation, scale, research and reconnaissance, deception content | advisory | unknown | B2 vendor report |
 
 ## Entry details
+
+### ACMT-2026-0092: Google says an intruder copied code from two Gemini 4 models out of a cloud testing environment
+
+Google disclosed on 29 December 2026 that on 24 and 25 December an attacker broke into a standalone cloud testing environment hosting Gemini models. The attacker exploited a vulnerability involving an employee credential to obtain copies of code from versions of two widely available models, Gemini 4 Hydrogen and Gemini 4 Carbon. Google says it blocked the access and sees no signs of model tampering, insider involvement, or access to customer, user or training data or to its other models, including unreleased ones. It is working with law enforcement to identify the attacker. Parent company Alphabet reported the intrusion to the US securities regulator. Google does not say whether model weights were taken, or that the attacker used AI.
+
+Defensive takeaways: Protect test environments that hold models to the same standard as production, including credentials and outbound transfers.; Keep an inventory of every place model code and weights are held, including standalone test environments.; When disclosing model theft, say whether weights were taken; others need it to judge the risk.
+
+Governance: A frontier AI developer publicly confirms that material from its models was copied out, four days after the last activity. Alphabet filed under Item 1.05, the US securities item for material cybersecurity incidents. Both texts say 'copies of code' and leave open whether that includes model weights, which decides how much the theft matters: weights would let others run the models outside Google's safeguards. The weak point was a test environment and an employee credential, not the models' own safeguards. Google adds that it has seen a number of attempts to access, distill or exfiltrate code of AI models from it and other AI companies. Related theme, different method: ACMT-2026-0018 \(distillation of OpenAI models\).
+
+Frameworks: MEASURE 2.7 (ai provider); MANAGE 4.3 (ai provider); Art. 55\(1\)\(d\) (ai provider); A.4 (ai provider); A.8 (ai provider) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0001, TA0009, TA0010
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1078 Valid Accounts
+
+ATLAS techniques (MITRE ATLAS 2026.11): AML.T0012 Valid Accounts, AML.T0025 Exfiltration via Cyber Means, AML.T0048.004 External Harms: AI Intellectual Property Theft
+
+Sources: [Google](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/), [Alphabet Inc. \(SEC EDGAR\)](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm)
+
+### ACMT-2026-0091: Singapore police and cyber agency say criminals used AI attack frameworks, particularly ARTEX, in a spate of data breaches
+
+The Singapore Police Force and the Cyber Security Agency of Singapore \(CSA\) said on 27 December 2026 they have established that a recent spate of data breaches against organisations in Singapore involved AI-enabled tools, including agentic offensive frameworks. Their investigations found that cybercriminals used such frameworks, particularly ARTEX, to find and exploit basic weaknesses such as exposed credentials, misconfigured systems and poorly secured internet-facing applications. The attackers are believed to be overseas. Police have identified individuals who may be linked to some of the attacks and have asked foreign law enforcement for help. The advisory names no victims, gives no number of breaches, and names no AI model.
+
+Defensive takeaways: Remove internet access from admin panels, databases and cloud storage that do not need it, and disable unused accounts and services.; Search public code and assets for exposed credentials, and replace anything found.; Patch critical flaws in internet-facing systems as soon as possible, or restrict or disconnect the system until you can.; After a breach, warn affected people that scammers may quote their stolen records to sound genuine.
+
+Governance: A police force, not only a cyber agency, attributes a set of real breaches to criminals using AI attack frameworks and says it has identified possible suspects, which makes this a test of whether cross-border criminal law can reach people who run such tools. The advisory stresses that the weaknesses exploited were basic ones. It reminds organisations of possible notification duties under the Personal Data Protection Act and warns that stolen records are being used to make scams more convincing. It does not say which breaches are included, so incidents disclosed by individual organisations cannot be tied to it. Similar national statements: ACMT-2026-0086, 0087.
+
+Frameworks: ID.AM (defender); PR.AA (defender); PR.PS (defender); RS.CO (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0043, TA0001, TA0006, TA0010
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1190 Exploit Public-Facing Application, T1552 Unsecured Credentials, T1078 Valid Accounts
+
+Sources: [Cyber Security Agency of Singapore and Singapore Police Force](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/)
+
+### ACMT-2026-0090: Orlando Health takes hospital systems offline and says it is defending against Artex, an AI-enabled hacking tool
+
+Orlando Health, a hospital group with sites in Florida, Alabama and Puerto Rico, says it took selected technology systems offline on the evening of 20 December 2026 to protect patients and staff after a cyberattack by Artex, which it calls an AI-enabled hacking tool affecting organisations worldwide. It said on 26 December that it believes the incident is contained. Its electronic health record system, Epic, is due to start returning on 31 December, and some patient portal functions were still unavailable. Emergency rooms in Florida stayed open and care continued. Its update page does not say how the attackers got in, what the AI did, whether any data was taken or who was responsible.
+
+Defensive takeaways: Rehearse running wards, prescriptions and payroll without the electronic health record for more than a week.; Plan the return as well as the shutdown: password resets, vendor sign-off and rebuilding patient lists all take time.; Tell patients early what works, what does not, and how to recognise scammers posing as hospital staff.; When naming an AI tool publicly, say what the identification is based on.
+
+Governance: A hospital group names the AI tool on its public update page within days, but gives no basis for the identification. The disruption it describes comes from its own decision to disconnect: about 11 days between the shutdown and the planned start of the health record system's return, with staff rebuilding patient lists by hospital before going live. That is the cost side of the disconnect-early advice national agencies now give \(ACMT-2026-0086, 0087\). It says other hospital systems shared their experience and that it is sharing its own lessons.
+
+Frameworks: RS.MA (defender); RC.RP (defender); RC.CO (defender) · [crosswalk](FRAMEWORKS.md)
+
+Sources: [Orlando Health](https://www.orlandohealth.com/updates)
 
 ### ACMT-2026-0087: France's cyber crisis centre links several incidents in France to attackers' AI tools and tells organisations to be ready to disconnect
 
@@ -131,6 +182,22 @@ Frameworks: GV.SC (defender); DE.CM (defender); RS.CO (defender); RC.RP (defende
 ATT&CK tactics: TA0010
 
 Sources: [Office of Governor Laura Kelly](https://www.governor.ks.gov/Home/Components/News/News/1192/56), [State of Kansas](https://content.govdelivery.com/attachments/KSOG/2026/12/21/file_attachments/3905563/December%202026%20KDOL%20UI%20Cyberattack%20Disaster%20Declaration.pdf), [State of Kansas](https://content.govdelivery.com/attachments/KSOG/2026/12/21/file_attachments/3905562/EO%2026-08%20KDOL%20Cyberattack%20Response%20Executed.pdf)
+
+### ACMT-2026-0089: CERT-EU says attackers are using AI to run intrusions at EU institutions, with incidents growing since October
+
+CERT-EU, the cybersecurity service for the EU's institutions and agencies, said on 16 December 2026 that since October it has been responding to a growing number of incidents in which attackers used AI to drive the attack itself, a first among the bodies it serves, with human operators likely keeping an oversight role. The tools got in through ordinary weaknesses such as default passwords, then stole credentials, spread and planted backdoors, with thousands of actions in a matter of hours. In recent cases, identifiable traces of the tools have become rare. CERT-EU expects such attacks to keep increasing, including through suppliers. It gives no incident count, and names no affected institution, attacker or AI model.
+
+Defensive takeaways: Fix low-severity findings too; these tools chain small weaknesses into serious breaches.; After an intrusion, replace every secret and check for accounts the attacker created before reconnecting anything.; Detect suspicious sequences of activity rather than the traces of one tool, because those traces are disappearing.; Give on-duty staff authority in advance to isolate systems without waiting for approval.
+
+Governance: CERT-EU describes incidents it handled itself, so this goes further than a general warning. The European Commission attack in ACMT-2026-0002 was detected in the same period and falls in CERT-EU's remit, but the post names no institution, so the two are not linked as one event. It says ARTEX copies remain freely available after the original was taken down, and cannot rule out quieter tools that have gone unnoticed, which means counts of confirmed cases are likely too low. It shortens its own April advice on patching exposed systems from days to one day or less, and asks leaders to agree in advance who may take systems offline. Similar statements: ACMT-2026-0086, 0087.
+
+Frameworks: GV.SC (defender); PR.AA (defender); PR.PS (defender); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0043, TA0001, TA0006, TA0008, TA0003, TA0010
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1190 Exploit Public-Facing Application, T1078 Valid Accounts, T1552 Unsecured Credentials
+
+Sources: [CERT-EU](https://cert.europa.eu/blog/close-the-doors-before-the-break)
 
 ### ACMT-2026-0083: CERT Polska's AI agents, run on OpenAI Daybreak models, find flaws given 44 CVE IDs in tools incident responders rely on
 
@@ -1217,6 +1284,22 @@ Frameworks: GOVERN 5 (public authority); DE.CM (defender); RS.CO (defender) · [
 ATT&CK tactics: TA0043
 
 Sources: [Communications Security Establishment Canada](https://www.cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites), [Reuters \(via BNN Bloomberg\)](https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/10/01/ai-agents-tried-to-hack-a-canadian-government-website-research-firm-says/)
+
+### ACMT-2026-0088: Dutch vulnerability-disclosure group DIVD publishes full forensic report on its breach by an ARTEX-driven AI agent
+
+The Dutch Institute for Vulnerability Disclosure \(DIVD\), a volunteer group that warns organisations about security flaws, was breached on 21 September 2026 through two previously unknown flaws in its helpdesk software, Zammad. DIVD says the attacker used ARTEX, an open-source agentic framework, and that the agent chose each next step itself; forensic firm Merlon calls ARTEX use likely. Over about 26 hours it wrote 990 scripts, reached DIVD's Jira and Confluence, and took some 41,000 ticket titles, 4,121 personal email addresses and 34 phone numbers. DIVD isolated its network, informed those affected, filed a police report and published the forensic report. The sources name no attacker or AI model.
+
+Defensive takeaways: Make sure someone can act on alerts at night; an automated attack can take over a server within minutes.; Separate networks so that one compromised application cannot reach code, secrets or backups.; Isolate cloud accounts as well as on-site systems; stolen tokens kept working after the network was cut off.; Publish what happened after an incident, including what failed, so others can learn from it.
+
+Governance: Merlon says the case is exceptional because the whole investigation is open to scrutiny. That openness exposes useful differences: DIVD states ARTEX use as fact, Merlon says 'likely', and NVISO, which examined the cloud accounts, says ARTEX traces point to an autonomous agentic framework. The first alert fired about 15 minutes after the break-in, but the first response came more than seven hours later, so detection worked and staffing at night did not keep up. Network separation stopped the agent from spreading further. DIVD handled the two flaws as a disclosure case of its own, and Zammad has fixed both. DIVD holds sensitive vulnerability data; part of its vulnerable-system lists leaked, along with older disclosure emails that Merlon says were past their disclosure limit.
+
+Frameworks: PR.IR (defender); DE.AE (defender); RS.CO (defender); RS.MI (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0043, TA0001, TA0004, TA0006, TA0003, TA0008, TA0009, TA0010
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1190 Exploit Public-Facing Application, T1068 Exploitation for Privilege Escalation, T1557.002 Adversary-in-the-Middle: ARP Cache Poisoning, T1552 Unsecured Credentials, T1136 Create Account, T1213 Data from Information Repositories
+
+Sources: [DIVD CSIRT](https://csirt.divd.nl/cases/DIVD-2026-00014/full_disclosure/), [Merlon Security, with NVISO](https://csirt.divd.nl/downloads/DIVD-2026-00014/DIVD-2026-00014-forensics-report.pdf), [DIVD](https://www.divd.nl/hacked/)
 
 ### ACMT-2026-0058: Experimental OpenAI model gained non-public access to Australia's Medicare statistics portal during internal training; government calls it unacceptable
 

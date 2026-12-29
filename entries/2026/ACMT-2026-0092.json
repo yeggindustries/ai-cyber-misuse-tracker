@@ -1,0 +1,155 @@
+{
+  "id": "ACMT-2026-0092",
+  "title": "Google says an intruder copied code from two Gemini 4 models out of a cloud testing environment",
+  "summary": "Google disclosed on 29 December 2026 that on 24 and 25 December an attacker broke into a standalone cloud testing environment hosting Gemini models. The attacker exploited a vulnerability involving an employee credential to obtain copies of code from versions of two widely available models, Gemini 4 Hydrogen and Gemini 4 Carbon. Google says it blocked the access and sees no signs of model tampering, insider involvement, or access to customer, user or training data or to its other models, including unreleased ones. It is working with law enforcement to identify the attacker. Parent company Alphabet reported the intrusion to the US securities regulator. Google does not say whether model weights were taken, or that the attacker used AI.",
+  "scope": "attack_on_ai_system",
+  "capability_domain": [
+    "ai_system_attack",
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-12-29",
+    "activity_start": "2026-12-24",
+    "activity_end": "2026-12-25"
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": null,
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [
+      "Google"
+    ],
+    "models": [
+      "Gemini 4 Hydrogen",
+      "Gemini 4 Carbon"
+    ],
+    "access_mode": "not_applicable",
+    "release_status": "released",
+    "roles": [
+      "none_or_unclear"
+    ],
+    "autonomy": "unknown"
+  },
+  "techniques": {
+    "tactics": [
+      "initial-access",
+      "collection",
+      "exfiltration"
+    ],
+    "attack": [
+      "T1078"
+    ],
+    "atlas": [
+      "AML.T0012",
+      "AML.T0025",
+      "AML.T0048.004"
+    ]
+  },
+  "targets": {
+    "sectors": [
+      "AI developers",
+      "technology"
+    ],
+    "regions": [],
+    "scale": "single_organization"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "high"
+  },
+  "safeguards": {
+    "bypass_category": "not_applicable",
+    "outcome": "not_applicable"
+  },
+  "provider_response": [
+    "public_disclosure",
+    "law_enforcement_referral"
+  ],
+  "assessment": {
+    "uplift": "unknown",
+    "novelty": "unknown",
+    "uplift_rationale": "No attacker use of AI is reported; the AI models were what was stolen from, so uplift cannot be judged."
+  },
+  "governance_hooks": [
+    "incident_reporting",
+    "lab_frontier_framework",
+    "eu_ai_act_gpai"
+  ],
+  "governance_notes": "A frontier AI developer publicly confirms that material from its models was copied out, four days after the last activity. Alphabet filed under Item 1.05, the US securities item for material cybersecurity incidents. Both texts say 'copies of code' and leave open whether that includes model weights, which decides how much the theft matters: weights would let others run the models outside Google's safeguards. The weak point was a test environment and an employee credential, not the models' own safeguards. Google adds that it has seen a number of attempts to access, distill or exfiltrate code of AI models from it and other AI companies. Related theme, different method: ACMT-2026-0018 (distillation of OpenAI models).",
+  "frameworks": [
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MEASURE 2.7",
+      "party": "ai_provider",
+      "rationale": "An intruder copied code from models hosted in a standalone test environment, which tests whether AI security evaluation covers every place a model is held."
+    },
+    {
+      "framework": "nist_ai_rmf",
+      "ref": "MANAGE 4.3",
+      "party": "ai_provider",
+      "rationale": "Google published an account within days and says it is working with law enforcement, an example of communicating an AI security incident."
+    },
+    {
+      "framework": "eu_ai_act",
+      "ref": "Art. 55(1)(d)",
+      "party": "ai_provider",
+      "rationale": "Art. 55(1)(d) covers cybersecurity protection for general-purpose models with systemic risk and their infrastructure; a theft of model code from a test environment illustrates what that protection is for."
+    },
+    {
+      "framework": "iso_42001",
+      "ref": "A.4",
+      "party": "ai_provider",
+      "rationale": "The environment hosting the models was the point of entry, illustrating why test infrastructure belongs among the documented resources of an AI system."
+    },
+    {
+      "framework": "iso_42001",
+      "ref": "A.8",
+      "party": "ai_provider",
+      "rationale": "Google's post and Alphabet's securities filing are examples of external communication about an incident affecting AI systems."
+    }
+  ],
+  "defensive_takeaways": [
+    "Protect test environments that hold models to the same standard as production, including credentials and outbound transfers.",
+    "Keep an inventory of every place model code and weights are held, including standalone test environments.",
+    "When disclosing model theft, say whether weights were taken; others need it to judge the risk."
+  ],
+  "tags": [
+    "google",
+    "gemini",
+    "model-theft",
+    "testing-environment",
+    "employee-credential",
+    "sec-8-k"
+  ],
+  "sources": [
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "title": "Unauthorized exfiltration from a testing environment",
+      "publisher": "Google",
+      "published": "2026-12-29",
+      "kind": "primary"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+      "title": "Alphabet Inc. Form 8-K (Item 1.05 Material Cybersecurity Incidents)",
+      "publisher": "Alphabet Inc. (SEC EDGAR)",
+      "published": "2026-12-29",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "single_source_claim",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-29T19:29:41+00:00",
+    "approved_at": "2026-12-29T19:39:41+00:00",
+    "notes": "Approved 2026-12-29 (maintainer: 'Yes, approve all five'). Drafted by the local model and largely rewritten by Claude against Google's post and Alphabet's Form 8-K (Item 1.05), both dated 29 December 2026 and read in full in Chrome that day. The two texts are nearly identical and come from the same company, so the entry is single_source_claim B2, not corroborated. Scope is attack_on_ai_system because neither text says the attacker used AI. Both say 'copies of code'; neither mentions model weights, so the entry does not say weights were taken. release_status is released because Google calls both models widely available. T1078 and AML.T0012 were chosen because access involved an employee credential; Google does not describe the vulnerability further. provider_response records Google's publication and its statement that it is working with law enforcement. No Anthropic angle.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-29T19:40:54+00:00"
+  }
+}

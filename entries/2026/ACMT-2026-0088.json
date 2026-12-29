@@ -1,0 +1,160 @@
+{
+  "id": "ACMT-2026-0088",
+  "title": "Dutch vulnerability-disclosure group DIVD publishes full forensic report on its breach by an ARTEX-driven AI agent",
+  "summary": "The Dutch Institute for Vulnerability Disclosure (DIVD), a volunteer group that warns organisations about security flaws, was breached on 21 September 2026 through two previously unknown flaws in its helpdesk software, Zammad. DIVD says the attacker used ARTEX, an open-source agentic framework, and that the agent chose each next step itself; forensic firm Merlon calls ARTEX use likely. Over about 26 hours it wrote 990 scripts, reached DIVD's Jira and Confluence, and took some 41,000 ticket titles, 4,121 personal email addresses and 34 phone numbers. DIVD isolated its network, informed those affected, filed a police report and published the forensic report. The sources name no attacker or AI model.",
+  "scope": "ai_enabled_offense",
+  "capability_domain": [
+    "exploitation_and_intrusion"
+  ],
+  "dates": {
+    "reported": "2026-09-24",
+    "activity_start": "2026-09-21",
+    "activity_end": "2026-09-23"
+  },
+  "actor": {
+    "type": "unknown",
+    "name_as_reported": null,
+    "attributed_country": null,
+    "attribution_basis": "none"
+  },
+  "ai": {
+    "providers": [],
+    "models": [],
+    "access_mode": "unknown",
+    "roles": [
+      "automation",
+      "scale"
+    ],
+    "autonomy": "agentic_autonomous"
+  },
+  "techniques": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access",
+      "privilege-escalation",
+      "credential-access",
+      "persistence",
+      "lateral-movement",
+      "collection",
+      "exfiltration"
+    ],
+    "attack": [
+      "T1190",
+      "T1068",
+      "T1557.002",
+      "T1552",
+      "T1136",
+      "T1213"
+    ],
+    "atlas": []
+  },
+  "targets": {
+    "sectors": [
+      "cybersecurity",
+      "nonprofit"
+    ],
+    "regions": [
+      "Netherlands"
+    ],
+    "scale": "single_organization"
+  },
+  "impact": {
+    "outcome": "successful",
+    "severity": "medium"
+  },
+  "safeguards": {
+    "bypass_category": "unknown",
+    "outcome": "unknown"
+  },
+  "provider_response": [
+    "unknown"
+  ],
+  "assessment": {
+    "uplift": "moderate",
+    "novelty": "known_ttp_faster",
+    "uplift_rationale": "Merlon says the volume of custom scripts, 990 in about a day, would be practically infeasible for a human; DIVD says a person would need a few dozen at most. The sources do not say whether AI found the two flaws."
+  },
+  "governance_hooks": [
+    "disclosure_norms",
+    "incident_reporting",
+    "open_weights_policy"
+  ],
+  "governance_notes": "Merlon says the case is exceptional because the whole investigation is open to scrutiny. That openness exposes useful differences: DIVD states ARTEX use as fact, Merlon says 'likely', and NVISO, which examined the cloud accounts, says ARTEX traces point to an autonomous agentic framework. The first alert fired about 15 minutes after the break-in, but the first response came more than seven hours later, so detection worked and staffing at night did not keep up. Network separation stopped the agent from spreading further. DIVD handled the two flaws as a disclosure case of its own, and Zammad has fixed both. DIVD holds sensitive vulnerability data; part of its vulnerable-system lists leaked, along with older disclosure emails that Merlon says were past their disclosure limit.",
+  "frameworks": [
+    {
+      "framework": "nist_csf_2",
+      "ref": "PR.IR",
+      "party": "defender",
+      "rationale": "Network separation kept the agent from reaching the source-code server and other systems, illustrating how infrastructure design limits an automated intruder."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "DE.AE",
+      "party": "defender",
+      "rationale": "The first alert fired about 15 minutes after the break-in but was first acted on more than seven hours later, illustrating that alert analysis depends on someone being available to do it."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "RS.CO",
+      "party": "defender",
+      "rationale": "DIVD informed those affected, filed a police report and published the full forensic report, an example of open incident communication."
+    },
+    {
+      "framework": "nist_csf_2",
+      "ref": "RS.MI",
+      "party": "defender",
+      "rationale": "A stolen token was still being used after the network was cut off, illustrating that containment has to cover cloud accounts as well as on-site systems."
+    }
+  ],
+  "defensive_takeaways": [
+    "Make sure someone can act on alerts at night; an automated attack can take over a server within minutes.",
+    "Separate networks so that one compromised application cannot reach code, secrets or backups.",
+    "Isolate cloud accounts as well as on-site systems; stolen tokens kept working after the network was cut off.",
+    "Publish what happened after an incident, including what failed, so others can learn from it."
+  ],
+  "tags": [
+    "divd",
+    "netherlands",
+    "artex",
+    "zammad",
+    "zero-day",
+    "forensic-report",
+    "merlon",
+    "nviso"
+  ],
+  "sources": [
+    {
+      "url": "https://csirt.divd.nl/cases/DIVD-2026-00014/full_disclosure/",
+      "title": "Full disclosure on our hack",
+      "publisher": "DIVD CSIRT",
+      "published": "2026-11-25",
+      "kind": "primary"
+    },
+    {
+      "url": "https://csirt.divd.nl/downloads/DIVD-2026-00014/DIVD-2026-00014-forensics-report.pdf",
+      "title": "Investigating the breach of DIVD's internal network (Project Fazant)",
+      "publisher": "Merlon Security, with NVISO",
+      "published": "2026-11-24",
+      "kind": "primary"
+    },
+    {
+      "url": "https://www.divd.nl/hacked/",
+      "title": "We got hacked, here's everything we know",
+      "publisher": "DIVD",
+      "published": "2026-09-24",
+      "kind": "primary"
+    }
+  ],
+  "evidence": {
+    "verification": "vendor_report",
+    "admiralty": "B2"
+  },
+  "review": {
+    "drafted_by": "ollama:daily",
+    "drafted_at": "2026-12-29T19:30:12+00:00",
+    "approved_at": "2026-12-29T19:39:41+00:00",
+    "notes": "Approved 2026-12-29 (maintainer: 'Yes, approve all five'). Drafted by the local model and largely rewritten by Claude against DIVD's own pages (its hack page including updates 8 and 9, and its CSIRT case page, read in Chrome on 2026-12-29) and the 209-page forensic report, version 1.5, whose text was extracted the same day. Read in the report: the executive and technical summaries, the ARTEX section, the conclusions, the closing words and two pages of the annexed NVISO report; the rest was searched by keyword, not read through. No source names the attacker's AI model or provider. The GLM models the report names were run by Merlon for its own analysis, and a footnote headline about Claude agents concerns the South Korean bank attacks, a different incident. DIVD says ARTEX 'was used'; Merlon says 'likely'; the summary gives both. Counts differ between sources: 990 scripts in the report and update 9 (used here), 'more than 2.500' in update 8; root access twelve minutes after initial access in update 8, about 19 minutes after the network breach in the report. activity_end is the last token request NVISO saw (23 September); the network was isolated on 22 September. reported is DIVD's first public statement (24 September), and the hack page carries that date because it is a rolling page. Rated vendor_report B2 as an organisation's own incident backed by forensic firms working for it, not independent corroboration. Uplift is moderate: the sources compare script volume with human work but do not say whether AI found the two flaws. The local model flagged that a summary might need technique-level detail; the summary was rewritten without it and the flag cleared with the maintainer told beforehand. Indicators, scripts and personal data in the report are not reproduced; the tracker links to it as the primary source. No Anthropic angle.",
+    "frameworks_drafted_by": "ollama:daily",
+    "frameworks_reviewed_at": "2026-12-29T19:40:44+00:00"
+  }
+}
