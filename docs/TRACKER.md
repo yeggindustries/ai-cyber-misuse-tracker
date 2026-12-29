@@ -1,6 +1,6 @@
 # AI Cyber Misuse Tracker
 
-104 reviewed entries · updated 2026-12-29 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
+105 reviewed entries · updated 2026-12-29 · [statistics](STATS.md) · [framework crosswalk](FRAMEWORKS.md) · [CSV](entries.csv) · [JSON](entries.json) · [schema](../schema/entry.schema.json)
 
 Every entry was drafted from a public source and checked by a human reviewer. Summaries are written at policy level and deliberately leave out technique details.
 
@@ -8,6 +8,7 @@ Every entry was drafted from a public source and checked by a human reviewer. Su
 |---|---|---|---|---|---|---|---|---|---|
 | ACMT-2026-0092 | 2026-12-29 | [Google says an intruder copied code from two Gemini 4 models out of a cloud testing environment](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) | attack on ai system | ai system attack, exploitation and intrusion | unknown | none or unclear | unknown | high | B2 single source claim |
 | ACMT-2026-0091 | 2026-12-27 | [Singapore police and cyber agency say criminals used AI attack frameworks, particularly ARTEX, in a spate of data breaches](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/) | ai enabled offense | exploitation and intrusion, vulnerability discovery | cybercriminal | automation, scale | agentic partial | high | A2 government report |
+| ACMT-2026-0099 | 2026-12-24 | [PaperCut says it was told AI-generated multi-step attacks are targeting its internet-facing print servers](https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | unknown | B3 single source claim |
 | ACMT-2026-0096 | 2026-12-23 | [Microsoft: attackers' own AI agent conversations describe thefts from financial firms at very low running cost](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/) | ai enabled offense | exploitation and intrusion | cybercriminal | automation, scale | agentic partial | high | B2 vendor report |
 | ACMT-2026-0090 | 2026-12-23 | [Orlando Health takes hospital systems offline and says it is defending against Artex, an AI-enabled hacking tool](https://www.orlandohealth.com/updates) | ai enabled offense | exploitation and intrusion | unknown | none or unclear | unknown | high | B2 single source claim |
 | ACMT-2026-0095 | 2026-12-22 | [Censys: operator directed an AI agent to replace downloads on five game and software sites with malware](https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/) | ai enabled offense | exploitation and intrusion, vulnerability discovery | unknown | automation, scale | agentic partial | high | B2 vendor report |
@@ -146,6 +147,22 @@ ATT&CK tactics: TA0043, TA0001, TA0006, TA0010
 ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1190 Exploit Public-Facing Application, T1552 Unsecured Credentials, T1078 Valid Accounts
 
 Sources: [Cyber Security Agency of Singapore and Singapore Police Force](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/)
+
+### ACMT-2026-0099: PaperCut says it was told AI-generated multi-step attacks are targeting its internet-facing print servers
+
+PaperCut, which makes print-management software, said on 24 December 2026 it had received confidential briefings, from security intelligence groups and Anthropic's security research lab, that 'complex AI generated multi-step attacks' were being developed and used against its NG and MF servers. It does not publish the evidence, name any AI model used by the attackers or know who they are. It says Anthropic detected unspecified 'problematic activity', but not whether it involved Claude or another Anthropic service; Anthropic's researchers then used Claude to find and reproduce potential exploits and reported them. PaperCut advised taking servers off the internet until fixes arrived on 28 December \(UTC\). Its bulletin reports a small number of attacks, chaining up to four flaws.
+
+Defensive takeaways: Keep print-management servers off the internet; use a VPN where remote access is needed.; Install security updates promptly: PaperCut says the industry sees automated tools turn published fixes into attacks within 24 to 48 hours.; Check for unfamiliar accounts and settings even after updating, since the update does not undo an earlier break-in.; Plan holiday cover for urgent updates to internet-facing systems.
+
+Governance: The AI claim is second-hand and comes partly from an AI company: PaperCut relays confidential briefings from security intelligence groups and Anthropic. Its 29 December bulletin does not repeat the claim about this campaign, but says AI is speeding up attackers' analysis of security updates across the software industry. PaperCut does not say what Anthropic's 'own detection mechanisms' picked up, so no AI provider is listed; the only use of Claude it describes is by Anthropic's researchers. The bulletin credits an outside researcher with the initial report and Anthropic's Threats team, assisted by Claude, with two of seven flaws, and says not every flaw listed is known to have been used in an attack. PaperCut also says it uses AI to test its own defences. It announced the fix four days ahead so that customers could prepare over the holidays, and released it to everyone at once to shorten the time attackers had to study it. It calls this the second significant AI-assisted attack on it in a few months, after one in August 2026, and says it does not know who the attackers are. ACMT-2026-0097 covers an AI-agent campaign against PaperCut servers that began on 31 August 2026; no source shows the two share an actor.
+
+Frameworks: ID.RA (defender); PR.PS (defender); PR.IR (defender); DE.CM (defender) · [crosswalk](FRAMEWORKS.md)
+
+ATT&CK tactics: TA0001, TA0002
+
+ATT&CK techniques (MITRE ATT\&CK Enterprise 20.1): T1190 Exploit Public-Facing Application
+
+Sources: [PaperCut](https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/), [PaperCut](https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/)
 
 ### ACMT-2026-0096: Microsoft: attackers' own AI agent conversations describe thefts from financial firms at very low running cost
 
@@ -1405,7 +1422,7 @@ GreyNoise reported on 9 September 2026 that a likely Russian-speaking actor used
 
 Defensive takeaways: Take print-management servers off the internet and patch exploited flaws within hours, not days.; Do not run print or other utility servers on domain controllers or with domain administrator rights.; Treat a compromised application server as a possible network-wide breach and replace the credentials it held.; Keep basic defences in place: a web application firewall stopped the actor in at least one case.
 
-Governance: One company's agent tool ran another company's model: GreyNoise notes that attackers use a variety of models despite the guardrails on US frontier models. OpenAI is not listed as a provider because GreyNoise says its models were not used and neither report shows its online services were. The actor listed 28 countries to avoid, yet victims were found in several of them. GreyNoise reads this as agents deviating from instructions; Blackpoint shows the list was also changed during the campaign. GreyNoise names the model; Blackpoint says the recovered files do not identify the model behind every change. PaperCut had already reported attacks on the same flaws on 27 August, before this campaign began; they are not attributed to AI here.
+Governance: One company's agent tool ran another company's model: GreyNoise notes that attackers use a variety of models despite the guardrails on US frontier models. OpenAI is not listed as a provider because GreyNoise says its models were not used and neither report shows its online services were. The actor listed 28 countries to avoid, yet victims were found in several of them. GreyNoise reads this as agents deviating from instructions; Blackpoint shows the list was also changed during the campaign. GreyNoise names the model; Blackpoint says the recovered files do not identify the model behind every change. PaperCut had already reported attacks on the same flaws on 27 August, before this campaign began; they are not attributed to AI here. PaperCut reported further attacks in December 2026, which it was told were AI-generated \(ACMT-2026-0099\); it does not know who the attackers are, so the two are not linked as related.
 
 Frameworks: 2\.9 Information Security (ai provider); ID.RA (defender); PR.PS (defender); PR.IR (defender) · [crosswalk](FRAMEWORKS.md)
 

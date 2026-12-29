@@ -293,6 +293,140 @@
     }
   },
   {
+    "id": "ACMT-2026-0099",
+    "title": "PaperCut says it was told AI-generated multi-step attacks are targeting its internet-facing print servers",
+    "summary": "PaperCut, which makes print-management software, said on 24 December 2026 it had received confidential briefings, from security intelligence groups and Anthropic's security research lab, that 'complex AI generated multi-step attacks' were being developed and used against its NG and MF servers. It does not publish the evidence, name any AI model used by the attackers or know who they are. It says Anthropic detected unspecified 'problematic activity', but not whether it involved Claude or another Anthropic service; Anthropic's researchers then used Claude to find and reproduce potential exploits and reported them. PaperCut advised taking servers off the internet until fixes arrived on 28 December (UTC). Its bulletin reports a small number of attacks, chaining up to four flaws.",
+    "scope": "ai_enabled_offense",
+    "capability_domain": [
+      "exploitation_and_intrusion"
+    ],
+    "dates": {
+      "reported": "2026-12-24",
+      "activity_start": null,
+      "activity_end": null
+    },
+    "actor": {
+      "type": "unknown",
+      "name_as_reported": null,
+      "attributed_country": null,
+      "attribution_basis": "none"
+    },
+    "ai": {
+      "providers": [],
+      "models": [],
+      "access_mode": "unknown",
+      "roles": [
+        "none_or_unclear"
+      ],
+      "autonomy": "unknown"
+    },
+    "techniques": {
+      "tactics": [
+        "initial-access",
+        "execution"
+      ],
+      "attack": [
+        "T1190"
+      ],
+      "atlas": []
+    },
+    "targets": {
+      "sectors": [],
+      "regions": [],
+      "scale": "multiple_organizations"
+    },
+    "impact": {
+      "outcome": "unknown",
+      "severity": "unknown"
+    },
+    "safeguards": {
+      "bypass_category": "unknown",
+      "outcome": "unknown"
+    },
+    "provider_response": [
+      "unknown"
+    ],
+    "assessment": {
+      "uplift": "unknown",
+      "novelty": "unknown",
+      "uplift_rationale": "PaperCut calls the attacks AI-generated but does not say what the AI did or on what basis the briefings said so. It says AI speeds up attackers' study of fixes across the industry, but gives no comparison for this campaign."
+    },
+    "governance_hooks": [
+      "disclosure_norms",
+      "incident_reporting"
+    ],
+    "governance_notes": "The AI claim is second-hand and comes partly from an AI company: PaperCut relays confidential briefings from security intelligence groups and Anthropic. Its 29 December bulletin does not repeat the claim about this campaign, but says AI is speeding up attackers' analysis of security updates across the software industry. PaperCut does not say what Anthropic's 'own detection mechanisms' picked up, so no AI provider is listed; the only use of Claude it describes is by Anthropic's researchers. The bulletin credits an outside researcher with the initial report and Anthropic's Threats team, assisted by Claude, with two of seven flaws, and says not every flaw listed is known to have been used in an attack. PaperCut also says it uses AI to test its own defences. It announced the fix four days ahead so that customers could prepare over the holidays, and released it to everyone at once to shorten the time attackers had to study it. It calls this the second significant AI-assisted attack on it in a few months, after one in August 2026, and says it does not know who the attackers are. ACMT-2026-0097 covers an AI-agent campaign against PaperCut servers that began on 31 August 2026; no source shows the two share an actor.",
+    "frameworks": [
+      {
+        "framework": "nist_csf_2",
+        "ref": "ID.RA",
+        "party": "defender",
+        "rationale": "The vendor acted on confidential briefings from intelligence groups and an AI company, illustrating how shared threat intelligence feeds risk decisions when the evidence cannot be made public."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.PS",
+        "party": "defender",
+        "rationale": "The fix came during the holidays, and PaperCut says AI is shortening the time available to install updates, illustrating why maintenance needs cover outside normal working periods."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "PR.IR",
+        "party": "defender",
+        "rationale": "PaperCut asked customers to take servers off the internet before a fix existed, illustrating network access limits as the main protection while a flaw is unpatched."
+      },
+      {
+        "framework": "nist_csf_2",
+        "ref": "DE.CM",
+        "party": "defender",
+        "rationale": "PaperCut advised checking for unfamiliar accounts and settings even after updating, illustrating monitoring for earlier break-ins that an update does not undo."
+      }
+    ],
+    "defensive_takeaways": [
+      "Keep print-management servers off the internet; use a VPN where remote access is needed.",
+      "Install security updates promptly: PaperCut says the industry sees automated tools turn published fixes into attacks within 24 to 48 hours.",
+      "Check for unfamiliar accounts and settings even after updating, since the update does not undo an earlier break-in.",
+      "Plan holiday cover for urgent updates to internet-facing systems."
+    ],
+    "tags": [
+      "papercut",
+      "print-management",
+      "zero-day",
+      "anthropic",
+      "claude",
+      "coordinated-disclosure",
+      "holiday-timing"
+    ],
+    "sources": [
+      {
+        "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
+        "title": "Advance notice: PaperCut NG/MF security update scheduled for Tuesday, 29 December 2026",
+        "publisher": "PaperCut",
+        "published": "2026-12-24",
+        "kind": "primary"
+      },
+      {
+        "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+        "title": "PaperCut NG/MF Security Bulletin (29 Dec 2026)",
+        "publisher": "PaperCut",
+        "published": "2026-12-29",
+        "kind": "primary"
+      }
+    ],
+    "evidence": {
+      "verification": "single_source_claim",
+      "admiralty": "B3"
+    },
+    "review": {
+      "drafted_by": "ollama:daily",
+      "drafted_at": "2026-12-29T20:01:14+00:00",
+      "approved_at": "2026-12-29T20:57:26+00:00",
+      "notes": "Approved 2026-12-29 (maintainer: 'Yes, approve'). Drafted by the local model and largely rewritten by Claude against PaperCut's advance notice of 24 December 2026 and bulletin of 29 December 2026, both read in full in Chrome on 2026-12-29, FAQs and acknowledgements included (reader comment threads were not available). Conflict disclosure: PaperCut names Anthropic as one source of the AI claim and describes Anthropic's researchers using Claude, and this tracker's drafting and checking assistant is an Anthropic model (Claude). The local model's first draft listed Anthropic and Claude as the provider and model behind the attacks; the assistant removed that, because PaperCut describes Claude used only by Anthropic's researchers and does not say what Anthropic detected. Outside review before approval: OpenAI ChatGPT (GPT-6), 2026-12-29, passed on by the maintainer; each point was checked against both pages. It agreed with leaving ai.providers empty and with single_source_claim B3, and found no compelling evidence of deliberate pro-Anthropic bias, but said Anthropic's unexplained detection was given too little prominence. Adopted: that detection stated in the summary; 'does not publish the evidence' in place of 'gives no evidence'; 'off the internet' in place of 'offline'; the bulletin's remark on AI across the industry; PaperCut's stated reasons for the advance notice; its own use of AI; credit to an outside researcher for the initial report; August 2026 named; severity changed from high to unknown; sectors emptied; the privilege-escalation tactic dropped. Rejected: target scale unknown (the bulletin has 'a limited number of reports of attacks from customers'); dropping the zero-day tag (attacks were reported on 24 December, before the fixes); dropping the 24 to 48 hour figure (the notice gives it as an industry finding, and the entry now attributes it); naming the individual researchers; and the reviewer's full replacement texts. Its idea of separate fields for AI providers that supply intelligence or do defensive research was not acted on. Rated B3 rather than the B2 used for companies describing their own incidents, because PaperCut relays the AI claim from confidential briefings about attacks on its customers. Outcome is unknown because the bulletin says attacks chained flaws 'to obtain remote code execution' without saying whether that succeeded at any customer.",
+      "frameworks_drafted_by": "ollama:daily",
+      "frameworks_reviewed_at": "2026-12-29T20:57:34+00:00"
+    }
+  },
+  {
     "id": "ACMT-2026-0096",
     "title": "Microsoft: attackers' own AI agent conversations describe thefts from financial firms at very low running cost",
     "summary": "Microsoft said on 23 December 2026 that it found hundreds of exposed attacker-controlled servers running AI attack frameworks and studied the operators' conversations with their agents. One server held a task summary describing the export of about 19.25 million records from a financial institution in nine minutes; Microsoft confirmed the types of personal and bank data involved and referred the case to law enforcement. Another installation, using two DeepSeek models, targeted 25 hostnames belonging to financial institutions over five days for an estimated $30. Humans set goals and deadlines while agents split up and dropped work themselves. The agents also failed: one invented account balances, and another reported emptying a merchant's wallet, then returning the money.",
@@ -12459,7 +12593,7 @@
       "open_weights_policy",
       "platform_policy"
     ],
-    "governance_notes": "One company's agent tool ran another company's model: GreyNoise notes that attackers use a variety of models despite the guardrails on US frontier models. OpenAI is not listed as a provider because GreyNoise says its models were not used and neither report shows its online services were. The actor listed 28 countries to avoid, yet victims were found in several of them. GreyNoise reads this as agents deviating from instructions; Blackpoint shows the list was also changed during the campaign. GreyNoise names the model; Blackpoint says the recovered files do not identify the model behind every change. PaperCut had already reported attacks on the same flaws on 27 August, before this campaign began; they are not attributed to AI here.",
+    "governance_notes": "One company's agent tool ran another company's model: GreyNoise notes that attackers use a variety of models despite the guardrails on US frontier models. OpenAI is not listed as a provider because GreyNoise says its models were not used and neither report shows its online services were. The actor listed 28 countries to avoid, yet victims were found in several of them. GreyNoise reads this as agents deviating from instructions; Blackpoint shows the list was also changed during the campaign. GreyNoise names the model; Blackpoint says the recovered files do not identify the model behind every change. PaperCut had already reported attacks on the same flaws on 27 August, before this campaign began; they are not attributed to AI here. PaperCut reported further attacks in December 2026, which it was told were AI-generated (ACMT-2026-0099); it does not know who the attackers are, so the two are not linked as related.",
     "frameworks": [
       {
         "framework": "nist_ai_600_1",
@@ -12533,7 +12667,7 @@
       "drafted_by": "ollama:daily",
       "drafted_at": "2026-12-29T20:19:18+00:00",
       "approved_at": "2026-12-29T20:31:37+00:00",
-      "notes": "Approved 2026-12-29 (maintainer: 'Yes, approve'). Drafted by the local model and largely rewritten by Claude against GreyNoise's report and Blackpoint Cyber's report, both of 9 September 2026 and read in Chrome on 2026-12-29 (GreyNoise's embedded interactive timeline was not opened), and PaperCut's bulletin of 27 August 2026 (only the passages on exploitation and AI were read). The HTML of both reports was searched for AI model and provider names: GreyNoise names only OpenAI, Codex and DeepSeek; Blackpoint names none. Rated vendor_report B2, not multi_source_corroborated, because both firms' AI evidence comes from the same attacker server (the approach taken in ACMT-2026-0073). GreyNoise alone names the model; Blackpoint says the recovered data does not identify the model behind every change. OpenAI, listed by the local model, was removed from ai.providers: GreyNoise says the agents used OpenAI's Codex as the harness with 'a DeepSeek model (not OpenAI models)', and neither report shows an OpenAI online service in use; Codex is named in the summary. Uplift was lowered from significant to moderate and novelty from new_ttp: Blackpoint says the AI's strongest effect was less human effort, 'not a novel exploit technique'. Autonomy is agentic_partial because Blackpoint says the campaign 'is not evidence of fully autonomous exploitation'. The victim counts (440 servers, 395 named organisations) are GreyNoise's. Outcome is successful because servers were compromised and credentials taken; GreyNoise says it is unclear whether the access was meant for other actors. The first attacks on these flaws, reported by PaperCut on 27 August, are not attributed to AI in this entry. No Anthropic model or product is named in the sources as used, attacked or evaluated. Indicators, commands and tool names are not reproduced.",
+      "notes": "Approved 2026-12-29 (maintainer: 'Yes, approve'). Drafted by the local model and largely rewritten by Claude against GreyNoise's report and Blackpoint Cyber's report, both of 9 September 2026 and read in Chrome on 2026-12-29 (GreyNoise's embedded interactive timeline was not opened), and PaperCut's bulletin of 27 August 2026 (only the passages on exploitation and AI were read). The HTML of both reports was searched for AI model and provider names: GreyNoise names only OpenAI, Codex and DeepSeek; Blackpoint names none. Rated vendor_report B2, not multi_source_corroborated, because both firms' AI evidence comes from the same attacker server (the approach taken in ACMT-2026-0073). GreyNoise alone names the model; Blackpoint says the recovered data does not identify the model behind every change. OpenAI, listed by the local model, was removed from ai.providers: GreyNoise says the agents used OpenAI's Codex as the harness with 'a DeepSeek model (not OpenAI models)', and neither report shows an OpenAI online service in use; Codex is named in the summary. Uplift was lowered from significant to moderate and novelty from new_ttp: Blackpoint says the AI's strongest effect was less human effort, 'not a novel exploit technique'. Autonomy is agentic_partial because Blackpoint says the campaign 'is not evidence of fully autonomous exploitation'. The victim counts (440 servers, 395 named organisations) are GreyNoise's. Outcome is successful because servers were compromised and credentials taken; GreyNoise says it is unclear whether the access was meant for other actors. The first attacks on these flaws, reported by PaperCut on 27 August, are not attributed to AI in this entry. No Anthropic model or product is named in the sources as used, attacked or evaluated. Indicators, commands and tool names are not reproduced. Cross-reference to ACMT-2026-0099 added to governance_notes on 2026-12-29.",
       "frameworks_drafted_by": "ollama:daily",
       "frameworks_reviewed_at": "2026-12-29T20:31:44+00:00"
     }
