@@ -127,7 +127,7 @@
     "drafted_by": "ollama:daily",
     "drafted_at": "2026-11-30T18:55:47+00:00",
     "approved_at": "2026-11-30T19:56:49+00:00",
-    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged.",
+    "notes": "Approved 2026-11-30 after a source check; see the draft's auto-fix log for corrections. Second source added 2026-12-02; it restates or reports on the original, so the rating is unchanged. Conflict disclosure, added 2026-12-29: an Anthropic model (Claude Opus 4.6) is among the models listed in the entry; this tracker's drafting and checking assistant is an Anthropic model (Claude). No review by a non-Anthropic model is recorded for this entry yet.",
     "frameworks_drafted_by": "ollama:daily",
     "frameworks_reviewed_at": "2026-12-02T04:54:37+00:00"
   }
